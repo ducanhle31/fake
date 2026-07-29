@@ -3,11 +3,12 @@ from odoo.exceptions import ValidationError
 
 
 class WalletTransaction(models.Model):
-    _name = "th.wallet.transaction"
+    _name = "th.wallet.transaction"\ 
+    
     _description = "Wallet transaction"
 
     th_wallet_used_id = fields.Many2one(
-        comodel_name="th.zns.wallet", string="Ví sử dụng", store=True
+        comodel_name="th.zns.wallet", string="Ví sử dụng   dghbsdfgsdfgg", store=True
     )
     th_transaction_date = fields.Date(string="Ngày giao dịch", store=True)
     th_amount = fields.Float(string="Số tiền", store=True, default=0.0)
