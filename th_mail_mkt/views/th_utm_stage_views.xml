@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_view_utm_stage_form_inherit" model="ir.ui.view">
+        <field name="name">th.utm.stage.form.inherit</field>
+        <field name="model">utm.stage</field>
+        <field name="inherit_id" ref="utm.utm_stage_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <field name="th_is_stage_mail"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

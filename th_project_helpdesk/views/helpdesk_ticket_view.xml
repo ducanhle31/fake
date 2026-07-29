@@ -1,0 +1,35 @@
+<odoo>
+    <record id="th_helpdesk_ce.th_action_ticket_convert_to_task" model="ir.actions.server">
+        <field name="name">Chuyển thành nhiệm vụ</field>
+        <field name="groups_id" eval="[Command.set([ref('th_project_itc.th_group_project_user')])]"/>
+        <field name="code">action = records.action_convert_to_project_task()</field>
+    </record>
+
+    <record id="th_action_ticket_convert_to_task" model="ir.actions.server">
+        <field name="name">Chuyển thành nhiệm vụ IT</field>
+        <field name="model_id" ref="th_helpdesk_ce.model_th_helpdesk_ticket"/>
+        <field name="binding_model_id" ref="th_helpdesk_ce.model_th_helpdesk_ticket"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="groups_id" eval="[Command.link(ref('th_project_itc.th_group_project_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.th_action_convert_to_task()</field>
+    </record>
+
+    <record id="th_project_helpdesk_ticket_view_form" model="ir.ui.view">
+        <field name="name">th_project_helpdesk_ticket_view_form</field>
+        <field name="model">th.helpdesk.ticket</field>
+        <field name="inherit_id" ref="th_helpdesk_ce.view_th_helpdesk_ticket_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button class="oe_stat_button" name="th_open_project_task" type="object" icon="fa-tasks" attrs="{'invisible': [('th_task_count', '=', 0)]}">
+                        <field name="th_task_count" string="Nhiệm vụ" widget="statinfo"/>
+                    </button>
+                    <button class="oe_stat_button" name="th_open_task" type="object" icon="fa-puzzle-piece" attrs="{'invisible': [('th_task_itc_count', '=', 0)]}">
+                        <field name="th_task_itc_count" string="Nhiệm vụ IT" widget="statinfo"/>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

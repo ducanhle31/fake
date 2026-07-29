@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem id="th_fast_api_view_menu" name="API đồng bộ" parent="fastapi.menu_fastapi_root" sequence="99" groups="base.group_no_one"/>
+    <menuitem id="th_clipboard_menu" name="Bảng tạm" parent="th_fast_api_view_menu" action="th_clipboard_view_action" sequence="99" groups="base.group_no_one"/>
+    <menuitem id="th_mapping_id_menu" name="Bảng Map ID" parent="th_fast_api_view_menu" action="th_mapping_view_action" sequence="99" groups="base.group_no_one"/>
+</odoo>

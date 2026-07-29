@@ -1,0 +1,28 @@
+<odoo>
+    <data noupdate="1">
+        <record id="th_template_send_stage_reached" model="mail.template">
+            <field name="name">Nhiệm vụ con chuyển giai đoạn</field>
+            <field name="model_id" ref="th_mkt.model_th_mkt_project_task" />
+            <field name="subject">{{ ctx.get('subject') }}</field>
+            <field name="email_from">{{ ctx.get('email_from') }}</field>
+            <field name="email_to">{{ ctx.get('email_to') }}</field>
+            <field name="auto_delete" eval="False" />
+            <field name="body_html" type="html">
+                <div> 
+                    Dear <t t-out="ctx.get('receives_name')" />,
+                </div>
+                <br />
+                <div> 
+                    Nhiệm vụ con(<strong><t t-out="ctx.get('task_name')" /></strong>) của dự án (<strong><t t-out="ctx.get('project_name')" /></strong>) vừa chuyển sang giai đoạn <strong><t t-out="ctx.get('stage_name')" /></strong>.
+                </div>
+                <br />
+                <div>
+                    Thank you and Warmest Regards,
+                </div>
+                <div>
+                    <t t-out="user.partner_id.name" />
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

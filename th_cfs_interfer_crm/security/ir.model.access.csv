@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ccs_lead_collaborator,access_ccs_lead_collaborator,model_ccs_lead,th_cskh_collaborator,1,1,0,0
+access_ccs_lead_employee,access_ccs_lead_employee,model_ccs_lead,th_cskh_employee,1,1,1,0
+access_ccs_lead_admin,access_ccs_lead_admin,model_ccs_lead,th_cskh_admin,1,1,1,1
+access_crm_lead_employee,access_crm_lead_employee,crm.model_crm_lead,th_cskh_employee,1,1,1,0
+access_ccs_team,access_ccs_team,model_ccs_team,th_cskh_admin,1,1,1,1

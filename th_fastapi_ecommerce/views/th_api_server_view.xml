@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="th_api_server_inherit_view_form" model="ir.ui.view">
+        <field name="name">th.api.server.view.form.inherit</field>
+        <field name="model">th.api.server</field>
+        <field name="inherit_id" ref="th_base.th_api_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_url_api']" position="after">
+                <field name="th_ome_url_api" attrs="{'invisible': [('th_type', '!=', 'ecm')]}"/>
+                <field name="th_vstep_url_api" attrs="{'invisible': [('th_type', '!=', 'ecm')]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

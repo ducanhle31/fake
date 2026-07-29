@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="th_zns.ZnsTemplateLivePreview" owl="1">
+        <div class="container mt-3">
+            <div class="row g-4">
+                <div class="col-12 mb-1">
+                    <button class="btn btn-outline-secondary btn-lg py-2 btn-back-sticky"
+                            t-on-click="navigateBack">
+                        <i class="fa fa-arrow-left me-2"></i> Quay lại
+                    </button>
+                </div>
+                <!-- Cột trái: Form nhập -->
+
+                <t t-if="this.state.recordState === 'draft'">
+                    <div class="col-9">
+                        <div class="card shadow-sm border-primary">
+                            <div class="card-header bg-primary text-white fw-bold">Tạo mẫu ZNS</div>
+                            <div class="card-body">
+
+                                <!-- Tên mẫu -->
+<!--                                <div class="mb-3">-->
+<!--                                    <label class="form-label fw-bold">Tên mẫu</label>-->
+<!--                                    <input type="text" class="form-control"-->
+<!--                                           t-model="state.name"-->
+<!--                                           placeholder="Nhập tên mẫu..."/>-->
+<!--                                </div>-->
+
+<!--                                &lt;!&ndash; Loại mẫu &ndash;&gt;-->
+<!--                                <div class="mb-3">-->
+<!--                                    <label class="form-label fw-bold">Loại mẫu tin</label>-->
+<!--                                    <select class="form-select" t-model="state.th_template_type">-->
+<!--                                        <option value="">&#45;&#45; Chọn loại mẫu &#45;&#45;</option>-->
+<!--                                        <t t-foreach="Object.entries(this.typeLabels)" t-as="item" t-key="item[0]">-->
+<!--                                            <option t-att-value="item[0]"><t t-esc="item[1]"/></option>-->
+<!--                                        </t>-->
+<!--                                    </select>-->
+<!--                                </div>-->
+
+<!--                                &lt;!&ndash; Tag mẫu &ndash;&gt;-->
+<!--                                <div class="mb-3">-->
+<!--                                    <label class="form-label fw-bold">Tag mẫu tin</label>-->
+<!--                                    <select class="form-select" t-model="state.th_template_tag">-->
+<!--                                        <option value="">&#45;&#45; Chọn tag mẫu &#45;&#45;</option>-->
+<!--                                        <t t-foreach="Object.entries(this.tagLabels)" t-as="item" t-key="item[0]">-->
+<!--                                            <option t-att-value="item[0]"><t t-esc="item[1]"/></option>-->
+<!--                                        </t>-->
+<!--                                    </select>-->
+<!--                                </div>-->
+
+                                <!-- Tabs chọn ảnh/logo -->
+                                <ul class="nav nav-tabs mb-3" t-if="this.state.th_template_type !== '3'">
+                                    <li class="nav-item">
+                                        <a href="#" class="nav-link" t-att-class="this.state.mode === 'logo' ? 'active' : ''"
+                                           t-on-click.prevent="() => this.setMode('logo')">Logo</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#" class="nav-link" t-att-class="this.state.mode === 'image' ? 'active' : ''"
+                                           t-on-click.prevent="() => this.setMode('image')">Ảnh</a>
+                                    </li>
+                                </ul>
+
+                                <!-- Upload từng loại -->
+                                <div t-if="this.state.mode === 'logo'">
+                                    <label class="form-label">Tải lên Logo:</label>
+                                    <input type="file" class="form-control" accept="image/*"
+                                           t-on-change="onLogoUpload"/>
+                                    <label class="form-label">Tải lên Logo Dark:</label>
+                                    <input type="file" class="form-control" accept="image/*"
+                                           t-on-change="onLogoDarkUpload"/>
+                                </div>
+
+                                <div t-if="this.state.mode === 'image' and this.state.th_template_type !== '3'">
+                                    <label class="form-label">Tải lên Ảnh:</label>
+                                    <input type="file" class="form-control" accept="image/*"
+                                           t-on-change="onImageUpload"/>
+                                </div>
+
+
+                                <hr class="my-3"/>
+                                <!--Body-->
+                                <div class="d-flex flex-column gap-3 mb-4">
+
+                                    <!-- Tiêu đề lớn -->
+                                    <h5 class="fw-bold">Nội dung ZNS</h5>
+                                    <t t-if="state.loading">
+                                      <div class="alert alert-secondary mb-3">Đang tải tham số…</div>
+                                    </t>
+                                    <t t-else="">
+                                      <div class="alert alert-primary" role="alert">
+                                        <h6 class="fw-bold">Lưu ý tên param điền trong Tiêu đề và Văn bản</h6>
+                                        <ul class="mb-0">
+                                          <t t-foreach="state.items" t-as="it" t-key="it.key">
+                                            <li>
+                                              <code t-esc="it.label"/>: <code t-esc="it.key"/>
+                                              <t t-if="it.limit"> (≤<t t-esc="it.limit"/>)</t>
+                                            </li>
+                                          </t>
+                                          <t t-if="!state.items.length"><li>Chưa có tham số.</li></t>
+                                        </ul>
+                                      </div>
+                                    </t>
+                                    <!-- Ô Tiêu đề -->
+                                    <div class="d-flex flex-column gap-2 mb-3">
+                                        <label for="input-title" class="form-label fw-bold mb-1">
+                                            Tiêu đề<span class="text-danger">*</span>
+                                        </label>
+                                        <small class="text-muted d-block mb-2">Mỗi tin ZNS chỉ chứa 1 tiêu đề</small>
+                                        <input type="text"
+                                               id="input-title"
+                                               class="form-control"
+                                               placeholder="Nhập tiêu đề..."
+                                               t-att-value="state.th_body_title"
+                                               t-on-input="setTitleBody"/>
+                                    </div>
+
+                                    <!-- Ô Văn bản -->
+                                    <div class="d-flex flex-column gap-2 mb-3">
+                                        <label for="input-desc" class="form-label fw-bold mb-1">
+                                            Văn bản<span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text"
+                                               id="input-desc"
+                                               class="form-control"
+                                               placeholder="Nhập nội dung văn bản..."
+                                               t-att-value="state.th_body_paragraph_1"
+                                               t-on-input="setBodyParagraph1"/>
+                                    </div>
+                                    <t t-if="this.state.th_template_type == 1">
+                                        <div class="d-flex flex-column gap-2 mb-3">
+                                            <label for="input-desc" class="form-label fw-bold mb-1">
+                                                Văn bản</label>
+                                            <input type="text"
+                                                   id="input-desc"
+                                                   class="form-control"
+                                                   placeholder="Nhập nội dung văn bản..."
+                                                   t-att-value="state.th_body_paragraph_2"
+                                                   t-on-input="setBodyParagraph2"/>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <!-- Tiêu đề và mô tả bảng -->
+                                <h5 class="fw-bold">Bảng</h5>
+                                <p class="text-muted small mb-3">
+                                    Vui lòng thêm tiêu đề và nội dung từng hàng của bảng, nhấn nút "Thêm hàng" để thêm hàng mới.
+                                    <br/>
+                                    <span class="text-danger">Chỉ được phép thêm tối đa 8 dòng.</span>
+                                </p>
+
+                                <!-- Header cột -->
+                                <table class="table table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th style="width: 40%">Tiêu đề</th>
+                                            <th style="width: 50%">Nội dung</th>
+                                            <th style="width: 10%"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="state.line" t-as="i" t-key="i_index">
+                                            <tr>
+                                                <td>
+                                                    <input type="text"
+                                                           class="form-control"
+                                                           placeholder="Nhập tiêu đề..."
+                                                           t-att-value="i.title"
+                                                           t-on-input="ev => this.updateField(i_index, 'title', ev.target.value)"/>
+                                                </td>
+                                                <td>
+                                                    <select t-on-change="(e) => this.onChangeTypeParam(e, i_index)" t-model="i.des.id">
+                                                        <option value="">-- Chọn kiểu param --</option>
+                                                        <t t-foreach="state.type_params" t-as="param" t-key="param_index">
+                                                            <option t-att-value="param[0]">
+                                                                <t t-esc="param[1]"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </td>
+                                                <td class="text-center align-middle">
+                                                    <button type="button"
+                                                            class="btn p-0 text-danger"
+                                                            style="line-height: 1;"
+                                                            t-on-click="() => this.deleteLine(i_index)">
+                                                        <i class="fa fa-minus-circle fs-2"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+
+                                <div class="text-end mt-2">
+                                    <button class="btn btn-success btn-sm" t-on-click="addLine">+ Thêm hàng</button>
+                                </div>
+
+                                <!-- Khối Thông tin thanh toán -->
+                                <t t-if="this.state.th_template_type == 3">
+                                    <div class="card shadow-sm border mt-3">
+                                        <div class="card-body">
+                                            <h5 class="mb-3 fw-bold">Thông tin thanh toán <span class="text-danger">*</span></h5>
+
+                                            <!-- Box lưu ý -->
+                                            <div class="alert alert-primary" role="alert">
+                                                <h6 class="fw-bold">Lưu ý</h6>
+                                                <ul class="mb-0 small">
+                                                    <li>Vui lòng kiểm tra kỹ thông tin bên dưới trước khi gửi, xem chi tiết <a href="#">tại đây</a>.</li>
+                                                    <li>Tài khoản thụ hưởng cần là tài khoản của doanh nghiệp sở hữu OA.</li>
+                                                    <li>Nếu không phải tài khoản của doanh nghiệp, vui lòng cung cấp giấy tờ chứng minh.</li>
+                                                    <li>Zalo không chịu trách nhiệm nếu thông tin thanh toán không chính xác.</li>
+                                                </ul>
+                                            </div>
+
+                                            <!-- Form fields -->
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3 col-form-label fw-bold">
+                                                    Ngân hàng <span class="text-danger">*</span>
+                                                </label>
+                                                <div class="col-sm-9">
+                                                    <select class="form-select" t-on-change="onChangeBank">
+                                                        <option value="">-- Chọn ngân hàng --</option>
+                                                        <t t-foreach="state.banks" t-as="bank" t-key="bank.id">
+                                                            <option t-att-value="bank.id"
+                                                                    t-att-selected="state.bank == bank.id ? true : false">
+                                                                <t t-esc="bank.name"/>
+                                                            </option>
+                                                        </t>
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <!-- Hiển thị zip ra ngoài cho dễ test -->
+        <!--                                    <div t-if="state.bank_zip">-->
+        <!--                                        <span class="badge bg-info">Zip: <t t-esc="state.bank_zip"/></span>-->
+        <!--                                    </div>-->
+
+
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3 col-form-label fw-bold">Tên tài khoản <span class="text-danger">*</span></label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" class="form-control" t-model="state.bank_account_holder"/>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3 col-form-label fw-bold">Số tài khoản <span class="text-danger">*</span></label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" class="form-control" t-model="state.bank_account_number"/>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3 col-form-label fw-bold">Số tiền (VND) <span class="text-danger">*</span></label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" class="form-control" t-model="state.bank_amount"/>
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3 row">
+                                                <label class="col-sm-3 col-form-label fw-bold">Nội dung chuyển khoản</label>
+                                                <div class="col-sm-9">
+                                                    <input type="text" class="form-control" t-model="state.bank_transfer_note"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+
+                                <!-- Tiêu đề và mô tả nút thao tác -->
+                                <t t-if="state.showForm1">
+                                    <div class="card mb-3 border mt-3">
+                                      <div class="card-header d-flex justify-content-between align-items-center">
+                                        <strong>Nút thao tác 1</strong>
+                                        <button type="button" class="btn btn-link text-danger p-0" title="Xóa" t-on-click="hideForm1">
+                                          <i class="fa fa-trash fa-lg"></i>
+                                        </button>
+                                      </div>
+                                      <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Loại nút</label>
+                                            <select t-model="state.type_button_value" t-on-change="onChangeTypeButton">
+                                                <option value="">-- Chọn kiểu nút --</option>
+                                                <t t-foreach="state.type_button.th_type.selection" t-as="opt" t-key="opt_index">
+                                                    <option t-att-value="opt[0]" t-esc="opt[1]" />
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                          <label class="form-label fw-bold">Nội dung nút</label>
+                                          <input type="text" class="form-control" t-att-value="state.button_content"
+                                                   t-on-input="setButtonContent"/>
+                                        </div>
+                                        <div class="mb-3">
+                                          <label class="form-label fw-bold">Đường dẫn liên kết</label>
+                                          <input type="text" class="form-control" t-att-value="state.button_url"
+                                                   t-on-input="setButtonUrl"/>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </t>
+                                <t t-if="state.showForm2">
+                                    <div class="card mb-3 border mt-3">
+                                      <div class="card-header d-flex justify-content-between align-items-center">
+                                        <strong>Nút thao tác 2</strong>
+                                        <button type="button" class="btn btn-link text-danger p-0" title="Xóa" t-on-click="hideForm2">
+                                          <i class="fa fa-trash fa-lg"></i>
+                                        </button>
+                                      </div>
+                                      <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">Loại nút</label>
+                                            <select t-model="state.type_button_value2" t-on-change="onChangeTypeButton2">
+                                                <option value="">-- Chọn kiểu nút --</option>
+                                                <t t-foreach="state.type_button.th_type.selection" t-as="opt" t-key="opt_index">
+                                                    <option t-att-value="opt[0]" t-esc="opt[1]" />
+                                                </t>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                          <label class="form-label fw-bold">Nội dung nút</label>
+                                          <input type="text" class="form-control" t-att-value="state.button_content2"
+                                                   t-on-input="setButtonContent2"/>
+                                        </div>
+                                        <div class="mb-3">
+                                          <label class="form-label fw-bold">Đường dẫn liên kết</label>
+                                          <input type="text" class="form-control" t-att-value="state.button_url2"
+                                                   t-on-input="setButtonUrl2"/>
+                                        </div>
+                                      </div>
+                                    </div>
+                                </t>
+
+                                <t t-if="!state.showForm1 || !state.showForm2">
+                                    <button type="button" class="btn btn-outline-primary mt-3"
+                                            t-on-click="toggleForm">
+                                        <i class="fa fa-plus"></i> Nút thao tác
+                                    </button>
+                                </t>
+
+                                <div class="text-end mt-4">
+                                    <button class="btn btn-primary" t-on-click="saveTemplate">Lưu mẫu</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Cột phải: Hiển thị nội dung -->
+                <div t-att-class="this.state.recordState === 'draft'
+                  ? 'col-3'
+                  : 'd-flex justify-content-center'">
+                    <div t-att-class="this.state.recordState === 'draft'
+                                      ? 'card shadow-sm zns-preview-sticky w-100'
+                                      : 'phone-frame'">
+
+                        <!-- Header chỉ hiện khi là draft -->
+                        <div class="card-header fw-bold" t-if="this.state.recordState === 'draft'">
+                            Xem trước mẫu ZNS
+                        </div>
+
+                        <div class="phone-notch" t-if="this.state.recordState !== 'draft'"></div>
+                        <div t-att-class="this.state.recordState === 'draft'
+                                          ? 'card-body text-break'
+                                          : 'phone-screen text-break'">
+
+                            <!-- Nếu đang chọn ảnh tùy chỉnh -->
+                            <div t-if="this.state.mode === 'image' and this.state.imageBase64">
+                                <img t-att-src="'data:image/png;base64,' + this.state.imageBase64"
+                                     style="width:90%; height:50px; object-fit:contain;" />
+                            </div>
+
+                            <!-- Nếu đang chọn logo -->
+                            <div t-if="this.state.mode === 'logo' and this.state.logoBase64">
+                                <img t-att-src="'data:image/png;base64,' + this.state.logoBase64"
+                                     style="width:90%; height:50px; object-fit:contain;" />
+                            </div>
+
+                            <div class="fw-bold" t-if="state.th_body_title" t-esc="state.th_body_title"></div>
+                            <div t-if="state.th_body_paragraph_1" t-esc="state.th_body_paragraph_1"></div>
+                            <div t-if="state.th_body_paragraph_2" t-esc="state.th_body_paragraph_2"></div>
+
+                            <table class="table table-borderless table-sm w-auto">
+                                <tbody>
+                                    <t t-foreach="state.line" t-as="item" t-key="item_index" t-if="item.title || item.des">
+                                        <tr>
+                                            <td><t t-esc="item.title"/></td>
+                                            <td class="fw-bold"><t t-esc="item.des.name"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <!-- Preview tài khoản ngân hàng -->
+                            <t t-if="this.state.bank and this.state.th_template_type == 3">
+                                <div class="card payment-card mt-3">
+                                    <div class="card-header payment-header">
+                                        <i class="fa fa-credit-card me-2"></i> Thanh toán ngay
+                                    </div>
+                                    <div class="card-body bank-preview-box">
+                                        <div class="d-flex mb-2">
+                                            <div class="text-muted bank-label">Ngân hàng</div>
+                                            <div class="fw-semibold"><t t-esc="state.bank_name || ''"/></div>
+                                        </div>
+
+                                        <div class="d-flex mb-2">
+                                            <div class="text-muted bank-label">Tên tài khoản</div>
+                                            <div class="fw-semibold"><t t-esc="state.bank_account_holder || ''"/></div>
+                                        </div>
+
+                                        <div class="d-flex mb-2">
+                                            <div class="text-muted bank-label">Số tài khoản</div>
+                                            <div class="fw-semibold text-primary">
+                                                <t t-esc="state.bank_account_number || ''"/>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex mb-2">
+                                            <div class="text-muted bank-label">Số tiền (VND)</div>
+                                            <div class="fw-semibold text-primary">
+                                                <t t-esc="state.bank_amount || ''"/>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex mb-2">
+                                            <div class="text-muted bank-label">Nội dung</div>
+                                            <div class="fw-semibold text-primary"><t t-esc="state.bank_transfer_note || ''"/></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <!-- Preview nút -->
+                            <t t-if="this.state.button_content and this.state.showForm1">
+                                <div class="zns-preview-button-primary">
+                                    <t t-esc="this.state.button_content"/>
+                                </div>
+                            </t>
+                            <t t-if="this.state.button_content2 and this.state.showForm2">
+                                <div class="zns-preview-button-secondary">
+                                    <t t-esc="this.state.button_content2"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

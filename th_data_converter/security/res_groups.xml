@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Nhóm Quản trị viên Data Converter: toàn quyền cấu hình và chạy -->
+    <record id="group_th_converter_manager" model="res.groups">
+        <field name="name">Quản trị viên Data Converter</field>
+        <field name="category_id" ref="base.module_category_technical"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">
+            Toàn quyền tạo, sửa, xóa cấu hình mapping, quy tắc biến đổi
+            và thực thi chuyển đổi dữ liệu.
+        </field>
+    </record>
+
+    <!-- Nhóm Người dùng Data Converter: chỉ xem log -->
+    <record id="group_th_converter_user" model="res.groups">
+        <field name="name">Người dùng Data Converter (chỉ xem)</field>
+        <field name="category_id" ref="base.module_category_technical"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">
+            Chỉ có quyền xem nhật ký chuyển đổi, không được tạo hoặc chạy mapping.
+        </field>
+    </record>
+</odoo>

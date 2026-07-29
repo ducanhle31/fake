@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_view_hr_job_form_inherit" model="ir.ui.view">
+            <field name="name">th_view_hr_job_form_inherit</field>
+            <field name="model">hr.job</field>
+            <field name="inherit_id" ref="hr.view_hr_job_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='department_id']" position="attributes">
+                    <attribute name="options">{'no_create': True, 'no_edit': True, 'no_open': True}</attribute>
+                    <attribute name="domain">[('parent_id', '=', False)]</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

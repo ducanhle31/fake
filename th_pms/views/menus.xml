@@ -1,0 +1,52 @@
+<odoo>
+
+    <record id="th_mail_type_view_act_pms" model="ir.actions.act_window">
+        <field name="name">Kiểu hoạt động</field>
+        <field name="res_model">mail.activity.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">['|', ('res_model', '=', False), ('res_model', '=', 'th.student.profile')]</field>
+        <field name="context">{'default_res_model': 'th.student.profile'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No activity types found. Let's create one!
+            </p><p>
+                Those represent the different categories of things you have to do (e.g. "Call" or "Send email").
+            </p>
+        </field>
+    </record>
+
+
+    <menuitem
+        id="pms_menu_root"
+        name="Hồ sơ"
+        web_icon="th_pms,static/description/icon.png"
+        action="th_student_profile_all_view_act_pms"
+        groups="th_group_user_pms"/>
+
+
+
+    <menuitem id="th_admission_menu_root" name="Đợt bàn giao hồ sơ" parent="pms_menu_root" groups="th_group_leader_pms">
+        <menuitem id="th_profile_handover_session_menu" name="Đợt bàn giao hồ sơ" action="th_profile_handover_session_action_pms" sequence="4" />
+    </menuitem>
+
+
+    <menuitem
+        id="pms_menu_config"
+        name="Cấu hình"
+        parent="pms_menu_root"
+        sequence="25"
+        groups="th_group_admin_pms"/>
+
+    <menuitem id="th_calling_status_view_menu_pms" name="Tình trạng gọi hồ sơ" parent="pms_menu_config" action="th_calling_status_view_act_pms" sequence="26" groups="th_group_admin_pms"/>
+    <menuitem id="th_mail_type_view_menu_pms" name="Kiểu hoạt động" parent="pms_menu_config" action="th_mail_type_view_act_pms" sequence="26" groups="th_group_admin_pms"/>
+
+    <menuitem
+        id="th_pms_menu_archive"
+        name="Kho lưu trữ"
+        parent="pms_menu_root"
+        sequence="24"
+        groups="th_group_leader_pms"/>
+
+    <menuitem id="th_menu_student_profile_archive" name="Kho lưu trữ" parent="th_pms_menu_archive" action="th_action_student_profile_archive" sequence="1" groups="th_group_leader_pms"/>
+
+</odoo>

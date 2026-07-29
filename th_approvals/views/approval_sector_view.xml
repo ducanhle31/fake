@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="approvals.approval_category_action_new_request" model="ir.actions.act_window">
+            <field name="name">Lĩnh vực phê duyệt</field>
+            <field name="res_model">th.approval.sector</field>
+            <field name="view_mode">kanban</field>
+        </record>
+
+        <record id="th_approval_sector_tree_view" model="ir.ui.view">
+            <field name="name">th.approval.sector.tree</field>
+            <field name="model">th.approval.sector</field>
+            <field name="arch" type="xml">
+                <tree string="Lĩnh vực phê duyệt" editable="bottom" sample="1">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="th_description"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="th_approval_sector_act_window" model="ir.actions.act_window">
+            <field name="name">Lĩnh vực phê duyệt</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.approval.sector</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="th_approval_sector_tree_view"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                </p>
+            </field>
+        </record>
+
+        <record id="th_approval_sector_kanban_view" model="ir.ui.view">
+            <field name="name">th.approval.sector.kanban</field>
+            <field name="model">th.approval.sector</field>
+            <field name="arch" type="xml">
+                <kanban action="th_action_view_category_to_request" type="object" create="false">
+                    <field name="name"/>
+                    <field name="th_description"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div t-attf-class="o_kanban_card_header">
+                                    <div class="o_kanban_card_header_title">
+                                        <div class="o_kanban_record_title oe_kanban_details">
+                                            <h4><field name="name"/></h4>
+                                        </div>
+                                        <div t-if="record.th_description">
+                                            <i class="fa fa-info-circle" title="Description" role="img"
+                                               aria-label="Description"/>
+                                            <t t-esc="record.th_description.value"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <menuitem name="Lĩnh vực phê duyệt" id="th_approval_sector_menu" parent="approvals.approvals_menu_config" action="th_approval_sector_act_window"/>
+    </data>
+</odoo>

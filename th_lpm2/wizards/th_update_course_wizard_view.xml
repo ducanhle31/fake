@@ -1,0 +1,20 @@
+<odoo>
+    <record id="th_update_course_wizard_form" model="ir.ui.view">
+        <field name="name">th.update.course.wizard.form</field>
+        <field name="model">th.update.course.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="excel_file" filename="file_name"/>
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="th_download_template" string="Tải mẫu" type="object" class="btn-secondary"/>
+                    <button name="th_update_courses" string="Cập nhật" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

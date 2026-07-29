@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Form View -->
+    <record id="th_appraisal_appraisal_form" model="ir.ui.view">
+        <field name="name">th.appraisal.appraisal.form</field>
+        <field name="model">th.appraisal.appraisal</field>
+        <field name="arch" type="xml">
+            <form string="Đánh giá" class="o_appraisal_form">
+                <header>
+                    <button name="th_action_confirm" string="Xác nhận" type="object" class="oe_highlight" 
+                            attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                    <button name="th_action_manager_confirm" string="QLTT xác nhận" type="object" class="oe_highlight"
+                            attrs="{'invisible': ['|', ('state', '!=', 'pending'), ('th_check_user', '=', False)]}"/>
+                    <button name="th_action_done" string="Đánh dấu hoàn tất" type="object" class="oe_highlight"
+                           attrs="{'invisible': [('state', '!=', 'manager_approved')]}"/>
+                    <button name="th_action_send_appraisal_request" string="Gửi qua email" type="object"
+                            attrs="{'invisible': [('state', '!=', 'new')]}"/>
+                    <button name="th_action_cancel" string="Hủy" type="object" 
+                          attrs="{'invisible': [('state', '!=', 'pending'), ('state', '!=', 'manager_approved')]}"/>
+                    <button name="th_action_back" string="Mở lại" type="object" 
+                           attrs="{'invisible': ['|', '&amp;', ('state', '!=', 'done'), ('state', '!=', 'cancel'), ('th_check_user', '=', False)]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,pending,manager_approved,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="th_action_open_goals" icon="fa-bullseye" type="object">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">
+                                    <field name="th_uncomplete_goals_count"/> Mục tiêu
+                                </span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" name="th_action_open_employee_appraisals" icon="fa-star-half-o" type="object" 
+                                attrs="{'invisible': ['|', ('th_appraisal_count', '&lt;', 2), ('th_employee_id', '=', False)]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="th_appraisal_count"/></span>
+                                <span class="o_stat_text">Đánh giá</span>
+                            </div>
+                        </button>
+                        <button class="oe_stat_button" name="th_action_calendar_event" icon="fa-calendar" type="object">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="th_meeting_count_display"/></span>
+                                <span class="o_stat_text"><field name="th_date_final_interview" readonly="1"/></span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
+                    
+                    <div class="oe_title">
+                        <label for="th_employee_id"/>
+                        <h1>
+                            <field name="th_employee_id" domain="[('id', 'in', th_employee_autocomplete_ids)]"
+                                   attrs="{'readonly': ['|', ('state', '!=', 'new'), '&amp;', ('th_is_implicit_manager', '=', False), ('th_is_appraisal_manager', '=', False)]}"
+                                   placeholder="e.g. John Doe"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_manager_ids" widget="many2many_tags" required="1"/>
+                            <field name="th_appraisal_type_id" string="Loại đánh giá"/>
+                            <field name="th_date_close" attrs="{'readonly': [('state', 'in', ['done', 'cancel'])]}"/>
+                        </group>
+                        <group>
+                            <field name="th_department_id" string="Phòng ban"/>
+                            <field name="th_employee_user_id" invisible="1"/>
+                            <field name="th_manager_user_ids" invisible="1"/>
+                            <field name="th_is_implicit_manager" invisible="1"/>
+                            <field name="th_is_appraisal_manager" invisible="1"/>
+                            <field name="th_employee_autocomplete_ids" invisible="1"/>
+                            <field name="th_check_user" invisible="1"/>
+                            <field name="th_readonly_domain" invisible="1"/>
+                            <field name="th_company_id" groups="base.group_multi_company" required="1"/>
+                            <field name="th_assessment_note_id" options="{'no_create': True, 'no_open': True}" 
+                                  attrs="{'invisible': ['|', ('state', '=', 'new'), ('th_check_user', '=', False)], 'readonly': [('state', '=', 'done')]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Phản hồi" name="appraisal">
+                            <div class="o_appraisal_both_feedback d-flex flex-column flex-md-row flex-wrap align-items-stretch">
+                                <div class="o_appraisal_feedback col-12 col-md-6">
+                                    <div class="row">
+                                        <div class="o_appraisal_feedback_title col-12 d-flex justify-content-between">
+                                            <h3>Phản hồi của nhân viên</h3>
+                                            <div class="h-100" attrs="{'invisible': [('state', '=', 'done')]}">
+                                                <span class="text-end" >Hiển thị cho quản lý</span>
+                                                <field name="th_is_employee_feedback_published" nolabel="1" widget="boolean_toggle" class="ms-2 me-0"/>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 o_appraisal_input position-relative">
+                                            <field name="th_employee_feedback" class="o_appraisal_template" nolabel="1" 
+                                                   options="{'codeview': true}"
+                                                   />
+                                            <field name="th_employee_feedback_template" class="o_appraisal_blur" 
+                                                   />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_appraisal_feedback o_appraisal_manager_feedback col-12 col-md-6">
+                                    <div class="row">
+                                        <div class="o_appraisal_feedback_title col-12 d-flex justify-content-between">
+                                            <h3>Phản hồi của quản lý</h3>
+                                            <div class="h-100" attrs="{'invisible': [('state', '=', 'done')]}">
+                                                <span class="text-end" >Hiển thị cho nhân viên</span>
+                                                <field name="th_is_manager_feedback_published" nolabel="1" widget="boolean_toggle" class="ms-2 me-0"
+                                                       />
+                                            </div>
+                                        </div>
+                                        <div class="col-12 o_appraisal_input position-relative">
+                                            <field name="th_manager_feedback" class="o_appraisal_template" nolabel="1" 
+                                                   options="{'codeview': true}"
+                                                  />
+                                            <field name="th_manager_feedback_template" class="o_appraisal_blur" 
+                                                   />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="Ghi chú cá nhân">
+                            <field name="note"
+                                   placeholder="Ghi chú riêng (chỉ quản lý thấy được)"/>
+                        </page>
+                    </notebook>
+                    <field name="active" invisible="1"/>
+                    <field name="th_meeting_ids" invisible="1"/>
+                    <field name="th_uncomplete_goals_count" invisible="1"/>
+                    <field name="th_appraisal_count" invisible="1"/>
+                    <field name="th_is_waiting_feedback" invisible="1"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="th_appraisal_appraisal_tree" model="ir.ui.view">
+        <field name="name">th.appraisal.appraisal.tree</field>
+        <field name="model">th.appraisal.appraisal</field>
+        <field name="arch" type="xml">
+            <tree string="Đánh giá" multi_edit="1">
+                <field name="active" invisible="1"/>
+                <field name="th_employee_id" string="Nhân viên" widget="many2one_avatar_employee"/>
+                <field name="th_date_close" widget="remaining_days" attrs="{'invisible': [('state', 'in', ['done', 'cancel'])]}"/>
+                <field name="th_date_final_interview" widget="remaining_days"/>
+                <field name="state" widget="badge" decoration-info="state in ('new','pending')" decoration-success="state == 'done'"/>
+                <field name="th_company_id" groups="base.group_multi_company"/>
+                <field name="activity_exception_decoration" widget="activity_exception"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="th_appraisal_appraisal_search" model="ir.ui.view">
+        <field name="name">th.appraisal.appraisal.search</field>
+        <field name="model">th.appraisal.appraisal</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm đánh giá">
+                <field name="th_employee_id"/>
+                <filter string="Cần làm" name="to_do" domain="[('state', 'in', ['new', 'pending', 'manager_approved'])]"/>
+                <filter string="Hoàn thành" name="filter_done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Đánh giá của tôi" name="my_appraisals" />
+                <filter string="Nhân viên tôi quản lý" name="people_i_manage"  groups="th_appraisal.group_th_appraisal_user"/>
+                <separator/>
+                <filter string="Quá hạn" name="late_appraisals" domain="[('state', 'not in', ['cancel', 'done']), ('th_date_close', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Lưu trữ" name="inactive" domain="[('active', '=', False)]"/>
+                <separator/>
+                <group expand="0" string="Nhóm theo...">
+                    <filter string="Nhân viên" name="groupby_employee" context="{'group_by': 'th_employee_id'}"/>
+                    <filter string="Trạng thái" name="groupby_state" context="{'group_by': 'state'}"/>
+                    <filter string="Hạn chót" name="groupby_date_close" context="{'group_by': 'th_date_close'}"/>
+                </group>
+                <searchpanel>
+                    <field name="th_company_id" groups="base.group_multi_company" icon="fa-building"/>
+                    <field name="th_department_id" icon="fa-users"/>
+                    <field name="state"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="th_appraisal_appraisal_kanban" model="ir.ui.view">
+        <field name="name">th.appraisal.appraisal.kanban</field>
+        <field name="model">th.appraisal.appraisal</field>
+        <field name="arch" type="xml">
+            <kanban quick_create="false" default_order="state desc, th_date_close" class="o_hr_employee_kanban">
+                <field name="state"/>
+                <field name="activity_ids"/>
+                <field name="activity_state"/>
+                <field name="th_manager_ids"/>
+                <field name="th_is_waiting_feedback"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click o_kanban_record_has_image_fill o_kanban_card_appraisal" style="position: relative !important; overflow: hidden !important;">
+                            <field name="avatar" class="o_kanban_image_fill_left" widget="background_image"/>
+                            
+                            <div class="ribbon ribbon-top-right" attrs="{'invisible': [('state', '!=', 'done')]}">
+                                <span style="font-size: 12px !important;" class="bg-success">Done</span>
+                            </div>
+                            <div class="ribbon ribbon-top-right" attrs="{'invisible': ['|', ('state', '!=', 'pending'), ('th_is_waiting_feedback', '=', True)]}">
+                                <span style="font-size: 12px !important;" class="bg-info">Ready</span>
+                            </div>
+                            <div class="ribbon ribbon-top-right" attrs="{'invisible': [('state', '!=', 'cancel')]}">
+                                <span style="font-size: 12px !important;" class="bg-secondary">Canceled</span>
+                            </div>
+                            <div class="oe_kanban_details d-flex justify-content-between flex-column">
+                                <div>
+                                    <div class="o_kanban_record_top align-items-start">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="th_employee_id"/>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <field name="th_department_id"/>
+                                    </div>
+                                    <div class="o_kanban_inline_block">
+                                        <div attrs="{'invisible': [('state', 'in', ['done', 'cancel'])]}">
+                                            <span class="fw-bold">Deadline: </span>
+                                            <field name="th_date_close"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div>
+                                        <t t-if="record.th_date_final_interview.raw_value and record.state.raw_value != 'new'">
+                                            <strong><span>Meeting: </span></strong>
+                                            <span><i><field name="th_date_final_interview"/></i></span>
+                                        </t>
+                                    </div>
+                                    <div class="o_kanban_record_bottom d-flex justify-content-between">
+                                        <div class="oe_kanban_bottom_left">
+                                            <field name="activity_ids" widget="kanban_activity"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Calendar View -->
+    <record id="th_appraisal_appraisal_calendar" model="ir.ui.view">
+        <field name="name">th.appraisal.appraisal.calendar</field>
+        <field name="model">th.appraisal.appraisal</field>
+        <field name="arch" type="xml">
+            <calendar date_start="th_date_close" date_stop="th_date_close" mode="month" color="th_employee_id" quick_add="False">
+                <field name="name"/>
+                <field name="th_employee_id" filters="1" invisible="1"/>
+            </calendar>
+        </field>
+    </record>
+
+
+    <!-- Activity View -->
+    <record id="th_appraisal_appraisal_activity" model="ir.ui.view">
+        <field name="name">th.appraisal.appraisal.activity</field>
+        <field name="model">th.appraisal.appraisal</field>
+        <field name="arch" type="xml">
+            <activity string="Appraisal">
+                <field name="th_employee_id"/>
+                <templates>
+                    <div t-name="activity-box">
+                        <img t-att-src="activity_image('hr.employee', 'avatar_128', record.th_employee_id.raw_value)" t-att-title="record.th_employee_id.value" t-att-alt="record.th_employee_id.value"/>
+                        <div>
+                            <field name="th_employee_id"/>
+                        </div>
+                        <div class="text-muted">
+                            Deadline: <i><field name="th_date_close"/></i>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="th_appraisal_appraisal_action" model="ir.actions.act_window">
+        <field name="name">Đánh giá</field>
+        <field name="res_model">th.appraisal.appraisal</field>
+        <field name="view_mode">kanban,tree,calendar,form,activity</field>
+        <field name="search_view_id" ref="th_appraisal_appraisal_search"/>
+        <field name="context">{'search_default_to_do': 1}</field>
+    </record>
+
+
+</odoo>

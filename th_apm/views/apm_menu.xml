@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="th_menu_apm_root" name="APM" sequence="20" web_icon="th_apm,static/description/icon.png"/>
+
+        <menuitem id="th_menu_apm_lead_root" name="Cơ hội" parent="th_menu_apm_root"  sequence="1" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_lead" name="Cơ hội" parent="th_menu_apm_lead_root" action="apm_lead_view_act" sequence="1" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_duplicate" name="Cơ hội đang trùng" parent="th_menu_apm_lead_root" action="th_action_apm_duplicate" sequence="10" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_origin_root" name="Dòng sản phẩm" parent="th_menu_apm_root" sequence="1" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_campaign" name="Chiến dịch" parent="th_menu_apm_root" action="th_apm_campaign_action" sequence="2" groups="th_apm.group_apm_leader,th_apm.group_leader_apm_after_order"/>
+        <menuitem id="th_menu_apm_potential_customers" name="Liên hệ tiềm năng" parent="th_menu_apm_root" action="th_action_partner_form" sequence="3" groups="th_apm.group_apm_administrator,th_apm.group_apm_manager"/>
+        <menuitem id="th_menu_apm_after_sale_care" name="Chăm sóc sau bán" parent="th_menu_apm_root" sequence="4" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_sale_order_root" name="Đơn hàng" parent="th_menu_apm_root" sequence="5" groups="th_apm.group_apm_user,th_apm.group_apm_after_order"/>
+        <menuitem id="th_menu_apm_sale_order" name="Đơn hàng" parent="th_menu_apm_sale_order_root" action="sale_orders_action" sequence="1" groups="th_apm.group_apm_user,th_apm.group_apm_after_order"/>
+        <menuitem id="th_menu_apm_change_ticket" name="Phiếu đổi hàng" parent="th_menu_apm_sale_order_root" action="th_change_ticket_action" sequence="2" groups="th_apm.group_apm_user,th_apm.group_apm_after_order"/>
+        <menuitem id="th_menu_apm_product" name="Sản phẩm" parent="th_menu_apm_root" action="th_product_template_action" sequence="6"/>
+        <menuitem id="th_menu_apm_check_interact" parent="th_menu_apm_root" name="Kiểm tra tương tác của nhân viên" sequence="7" action="th_check_interact_action_apm" groups="th_apm.group_apm_after_order"/>
+        <menuitem id="th_apm_active_account_menu" parent="th_menu_apm_root" name="Trạng thái kích hoạt tài khoản" sequence="8" action="th_apm_active_account_action" groups="th_apm.group_apm_user"/>
+
+        <!--Chăm sóc sau bán-->
+        <menuitem id="th_menu_apm_customers_after_sale" name="Liên hệ sau bán" parent="th_menu_apm_after_sale_care" action="th_apm_customers_after_sale" sequence="0" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_lead_after_sale" name="Cơ hội sau bán" parent="th_menu_apm_after_sale_care" action="apm_lead_after_sale_view_act" sequence="1" groups="th_apm.group_apm_after_order"/>
+         <!-- Menu Items -->
+        <menuitem id="th_apm_duplicate_root" name="Cơ hội trùng" parent="th_apm.th_menu_apm_root" sequence="9" groups="th_apm.group_apm_administrator"/>
+            <menuitem id="th_menu_apm_duplicate_complaint" name="Khiếu nại cơ hội trùng" parent="th_apm_duplicate_root" action="th_action_apm_complaint_duplicate" sequence="10" groups="th_apm.group_apm_administrator"/>
+            <menuitem id="th_menu_apm_duplicate_check_history" name="Lịch sử kiểm tra trùng" parent="th_apm_duplicate_root" action="th_action_apm_duplicate_check_history" sequence="20" groups="th_apm.group_apm_administrator"/>
+        <!-- Cấu hình-->
+        <menuitem id="th_menu_apm_setting" name="Cấu hình" parent="th_menu_apm_root" sequence="99" groups="th_apm.group_apm_administrator"/>
+        <menuitem id="th_menu_apm_inventory_manager" name="Quản lý kho" action="th_action_apm_config_settings" parent="th_menu_apm_setting" sequence="1"/>
+        <menuitem id="th_menu_apm_team" name="Đội chăm sóc" action="apm_team_view_act" parent="th_menu_apm_setting" sequence="2"/>
+        <menuitem id="th_menu_apm_company" name="Đơn vị" action="th_apm_company_action" parent="th_menu_apm_setting" sequence="2"/>
+        <menuitem id="th_apm_dividing_ring_menu" name="Vòng chia" parent="th_menu_apm_setting" action="th_apm_dividing_ring_view_act" sequence="3"/>
+        <menuitem id="th_menu_apm_level" name="Mối quan hệ" action="apm_level_action" parent="th_menu_apm_setting" sequence="4"/>
+        <menuitem id="th_menu_apm_re_sign" name="Tái ký" action="apm_re_signs_action" parent="th_menu_apm_setting" sequence="400"/>
+        <menuitem id="th_menu_processing_status" name="Trạng thái xử lý" action="th_status_detail_apm_action" parent="th_menu_apm_setting" sequence="5"/>
+        <menuitem id="th_menu_apm_reuse_config" name="Tái sử dụng" action="th_apm_reuse_action" parent="th_menu_apm_setting" sequence="100"/>
+        <menuitem id="th_menu_apm_care_status" name="Nhóm trạng thái" action="th_status_category_view_act_apm" parent="th_menu_apm_setting" sequence="4"/>
+        <menuitem id="th_menu_apm_trait" name="Đặc điểm" action="apm_trait_action" parent="th_menu_apm_setting" sequence="6"/>
+<!--        <menuitem id="th_menu_apm_product_line" name="Dòng sản phẩm" action="apm_product_line_action" parent="th_menu_apm_setting" sequence="6"/>-->
+        <menuitem id="th_menu_apm_need" name="Nhu cầu" action="apm_need_action" parent="th_menu_apm_setting" sequence="7" groups="base.group_no_one"/>
+        <menuitem id="th_menu_apm_reason" name="Lý do ngừng chăm sóc" action="apm_reason_action" parent="th_menu_apm_setting" sequence="8" groups="base.group_no_one"/>
+<!--            <menuitem id="menu_apm_trait_value" name="Giá trị đặc điểm" action="th_apm_trait_value_action" parent="th_menu_apm_setting" sequence="10"/>-->
+        <menuitem id="th_menu_apm_source_group" name="Nhóm nguồn" action="th_setup_parameters.th_source_group_view_act" parent="th_menu_apm_setting" sequence="9" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_channel" name="Kênh thông tin" action="th_setup_parameters.th_info_channel_view_act" parent="th_menu_apm_setting" sequence="10" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_cohort_menu" name="Khóa tuyển sinh" action="th_cohort_action" parent="th_menu_apm_setting" sequence="1" />
+        <menuitem id="th_apm_check_condition_menu" parent="th_menu_apm_setting" name="Cấu hình điều kiện" sequence="999"/>
+                <menuitem id="th_apm_check_condition" name="Điều kiện kiểm tra trùng" parent="th_apm_check_condition_menu" action="th_apm_check_condition_view_act" />
+    </data>
+</odoo>

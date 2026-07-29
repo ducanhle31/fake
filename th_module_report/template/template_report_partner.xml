@@ -1,0 +1,95 @@
+<odoo>
+    <template id="th_preview_apm_report_partner" name="Work Numbers Preview">
+        <div class="main" style="color: #000000;">
+            <div>
+                <p style="font-size: 25px; color: #000000; text-align: center;">
+                    <span style="font-weight: bold; text-decoration: underline; text-transform: uppercase;">
+                        BÁO CÁO SẢN PHẨM VÀ DOANH THU SẢN PHẨM NGẮN HẠN
+                    </span>
+                </p>
+            </div>
+            <p style="font-size:15px; color: #000000"><u><i></i></u></p>
+            <table class="table table-bordered table-sm text-center" style="font-size:15px; border: 1pt solid black; border-collapse: collapse;">
+                <thead>
+                    <tr style="background-color:#179091; color: #FFFFFF;">
+                        <td style="width:3%;"><b>STT</b></td>
+                        <td style="width:10%;"><b>Đơn vị sở hữu</b></td>
+                        <td style="width:20%;"><b>Sản phẩm</b></td>
+                        <td style="width:5%;"><b>Số lượng</b></td>
+                        <td style="width:10%;"><b>Doanh thu gốc</b></td>
+                        <td style="width:10%;"><b>Doanh thu sau áp mã</b></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="counter" t-value="0"/>
+                    <t t-set="previous_ownership_unit" t-value="None"/>
+                    <t t-set="total_quantity" t-value="0"/>
+                    <t t-set="total_original_revenue" t-value="0"/>
+                    <t t-set="total_after_discount_revenue" t-value="0"/>
+                    <t t-set="grand_total_quantity" t-value="0"/>
+                    <t t-set="grand_total_original_revenue" t-value="0"/>
+                    <t t-set="grand_total_after_discount_revenue" t-value="0"/>
+
+                    <!-- Lặp qua từng mục dữ liệu -->
+                    <t t-foreach="datas" t-as="entry">
+                        <!-- Nếu đơn vị sở hữu thay đổi, hiển thị tổng của đơn vị sở hữu trước -->
+                        <t t-if="previous_ownership_unit != entry['ownership_unit'] and previous_ownership_unit != None">
+                            <tr style="background-color:#f2f2f2; color: #179091;">
+                                <td colspan="3"><b>Tổng: <t t-esc="previous_ownership_unit"/></b></td>
+                                <td style="color: #179091" t-esc="'{:,}'.format(int(total_quantity))"/> <!-- Tổng Số lượng -->
+                                <td style="color: #179091" t-esc="'{:,}'.format(int(total_original_revenue))"/> <!-- Tổng Doanh thu gốc -->
+                                <td style="color: #179091" t-esc="'{:,}'.format(int(total_after_discount_revenue))"/> <!-- Tổng Doanh thu sau giảm giá -->
+                            </tr>
+                            <!-- Reset các giá trị tổng khi chuyển qua đơn vị sở hữu mới -->
+                            <t t-set="total_quantity" t-value="0"/>
+                            <t t-set="total_original_revenue" t-value="0"/>
+                            <t t-set="total_after_discount_revenue" t-value="0"/>
+                        </t>
+
+                        <!-- Hiển thị dữ liệu cho đơn vị sở hữu hiện tại -->
+                        <tr style="background-color:#FFFFFF; color: #000000;">
+                            <td style="width:50px;">
+                                <t t-set="counter" t-value="counter + 1"/>
+                                <span t-esc="counter"/>
+                            </td>
+                            <td style="width:150px;" t-esc="entry['ownership_unit']"/>
+                            <td style="width:250px;" t-esc="entry['partner_ref']"/>
+                            <td style="width:30px;" t-esc="'{:,}'.format(int(entry['quantity_sold']))"/>
+                            <td style="width:80px;" t-esc="'{:,}'.format(int(entry['original_revenue']))"/> <!-- Doanh thu gốc -->
+                            <td style="width:80px;" t-esc="'{:,}'.format(int(entry['after_discount_revenue']))"/> <!-- Doanh thu sau giảm giá -->
+                        </tr>
+
+                        <!-- Cập nhật tổng cho đơn vị sở hữu hiện tại -->
+                        <t t-set="total_quantity" t-value="total_quantity + (entry['quantity_sold'] or 0)"/>
+                        <t t-set="total_original_revenue" t-value="total_original_revenue + (entry['original_revenue'] or 0)"/>
+                        <t t-set="total_after_discount_revenue" t-value="total_after_discount_revenue + (entry['after_discount_revenue'] or 0)"/>
+
+                        <!-- Cập nhật tổng toàn bộ -->
+                        <t t-set="grand_total_quantity" t-value="grand_total_quantity + (entry['quantity_sold'] or 0)"/>
+                        <t t-set="grand_total_original_revenue" t-value="grand_total_original_revenue + (entry['original_revenue'] or 0)"/>
+                        <t t-set="grand_total_after_discount_revenue" t-value="grand_total_after_discount_revenue + (entry['after_discount_revenue'] or 0)"/>
+
+                        <!-- Cập nhật đơn vị sở hữu hiện tại -->
+                        <t t-set="previous_ownership_unit" t-value="entry['ownership_unit']"/>
+                    </t>
+
+                    <!-- Dòng tổng cho đơn vị sở hữu cuối cùng -->
+                    <tr style="background-color:#f2f2f2; color: #179091;">
+                        <td colspan="3"><b>Tổng: <t t-esc="previous_ownership_unit"/></b></td>
+                        <td style="color: #179091" t-esc="'{:,}'.format(int(total_quantity))"/>
+                        <td style="color: #179091" t-esc="'{:,}'.format(int(total_original_revenue))"/> <!-- Tổng Doanh thu gốc -->
+                        <td style="color: #179091" t-esc="'{:,}'.format(int(total_after_discount_revenue))"/> <!-- Tổng Doanh thu sau giảm giá -->
+                    </tr>
+
+                    <!-- Dòng tổng toàn bộ -->
+                    <tr style="background-color:#b2bfb3;"> <!-- Màu nền tổng toàn bộ là xám nhạt -->
+                        <td colspan="3" style="color: #000000"><b>Tổng toàn bộ</b></td>
+                        <td style="color: #000000" t-esc="'{:,}'.format(int(grand_total_quantity))"/> <!-- Tổng toàn bộ Số lượng -->
+                        <td style="color: #000000" t-esc="'{:,}'.format(int(grand_total_original_revenue))"/> <!-- Tổng toàn bộ Doanh thu gốc -->
+                        <td style="color: #000000" t-esc="'{:,}'.format(int(grand_total_after_discount_revenue))"/> <!-- Tổng toàn bộ Doanh thu sau giảm giá -->
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+</odoo>

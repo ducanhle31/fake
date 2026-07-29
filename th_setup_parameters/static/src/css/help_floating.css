@@ -1,0 +1,73 @@
+/* Floating help icon ở góc dưới bên phải màn hình */
+.th-help-floating-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.th-help-floating-btn,
+.th-help-floating-close {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    
+}
+
+.th-help-floating-btn {
+    background-color: #0055b9;
+    color: white;
+    position: relative;
+}
+
+.th-help-floating-btn:hover {
+    transform: scale(1.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.th-help-floating-btn:hover .th-help-floating-close {
+    display: flex;
+}
+
+.th-help-floating-close {
+    display: none;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 12px;
+    height: 12px;
+    background-color: #ffffff;
+    color: #666;
+    padding: 1px;
+    border: 1px solid #3333;
+
+}
+
+.th-help-floating-close:hover {
+    width: 13px;
+    height: 13px;
+    padding: 2px;
+    background-color: #af5059;
+    color: white;
+    transform: scale(1.05);
+}
+
+.th-help-floating-btn i,
+.th-help-floating-close i {
+    font-size: 25px;
+}
+
+.th-help-floating-close i {
+    margin-bottom: 1px;
+    margin-left: 1px;
+    font-size: 11px;
+}

@@ -1,0 +1,18 @@
+<odoo>
+    <record id="mail_template_th_helpdesk_ticket_received" model="mail.template">
+        <field name="name">Phiếu: Xác nhận đã nhận được phiếu</field>
+        <field name="model_id" ref="model_th_helpdesk_ticket"/>
+        <field name="subject">{{ object.name }}</field>
+        <field name="email_from">{{ (object.th_company_id.email_formatted or object.user_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ (object.sudo().th_partner_email if not object.sudo().th_partner_id.email or object.sudo().th_partner_id.email != object.sudo().th_partner_email else '') }}</field>
+        <field name="partner_to">{{ object.th_partner_id.id if object.sudo().th_partner_id.email and object.sudo().th_partner_id.email == object.th_partner_email else '' }}</field>
+        <field name="lang">{{ object.th_partner_id.lang or object.th_user_id.lang or user.lang }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Kính gửi <strong><t t-out="object.th_partner_id.name"/></strong>,</p>
+                <p>Chúng tôi đã nhận được phiếu hỗ trợ <strong><t t-out="object.name"/></strong> của bạn. Phiếu đang được xử lý bởi <strong><t t-out="object.th_team_id.name"/></strong>. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất.</p>
+                <p>Trân trọng,</p>
+            </div>
+        </field>
+    </record>
+</odoo>

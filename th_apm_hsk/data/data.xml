@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Chiến dịch HSK -->
+        <record id="campaign_lead_hsk" model="th.apm.campaign">
+            <field name="name">Chiến dịch HSK</field>
+            <field name="th_system_campaign">True</field>
+            <field name="th_origin_id" ref="th_setup_parameters.th_origin_hsk"/>
+            <field name="state">approve</field>
+        </record>
+    </data>
+</odoo>

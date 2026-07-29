@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <!-- Action menu -->
+    <record id="action_menu_mkt_project" model="ir.actions.act_window">
+        <field name="name">Dự án</field>
+        <field name="res_model">th.mkt.project</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">
+            {
+                "search_default_groupby_stage": 1
+            }
+        </field>
+    </record>
+
+    <record id="action_menu_mkt_project_task" model="ir.actions.act_window">
+        <field name="name">Nhiệm vụ</field>
+        <field name="res_model">th.mkt.project.task</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">
+            {
+                "search_default_groupby_task_stage": 1
+            }
+        </field>
+    </record>
+
+    <record id="action_menu_mkt_project_stage" model="ir.actions.act_window">
+        <field name="name">Giai đoạn dự án</field>
+        <field name="res_model">th.mkt.project.stage</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+
+    <record id="action_menu_mkt_project_task_type" model="ir.actions.act_window">
+        <field name="name">Giai đoạn nhiệm vụ</field>
+        <field name="res_model">th.mkt.project.task.type</field>
+        <field name="view_mode">tree,kanban,form</field>
+    </record>
+
+    <record id="action_menu_mkt_team" model="ir.actions.act_window">
+        <field name="name">Đội nhóm</field>
+        <field name="res_model">th.mkt.team</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- End action menu -->
+
+
+    <!-- Menu MKT -->
+    <menuitem id="menu_mkt_root" name="MKT" web_icon="th_mkt,static/description/mkt_icon.png" groups="group_mkt_user">
+        <menuitem id="mkt_menu_mkt_project" name="Dự án" sequence="10"
+            action="action_menu_mkt_project" groups="group_mkt_user"/>
+        <menuitem id="mkt_menu_mkt_project_task" name="Nhiệm vụ" sequence="20"
+            action="action_menu_mkt_project_task" groups="group_mkt_user"/>
+        <menuitem id="mkt_menu_mkt_report" name="Báo cáo" sequence="30">
+            <menuitem id="mkt_menu_mkt_user_report" name="Báo cáo nhân sự" sequence="10"
+                action="action_mkt_export_report_wizard" />
+            <menuitem id="mkt_menu_mkt_user_channel_report" name="Báo cáo nhân sự theo kênh" sequence="20"
+                action="action_mkt_export_channel_report_wizard" />
+            <menuitem id="mkt_menu_mkt_program_report" name="Báo cáo năng suất theo chương trình" sequence="30"
+                action="action_mkt_export_program_report_wizard" />
+        </menuitem>
+        <menuitem id="mkt_menu_config" name="Cấu hình" sequence="100" groups="group_mkt_admin">
+            <menuitem id="mkt_menu_mkt_project_stage" name="Giai đoạn dự án" sequence="10"
+                action="action_menu_mkt_project_stage" />
+            <menuitem id="mkt_menu_mkt_project_task_type" name="Giai đoạn nhiệm vụ" sequence="20"
+                action="action_menu_mkt_project_task_type" />
+            <menuitem id="mkt_menu_mkt_team" name="Đội nhóm MKT" sequence="30"
+                action="action_menu_mkt_team" />
+        </menuitem>
+    </menuitem>
+
+</odoo>

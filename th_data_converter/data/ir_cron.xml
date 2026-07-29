@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Cron job tự động chạy tất cả mapping ở trạng thái 'active'.
+        Mặc định: TẮT (active=False). Admin tự bật thủ công khi cần.
+        Khi bật, cron sẽ đẩy từng mapping vào queue_job để chạy ngầm.
+    -->
+    <record id="ir_cron_th_converter_auto_run" model="ir.cron">
+        <field name="name">Data Converter: Tự động chạy tất cả mapping</field>
+        <field name="model_id" ref="model_th_converter_mapping"/>
+        <field name="state">code</field>
+        <field name="code">
+# Tìm tất cả mapping đang hoạt động
+active_mappings = env['th.converter.mapping'].search([
+    ('th_state', '=', 'active'),
+])
+for mapping in active_mappings:
+    # Đẩy vào queue_job thay vì chạy đồng bộ để không timeout
+    mapping.with_delay( description=f'[Cron] Chuyển đổi: {mapping.name}', priority=20, ).th_run_batch(mapping_id=mapping.id, dry_run=False)
+        </field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">False</field>
+        <field name="nextcall" eval="(DateTime.now().strftime('%Y-%m-%d 02:00:00'))"/>
+    </record>
+</odoo>

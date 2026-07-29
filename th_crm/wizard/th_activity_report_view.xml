@@ -1,0 +1,57 @@
+<odoo>
+    <!-- Wizard form view -->
+    <record id="view_th_summary_activity_report_wizard_form" model="ir.ui.view">
+        <field name="name">th.summary.activity.report.wizard.form</field>
+        <field name="model">th.summary.activity.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Báo cáo lịch làm việc" create="false" edit="false">
+                <group>
+                        <label for="th_date_start" string="Khoảng thời gian"/>
+                        <div class="o_row">
+                            từ
+                            <field name="th_date_start" class="oe_inline" required="1"/>
+                            đến
+                            <field name="th_date_end" class="oe_inline" required="1"/>
+                        </div>
+                </group>
+                <group>
+                    <group>
+                        <field name="th_filter"/>
+                    </group>
+                    <group>
+                        <field name="th_responsible_user_id" attrs="{'invisible': [('th_filter', '=', False)]}"/>
+                        <field name="user_id" attrs="{'invisible': [('th_filter', '=', False)]}"/>
+                        <field name="th_activity_type_id" attrs="{'invisible': [('th_filter', '=', False)]}"/>
+                        <field name="state" attrs="{'invisible': [('th_filter', '=', False)]}"/>
+                        <field name="th_progress_state" attrs="{'invisible': [('th_filter', '=', False)]}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button string="Xuất báo cáo"
+                            type="object"
+                            name="th_action_generate_report"
+                            class="btn-primary"/>
+                    <button string="Đóng"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+                <group attrs="{'invisible': [('th_report_file', '=', False)]}">
+                    <field name="th_file_name" readonly="1"/>
+                    <field name="th_report_file" filename="th_file_name" readonly="1" widget="download"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_th_summary_activity_report_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo lịch làm việc</field>
+        <field name="res_model">th.summary.activity.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_th_summary_activity_report" name="Báo cáo lịch làm việc"
+              parent="crm.crm_menu_report"
+              action="action_th_summary_activity_report_wizard"/>
+</odoo>

@@ -1,0 +1,14 @@
+<odoo>
+    <record id="aum_helpdesk_stage_view_form" model="ir.ui.view">
+        <field name="name">aum.helpdesk.stage.view.form</field>
+        <field name="model">helpdesk.stage</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_stage_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='sequence']" position="after">
+                <field name="th_ticket_stage"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

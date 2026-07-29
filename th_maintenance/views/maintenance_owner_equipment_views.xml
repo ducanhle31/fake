@@ -1,0 +1,57 @@
+<odoo>
+    <record id="view_owner_equipment_kanban" model="ir.ui.view">
+        <field name="name">th.owner.equipment.kanban</field>
+        <field name="model">th.owner.equipment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="name" action="th_action_maintenance_equipment" type="object" create="false"
+                    quick_create="false">
+                <field name="name"/>
+                <field name="maintenance_equipment_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="oe_kanban_card">
+                                <div class="oe_kanban_details">
+                                    <strong class="oe_kanban_title" style="font-size: 16px; color: #007bff;">
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+
+                                <div class="oe_kanban_content" style="margin-top: 8px;">
+                                    <span class="badge badge-primary"
+                                          style="font-size: 14px; padding: 6px 12px; background-color: #28a745; border-radius: 8px;">
+                                        <i class="fa fa-cogs" style="margin-right: 5px;"></i>
+                                        Trang thiết bị:
+                                        <field name="maintenance_equipment_count"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <record id="action_view_maintenance_equipment" model="ir.actions.act_window">
+        <field name="name">Trang thiết bị</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('th_owner_equipment_id', '=', active_id)]</field>
+        <field name="context">{'default_th_owner_equipment_id': active_id}</field>
+        <field name="view_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="search_view_id" ref="maintenance.hr_equipment_view_search"/>
+    </record>
+
+    <record id="action_owner_equipment_kanban" model="ir.actions.act_window">
+        <field name="name">Danh mục Tài Sản</field>
+        <field name="res_model">th.owner.equipment</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="view_id" ref="view_owner_equipment_kanban"/>
+        <field name="help" type="html">
+            <p>Quản lý danh mục tài sản (Cá nhân, Công ty, ...).</p>
+        </field>
+    </record>
+</odoo>

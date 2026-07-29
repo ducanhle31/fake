@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="th_menu_data_masking_root" name="Mask Dữ liệu" sequence="90" web_icon="./static/description/icon.png" groups="base.group_system"/>
+    <menuitem id="th_menu_database_masked_backups" parent="th_menu_data_masking_root" name="Sao lưu đã mask" action="action_database_masked_backup" sequence="10" />
+    <menuitem id="th_menu_create_masked_backup" parent="th_menu_data_masking_root" name="Tạo Sao lưu" action="action_masked_backup_wizard" sequence="15" />
+    <menuitem id="th_menu_data_masking_export_history" parent="th_menu_data_masking_root" name="Lịch sử Export" action="action_th_data_masking_export_history" sequence="18" />
+    <menuitem id="th_menu_data_masking_rules" parent="th_menu_data_masking_root" name="Quy tắc mask" action="action_data_masking_rule" sequence="20" />
+    <menuitem id="th_menu_data_masking_strategies" parent="th_menu_data_masking_root" name="Kỹ thuật mask" action="action_data_masking_strategy" sequence="30" />
+    <!-- Configuration Menu -->
+    <menuitem id="th_menu_data_masking_config" name="Cấu hình" parent="th_menu_data_masking_root" sequence="100" />
+</odoo>

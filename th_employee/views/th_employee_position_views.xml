@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_employee_position_view_tree" model="ir.ui.view">
+        <field name="name">th.employee.position.view.tree</field>
+        <field name="model">th.employee.position</field>
+        <field name="arch" type="xml">
+            <tree string="Chức vụ nhân viên" editable="bottom">
+                <field name="name"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_employee_position_view_form" model="ir.ui.view">
+        <field name="name">th.employee.position.view.form</field>
+        <field name="model">th.employee.position</field>
+        <field name="arch" type="xml">
+            <form string="Chức vụ nhân viên">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_employee_position_action" model="ir.actions.act_window">
+        <field name="name">Chức vụ nhân viên</field>
+        <field name="res_model">th.employee.position</field>
+        <field name="view_mode">tree,form</field>
+        <field name="type">ir.actions.act_window</field>
+    </record>
+
+    <menuitem id="th_employee_position_menu"
+              name="Chức vụ nhân viên"
+              parent="hr.menu_config_employee"
+              action="th_employee_position_action"
+              sequence="15"/>
+</odoo>

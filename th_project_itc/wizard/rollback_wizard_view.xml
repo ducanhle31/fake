@@ -1,0 +1,23 @@
+<odoo>
+    <record id="th_project_update_plan_rollback_wizard_form" model="ir.ui.view">
+        <field name="name">th.project.update.plan.rollback.wizard.form</field>
+        <field name="model">th.project.update.plan.rollback.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="th_plan_id"/>
+                    <field name="th_task_ids" widget="many2many_tags"/>
+                    <field name="th_previous_state" />
+
+                </group>
+                    <field name="th_parent_rolled_back_task_ids" invisible="1"/>
+                    <field name="th_parent_task_ids" invisible="1"/>
+                <footer>
+                    <button name="th_action_confirm_rollback" string="Xác nhận" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button class="btn-secondary" special="cancel" data-hotkey="z"  string="Hủy"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

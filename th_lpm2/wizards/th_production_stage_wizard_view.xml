@@ -1,0 +1,30 @@
+<odoo>
+    <!-- Wizard form view for Production Stage Import/Export -->
+    <record id="th_production_stage_wizard_form" model="ir.ui.view">
+        <field name="name">th.production.stage.wizard.form</field>
+        <field name="model">th.production.stage.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="course_id" invisible="1"/>
+                    <field name="excel_file" filename="file_name" string="File Excel"/>
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="th_import_production_stage" string="Import" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for Import Production Stage Wizard -->
+    <record id="th_production_stage_import_action" model="ir.actions.act_window">
+        <field name="name">Import Tiến độ sản xuất</field>
+        <field name="res_model">th.production.stage.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_course_id': active_id}</field>
+    </record>
+
+</odoo>

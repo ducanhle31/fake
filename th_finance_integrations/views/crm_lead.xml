@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_crm_tree_view_oppor_phanbo" model="ir.ui.view">
+        <field name="name">th_crm_tree_view_oppor_phanbo</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+
+            <tree string="" multi_edit="1">
+                <header>
+                    <button name="select_revenue_list" string="Đưa vào phân bổ" type="object" class="btn-primary"/>
+                </header>
+                <field name="name" readonly="1" string="Tên cơ hội" optional="show"/>
+                <field name="th_origin_id" readonly="1" optional="show"/>
+                <field name="th_major_id" readonly="1" optional="show"/>
+            </tree>
+
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="crm_lead_action_phanbo">
+        <field name="view_mode">tree</field>
+        <field name="name">Cơ hội</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('th_crm_tree_view_oppor_phanbo')})]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,14 @@
+<odoo>
+    <!-- Action cho Odoo Enterprise: binding vào helpdesk.ticket -->
+    <!-- File này chỉ được load khi module 'helpdesk' (Enterprise) được cài -->
+    <record id="action_open_change_to_maintenance_wizard" model="ir.actions.act_window">
+        <field name="name">Chuyển Sang Sửa Chữa</field>
+        <field name="res_model">th.maintenance.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="binding_model_id" ref="helpdesk.model_helpdesk_ticket"/>
+        <field name="binding_view_types">form</field>
+        <field name="view_id" ref="view_change_to_maintenance_wizard"/>
+        <field name="target">new</field>
+        <field name="context">{'default_th_request_id': active_id}</field>
+    </record>
+</odoo>

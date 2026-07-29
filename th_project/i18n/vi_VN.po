@@ -1,0 +1,144 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* th_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-09-07 02:53+0000\n"
+"PO-Revision-Date: 2023-09-07 02:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: th_project
+#: model_terms:ir.ui.view,arch_db:th_project.th_task_convert_to_task_wizard_view_form
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: th_project
+#: model_terms:ir.ui.view,arch_db:th_project.th_task_convert_to_task_wizard_view_form
+msgid "Convert"
+msgstr "Chuyển"
+
+#. module: th_project
+#: model:ir.model,name:th_project.model_th_task_convert_wizard
+msgid "Convert Task to Tasks"
+msgstr "Chuyển thành nhiệm vụ"
+
+#. module: th_project
+#. odoo-python
+#: code:addons/th_project/models/project_task.py:0
+#: model:ir.actions.server,name:th_project.th_action_project_convert_to_task
+#: model_terms:ir.ui.view,arch_db:th_project.th_task_convert_to_task_wizard_view_form
+#, python-format
+msgid "Convert to Task"
+msgstr "Chuyển thành nhiệm vụ"
+
+#. module: th_project
+#. odoo-python
+#: code:addons/th_project/wizard/task_convert_wizard.py:0
+#, python-format
+msgid "Converted Tasks"
+msgstr "Nhiệm vụ đã chuyển đổi"
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_th_task_convert_wizard__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_th_task_convert_wizard__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: th_project
+#: model:ir.model,name:th_project.model_hr_department
+#: model:ir.model.fields,field_description:th_project.field_project_project__department_id
+msgid "Department"
+msgstr "Phòng/Ban"
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_hr_department__name
+msgid "Department Name"
+msgstr "Tên phòng/ban"
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_res_users__department_ids
+msgid "Departments"
+msgstr "Danh sách phòng/ban"
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_th_task_convert_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_th_task_convert_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_th_task_convert_wizard____last_update
+msgid "Last Modified on"
+msgstr "Sửa đổi lần cuối vào"
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_th_task_convert_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Sửa đổi lần cuối bởi"
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_th_task_convert_wizard__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: th_project
+#: model:ir.model,name:th_project.model_project_project
+#: model:ir.model.fields,field_description:th_project.field_th_task_convert_wizard__project_id
+msgid "Project"
+msgstr "Dự án"
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_th_task_convert_wizard__stage_id
+msgid "Stage"
+msgstr "Giai đoạn"
+
+#. module: th_project
+#: model:ir.model,name:th_project.model_project_task
+msgid "Task"
+msgstr "Công việc"
+
+#. module: th_project
+#. odoo-python
+#: code:addons/th_project/wizard/task_convert_wizard.py:0
+#, python-format
+msgid "Task converted"
+msgstr "Nhiệm vụ đã được chuyển đổi"
+
+#. module: th_project
+#. odoo-python
+#: code:addons/th_project/wizard/task_convert_wizard.py:0
+#, python-format
+msgid "Task created from task %s of %s"
+msgstr "Nhiệm vụ được tạo từ nhiệm vụ %s của %s"
+
+#. module: th_project
+#: model:ir.model,name:th_project.model_res_users
+msgid "User"
+msgstr "Người dùng"
+
+#. module: th_project
+#: model:ir.model.fields,field_description:th_project.field_hr_department__descendants_ids
+msgid "descendants"
+msgstr ""
+
+#. module: project
+#: model_terms:ir.ui.view,arch_db:project.project_sharing_project_task_view_form
+#: model_terms:ir.ui.view,arch_db:project.view_task_form2
+msgid "<span class=\"o_stat_text\">Sub-tasks</span>"
+msgstr "<span class=\"o_stat_text\">Nhiệm vụ phụ</span>"

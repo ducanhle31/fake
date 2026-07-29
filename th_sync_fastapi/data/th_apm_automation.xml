@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <record id="th_odoo_trigger_apm_campaign_update" model="base.automation">
+        <field name="name">Base Automation: Create or Write Apm Campaign</field>
+        <field name="model_id" ref="model_th_apm_campaign"/>
+        <field name="state">code</field>
+        <field name="code">
+if not env.context.get('th_sync'):
+    record.th_trigger_apm_campaign(record, 'create_or_update')
+        </field>
+        <field name="trigger_field_ids" eval="[(6, 0, [
+            ref('th_apm.field_th_apm_campaign__name'),
+            ref('th_apm.field_th_apm_campaign__state'),
+            ref('th_apm.field_th_apm_campaign__th_origin_id'),
+            ref('th_apm.field_th_apm_campaign__th_divide'),
+            ref('th_apm.field_th_apm_campaign__is_campaign_auto'),
+            ref('th_apm.field_th_apm_campaign__th_apm_trait_ids'),
+            ref('th_apm.field_th_apm_campaign__th_apm_trait_value_ids'),
+        ])]" />
+        <field name="trigger">on_create_or_write</field>
+        <field name="active">1</field>
+    </record>
+
+    <record id="th_odoo_trigger_apm_campaign_delete" model="base.automation">
+        <field name="name">Base Automation: Delete Apm Campaign</field>
+        <field name="model_id" ref="model_th_apm_campaign"/>
+        <field name="state">code</field>
+        <field name="code">
+if not env.context.get('th_sync'):
+    record.th_trigger_apm_campaign(record, 'delete')
+        </field>
+        <field name="trigger">on_unlink</field>
+        <field name="active">1</field>
+    </record>
+
+    <record id="th_odoo_trigger_apm_contact_trait_create_update" model="base.automation">
+        <field name="name">Base Automation: Create or Write Apm Contact Trait</field>
+        <field name="model_id" ref="model_th_apm_contact_trait"/>
+        <field name="state">code</field>
+        <field name="code">
+if not env.context.get('th_sync'):
+    record.th_trigger_apm_contact_trait(record, 'create_or_update')
+        </field>
+        <field name="trigger_field_ids" eval="[(6, 0, [
+            ref('th_apm.field_th_apm_contact_trait__th_origin_id'),
+            ref('th_apm.field_th_apm_contact_trait__th_apm_trait_id'),
+            ref('th_apm.field_th_apm_contact_trait__th_apm_trait_value_ids'),
+        ])]" />
+        <field name="trigger">on_create_or_write</field>
+        <field name="active">1</field>
+    </record>
+
+    <record id="th_trigger_apm_contact_trait_delete" model="base.automation">
+        <field name="name">Base Automation: Delete apm contact trait</field>
+        <field name="model_id" ref="model_th_apm_contact_trait"/>
+        <field name="state">code</field>
+        <field name="code">if not env.context.get('th_sync'): record.th_trigger_apm_contact_trait(record, 'delete')</field>
+        <field name="trigger">on_unlink</field>
+        <field name="active">1</field>
+    </record>
+</odoo>

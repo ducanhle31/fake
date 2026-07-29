@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_approval_sector,access_th_approval_sector,model_th_approval_sector,,1,0,0,0
+access_th_approval_sector_user,access_th_approval_sector,model_th_approval_sector,approvals.group_approval_user,1,0,0,0
+access_th_approval_sector_manager,access_th_approval_sector,model_th_approval_sector,approvals.group_approval_manager,1,1,1,1
+th_access_ir_cron_approval_admin,ir.cron.approval.admin,base.model_ir_cron,approvals.group_approval_manager,1,1,1,1
+access_th_approval_config_settings_manager,th_approval_config_settings_manager,model_th_approval_config_settings,approvals.group_approval_manager,1,1,1,1

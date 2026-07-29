@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="th_channel_export_wizard_xlsx_action" model="ir.actions.report">
+        <field name="name">Xuất báo cáo dự án theo kênh triển khai</field>
+        <field name="model">report.th.channel.export.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th.channel.export.wizard</field>
+        <field name="report_file">th.channel.export.wizard</field>
+        <field name="print_report_name">"Báo cáo dự án theo kênh triển khai"</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="view_th_test_report_wizard" model="ir.ui.view">
+        <field name="name">th.testcase.report.detail.form</field>
+        <field name="model">report.th.channel.export.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="th_mkt_project_id" options="{'no_create':True}" />
+                        <field name="th_mkt_channel_ids" options="{'no_create':True}" widget="many2many_tags" />
+                    </group>
+                    <group>
+                        <separator string="Khoảng thời gian"/>
+                        <field name="th_date_from"/>
+                        <field name="th_date_to"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_export_report_channel" type="object" string="Xuất" class="oe_highlight"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_channel_report_detail_action" model="ir.actions.act_window">
+        <field name="name">Xuất báo cáo dự án theo kênh</field>
+        <field name="res_model">report.th.channel.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="mkt_menu_export_channel_report"
+        name="Báo cáo theo kênh triển khai"
+        action="th_mkt.th_channel_report_detail_action" groups="group_mkt_user"
+        parent="mkt_menu_mkt_report" />
+
+</odoo>

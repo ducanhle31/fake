@@ -1,0 +1,47 @@
+<odoo>
+    <record id="th_crm_team_view_form" model="ir.ui.view">
+        <field name="name">th_crm_team_view_form</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="th_flag" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="th_parent_id"/>
+                <field name="domain_manager_id" invisible="1"/>
+                <field name="domain_member_ids" invisible="1"/>
+                <field name="th_parent_user_id" invisible="1"/>
+                <field name="th_parent_member_ids" widget="many2many_tags" invisible="1"/>
+                <field name="th_leader_ids" widget="many2many_tags" invisible="1"/>
+                <field name="th_origin_id" attrs="{'invisible': [('use_opportunities', '!=', True)]}" domain="[('th_module_ids.name', 'in', ['CRM'])]"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="domain">domain_manager_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='member_ids']" position="attributes">
+                <attribute name="domain">domain_member_ids</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_assign_leads']" position="replace"/>
+            <xpath expr="//div[@name='options_active']" position="inside">
+                <div class="o_row">
+                        <span name="ccs">
+                            <field name="th_is_ccs"/>
+                            <label for="th_is_ccs"/>
+                        </span>
+                    </div>
+            </xpath>
+            <xpath expr="//t[@t-name='kanban-box']" position="inside">
+                <a type="delete"
+                   style="position: absolute; right: 0; padding: 4px; display: inline-block; color: black;"
+                   class="fa fa-trash">
+                    <span style="display:none">Delete</span>
+                </a>
+                    </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Approval Category Approver -->
+    <record id="th_custom_approval_category_approver_view_tree" model="ir.ui.view">
+        <field name="name">th.custom.approval.category.approver.view.tree</field>
+        <field name="model">th.custom.approval.category.approver</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="th_existing_user_ids" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="th_sequence" widget="handle" />
+                <field name="th_user_id" options="{'no_create': True}"/>
+                <field name="th_required"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

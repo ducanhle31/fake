@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_employee_form_th_rank_code" model="ir.ui.view">
+        <field name="name">hr.employee.form.th.rank.code</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_id']" position="before">
+                <field name="th_rank_code_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_payroll_hr_employee_view_form_inherit" model="ir.ui.view">
+        <field name="name">th.payroll.hr.employee.view.form.inherit</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_payroll.payroll_hr_employee_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='registration_number']" position="attributes">
+                <attribute name="string">Mã nhân viên</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

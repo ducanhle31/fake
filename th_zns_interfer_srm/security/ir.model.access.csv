@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_tuition_ticket_campaign_wizard,th_zns.access_th_tuition_ticket_campaign_wizard,model_th_tuition_ticket_campaign_wizard,,1,1,1,1
+access_th_learning_ticket_campaign_wizard,th_zns.access_th_learning_ticket_campaign_wizard,model_th_learning_ticket_campaign_wizard,,1,1,1,1
+access_th_reason_reject_campaign_wizard,th_zns.access_th_reason_reject_campaign_wizard,model_th_reason_reject_campaign_wizard,,1,1,1,1

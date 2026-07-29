@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- ======================= Giới hạn: LPM2 / Nhân viên ======================= -->
+        <record id="th_limited_lpm2_employee" model="res.groups">
+            <field name="name">Giới hạn: LPM2 / Nhân viên</field>
+        </record>
+
+        <!-- Rule giới hạn nhân viên chỉ thấy/sửa/xóa học phần do mình tạo -->
+        <record model="ir.rule" id="th_limited_th_lpm2_course_employee">
+            <field name="name">th_limited_th_lpm2_course_employee</field>
+            <field name="model_id" ref="model_th_course_lpm2"/>
+            <field name="domain_force">[('th_project_id.th_member_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_lpm2_employee'))]"/>
+        </record>
+
+        <!-- Rule giới hạn nhân viên chỉ thấy/sửa/xóa dự án do mình tạo -->
+        <record model="ir.rule" id="th_limited_th_lpm2_project_employee">
+            <field name="name">th_limited_th_lpm2_project_employee</field>
+            <field name="model_id" ref="model_th_project_lpm2"/>
+            <field name="domain_force">[('th_member_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_lpm2_employee'))]"/>
+        </record>
+
+        <!-- ======================= Giới hạn: LPM2 / Quản lý nhóm ======================= -->
+        <record id="th_limited_lpm2_team_manager" model="res.groups">
+            <field name="name">Giới hạn: LPM2 / Quản lý nhóm</field>
+        </record>
+
+        <!-- Rule quản lý nhóm thấy/sửa/xóa học phần do mình và nhân sự dưới quyền tạo -->
+        <record model="ir.rule" id="th_limited_th_lpm2_course_team_manager">
+            <field name="name">th_limited_th_lpm2_course_team_manager</field>
+            <field name="model_id" ref="model_th_course_lpm2"/>
+            <field name="domain_force">
+                [('th_project_id.th_project_manager_ids', 'in', [user.id])]
+            </field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_lpm2_team_manager'))]"/>
+        </record>
+
+        <!-- Rule quản lý nhóm thấy/sửa/xóa dự án do mình và nhân sự dưới quyền tạo -->
+        <record model="ir.rule" id="th_limited_th_lpm2_project_team_manager">
+            <field name="name">th_limited_th_lpm2_project_team_manager</field>
+            <field name="model_id" ref="model_th_project_lpm2"/>
+            <field name="domain_force">[('th_project_manager_ids', 'in', [user.id])]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_lpm2_team_manager'))]"/>
+        </record>
+
+        <!-- ======================= Giới hạn: LPM2 / Quản lý trung tâm ======================= -->
+        <record id="th_limited_lpm2_center_manager" model="res.groups">
+            <field name="name">Giới hạn: LPM2 / Quản lý trung tâm</field>
+        </record>
+
+        <!-- Rule quản lý trung tâm có tất cả quyền với học phần -->
+        <record model="ir.rule" id="th_limited_th_lpm2_course_center_manager">
+            <field name="name">th_limited_th_lpm2_course_center_manager</field>
+            <field name="model_id" ref="model_th_course_lpm2"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_lpm2_center_manager'))]"/>
+        </record>
+
+        <!-- Rule quản lý trung tâm có tất cả quyền với dự án -->
+        <record model="ir.rule" id="th_limited_th_lpm2_project_center_manager">
+            <field name="name">th_limited_th_lpm2_project_center_manager</field>
+            <field name="model_id" ref="model_th_project_lpm2"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_lpm2_center_manager'))]"/>
+        </record>
+
+    </data>
+</odoo>

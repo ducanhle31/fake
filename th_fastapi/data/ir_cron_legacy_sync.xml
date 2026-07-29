@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+
+    
+    <record id="th_cron_legacy_sync_setup_parameters_b2b" model="ir.cron">
+        <field name="name">Legacy Sync: Setup parameters B2B (dữ liệu cũ)</field>
+        <field name="model_id" ref="th_setup_parameters.model_th_origin"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[sequence_setup_parameters = [
+    {'model': 'th.major'},
+    {'model': 'th.origin'},
+    {'model': 'th.ownership.unit'},
+    {'model': 'th.info.channel'},
+    {'model': 'th.graduation.system'},
+    {'model': 'th.admissions.region'},
+    {'model': 'th.admissions.station'},
+    {'model': 'th.source.group'},
+    {'model': 'th.status.category'},
+    {'model': 'th.status.detail'},
+    {'model': 'res.users'},
+]
+model.th_cron_orchestrate_legacy_sync(limit=1000, sequence_list=sequence_setup_parameters)
+        ]]></field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="ir_cron_reset_b2b_sync_state" model="ir.cron">
+        <field name="name">Reset B2B Legacy Sync States</field>
+        <field name="model_id" ref="th_setup_parameters.model_th_origin"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+# Option 1: Reset theo danh sách model cần xử lý
+# model.th_cron_reset_all_sync_state(model_names=[
+#     'th.major',
+#     'th.origin',
+# ])
+
+# Option 2: Reset tất cả model có trường sync B2B
+model.th_cron_reset_all_sync_state(reset_all=True)
+        ]]></field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">months</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="th_cron_legacy_sync_sale_order_bpm" model="ir.cron">
+        <field name="name">Legacy Sync: Sale Order APM sang BPM (dữ liệu cũ)</field>
+        <field name="model_id" ref="th_apm.model_th_apm"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[sequence_sale_order_bpm = [
+    {
+        'model': 'sale.order',
+        'depends_on': 'th.apm',
+        'eta_seconds': 60,
+        'th_sync_api_type': 'bpm',
+    },
+]
+model.th_cron_orchestrate_legacy_sync(limit=1000, sequence_list=sequence_sale_order_bpm)
+        ]]></field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+    </record>
+
+    <record id="th_cron_legacy_sync_sale_order_bsm" model="ir.cron">
+        <field name="name">Legacy Sync: Sale Order SRM sang BSM (dữ liệu cũ)</field>
+        <field name="model_id" ref="th_srm.model_th_student"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[sequence_sale_order_bsm = [
+    {
+        'model': 'sale.order',
+        'depends_on': 'th.tuition.ticket',
+        'eta_seconds': 60,
+        'th_sync_api_type': 'bsm',
+    },
+]
+model.th_cron_orchestrate_legacy_sync(limit=1000, sequence_list=sequence_sale_order_bsm)
+        ]]></field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+    </record>
+
+</odoo>

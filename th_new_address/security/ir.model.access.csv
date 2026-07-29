@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+th_new_wardname_access,th_new_wardname_access,model_th_new_wardname,,1,1,1,1
+th_new_address_access,th_new_address_access,model_th_new_address,,1,1,1,1

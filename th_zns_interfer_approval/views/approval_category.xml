@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="approval_category_expanse_view_form_inherit" model="ir.ui.view">
+            <field name="name">approval.category.expanse.view.form.inherit</field>
+            <field name="model">th.custom.approval.category</field>
+            <field name="inherit_id" ref="th_custom_approvals.th_custom_approval_category_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='th_approval_minimum']" position="after">
+                    <field name="th_is_zns_approval_expense" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_attendance_download_wizard_form_view" model="ir.ui.view">
+            <field name="name">th_attendance_download_wizard_form_view</field>
+            <field name="model">th.attendance.download.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Lấy Chấm Công">
+                    <group>
+                        <field name="employee_ids"
+                               options="{'no_open': True, 'no_create': True}"
+                               widget="many2many_tags"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <footer>
+                        <button name="action_download_attendance" string="Lấy ngay" type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_attendance_download_wizard_action" model="ir.actions.act_window">
+            <field name="name">Lấy chấm công từ máy</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.attendance.download.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

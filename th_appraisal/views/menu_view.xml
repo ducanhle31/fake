@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menus -->
+        <menuitem name="Đánh giá" id="th_menu_hr_appraisal_root" sequence="200" groups="base.group_user" web_icon="th_appraisal,static/description/icon.png"/>
+        <menuitem name="Cấu hình" id="th_menu_hr_appraisal_configuration" parent="th_menu_hr_appraisal_root"
+                  sequence="99" groups="th_appraisal.group_th_appraisal_manager"/>
+
+        <!-- Menus Placement -->
+        <menuitem name="Đánh giá" id="th_menu_open_view_hr_appraisal_tree" parent="th_menu_hr_appraisal_root"
+                  action="th_appraisal_appraisal_action" sequence="1"/>
+        <menuitem name="Mục tiêu" id="th_menu_hr_appraisal_goal" parent="th_menu_hr_appraisal_root"
+                  action="th_appraisal_goal_action" sequence="2"/>
+        <menuitem name="Đợt đánh giá" id="th_menu_hr_appraisal_run" parent="th_menu_hr_appraisal_root"
+                  action="th_appraisal_run_action" sequence="15" groups="th_appraisal.group_th_appraisal_manager"/>
+        <menuitem name="Loại đánh giá" id="th_menu_hr_appraisal_type" parent="th_menu_hr_appraisal_configuration"
+                  action="th_appraisal_type_action" sequence="20"/>
+        <menuitem name="Xếp hạng đánh giá" id="th_menu_hr_appraisal_note" parent="th_menu_hr_appraisal_configuration"
+                  action="th_appraisal_note_action" sequence="30"/>
+
+    </data>
+</odoo>

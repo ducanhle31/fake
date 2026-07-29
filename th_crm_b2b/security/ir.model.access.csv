@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_crm_b2b_crm_lead,access_th_crm_b2b_crm_lead,th_crm.model_crm_lead,th_crm_b2b.th_crm_b2b_partner_group,1,1,1,0
+access_th_crm_b2b_crm_tags,access_th_crm_b2b_crm_tags,th_crm.model_crm_tag,th_crm_b2b.th_crm_b2b_partner_group,1,0,0,0
+
+access_th_crm_b2b_sale_order,access_th_crm_b2b_sale_order,th_crm.model_sale_order,th_crm_b2b.th_crm_b2b_partner_group,1,0,0,0
+access_th_crm_b2b_account_move,access_th_crm_b2b_account_move,th_crm.model_account_move,th_crm_b2b.th_crm_b2b_partner_group,1,0,0,0
+access_th_duplicate_lead_notify_wr_b2b,access_th_duplicate_lead_notify_wr_b2b,th_crm_b2b.model_th_duplicate_lead_notify_wr_b2b,,1,1,1,1

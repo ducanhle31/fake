@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="hr_attendance.hr_employee_attendance_action_kanban" model="ir.actions.act_window">
+            <field name="domain">[('user_id', '=', uid)]</field>
+        </record>
+    </data>
+</odoo>

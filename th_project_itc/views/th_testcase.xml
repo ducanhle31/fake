@@ -1,0 +1,113 @@
+<odoo>
+    <record id="th_testcase_view_tree" model="ir.ui.view">
+        <field name="name">th_testcase_view_tree</field>
+        <field name="model">th.testcase</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name" optional="show"/>
+                <field name="th_description" optional="show"/>
+                <field name="th_steps" optional="show"/>
+                <field name="th_expect_result" optional="show"/>
+                <field name="th_result_1" optional="show"/>
+                <field name="th_result_2" optional="show"/>
+                <field name="th_result_3" optional="show"/>
+                <field name="th_test_data" optional="show"/>
+                <field name="create_date" optional="show"/>
+                <field name="stage" optional="show"/>
+                <field name="th_user_test_id" optional="hide" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+    <record id="th_testcase_view_form" model="ir.ui.view">
+        <field name="name">th.testcase.form</field>
+        <field name="model">th.testcase</field>
+        <field name="priority" eval="1"/>
+        <field name="arch" type="xml">
+            <form string="">
+                <header>
+                    <field name="th_project_task_bug_id" invisible="1"/>
+                    <field name="th_project_task_id" invisible="1"/>
+                    <button name="action_th_create_task_bug" string="Tạo Bug" class="oe_highlight" type="object"
+                            title="Tạo bug" attrs="{'invisible': [('th_project_task_bug_id', '!=', False), ('stage', '!=', 'failed')]}"/>
+                    <field name="stage" widget="statusbar" options="{'clickable': '1', 'fold_field': 'fold'}"
+                           invisible="context.get('all_task')"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    <button name="action_view_task_bug" type="object" class="oe_stat_button"
+                            icon="fa-exclamation-triangle" attrs="{'invisible': [('th_project_task_bug_id', '=', False)]}">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">
+                                Task bug
+                            </span>
+                        </div>
+                    </button>
+                    <button name="action_view_task_original" type="object" class="oe_stat_button"
+                            icon="fa-beer"
+                            attrs="{'invisible': [('th_project_task_id', '=', False)]}">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">
+                                Task gốc
+                            </span>
+                        </div>
+                    </button>
+                     </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_expect_result"/>
+                            <field name="th_result_1"/>
+                            <field name="th_result_2"/>
+                            <field name="th_result_3"/>
+                        </group>
+                        <group>
+                            <field name="create_date" readonly="1"/>
+                            <field name="th_user_test_id" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Mô tả trường hợp kiểm tra">
+                            <field name="th_description" widget="text"/>
+                        </page>
+                        <page string="Các bước thực hiện">
+                            <field name="th_steps"/>
+                        </page>
+                        <page string="Dữ liệu test">
+                            <field name="th_test_data"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="th_testcase_view_search" model="ir.ui.view">
+        <field name="name">th.testcase</field>
+        <field name="model">th.testcase</field>
+        <field name="arch" type="xml">
+            <search string="">
+                <field name="name"/>
+                <field name="th_description"/>
+                <field name="th_user_test_id"/>
+                <searchpanel>
+                    <field name="stage" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    <record id="th_testcase_view_action" model="ir.actions.act_window">
+        <field name="name">Testcase</field>
+        <field name="res_model">th.testcase</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <menuitem id="th_testcase_view_menu" name="TestCase" action="th_testcase_view_action" groups="th_project_itc.th_group_project_user" parent="th_menu_main_pm" sequence="100"/>
+</odoo>

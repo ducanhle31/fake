@@ -1,0 +1,54 @@
+<odoo>
+<!--    <record id="view_th_formio_builder_field_default_tree_inherit" model="ir.ui.view">-->
+<!--        <field name="name">th.formio.builder.field.default.tree.inherit</field>-->
+<!--        <field name="model">th.formio.builder.field.default</field>-->
+<!--        <field name="inherit_id" ref="th_setup_parameters.th_formio_view_tree"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//field[@name='th_flag']" position="after">-->
+<!--                <field name="th_crm_team_ids"/>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+    <record id="view_th_formio_builder_field_default_crm_form_inherit" model="ir.ui.view">
+        <field name="name">th.formio.builder.field.default.form.inherit</field>
+        <field name="model">th.formio.builder.field.aff.default</field>
+        <field name="inherit_id" ref="th_setup_parameters.th_formio_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_right']" position="inside">
+                <field name="th_crm_team_ids" widget="many2many_tags" invisible="1" domain="th_domain_crm_team"  attrs="{'invisible': [('th_module','!=','crm')]}"/>
+                <field name="th_domain_crm_team" invisible="1"/>
+                <field name="th_dividing_ring_id" attrs="{'invisible': ['|', ('th_module','!=','crm'), ('th_is_multi_field', '=', True)],
+                                                           'required': [('th_module','=','crm'), ('th_is_multi_field', '=', False)]}"/>
+                <field name="th_status_group_id" attrs="{'invisible': [('th_module','!=','crm')], 'required': [('th_module','=','crm')]}"/>
+                <field name="th_status_detail_id" attrs="{'invisible': [('th_module','!=','crm')], 'required': [('th_module','=','crm')]}"/>
+            </xpath>
+
+            <xpath expr="//field[@name='th_ownership_unit_id']" position="after">
+                <field name="th_is_multi_field" attrs="{'invisible': [('th_module', '!=', 'crm')]}"/>
+            </xpath>
+
+            <xpath expr="//field[@name='th_origin_id']" position="attributes">
+                <attribute name="attrs">
+                    {'invisible': ['|','|',
+                    ('th_module','=','prm'),
+                    ('th_module','=','apm'),
+                    ('th_is_multi_field','=',True)
+                    ]}
+                </attribute>
+            </xpath>
+            <xpath expr="//group[@name='group_right']" position="after">
+                <notebook>
+                    <page string="Danh sách trường học"
+                          attrs="{'invisible': ['|',('th_is_multi_field', '=', False), ('th_module', '!=', 'crm')]}">
+                        <field name="th_field_line_ids">
+                            <tree editable="bottom">
+                                <field name="th_origin_id" options="{'no_open': True, 'no_create': True}" required="1"/>
+                                <field name="th_dividing_ring_id" options="{'no_open': True, 'no_create': True}" required="1"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

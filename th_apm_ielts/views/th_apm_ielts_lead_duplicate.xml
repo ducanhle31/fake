@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--form cơ hội đang trùng kế thừa form cơ hội ielts-->
+    <record id="th_apm_ielts_duplicate_inherit_form_view" model="ir.ui.view">
+        <field name="name">th.apm.ielts.duplicate.form</field>
+        <field name="inherit_id" ref="th_apm_ielts.th_apm_ielts_lead_form_view"/>
+        <field name="model">th.apm</field>
+        <field name="arch" type="xml">
+            <!-- Thêm nút khiếu nại vào header -->
+            <xpath expr="//header" position="inside">
+                <button name="th_action_complaint" string="Khiếu nại" type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible': ['|', ('th_is_a_duplicate_opportunity', '=', False), ('th_is_under_complaint', '=', True)]}"/>
+            </xpath>
+            <xpath expr="//button[@name='action_open_apm_partner']" position="after">
+                <button name="action_view_history" type="object" class="oe_stat_button"
+                        icon="fa-address-card"
+                        attrs="{'invisible': ['|', ('th_is_a_duplicate_opportunity', '=', False), ('th_is_under_complaint', '=', True)]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">
+                            Lịch sử chăm sóc
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+
+            <xpath expr="//widget[@name='web_ribbon']" position="after">
+                <widget name="web_ribbon" title="Đang khiếu nại" bg_color="bg-warning"
+                        attrs="{'invisible': ['|','|',('th_is_a_duplicate_opportunity', '=', False),('th_is_under_complaint', '=', False),('th_reason', '!=', False)]}"/>
+                <widget name="web_ribbon" title="Cơ hội trùng" bg_color="bg-danger"
+                        attrs="{'invisible': ['|','|',('th_is_a_duplicate_opportunity', '=', False),('th_is_under_complaint', '=', True),('th_reason', '!=', False)]}"/>
+                <widget name="web_ribbon" title="Cơ hội đóng" bg_color="bg-danger"
+                        attrs="{'invisible': [('th_is_close_lead', '=', False)]}"/>
+            </xpath>
+            <field name="th_is_a_duplicate_opportunity" position="after">
+                <field name="th_dup_need_admin" invisible="1"/>
+                <field name="th_is_under_complaint" invisible="1"/>
+                <field name="th_is_close_lead" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+    <!--form khiếu nại cơ hội trùng kế thừa form cơ hội ielts-->
+    <record id="th_apm_ielts_complaint_duplicate_view_form" model="ir.ui.view">
+        <field name="name">th.apm.ielts.complaint.duplicate.view.form</field>
+        <field name="inherit_id" ref="th_apm_ielts.th_apm_ielts_lead_form_view"/>
+        <field name="model">th.apm</field>
+        <field name="arch" type="xml">
+            <!-- Thêm nút khiếu nại vào header -->
+            <xpath expr="//header" position="inside">
+                <button name="th_action_list_duplicate" string="Danh sách lead trùng" type="object"
+                        class="oe_highlight no-wrap" invisible="not context.get('th_duplicate_type', False)"/>
+                <button name="th_action_keep_opportunity" string="Giữ cơ hội" type="object" class="oe_highlight"
+                        invisible="not context.get('th_duplicate_type', False)"/>
+            </xpath>
+            <field name="th_is_a_duplicate_opportunity" position="after">
+                <field name="th_duplicate_type" invisible="1"/>
+                <field name="th_is_under_complaint" invisible="1"/>
+                <field name="th_is_close_lead" invisible="1"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Pivot View cho Cơ hội đang trùng -->
+    <record id="th_apm_ielts_lead_duplicate_pivot_view" model="ir.ui.view">
+        <field name="name">th.apm.ielts.lead.duplicate.pivot</field>
+        <field name="model">th.apm</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích Cơ hội đang trùng">
+                <field name="th_ownership_unit_id" type="row"/>
+                <field name="th_is_under_complaint" type="col"/>
+                <field name="create_date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Pivot View cho Khiếu nại cơ hội trùng -->
+    <record id="th_apm_ielts_complaint_duplicate_pivot_view" model="ir.ui.view">
+        <field name="name">th.apm.ielts.complaint.duplicate.pivot</field>
+        <field name="model">th.apm</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích Khiếu nại cơ hội trùng">
+                <field name="th_ownership_unit_id" type="row"/>
+                <field name="th_stage_id" type="col"/>
+                <field name="create_date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Pivot View cho Lịch sử kiểm tra trùng -->
+    <record id="th_apm_ielts_duplicate_check_history_pivot_view" model="ir.ui.view">
+        <field name="name">th.apm.duplicate.check.history.pivot</field>
+        <field name="model">th.apm.duplicate.check.history</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích Lịch sử kiểm tra trùng">
+                <field name="th_origin_id" type="row"/>
+                <field name="create_date" interval="day" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+
+    <record id="th_apm_ielts_lead_duplicate_act_window" model="ir.actions.act_window">
+        <field name="name">Cơ hội đang trùng</field>
+        <field name="res_model">th.apm</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('th_origin_id', '=', ref('th_setup_parameters.th_origin_ielts')), ('th_is_a_duplicate_opportunity', '=', True)]"/>
+        <field name="context" eval="{'create': False}"/>
+        <field name="search_view_id" ref="th_apm.th_apm_duplicate_search_view"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_apm.th_apm_duplicate_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_apm_ielts_duplicate_inherit_form_view')}),
+        ]"/>
+    </record>
+
+    <record id="th_apm_ielts_duplicate_check_history_act_window" model="ir.actions.act_window">
+        <field name="name">Lịch sử kiểm tra trùng</field>
+        <field name="res_model">th.apm.duplicate.check.history</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('th_origin_id', '=', ref('th_setup_parameters.th_origin_ielts'))]"/>
+        <field name="context" eval="{'create': False}"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree'}),
+            (0, 0, {'view_mode': 'form'}),
+        ]"/>
+    </record>
+
+    <record id="th_apm_ielts_complaint_duplicate_act_window" model="ir.actions.act_window">
+        <field name="name">Khiếu nại cơ hội trùng</field>
+        <field name="res_model">th.apm</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('th_origin_id', '=', ref('th_setup_parameters.th_origin_ielts')), ('th_is_under_complaint', '=', True), ('th_is_a_duplicate_opportunity', '=', False)]"/>
+        <field name="context" eval="{'th_duplicate_type': 'need_handle', 'create': False, 'return_action_xmlid': 'th_apm_ielts.th_apm_ielts_complaint_duplicate_act_window'}"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_apm_ielts_lead_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_apm_ielts_complaint_duplicate_view_form')}),
+        ]"/>
+    </record>
+</odoo>

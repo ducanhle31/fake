@@ -1,0 +1,78 @@
+<odoo>
+    <record id="view_th_revenue_allocation_tree" model="ir.ui.view">
+        <field name="name">th.revenue.allocation.tree</field>
+        <field name="model">th.revenue.allocation</field>
+        <field name="arch" type="xml">
+            <tree string="Đợt phân bổ doanh thu" default_order="id desc">
+                <field name="name"/>
+                <field name="th_origin_id"/>
+                <field name="state"/>
+                <field name="th_revenue_product_ids_count" string="Số chi tiết"/>
+            </tree>
+        </field>
+    </record>
+
+
+     <record id="view_th_revenue_allocation_form" model="ir.ui.view">
+        <field name="name">th.revenue.allocation.form</field>
+        <field name="model">th.revenue.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Đợt phân bổ doanh thu">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}" statusbar_visible="draft,proceed,completed"/>
+                    <button name="action_check_list" type="object" string="Duyệt danh sách" class="oe_highlight"/>
+                    <button name="action_select_list" type="object" string="Thêm vào danh sách" class="oe_highlight"/>
+                    <button name="action_handover_list" type="object" string="Bàn giao doanh thu" class="oe_highlight"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_revenue_product" type="object" class="oe_stat_button" icon="fa-star" attrs="{'invisible': [('th_revenue_product_ids_count', '=', 0)]}">
+                            <field name="th_revenue_product_ids_count" widget="statinfo" string="Doanh thu"/>
+                        </button>
+                        <button name="action_open_revenue_handover" type="object" class="oe_stat_button" icon="fa-tasks" attrs="{'invisible': [('th_handover_ids_count', '=', 0)]}">
+                            <field name="th_handover_ids_count" widget="statinfo" string="Đợt bàn giao"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="th_origin_id"/>
+                        </group>
+                        <group>
+                            <field name="th_revenue_product_ids_count" readonly="1"/>
+                            <field name="th_revenue_list"/>
+<!--                            <field name="state" readonly="1"/>-->
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Chi tiết doanh thu" attrs="{'readonly': [('state', '!=', 'draft')]}">
+                            <field name="th_revenue_product_ids" context="{'default_th_revenue_allocation_id': active_id}">
+                                <tree string="Doanh thu theo sản phẩm" editable="bottom" delete="false">
+                                    <field name="th_move_id"/>
+                                    <field name="th_account_id"/>
+                                    <field name="th_partner_id"/>
+                                    <field name="th_product_id"/>
+                                    <field name="th_debit" sum="total"/>
+                                    <field name="th_credit" sum="total"/>
+                                    <field name="currency_id"/>
+                                    <field name="th_name"/>
+                                    <field name="th_accounting_date"/>
+                                    <button name="th_remove_from_list" type="object" string="Loại" icon="fa-cogs"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_revenue_allocation" model="ir.actions.act_window">
+        <field name="name">Đợt phân bổ</field>
+        <field name="res_model">th.revenue.allocation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_th_revenue_allocation_tree"/>
+    </record>
+</odoo>

@@ -1,0 +1,71 @@
+<odoo>
+    <record id="th_long_program_view_kanban" model="ir.ui.view">
+        <field name="name">th_long_program_view_kanban</field>
+        <field name="model">th.origin</field>
+        <field name="arch" type="xml">
+            <kanban action="th_lpm_long_project_kanban_view_action" type="object">
+                <field name="name"/>
+                <field name="color"/>
+                <field name="th_total_projects"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="#{!selection_mode ? kanban_color(record.color.raw_value) : ''} oe_kanban_global_click">
+                            <span class="oe_kanban_color_help"
+                                  t-attf-title="In #{kanban_getcolorname(record.color.raw_value)}" role="img"
+                                  t-attf-aria-label="In #{kanban_getcolorname(record.color.raw_value)}"/>
+                            <div t-attf-class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_kanban_record_title oe_kanban_details">
+                                        <strong>
+                                            <h4>
+                                                <field name="name"/>
+                                            </h4>
+                                        </strong>
+                                    </div>
+                                    <span>Tổng dự án:
+                                        <field name="th_total_projects"/>
+                                    </span>
+                                    <br/>
+                                    <span>Tổng số học phần:
+                                        <field name="th_total_courses"/>
+                                    </span>
+                                    <br/>
+                                    <span>Tổng hợp đồng:
+                                        <field name="th_total_contract"/>
+                                    </span>
+                                    <br/>
+                                    <span>Tổng hoàn thành sản xuất:
+                                        <field name="th_total_produced"/>
+                                    </span>
+                                    <br/>
+                                    <span>Tổng thanh toán:
+                                        <field name="th_total_paid"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="o_dropdown_kanban dropdown">
+                                <a class="dropdown-toggle o-no-caret btn" role="button" data-bs-toggle="dropdown"
+                                   data-bs-display="static" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                    <span class="fa fa-ellipsis-v"/>
+                                </a>
+                                <div class="dropdown-menu" role="menu">
+                                    <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="th_long_program_kanban_action" model="ir.actions.act_window">
+        <field name="name">Trường học</field>
+        <field name="res_model">th.origin</field>
+        <field name="view_mode">kanban</field>
+        <field name="domain">[('th_module_ids.name', '=', 'CRM')]</field>
+        <field name="context">{'create': False}</field>
+        <field name="view_id" ref="th_long_program_view_kanban"/>
+    </record>
+
+</odoo>

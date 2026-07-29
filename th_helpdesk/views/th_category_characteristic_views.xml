@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_category_characteristic_tree_view" model="ir.ui.view">
+            <field name="name">th_category_characteristic_tree_view</field>
+            <field name="model">th.category.characteristic</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="th_help_topic_ids"
+                           widget="many2many_tags"
+                           optional="show"/>
+                    <field name="th_helpdesk_category_id"
+                           optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="th_category_characteristic_form_view" model="ir.ui.view">
+            <field name="name">th_category_characteristic_form_view</field>
+            <field name="model">th.category.characteristic</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="th_helpdesk_category_id"
+                                       options="{'no_create': True, 'no_open': True}"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Chủ đề">
+                                <field name="th_help_topic_ids">
+                                    <tree editable="bottom">
+                                        <field name="name"
+                                               required="1"/>
+                                        <field name="th_description"/>
+                                        <field name="th_helpdesk_team"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_category_characteristic_action" model="ir.actions.act_window">
+            <field name="name">Đặc điểm danh mục</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.category.characteristic</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo đặc điểm danh mục đầu tiên của bạn!
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="th_category_characteristic_menu"
+                  name="Đặc điểm danh mục"
+                  parent="helpdesk.helpdesk_menu_config"
+                  action="th_category_characteristic_action"
+                  sequence="98"/>
+    </data>
+</odoo>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <!-- Action menu -->
+    <record id="action_menu_zns_param" model="ir.actions.act_window">
+        <field name="name">Danh sách tham số mẫu ZNS</field>
+        <field name="res_model">th.zns.param</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="action_menu_zns_config_param" model="ir.actions.act_window">
+        <field name="name">Danh sách cấu hình tham số mẫu ZNS</field>
+        <field name="res_model">th.zns.config.param</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="action_menu_zns_team" model="ir.actions.act_window">
+        <field name="name">Danh sách nhóm gửi tin ZNS</field>
+        <field name="res_model">th.zns.team</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_menu_zalo_account" model="ir.actions.act_window">
+        <field name="name">Danh sách tài khoản Zalo OA</field>
+        <field name="res_model">th.zalo.account</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="action_menu_zns_template" model="ir.actions.act_window">
+        <field name="name">Danh sách mẫu gửi ZNS</field>
+        <field name="res_model">th.zns.template</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_menu_zns_wallet" model="ir.actions.act_window">
+        <field name="name">Danh sách ví ZNS</field>
+        <field name="res_model">th.zns.wallet</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_menu_zns_campaign" model="ir.actions.act_window">
+        <field name="name">Danh sách chiến dịch</field>
+        <field name="res_model">th.zns.campaign</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_menu_zns_template_price_rule" model="ir.actions.act_window">
+        <field name="name">Cấu hình bảng giá mẫu ZNS</field>
+        <field name="res_model">th.zns.template.price.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_menu_zns_recipient" model="ir.actions.act_window">
+        <field name="name">Danh sách người nhận</field>
+        <field name="res_model">th.zns.recipient</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    <!-- End action menu -->
+
+
+    <!-- Menu ZNS -->
+    <menuitem id="menu_zns_root" name="ZNS" web_icon="th_zns,static/description/icon.png" groups="th_zns.group_zns_user">
+        <menuitem id="zns_menu_zns_campaign" name="Chiến dịch" sequence="10"
+            action="action_menu_zns_campaign" />
+        <menuitem id="zns_menu_template" name="Mẫu ZNS" sequence="20"
+            action="action_menu_zns_template" />
+        <menuitem id="zns_menu_zalo_wallet" name="Ví ZNS" sequence="30" action="action_menu_zns_wallet" groups="th_zns.group_zns_manager"/>
+        <menuitem id="zns_menu_zalo_recipient" name="Danh sách người nhận" sequence="40" action="action_menu_zns_recipient"/>
+        <menuitem id="zns_menu_config" name="Cấu hình" sequence="100" groups="th_zns.group_zns_admin">
+            <menuitem id="zns_menu_zns_param" name="Tham số mẫu ZNS" sequence="10" action="action_menu_zns_param"/>
+            <menuitem id="zns_menu_zns_config_param" name="Cấu hình tham số mẫu ZNS" sequence="20" action="action_menu_zns_config_param"/>
+            <menuitem id="zns_menu_zns_team" name="Nhóm gửi tin ZNS" sequence="30" action="action_menu_zns_team"/>
+            <menuitem id="zns_menu_zalo_account" name="Tài khoản Zalo OA" sequence="40" action="action_menu_zalo_account"/>
+            <menuitem id="zns_menu_zns_template_price_rule" name="Cấu hình bảng giá mẫu ZNS" sequence="50" action="action_menu_zns_template_price_rule"/>
+        </menuitem>
+    </menuitem>
+
+</odoo>

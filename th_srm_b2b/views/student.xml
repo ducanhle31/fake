@@ -1,0 +1,338 @@
+<odoo>
+
+
+<!--    Form view student dành cho SRM_B2B-->
+    <record id="th_srm_b2b_student_view_form" model="ir.ui.view">
+        <field name="name">th.srm.b2b.student.view.form</field>
+        <field name="model">th.student</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <form string="Student Care" edit="0" delelte="0">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_student_profile_b2b" icon="fa-address-card">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Hồ sơ</span>
+                            </div>
+                        </button>
+<!--                        <button class="oe_stat_button" type="object" name="action_view_learning_ticket" icon="fa-book">-->
+<!--                            <field string="Học Tập" name="learning_ticket_count" widget="statinfo"/>-->
+<!--                        </button>-->
+<!--                        <button class="oe_stat_button" type="object" name="action_view_tuition_ticket" icon="fa-usd">-->
+<!--                            <field string="Học Phí" name="tuition_ticket_count" widget="statinfo"/>-->
+<!--                        </button>-->
+<!--                        <field name="purchase_order_count" invisible="1"/>-->
+<!--                        <button class="oe_stat_button" type="object" name="action_show_refund_purchase" icon="fa-ban" attrs="{'invisible': [('purchase_order_count', '=', 0)]}">-->
+<!--                            <field string="Đơn hoàn trả" name="purchase_order_count" widget="statinfo"/>-->
+<!--                        </button>-->
+                        <button class="oe_stat_button" type="object" name="action_view_sale_order_b2b" icon="fa-shopping-cart">
+                            <field string="Đơn hàng" name="sale_order_count" widget="statinfo"/>
+                        </button>
+<!--                        <button class="oe_stat_button" type="object" name="action_view_invoice" icon="fa-usd">-->
+<!--                            <field string="Học Phí" name="invoice_count" widget="statinfo"/>-->
+<!--                        </button>-->
+                    </div>
+                    <div class="oe_title">
+                        <widget name="web_ribbon" title="Đã tạo đơn rút học phí bên CRM"
+                            attrs="{'invisible': [('th_CRM_refund_has_been_created', '!=', True)]}"/>
+                        <h1><field name="th_student_name" nolabel="1"/></h1>
+                        <group>
+<!--                            <div>-->
+<!--                                <label for="th_semester"/>-->
+<!--                                <h2><field name="th_semester"/></h2>-->
+<!--                            </div>-->
+                            <h4 class="d-flex gap-2 g-0 pb-3">
+                                <div style="width: 15%; min-width: 4rem;">
+                                    <label for="th_last_check"/>
+                                    <br/>
+                                    <field name="th_last_check" widget="remaining_days" readonly="1"/>
+                                </div>
+                            </h4>
+                            <div attrs="{'invisible': [('th_customer_code_gf', '!=', False)]}">
+                                <label for="th_code"/>
+                                <h2><field name="th_code"/></h2>
+                            </div>
+<!--                            <div attrs="{'invisible': [('th_customer_code_gf', '!=', False)]}">-->
+<!--                                <label for="th_customer_code_aum"/>-->
+<!--                                <h2><field name="th_customer_code_aum"/></h2>-->
+<!--                            </div>-->
+                            <div attrs="{'invisible': [('th_customer_code_gf', '=', False)]}">
+                                <label for="th_customer_code_gf"/>
+                                <h2><field name="th_customer_code_gf" readonly="1"/></h2>
+                            </div>
+                        </group>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_CRM_refund_has_been_created" invisible="1"/>
+                            <field name="th_origin_id" domain="th_domain_origin"  readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_domain_origin" invisible="1"/>
+                            <field name="th_major_id" domain="th_domain_major" options="{'no_quick_create': True, 'no_create_edit': True,'no_open': True}"/>
+                            <field name="th_domain_major" invisible="1"/>
+                            <field name="th_class"/>
+                            <field name="th_specialization_class"/>
+                            <field name="th_user_id" domain="th_domain_person_in_charge" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_caregiver_in_CRM_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_domain_person_in_charge" invisible="1"/>
+                            <field name="th_student_code"/>
+                            <field name="th_status"/>
+<!--                            <field name="th_stop_learning_particular" attrs="{'invisible': [('th_status', '!=', 'stop_learning')]}"/>-->
+                            <field name="th_student_status_particular" attrs="{'invisible': [('th_status', '=', False)]}" domain="th_domain_student_status_particular" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_domain_student_status_particular" invisible="1"/>
+                            <field name="th_care_schedule_of_defer" attrs="{'invisible': [('th_status', '!=', 'stop_learning')]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_reason_stop_learning" attrs="{'invisible': [('th_status', '!=', 'stop_learning')]}"/>
+                            <field name="th_stop_learning_date" attrs="{'invisible': [('th_status', '!=', 'stop_learning')], 'readonly': [('id', '!=', False)]}" />
+                            <field name="th_status_category_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_status_status_detail_id"  attrs="{'invisible': [('th_status_category_id', '=', False)]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_manager_of_user_ids" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="th_partner_id" attrs="{'readonly': [('id', '!=', False)]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_partner_phone"/>
+                            <field name="th_partner_phone2"/>
+                            <field name="th_partner_birthday"/>
+                            <field name="th_partner_email"/>
+                            <field name="th_group"/>
+                            <field name="th_fee_status" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_fee_status_particular" attrs="{'invisible': [('th_fee_status', '=', False)]}" domain="th_domain_fee_status_particular" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_domain_fee_status_particular" invisible="1"/>
+<!--                            <field name="th_fee_status"/>-->
+                            <field name="th_paid_address"/>
+                            <field name="th_owner_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_source_group_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_number_of_credits" force_save="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Mô Tả">
+                            <field name="th_description"/>
+                        </page>
+                        <page string="Thông Tin Liên Hệ">
+                            <group>
+                                <group>
+                                    <label for="street_page_lead" string="Địa chỉ"/>
+                                    <div class="o_address_format">
+                                        <field name="street" id="street_page_lead" placeholder="Street..."
+                                               class="o_address_street"/>
+                                        <field name="th_ward_id" placeholder="Xã / Phường" class="o_address_ward" style="width:50%" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="th_district_id" placeholder="Quận / Huyện" class="o_address_district" style="width:50%" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="state_id" class="o_address_state" placeholder="State"
+                                               options='{"no_open": True}'/>
+                                        <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                        <field name="country_id" placeholder="Country" class="o_address_country"
+                                               options='{"no_open": True, "no_create": True}'/>
+                                    </div>
+                                    <label string="Hộ khẩu thường trú" for="th_street"/>
+                                    <div class="o_address_format">
+                                        <field name="th_street" placeholder="Địa chỉ..." class="o_address_street"/>
+                                        <field name="th_ward_permanent_id" placeholder="Xã / Phường"
+                                               class="o_address_ward"
+                                                options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="th_district_permanent_id" placeholder="Quận / Huyện"
+                                               class="o_address_district"
+                                               options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="th_state_id" class="o_address_state"
+                                               placeholder="Tỉnh/ Tp"
+                                               options="{'no_open': True, 'no_quick_create': True}"
+                                               context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                                        <field name="th_country_id" placeholder="Quốc gia" class="o_address_country"
+                                               options="{&quot;no_open&quot;: True, &quot;no_create&quot;: True}"/>
+                                    </div>
+                                </group>
+                                <group>
+                                    <field name="th_ethnicity_id"/>
+                                    <field name="th_religion_id"/>
+                                    <field name="th_gender"/>
+                                    <field name="th_birthday"/>
+                                    <field name="th_place_of_birth_id"/>
+                                </group>
+                            </group>
+
+                        </page>
+                        <page string="Kết Quả Học Tập" name="study_result">
+<!--                            <button name="action_open_import_study_result" string="Import kết quả học tập" type="object" class="btn-primary"/>-->
+<!--                            <button type="object" name="action_download_template_study_result_individual" class="btn btn-secondary fa fa-download o_list_export_xlsx"/>-->
+                            <field name="th_study_result_ids" widget="section_and_note_one2many" mode="tree" readonly="0" >
+                                <tree create="0" edit="0" delete="0" no_open="1">
+                                    <field name="th_subject_id" required="True" options="{'no_create': True, 'no_create_edit':True, 'no_open': True}"/>
+                                    <field name="th_attendance_score"/>
+                                    <field name="th_test_score_1"/>
+                                    <field name="th_test_score_2"/>
+                                    <field name="th_exam_conditions"/>
+                                    <field name="th_number_of_credits"/>
+                                    <field name="th_student_code" invisible="1"/>
+                                    <field name="th_student_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Thông tin khác" name="other_info">
+                            <group>
+                                <group>
+                                    <field name="th_admission_num"/>
+                                    <field name="th_acceptance"/>
+                                    <field name="th_exempted_sub"/>
+                                    <field name="th_exempted_sub_detail_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_internship" invisible="1"/>
+                                    <field name="th_internship_detail_id" options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                                <group>
+                                    <field name="th_learning_status_id" options="{'no_create': True, 'no_open': True}"/>
+<!--                                    <field name="th_learning_status_id"/>-->
+                                    <field name="th_status_detail_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_next_check" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_subject_registration_status" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_graduation_system_id" options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Data Getfly" name="data_getfly" attrs="{'invisible': [('th_data_getfly', '=', False)]}">
+                            <field name="th_data_getfly" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--    Tree view kho sinh viên-->
+    <record id="th_srm_b2b_receiving_warehouse_student_view_tree" model="ir.ui.view">
+        <field name="name">th.srm.b2b.student.view.tree</field>
+        <field name="model">th.student</field>
+        <field name="arch" type="xml">
+            <tree string="Student Care" default_order="th_last_check desc">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="th_semester"/>
+                <field name="th_class"/>
+                <field name="th_last_check" widget="remaining_days"/>
+            </tree>
+        </field>
+    </record>
+
+    <!--    Tree view toàn bộ sinh viên các trường dành cho quản lý-->
+    <record id="th_srm_b2b_view_tree_all_student_for_manager" model="ir.ui.view">
+        <field name="name">th.srm.b2b.student.view.tree.manager</field>
+        <field name="model">th.student</field>
+        <field name="arch" type="xml">
+            <tree string="Student Care">
+                <field name="sequence" widget="handle"/>
+                <field name="th_customer_code_aum" invisible="1"/>
+                <field name="th_customer_code_gf" invisible="1"/>
+                <field name="name"/>
+                <field name="th_semester"/>
+                <field name="th_class"/>
+                <field name="th_last_check" widget="remaining_days"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_srm_b2b_action_menu_student_warehouse" model="ir.actions.act_window">
+        <field name="name">Kho Tiếp Nhận</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="search_view_id" ref="th_srm.srm_warehouse_view_search" />
+        <field name="domain">[('th_semester', '=', False)]</field>
+        <field name="context">{'create':0}</field>
+         <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_srm_b2b_receiving_warehouse_student_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_srm_b2b_student_view_form')}),
+            ]"/>
+    </record>
+
+    <record id="th_srm_b2b_action_menu_all_student_for_manager" model="ir.actions.act_window">
+        <field name="name">Danh sách tất cả sinh viên</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="search_view_id" ref="th_srm.srm_all_student_view_search_for_manager"/>
+        <field name="context">{'create':0, 'delete': 0}</field>
+        <field name="domain">[('th_semester', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_srm_b2b_view_tree_all_student_for_manager')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_srm_b2b_student_view_form')}),
+            ]"/>
+    </record>
+
+    <record id="th_srm_b2b_view_tree_all_student_for_manager_inherit" model="ir.ui.view">
+    <field name="name">th.srm.b2b.view.tree.all.student.for.manager.inherit</field>
+    <field name="model">th.student</field>
+    <field name="inherit_id" ref="th_srm_b2b_view_tree_all_student_for_manager"/>
+    <field name="arch" type="xml">
+        <xpath expr="//tree/field[@name='sequence']" position="after">
+            <field name="th_code" widget="tree_url" options="{'th_view_id': %(th_srm_b2b.th_srm_b2b_student_view_form)d, 'action_id': %(th_srm_b2b_action_menu_all_student_for_manager)d}"/>
+        </xpath>
+    </field>
+    </record>
+
+    <!--    Tree view cho danh sách sinh viên theo kanban-->
+    <record id="th_srm_b2b_student_view_tree" model="ir.ui.view">
+        <field name="name">th.srm.b2b.student.view.tree</field>
+        <field name="model">th.student</field>
+        <field name="arch" type="xml">
+            <tree string="Student Care" default_order="th_last_check desc" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="th_last_check" widget="remaining_days"/>
+                <field name="th_code" widget="tree_url" options="{'th_view_id': %(th_srm_b2b.th_srm_b2b_student_view_form)d, 'action_id': %(th_srm_b2b_action_menu_all_student_for_manager)d}"/>
+                <field name="th_customer_code_aum" invisible="1"/>
+                <field name="th_customer_code_gf" invisible="1"/>
+                <field name="th_partner_id"/>
+                <field name="name" optional="hide"/>
+                <field name="th_semester"/>
+                <field name="th_class"/>
+                <field name="th_origin_id" optional="hide" readonly="1"/>
+                <field name="th_major_id" domain="th_domain_major" options="{'no_quick_create': True, 'no_create_edit': True}" optional="hide"/>
+                <field name="th_domain_major" invisible="1"/>
+                <field name="th_specialization_class" optional="hide"/>
+                <field name="th_user_id" domain="th_domain_person_in_charge" optional="hide"/>
+                <field name="th_domain_person_in_charge" invisible="1"/>
+                <field name="th_student_code" optional="hide"/>
+                <field name="th_status" optional="hide"/>
+                <field name="th_status_category_id" optional="hide"/>
+                <field name="th_partner_phone" optional="hide"/>
+                <field name="th_partner_phone2" optional="hide"/>
+                <field name="th_partner_birthday" optional="hide"/>
+                <field name="th_partner_email" optional="hide"/>
+                <field name="th_group" optional="hide"/>
+                <field name="th_fee_status" optional="hide"/>
+                <field name="th_paid_address" optional="hide"/>
+                <field name="th_admission_num" optional="hide"/>
+                <field name="th_acceptance" optional="hide"/>
+                <field name="th_stop_learning_date" optional="hide"/>
+                <field name="th_exempted_sub" optional="hide"/>
+                <field name="th_internship_detail_id" optional="hide"/>
+                <field name="th_internship" optional="hide"/>
+                <field name="th_exempted_sub_detail_id" optional="hide"/>
+                <field name="th_learning_status_id" optional="hide"/>
+                <field name="th_status_detail_id" optional="hide"/>
+                <field name="th_next_check" optional="hide"/>
+                <field name="th_care_schedule_of_defer" optional="hide"/>
+                <field name="th_number_of_credits" optional="hide" force_save="1"/>
+                <field name="th_fee_status_particular" optional="hide" domain="th_domain_fee_status_particular"/>
+                <field name="th_domain_fee_status_particular" invisible="1"/>
+                <field name="th_student_status_particular" optional="hide" domain="th_domain_student_status_particular"/>
+                <field name="th_domain_student_status_particular" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_srm_b2b_action_menu_student_list" model="ir.actions.act_window">
+        <field name="name">Danh Sách Sinh Viên</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="th_srm.srm_lead_view_search" />
+        <field name="domain">[('th_semester', '>=', 0), ('th_origin_id', '=', active_id)]</field>
+        <field name="context">{'default_th_origin_id': active_id, 'delete': 0}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_srm_b2b_student_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_srm_b2b_student_view_form')}),
+            ]"/>
+    </record>
+
+</odoo>

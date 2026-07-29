@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="th_apm_b2b_level_view_tree" model="ir.ui.view">
+        <field name="name">Mối quan hệ</field>
+        <field name="model">th.apm.level</field>
+        <field name="inherit_id" ref="th_apm.apm_level_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_status_after_sales_care']" position="after">
+                <field name="is_level_partner"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

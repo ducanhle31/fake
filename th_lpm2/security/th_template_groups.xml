@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="th_template_lpm2_employee" model="res.groups">
+            <field name="name">Mẫu: LPM2 / Nhân viên</field>
+            <field name="implied_ids" eval="[(4, ref('th_access_th_lpm2_employee'))]"/>
+        </record>
+
+        <record id="th_template_lpm2_team_manager" model="res.groups">
+            <field name="name">Mẫu: LPM2 / Quản lý nhóm</field>
+            <field name="implied_ids" eval="[(4, ref('th_access_th_lpm2_employee'))]"/>
+        </record>
+
+        <record id="th_template_lpm2_center_manager" model="res.groups">
+            <field name="name">Mẫu: LPM2 / Quản lý trung tâm</field>
+            <field name="implied_ids" eval="[(4, ref('th_access_th_lpm2_employee'))]"/>
+        </record>
+
+        <record id="th_template_lpm2_admin" model="res.groups">
+            <field name="name">Mẫu: LPM2 / Admin</field>
+            <field name="implied_ids" eval="[(4, ref('th_access_th_lpm2_employee'))]"/>
+        </record>
+    </data>
+</odoo>

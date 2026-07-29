@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_action_approval_convert_to_maintenance" model="ir.actions.server">
+        <field name="name">Chuyển sang cấp phát tài sản</field>
+        <field name="model_id" ref="th_custom_approvals.model_th_custom_approval_request"/>
+        <field name="binding_model_id" ref="th_custom_approvals.model_th_custom_approval_request"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_change_maintenance()</field>
+    </record>
+</odoo>

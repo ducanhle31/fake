@@ -1,0 +1,25 @@
+<odoo>
+    <record id="abs_hr_employee_view_form" model="ir.ui.view">
+        <field name="name">abs.hr.employee.view.form</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='hr_settings']/group/group[@name='identification_group']" position="inside">
+                <field name="th_attendance_type"/>
+                <field name="th_spec_att_id"
+                       options="{'no_open': True, 'no_create': True}"/>
+                <field name="th_spec_att_type"
+                       invisible="1"/>
+                <field name="th_date_accept"
+                       groups="hr.group_hr_user"
+                       attrs="{'invisible':[('th_spec_att_id', '=', False)], 'required':[('th_spec_att_id', '!=', False)]}"
+                       force_save="1"/>
+                <field name="th_rounding_end_date"
+                       groups="hr.group_hr_user"
+                       attrs="{'invisible':[('th_spec_att_id', '=', False)]}"
+                       force_save="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

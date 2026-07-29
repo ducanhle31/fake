@@ -1,0 +1,21 @@
+{
+    'name': 'ABS ZNS Interfer SRM',
+    'version': '0.1',
+    'category': 'AUM Business System/ ZNS Interfer SRM',
+    'summary': 'ZNS Interfer SRM',
+    'author': 'AUM Company',
+    'website': 'https://aum.edu.vn/',
+    'depends': ['th_zns', 'th_srm'],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/th_zns_campaign.xml',    
+        'views/th_tuition_ticket.xml',
+        'views/th_learning_ticket.xml',
+        'wizard/th_tuition_ticket_campaign_wizard.xml',    
+        'wizard/th_learning_ticket_campaign_wizard.xml',    
+        'wizard/th_reason_reject_campaign_wizard.xml',    
+    ],
+    'installable': True,
+    'auto_install': True,
+    'license': 'OEEL-1',
+}

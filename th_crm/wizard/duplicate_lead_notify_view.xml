@@ -1,0 +1,35 @@
+<odoo>
+    <record id="th_duplicate_lead_notify_view_form" model="ir.ui.view">
+        <field name="name">th_duplicate_lead_notify_view_form</field>
+        <field name="model">th.duplicate.lead.notify.wr</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="new_lead_id" invisible="0"/>
+                        <field name="th_description" required="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="th_send_noti" string="Gửi" type="object" class="btn btn-primary"/>
+                    <button string="HỦY" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_duplicate_lead_notify_view_act" model="ir.actions.act_window">
+        <field name="name">Thông báo trùng cơ hội</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.duplicate.lead.notify.wr</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="help" type="html">
+          <p class="oe_view_nocontent_create">
+            <!-- Add Text Here -->
+          </p><p>
+            <!-- More details about what a user can do with this object will be OK -->
+          </p>
+        </field>
+    </record>
+</odoo>

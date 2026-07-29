@@ -1,0 +1,13 @@
+<odoo>
+    <record id="th_inherit_student" model="ir.ui.view">
+        <field name="name">th_inherit_student</field>
+        <field name="model">th.student</field>
+        <field name="inherit_id" ref="th_srm.th_student_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_status_vstep']" position="after">
+                <field name="th_product_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}" readonly="1"/>
+                <field name="th_date_opening"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

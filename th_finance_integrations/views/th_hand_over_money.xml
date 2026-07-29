@@ -1,0 +1,74 @@
+<odoo>
+    <!-- Tree view -->
+    <record id="view_th_hand_over_money_tree" model="ir.ui.view">
+        <field name="name">th.hand.over.money.tree</field>
+        <field name="model">th.hand.over.money</field>
+        <field name="arch" type="xml">
+            <tree string="Bàn giao tiền giữa các đơn vị">
+                <field name="name"/>
+                <field name="th_sender_unit_id" string="Đơn vị chuyển tiền"/>
+                <field name="th_receiver_unit_id" string="Đơn vị nhận tiền"/>
+                <field name="th_amount" sum="Tổng tiền bàn giao"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="handover_date"/>
+                <field name="note" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_th_hand_over_money_form" model="ir.ui.view">
+        <field name="name">th.hand.over.money.form</field>
+        <field name="model">th.hand.over.money</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết bàn giao tiền">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="handover_date"/>
+                    </group>
+                    <group>
+                        <field name="th_sender_unit_id"/>
+                        <field name="th_receiver_unit_id"/>
+                    </group>
+                    <group>
+                        <field name="th_amount"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="note" colspan="2"/>
+                    </group>
+                    <notebook>
+                        <page string="Chi tiết doanh thu">
+                            <field name="th_handover_account_move_line_ids">
+                                <tree string="Doanh thu theo sản phẩm" editable="bottom" delete="false">
+                                    <field name="th_move_id"/>
+                                    <field name="th_account_id"/>
+                                    <field name="th_partner_id"/>
+                                    <field name="th_product_id"/>
+                                    <field name="th_debit" sum="total"/>
+                                    <field name="th_credit" sum="total"/>
+                                    <field name="currency_id"/>
+                                    <field name="th_revenue_allocation_id" invisible="1"/>
+                                    <field name="th_accounting_date"/>
+                                    <button name="th_remove_from_list" type="object" string="Loại" icon="fa-cogs"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_th_hand_over_money" model="ir.actions.act_window">
+        <field name="name">Bàn giao tiền</field>
+        <field name="res_model">th.hand.over.money</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>Quản lý các giao dịch bàn giao tiền giữa các đơn vị trong hệ thống.</p>
+        </field>
+    </record>
+
+</odoo>

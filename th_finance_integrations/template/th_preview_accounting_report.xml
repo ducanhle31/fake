@@ -1,0 +1,104 @@
+<odoo>
+    <template id="th_preview_accounting_report" name="Accounting Report Preview">
+        <div class="main" style="color:#000000;">
+            <div>
+                <p style="font-size:25px; color:#000000; text-align:center;">
+                    <span style="font-weight:bold; text-decoration:underline; text-transform:uppercase;">
+                        BÁO CÁO HẠCH TOÁN - MẪU: <t t-esc="th_report_template"/>
+                    </span>
+                </p>
+            </div>
+
+            <table class="table table-bordered table-sm text-center"
+                   style="font-size:15px; border:1pt solid black; border-collapse:collapse; width:100%;">
+                <thead>
+                    <tr style="background-color:#179091; color:#FFFFFF;">
+                        <td><b>Ngày hạch toán</b></td>
+                        <td><b>Ngày chứng từ</b></td>
+
+                        <t t-if="th_report_template == 'Tổng hợp (giải pháp thu hộ)'">
+                            <td><b>Diễn giải</b></td>
+                            <td><b>Diễn giải (hạch toán)</b></td>
+                            <td><b>Đối tượng nợ</b></td>
+                            <td><b>Đối tượng có</b></td>
+                        </t>
+
+                        <t t-if="th_report_template == 'Ngân hàng (chuyển khoản)'">
+                            <td><b>Mã đối tượng</b></td>
+                            <td><b>Nộp vào TK</b></td>
+                            <td><b>Mở tại NH</b></td>
+                            <td><b>Diễn giải lý do thu</b></td>
+                            <td><b>Diễn giải (hạch toán)</b></td>
+                        </t>
+
+                        <t t-if="th_report_template == 'Quỹ (tiền mặt)'">
+                            <td><b>Mã đối tượng</b></td>
+                            <td><b>Diễn giải lý do nộp</b></td>
+                            <td><b>Diễn giải (hạch toán)</b></td>
+                        </t>
+                        <t t-if="th_report_template == 'Báo cáo tổng'">
+                            <td><b>Mã đối tượng</b></td>
+                            <td><b>Nộp vào TK</b></td>
+                            <td><b>Mở tại NH</b></td>
+                            <td><b>Diễn giải lý do thu</b></td>
+                            <td><b>Diễn giải lý do nộp</b></td>
+                            <td><b>Diễn giải</b></td>
+                            <td><b>Diễn giải (hạch toán)</b></td>
+                            <td><b>Đối tượng nợ</b></td>
+                            <td><b>Đối tượng có</b></td>
+                        </t>
+                        <td><b>TK nợ</b></td>
+                        <td><b>TK có</b></td>
+                        <td><b>Số tiền</b></td>
+                        <td><b>Công trình</b></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="datas" t-as="entry">
+                        <tr style="background-color:#FFFFFF; color:#000000;">
+                            <td t-esc="entry['accounting_date']"/>
+                            <td t-esc="entry['document_date']"/>
+
+                            <t t-if="th_report_template == 'Tổng hợp (giải pháp thu hộ)'">
+                                <td t-esc="entry['col_1']"/>
+                                <td t-esc="entry['col_2']"/>
+                                <td t-esc="entry['col_3']"/>
+                                <td t-esc="entry['col_4']"/>
+                            </t>
+
+                            <t t-if="th_report_template == 'Ngân hàng (chuyển khoản)'">
+                                <td t-esc="entry['col_1']"/>
+                                <td t-esc="entry['col_2']"/>
+                                <td t-esc="entry['col_3']"/>
+                                <td t-esc="entry['col_4']"/>
+                                <td t-esc="entry['col_5']"/>
+                            </t>
+
+                            <t t-if="th_report_template == 'Quỹ (tiền mặt)'">
+                                <td t-esc="entry['col_1']"/>
+                                <td t-esc="entry['col_2']"/>
+                                <td t-esc="entry['col_3']"/>
+                            </t>
+                            <t t-if="th_report_template == 'Báo cáo tổng'">
+                            <td t-esc="entry['col_1']"/>
+                            <td t-esc="entry['col_2']"/>
+                            <td t-esc="entry['col_3']"/>
+                            <td t-esc="entry['col_4']"/>
+                            <td t-esc="entry['col_5']"/>
+                            <td t-esc="entry['col_6']"/>
+                            <td t-esc="entry['col_7']"/>
+                            <td t-esc="entry['col_8']"/>
+                            <td t-esc="entry['col_9']"/>
+                            </t>
+
+                            <td t-esc="entry['debit'] or ''"/>
+                            <td t-esc="entry['credit'] or ''"/>
+                            <td t-esc="'{:,}'.format(entry['amount']) if entry['amount'] else '0.00'"/>
+                            <td t-esc="entry['program']"/>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </template>
+</odoo>

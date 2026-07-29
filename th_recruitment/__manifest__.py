@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'ABS Recruitment',
+    'author': "TH Company",
+    'summary': 'ABS Recruitment',
+    'category': 'AUM Business System/ Maintenance',
+    'website': 'https://aum.edu.vn/',
+    'license': 'LGPL-3',
+    'depends': [
+        'hr_recruitment',
+        'mass_mailing',
+        'mail'
+    ],
+    'data': [
+        'security/ir.model.access.csv',
+        'data/email_templates.xml',
+        'data/hr_recruitment_stage_data.xml',
+        'data/th_area_data_default.xml',
+        'data/th_channel_data_default.xml',
+        'security/ir.model.access.csv',
+        'views/hr_department_views.xml',
+        'views/hr_job_views.xml',
+        'views/th_area_conf_view.xml',
+        'views/th_channel_conf_view.xml',
+        'views/th_recruitment_campaign_view.xml',
+        'views/th_hr_applicant_view.xml',
+        'views/th_hr_recruitment_stage_view.xml',
+        'data/th_server_actions.xml',
+        'views/th_applicant_send_mail_views.xml',
+        'views/th_applicant_mail_sent_views.xml',
+        'wizard/th_recruitment_report_wizard_view.xml',
+        'views/th_menu_view.xml',
+    ],
+    'assets': {},
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}

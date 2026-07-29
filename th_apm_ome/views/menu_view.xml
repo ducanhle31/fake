@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="th_menu_apm_ome_root" name="APM OM'E" sequence="20" web_icon="th_apm_ome,static/description/icon.png"/>
+        <record id="th_action_switch_to_ome" model="ir.actions.client">
+            <field name="name">Switch to OM'E</field>
+            <field name="tag">reload</field>
+            <field name="params" eval="{'menu_id': ref('th_apm_ome.th_menu_apm_ome_root')}"/>
+        </record>
+        <menuitem id="th_menu_switch_to_ome" name="OM'E " parent="th_apm.th_menu_origin_root" action="th_action_switch_to_ome" sequence="1"/>
+
+        <menuitem id="th_menu_apm_ome_lead_root" name="Cơ hội" parent="th_menu_apm_ome_root" sequence="1" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_ome_lead" name="Cơ hội OM'E" parent="th_menu_apm_ome_lead_root" action="th_apm_ome_lead_act_window" sequence="1" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_switch_to_apm" name="Cơ hội APM" parent="th_menu_apm_ome_lead_root" action="th_action_switch_to_apm"/>
+        <menuitem id="th_menu_apm_ome_campaign" name="Chiến dịch" parent="th_menu_apm_ome_root" action="th_apm_ome_campaign_act_window" sequence="2" groups="th_apm.group_apm_leader"/>
+        <menuitem id="th_menu_apm_ome_after_sale_care" name="Chăm sóc sau bán" parent="th_menu_apm_ome_root" sequence="4" groups="th_apm.group_apm_after_order"/>
+        <menuitem id="th_menu_apm_ome_sale_order" name="Đơn hàng" parent="th_menu_apm_ome_root" action="th_apm_ome_sale_orders_act_window" sequence="5" groups="th_apm.group_apm_user,th_apm.group_apm_after_order"/>
+        <menuitem id="th_menu_apm_ome_product" name="Sản phẩm" parent="th_menu_apm_ome_root" action="th_apm_ome_product_act_window" groups="th_apm.group_apm_administrator" sequence="6"/>
+        <menuitem id="th_menu_apm_ome_check_interact" name="Kiểm tra tương tác nhân viên" parent="th_menu_apm_ome_root" action="th_check_interact_action_apm" sequence="7" groups="th_apm.group_leader_apm_after_order"/>
+        <menuitem id="th_menu_apm_ome_customers_after_sale" name="Liên hệ sau bán" parent="th_menu_apm_ome_after_sale_care" action="th_apm_ome_customers_after_sale_act_window" sequence="0" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_ome_lead_after_sale" name="Cơ hội sau bán" parent="th_menu_apm_ome_after_sale_care" action="th_apm_ome_lead_after_sale_act_window" sequence="1" groups="th_apm.group_apm_after_order"/>
+        <menuitem id="th_apm_ome_active_account_menu" parent="th_menu_apm_ome_root" name="Trạng thái kích hoạt tài khoản" sequence="8" action="th_apm_ome_active_account_act_window" groups="th_apm.group_apm_user"/>
+
+    </data>
+</odoo>

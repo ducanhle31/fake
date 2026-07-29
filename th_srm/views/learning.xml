@@ -1,0 +1,306 @@
+<odoo>
+    <record id="th_learning_period_view_tree" model="ir.ui.view">
+        <field name="name">th.learning.period.view.tree</field>
+        <field name="model">th.learning.period</field>
+        <field name="arch" type="xml">
+            <tree string="Learning Period">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_learning_period_view_form" model="ir.ui.view">
+        <field name="name">th.learning.period.view.form</field>
+        <field name="model">th.learning.period</field>
+        <field name="arch" type="xml">
+            <form duplicate="0">
+                <header>
+                    <button name="action_create_learning_ticket" string="Tạo Phiếu Học Tập" type="object" class="btn-primary"
+                            attrs="{'invisible': [('th_status', '!=', 'draft')]}"
+                            confirm="Bạn có chắc muốn tạo phiếu chăm sóc học tập???"/>
+                    <field name="th_status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_learning_ticket" icon="fa-book">
+                            <field string="Phiếu Học Tập" name="learning_ticket_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_user_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_user_team_id" attrs="{'invisible': [('th_user_team_id', '=', False)]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_ballot_type" attrs="{'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <label for="th_start_date" string="Ngày chăm sóc" attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                            <div class="o_row">
+                                <field name="th_start_date" widget="daterange"
+                                       options='{"related_end_date": "th_end_date"}'
+                                       attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                                <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>
+                                <i class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon" title="Arrow"
+                                   attrs="{'invisible': [('th_start_date', '=', False), ('th_end_date', '=', False)]}"/>
+                                <field name="th_end_date" widget="daterange"
+                                       options='{"related_start_date": "th_start_date"}'
+                                       attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                            </div>
+                        </group>
+                    </group>
+<!--                    <group>-->
+<!--                        <group string="Điều kiện">-->
+<!--                            <field name="th_origin_id" attrs="{'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>-->
+<!--&lt;!&ndash;                            <field name="th_major_id" domain="th_domain_major" widget="many2many_tags"&ndash;&gt;-->
+<!--&lt;!&ndash;                                   attrs="{'invisible': [('th_origin_id', '=', False)], 'readonly': [('th_status', '!=', 'draft')]}" options="{'no_quick_create': True, 'no_create_edit': True}"/>&ndash;&gt;-->
+<!--                            <field name="th_domain_major" invisible="1"/>-->
+<!--                            <field name="th_number_contact" attrs="{'invisible': [('th_number_contact', '=', 0)]}"/>-->
+<!--                            <button name="action_view_details_students_find" type="object" class="btn-primary fa fa-users"-->
+<!--                                    attrs="{'invisible': [('th_origin_id', '=', False)]}" title="Tìm kiếm danh sách sinh viên"/>-->
+<!--                        </group>-->
+                    <group string="Thông tin">
+                        <field name="th_team_user" widget="radio" options="{'horizontal': true}" attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                        <field name="th_team_id"
+                               attrs="{'invisible': [('th_team_user', '=', 'individual')], 'required': [('th_team_user', '=', 'team')], 'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="th_individual_id"
+                               attrs="{'invisible': [('th_team_user', '=', 'team')], 'required': [('th_team_user', '=', 'individual')], 'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+<!--                    </group>-->
+                    <notebook>
+                    <page string="Danh Sách Sinh Viên" name="student_list_learning_period">
+
+                        <!-- Upload file -->
+                        <field name="file"
+                               filename="file_name"
+                               string="Excel file"
+                               attrs="{'readonly':[('th_list_student_in_learning_period_ids','!=',[])]}"/>
+
+                        <field name="file_name" invisible="1"/>
+
+                        <!-- File Mẫu -->
+                        <button name="get_learning_period_template"
+                                string="File mẫu"
+                                type="object"
+                                class="btn-secondary"
+                                attrs="{'invisible':[('file','!=',False)]}"/>
+
+                        <!-- Button Import -->
+                        <button name="action_import_student_learning_list"
+                                string="Import"
+                                type="object"
+                                class="btn-secondary"
+                                attrs="{'invisible':[('th_list_student_in_learning_period_ids','!=',[])]}"/>
+
+                        <!-- One2many List -->
+                        <field name="th_list_student_in_learning_period_ids"
+                               widget="section_and_note_one2many"
+                               mode="tree"
+                               attrs="{'readonly': [('th_status', '!=', 'draft')]}"
+                               >
+                            <tree create="0" editable="bottom" no_open="1">
+                                <field name="th_code" readonly="1" optional="show"/>
+                                <field name="th_student_code" readonly="1" optional="hide"/>
+                                <field name="th_student_id" string="Họ và tên" readonly="1" optional="show"/>
+                                <field name="th_course" string="Khóa" optional="show"/>
+                                <field name="th_class" string="Lớp" optional="show"/>
+                            </tree>
+                        </field>
+
+                    </page>
+                </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_learning_ticket_view_tree" model="ir.ui.view">
+        <field name="name">th.learning.ticket.view.tree</field>
+        <field name="model">th.learning.ticket</field>
+        <field name="arch" type="xml">
+            <tree string="Learning Period">
+                <field name="th_last_check" widget="remaining_days"/>
+                <field name="name" widget="tree_url"/>
+                <field name="th_partner_id"/>
+                <field name="th_user_id" />
+                <field name="state"/>
+                <field name="th_user_id" optional="hide"/>
+                <field name="th_partner_email" optional="hide"/>
+                <field name="th_partner_phone" optional="hide"/>
+                <field name="th_code" optional="hide"/>
+                <field name="th_customer_code_aum" optional="hide" invisible="1"/>
+                <field name="th_student_code" optional="hide"/>
+                <field name="th_origin_id" optional="hide"/>
+                <field name="th_major_id" optional="hide"/>
+                <field name="th_class" optional="hide"/>
+                <field name="th_status_status_id" optional="hide"/>
+                <field name="th_status_status_detail_id" optional="hide"/>
+                <field name="th_semester" optional="hide"/>
+                <field name="th_stop_learning_particular" optional="hide"/>
+                <field name="th_stop_learning_vstep" optional="hide" string="Tình trạng ngưng học chi tiết VSTEP"/>
+                <field name="th_cc_vstep_status" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_learning_ticket_view_form" model="ir.ui.view">
+        <field name="name">th.learning.ticket.view.form</field>
+        <field name="model">th.learning.ticket</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <h4 class="d-flex gap-2 g-0 pb-3">
+                        <div style="width: 15%; min-width: 4rem;">
+                            <label for="th_last_check"/>
+                            <br/>
+                            <field name="th_last_check" widget="remaining_days" readonly="1"/>
+                        </div>
+                    </h4>
+                    <group>
+                        <group>
+                            <field name="name_id_sequence" invisible="1"/>
+                            <field name="th_partner_id" readonly="1"/>
+                            <field name="th_opportunity_code_crm"/>
+                            <field name="th_birthday"/>
+                            <field name="th_partner_email"/>
+                            <field name="th_partner_phone"/>
+                            <field name="th_partner_phone2"/>
+                            <field name="th_code" readonly="1"/>
+                            <field name="th_customer_code_aum" invisible="1"/>
+                            <field name="th_student_code"/>
+                            <field name="th_origin_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_major_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_class"/>
+                            <field name="th_specialization_class"/>
+                            <field name="th_semester"/>
+                        </group>
+                        <group>
+                            <field name="th_user_id" readonly="0" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="is_vstep" invisible="1"/>
+                            <field name="th_status" attrs="{'invisible': [('is_vstep', '!=', False)]}"/>
+                            <field name="th_status_vstep" attrs="{'invisible': [('is_vstep', '=', False)]}"/>
+                            <field name="th_on_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'on_learning')]}"/>
+                            <field name="th_stop_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'stop_learning')]}"/>
+                            <field name="th_completed_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'completed')]}"/>
+                            <field name="th_is_current_care_user" invisible="1"/>
+                            <field name="th_cc_vstep_status" attrs="{'readonly': [('th_is_current_care_user', '=', False)]}"/>
+                            <field name="th_stop_learning_particular" attrs="{'invisible': [('th_status', '!=', 'stop_learning')]}"/>
+                            <field name="th_student_status_particular" domain="th_domain_student_status_particular" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_domain_student_status_particular" invisible="1"/>
+                            <field name="th_care_schedule_of_defer" attrs="{'invisible': [('th_status', '!=', 'stop_learning')]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_reason_stop_learning" attrs="{'invisible': [('th_status', '!=', 'stop_learning')]}"/>
+                            <field name="th_stop_learning_date" attrs="{'invisible': [('th_status', '!=', 'stop_learning')], 'readonly': [('id', '!=', False)]}" />
+                            <field name="th_status_category_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_internship_detail_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_exempted_sub"/>
+                            <field name="th_exempted_sub_detail_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_learning_status_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_status_detail_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_manager_of_create_period_learning" invisible="1"/>
+                            <field name="th_manager_of_user_id_learning" invisible="1"/>
+                            <field name="th_ballot_status_id"/>
+                        </group>
+                    </group>
+<!--                    <group string="Lịch chăm sóc">-->
+<!--                        <field name="th_ballot_type" invisible="1"/>-->
+<!--                        <label for="th_care_schedule_date_from" string="Ngày"/>-->
+<!--                        <div class="o_row">-->
+<!--                            <field name="th_care_schedule_date_from" readonly="1" class="oe_inline"/>-->
+<!--                            <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>-->
+<!--                            <i class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon" title="Arrow"-->
+<!--                                   attrs="{'invisible': [('th_care_schedule_date_from', '=', False), ('th_care_schedule_date_to', '=', False)]}"/>-->
+<!--                            <field name="th_care_schedule_date_to" readonly="1"/>-->
+<!--                        </div>-->
+<!--                    </group>-->
+                    <notebook>
+                        <page string="Lịch chăm">
+                            <field name="th_ballot_type" invisible="1"/>
+                            <label for="th_care_schedule_date_from" string="Ngày"/>
+                            <div class="o_row">
+                                <field name="th_care_schedule_date_from" readonly="1" class="oe_inline"/>
+                                <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon"
+                                   title="Arrow"/>
+                                <i class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon"
+                                   title="Arrow"
+                                   attrs="{'invisible': [('th_care_schedule_date_from', '=', False), ('th_care_schedule_date_to', '=', False)]}"/>
+                                <field name="th_care_schedule_date_to" readonly="1"/>
+                            </div>
+                        </page>
+                        <page string="Kết Quả Học Tập" name="study_result">
+                            <field name="th_study_result_ids" widget="section_and_note_one2many" mode="tree"
+                                   readonly="0">
+                                <tree editable="bottom" edit="0" create="0" delete="0" no_open="True">
+                                    <field name="th_subject_id" required="True"/>
+                                    <field name="th_attendance_score"/>
+                                    <field name="th_test_score_1"/>
+                                    <field name="th_test_score_2"/>
+                                    <field name="th_exam_conditions"/>
+                                    <field name="th_number_of_credits"/>
+                                    <field name="th_student_code" invisible="1"/>
+                                    <field name="th_student_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="srm_learning_ticket_view_search" model="ir.ui.view">
+        <field name="name">srm.learning.ticket.search</field>
+        <field name="model">th.learning.ticket</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="th_partner_id"/>
+                <field name="th_partner_phone" filter_domain="['|', ('th_partner_phone', 'ilike', self), ('th_partner_phone2', 'ilike', self)]"/>
+                <field name="th_partner_email" filter_domain="[('th_partner_email', 'ilike', self)]"/>
+                <field name="th_user_id"/>
+                <field name="th_origin_id"/>
+                <field name="th_code" />
+                <field name="th_customer_code_aum" invisible="1"/>
+                <field name="th_student_code"/>
+                <group>
+                    <filter name="th_semester" string="Kỳ" context="{'group_by':'th_semester'}"/>
+                    <filter name="th_stop_learning_particular" string="Tình trạng ngưng học chi tiết" context="{'group_by':'th_stop_learning_particular'}"/>
+                    <filter name="th_stop_learning_vstep" string="Tình trạng ngưng học chi tiết VSTEP" context="{'group_by':'th_stop_learning_vstep'}"/>
+                </group>
+                <searchpanel>
+                    <field name="th_ballot_type"/>
+                    <field name="state"/>
+<!--                    <field name="th_origin_id"/>-->
+                    <field name="th_user_id"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="name_sequence" model="ir.sequence">
+        <field name="name">Field Incrementation</field>
+        <field name="code">th.learning.ticket</field>
+        <field name="prefix"></field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

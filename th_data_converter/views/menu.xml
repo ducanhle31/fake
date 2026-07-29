@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="th_data_converter_root" name="Chuyển đổi dữ liệu" web_icon="th_data_converter,static/description/icon.png" groups="th_data_converter.group_th_converter_manager,th_data_converter.group_th_converter_user" sequence="90"/>
+    <menuitem id="th_data_converter_menu" name="Bộ chuyển đổi" parent="th_data_converter_root" action="th_data_converter_action" groups="th_data_converter.group_th_converter_manager,th_data_converter.group_th_converter_user" sequence="1"/>
+    <menuitem id="th_data_converter_mapping_menu" name="Cấu hình chuyển đổi" parent="th_data_converter_root" action="th_converter_mapping_action" groups="th_data_converter.group_th_converter_manager" sequence="10"/>
+    <menuitem id="th_data_converter_log_menu" name="Nhật ký" parent="th_data_converter_root" action="th_converter_log_action" groups="th_data_converter.group_th_converter_manager,th_data_converter.group_th_converter_user" sequence="30"/>
+    <menuitem id="th_import_excel_menu" name="Nhập Excel" parent="th_data_converter_root" action="th_data_converter_import_wizard_action" groups="th_data_converter.group_th_converter_manager" sequence="40"/>
+</odoo>

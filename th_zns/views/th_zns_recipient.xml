@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List view zns recipient -->
+        <record id="th_zns_recipient_view_tree" model="ir.ui.view">
+            <field name="name">th.zns.recipient.view.tree</field>
+            <field name="model">th.zns.recipient</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <header>
+                        <button name="action_remove_from_campaign" string="Xóa khỏi chiến dịch" type="object" class="oe_highlight"/>
+                    </header>
+                    <field name="th_customer_name"/>
+                    <field name="th_phone_number"/>
+                    <field name="th_address"/>
+                    <field name="th_code"/>
+                </tree>
+            </field>
+        </record>
+        <!-- Form view zns template price rule -->
+        <record id="th_zns_recipient_view_form" model="ir.ui.view">
+            <field name="name">th.zns.recipient.view.form</field>
+            <field name="model">th.zns.recipient</field>
+            <field name="arch" type="xml">
+                <form string="ZNS Recipient">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="th_campaign_id"/>
+                                <field name="th_customer_name"/>
+                                <field name="th_phone_number"/>
+                                <field name="th_address"/>
+                                <field name="th_code"/>
+                                <field name="th_custom_label"/>
+                                <field name="th_transaction_status"/>
+                                <field name="th_contact_info"/>
+                            </group>
+                            <group>
+                                <field name="th_gender_title"/>
+                                <field name="th_product_name"/>
+                                <field name="th_quantity_amount"/>
+                                <field name="th_time"/>
+                                <field name="th_otp"/>
+                                <field name="th_url"/>
+                                <field name="th_currency"/>
+                                <field name="th_bank_transfer_note"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page name="sending_results" string="Kết quả gửi tin">
+                                <group>
+                                    <field name="th_state_message_zns" readonly="1"/>
+                                    <field name="th_sending_time" readonly="1"/>
+                                    <field name="th_receiving_time" readonly="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

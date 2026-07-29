@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_qualifications,access_th_qualifications,model_th_qualifications,,1,1,1,1
+hr.access_hr_employee_public_user,hr.employee_public,hr.model_hr_employee_public,base.group_user,1,0,0,0
+hr.access_hr_employee_user,hr.employee user,hr.model_hr_employee,hr.group_hr_user,1,1,0,0
+hr.access_hr_employee_user_group_manager,hr.employee user,hr.model_hr_employee,hr.group_hr_manager,1,1,1,1
+access_children_employee,access_children_employee,model_children_employee,,1,1,1,1
+access_th_academic,access_th_academic,model_th_academic,,1,1,1,1
+access_th_basic_salary,access_th_basic_salary,model_th_basic_salary,,1,1,1,1
+access_th_wage_history,access_th_wage_history,model_th_wage_history,,1,1,1,1
+access_th_rank_code,access_th_rank_code,model_th_rank_code,,1,1,1,1
+access_th_salary_range_code,access_th_salary_range_code,model_th_salary_range_code,,1,1,1,1
+access_th_salary_range_code_history,access_th_salary_range_code_history,model_th_salary_range_code_history,,1,1,1,1
+access_th_employee_position,access_th_employee_position,model_th_employee_position,,1,1,1,1

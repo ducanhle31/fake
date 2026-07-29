@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<odoo>
+
+    <data>
+
+        <!-- List view zns config param -->
+        <record id="th_zns_config_param_view_tree" model="ir.ui.view">
+            <field name="name">th.zns.config.param.view.tree</field>
+            <field name="model">th.zns.config.param</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="th_param_id"/>
+                    <field name="th_model_id"/>
+                    <field name="th_field_id" />
+                    <field name="is_many2one" invisible="1" />
+                    <field name="th_sub_field_id" attrs="{'invisible':[('is_many2one','!=',True)]}" />
+                </tree>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

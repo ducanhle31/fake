@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+<!--        <record id="category_user_of_hs_root" model="ir.module.category">-->
+<!--            <field name="name">Hồ sơ</field>-->
+<!--            <field name="description">Nhóm quyền của vai trò Hồ sơ</field>-->
+<!--            <field name="sequence">1</field>-->
+<!--        </record>-->
+<!--        <record id="category_user_of_hs" model="ir.module.category">-->
+<!--            <field name="name">Hồ sơ</field>-->
+<!--            <field name="description">Nhóm quyền của vai trò Hồ sơ</field>-->
+<!--            <field name="parent_id" ref="category_user_of_hs_root"/>-->
+<!--            <field name="sequence">20</field>-->
+<!--        </record>-->
+
+        <record id="th_user_group_of_hs" model="res.groups">
+            <field name="name">Nhân viên Hồ sơ</field>
+<!--            <field name="category_id" ref="th_category_role_aum_root"/>-->
+            <field name="th_group_type">aum</field>
+            <field name="implied_ids" eval="[
+                (4, ref('th_template_user_base')),
+                (4, ref('th_crm.th_group_user_crm')),
+                (4, ref('th_apm.group_apm_user')),
+                (4, ref('th_crm.th_group_crm_ttdl')),
+                (4, ref('th_pms.th_group_user_pms')),
+                ]"/>
+        </record>
+
+        <record id="th_leader_group_of_hs" model="res.groups">
+            <field name="name">Trưởng nhóm Hồ sơ</field>
+<!--            <field name="category_id" ref="th_category_role_aum_root"/>-->
+            <field name="th_group_type">aum</field>
+            <field name="implied_ids" eval="[(6, 0, [
+                ref('th_user_group_of_hs'),
+                ref('th_pms.th_group_leader_pms'),
+                ref('hr_attendance.group_hr_attendance'),
+                ref('hr_holidays.group_hr_holidays_user')
+            ])]"/>
+        </record>
+
+        <!--    Chú thích các nhóm quyền-->
+        <!--    th_group_user_crm: CRM:Nhân viên-->
+        <!--    group_apm_user: APM:Nhân viên-->
+        <!--    th_group_crm_ttdl: Quản lý hồ sơ-->
+        <!--    th_group_leader_crm: CRM:Trưởng nhóm-->
+        <!--    group_hr_attendance: Chấm công:Người dùng-->
+    </data>
+</odoo>

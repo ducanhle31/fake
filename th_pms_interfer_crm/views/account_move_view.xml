@@ -1,0 +1,15 @@
+<odoo>
+    <record id="account_move_inherit_crm" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.crm</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='th_admissions_station_id']" position="before">
+                <field name="th_profile_status" attrs="{'invisible': [('th_account_move', '!=', 'crm')]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

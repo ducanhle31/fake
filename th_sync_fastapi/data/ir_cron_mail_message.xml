@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <record id="th_schedule_sync_fastapi_mail_message_hour" model="ir.cron">
+        <field name="name">Schedule sync Mail message an hour</field>
+        <field name="model_id" ref="model_th_clipboard"/>
+        <field name="state">code</field>
+        <field name="code">model.search([('th_model_name', '=', 'mail.message'), ('th_type_sync', '=', 'an_hour'), ('th_status', '=', 'waiting')]).schedule_sync_fastapi('mail.message')</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+    <record id="th_schedule_sync_fastapi_mail_message_day" model="ir.cron">
+        <field name="name">Schedule sync Mail message a day</field>
+        <field name="model_id" ref="model_th_clipboard"/>
+        <field name="state">code</field>
+        <field name="code">model.search([('th_model_name', '=', 'mail.message'), ('th_type_sync', '=', 'a_day'), ('th_status', '=', 'waiting')]).schedule_sync_fastapi('mail.message')</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+</odoo>

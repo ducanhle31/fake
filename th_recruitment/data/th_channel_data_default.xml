@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Default Data -->
+    <data noupdate="1">
+        <record id="th_channel_topcv1" model="th.channel.conf">
+            <field name="name">TOPCV chính</field>
+            <field name="th_channel_code">nguon01</field>
+        </record>
+        <record id="th_channel_topcv2" model="th.channel.conf">
+            <field name="name">TOPCV phụ</field>
+            <field name="th_channel_code">nguon02</field>
+        </record>
+        <record id="th_channel_topcv3" model="th.channel.conf">
+            <field name="name">TOPCV điểm</field>
+            <field name="th_channel_code">nguon03</field>
+        </record>
+        <record id="th_channel_web" model="th.channel.conf">
+            <field name="name">Website</field>
+            <field name="th_channel_code">nguon04</field>
+        </record>
+        <record id="th_channel_fb" model="th.channel.conf">
+            <field name="name">Facebook</field>
+            <field name="th_channel_code">nguon05</field>
+        </record>
+        <record id="th_channel_gioithieu" model="th.channel.conf">
+            <field name="name">Giới thiệu</field>
+            <field name="th_channel_code">nguon06</field>
+        </record>
+        <record id="th_channel_taikho" model="th.channel.conf">
+            <field name="name">Tái kho</field>
+            <field name="th_channel_code">nguon07</field>
+        </record>
+        <record id="th_channel_job" model="th.channel.conf">
+            <field name="name">Việc làm 24h</field>
+            <field name="th_channel_code">nguon08</field>
+        </record>
+    </data>
+</odoo>

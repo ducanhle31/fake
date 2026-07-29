@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_appraisal_appraisal_user,th.appraisal.appraisal.user,model_th_appraisal_appraisal,base.group_user,1,1,1,0
+access_th_appraisal_appraisal_officer,th.appraisal.appraisal.officer,model_th_appraisal_appraisal,th_appraisal.group_th_appraisal_user,1,1,1,1
+access_th_appraisal_run_officer,th.appraisal.run.officer,model_th_appraisal_run,th_appraisal.group_th_appraisal_user,1,1,1,1
+access_th_appraisal_type_officer,th.appraisal.type.officer,model_th_appraisal_type,base.group_user,1,1,1,1
+access_th_appraisal_goal_user,th.appraisal.goal.user,model_th_appraisal_goal,base.group_user,1,1,1,1
+access_th_appraisal_goal_officer,th.appraisal.goal.officer,model_th_appraisal_goal,th_appraisal.group_th_appraisal_user,1,1,1,1
+access_th_appraisal_note_user,th.appraisal.note.user,model_th_appraisal_note,base.group_user,1,0,0,0
+access_th_appraisal_note_officer,th.appraisal.note.officer,model_th_appraisal_note,th_appraisal.group_th_appraisal_user,1,1,1,1
+access_th_request_appraisal,th.request.appraisal,model_th_request_appraisal,base.group_user,1,1,1,1

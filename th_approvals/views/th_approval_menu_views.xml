@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Add access to th_group_approval_manager_user for Manager menu -->
+        <record id="approvals.approvals_menu_manager" model="ir.ui.menu">
+            <field name="groups_id" eval="[(4, ref('th_approvals.th_group_approval_manager_user'))]"/>
+        </record>
+        
+        <!-- Menu con dưới menu Quản lý, chỉ hiển thị cho nhóm Quản lý (Department Manager) của module Phê duyệt -->
+        <menuitem id="th_approval_request_it_system_menuitem"
+                  name="Phê duyệt hệ thống IT"
+                  parent="approvals.approvals_menu_manager"
+                  action="th_approval_request_it_system_action"
+                  groups="th_approvals.th_group_approval_manager_user"
+                  sequence="30"/>
+    </data>
+</odoo>
+

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="th_ticket_request_email_template1" model="mail.template">
+            <field name="name">Helpdesk: Request Acknowledgment</field>
+            <field name="model_id" ref="th_project_helpdesk.model_project_task"/>
+            <field name="subject">{{ object.partner_id.name }}</field>
+            <field name="email_to">{{ (object.partner_email if not object.sudo().partner_id.email or object.sudo().partner_id.email != object.partner_email else '') }}</field>
+            <field name="partner_to">{{ object.partner_id.id if object.sudo().partner_id.email and object.sudo().partner_id.email == object.partner_email else '' }}</field>
+            <field name="body_html" type="html">
+    <div>
+        Kính gửi <t t-out="object.partner_id.name"></t>,<br /><br />
+        Yêu cầu Hỗ trợ của bạn đã được chấp nhận và chuyển thành nhiệm vụ
+        <t t-if="object.get_portal_url()">
+            <a t-attf-href="/my/tasks/{{ object.id }}" t-out="object.sudo().display_name or ''"></a>
+        </t>.
+        Bạn có thể chủ động theo dõi tiến độ và ngày dự kiến hoàn thành thông qua nhiệm vụ trên. Chúng tôi sẽ thông báo cho bạn khi nhiệm vụ hoàn thành.<br />
+        Trân trọng,<br/><br/>
+        Trung tâm Công nghệ thông tin.
+    </div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang or object.user_id.lang or user.lang }}</field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    <record id="th_ticket_request_email_template2" model="mail.template">
+            <field name="name">Helpdesk: Request Acknowledgment</field>
+            <field name="model_id" ref="th_project_helpdesk.model_th_project_task"/>
+            <field name="subject">{{ object.partner_id.name }}</field>
+            <field name="email_to">{{ (object.partner_email if not object.sudo().partner_id.email or object.sudo().partner_id.email != object.partner_email else '') }}</field>
+            <field name="partner_to">{{ object.partner_id.id if object.sudo().partner_id.email and object.sudo().partner_id.email == object.partner_email else '' }}</field>
+            <field name="body_html" type="html">
+    <div>
+        Kính gửi <t t-out="object.partner_id.name"></t>,<br /><br />
+        Yêu cầu Hỗ trợ của bạn đã được chấp nhận và chuyển thành nhiệm vụ
+        <t t-if="object.get_portal_url()">
+            <a t-attf-href="/my/tasks/{{ object.id }}" t-out="object.sudo().display_name or ''"></a>
+        </t>.
+        Bạn có thể chủ động theo dõi tiến độ và ngày dự kiến hoàn thành thông qua nhiệm vụ trên. Chúng tôi sẽ thông báo cho bạn khi nhiệm vụ hoàn thành.<br />
+        Trân trọng,<br/><br/>
+        Trung tâm Công nghệ thông tin.
+    </div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang or object.user_id.lang or user.lang }}</field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

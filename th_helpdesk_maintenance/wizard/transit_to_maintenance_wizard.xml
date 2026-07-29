@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_change_to_maintenance_wizard" model="ir.ui.view">
+        <field name="name">th.maintenance.wizard.form</field>
+        <field name="model">th.maintenance.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Chuyển Sang Sửa Chữa">
+                <group>
+                    <field name="th_equipment_id" domain="[('id', 'in', th_equipment_domain)]"/>
+                    <field name="th_equipment_domain" invisible="1"/>
+                    <field name="th_user_id"/>
+                </group>
+                <footer>
+                    <button string="Xác nhận" type="object" name="confirm_change" class="oe_highlight"/>
+                    <button string="Hủy" class="oe_link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action cho CE: binding vào th.helpdesk.ticket -->
+    <record id="action_open_change_to_maintenance_wizard_ce" model="ir.actions.act_window">
+        <field name="name">Chuyển Sang Sửa Chữa</field>
+        <field name="res_model">th.maintenance.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="binding_model_id" ref="th_helpdesk_ce.model_th_helpdesk_ticket"/>
+        <field name="binding_view_types">form</field>
+        <field name="view_id" ref="view_change_to_maintenance_wizard"/>
+        <field name="target">new</field>
+        <field name="context">{'default_th_ce_request_id': active_id}</field>
+    </record>
+</odoo>

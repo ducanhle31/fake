@@ -1,0 +1,94 @@
+.report-container {
+    max-height: 90vh;
+}
+
+.table-wrapper {
+    max-height: 85vh;
+    min-height: 50vh;
+    overflow-x: visible;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Dính header và footer */
+.sticky-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background-color: #535fc1;
+    color: white;
+}
+
+.table-custom .dropdown-menu-custom {
+    z-index: 1000 !important;
+    position: absolute !important;
+    inset: auto !important;
+}
+
+.sticky-table tfoot td {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background-color: #535fc1;
+    color: white;
+}
+
+.table-header, .table-footer {
+    box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Hàng có M/D > 0 */
+.row-md-highlight {
+    background-color: #d9d9d9 !important;
+}
+
+.row-md-highlight:hover {
+    background-color: #bfbfbf !important;
+}
+
+/* CSS phiếu update*/
+.row-pass {
+    background-color: #defcd9;
+}
+
+.row-pass:hover {
+    background-color: #ccf8bf;
+}
+
+.row-bug {
+    background-color: #fdd9d9;
+}
+
+.row-bug:hover {
+    background-color: #ffc2c2;
+}
+
+.pill-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* CSS cho popup token */
+.token-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.token-box {
+    background: white;
+    width: 380px;
+}
+
+.required-label::after {
+    content: " *";
+    color: #dc3545;
+}

@@ -1,0 +1,48 @@
+<odoo>
+    <!-- Wizard form view -->
+    <record id="view_th_weekly_report_wizard_form" model="ir.ui.view">
+        <field name="name">th.weekly.report.wizard.form</field>
+        <field name="model">th.weekly.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Báo cáo tiến độ theo tuần" create="false" edit="false">
+
+                <group>
+                    <field name="th_mkt_project_ids" widget="many2many_tags"/>
+                    <label for="th_start_date" string="Chọn ngày"/>
+                    <div name="dates" class="o_row">
+                        <field name="th_start_date" widget="daterange" options='{"related_end_date": "th_deadline"}'/>
+                        <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>
+                        <i class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon" title="Arrow" attrs="{'invisible': [('th_start_date', '=', False), ('th_deadline', '=', False)]}"/>
+                        <field name="th_deadline" widget="daterange" options='{"related_start_date": "th_start_date"}'/>
+                    </div>
+                </group>
+
+                <footer>
+                    <button string="Xuất báo cáo"
+                            type="object"
+                            name="action_export_excel"
+                            class="btn-primary"/>
+                    <button string="Đóng"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+                <group attrs="{'invisible': [('th_report_file', '=', False)]}">
+                    <field name="th_file_name" readonly="1"/>
+                    <field name="th_report_file" filename="th_file_name" readonly="1" widget="download"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_th_weekly_report_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo tiến độ theo tuần</field>
+        <field name="res_model">th.weekly.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_th_weekly_report" name="Báo cáo tiến độ theo tuần"
+              parent="mkt_menu_mkt_report"
+              action="action_th_weekly_report_wizard"/>
+</odoo>

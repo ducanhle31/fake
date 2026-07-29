@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_leave_batchupdate_wizard,access.th_leave_batchupdate_wizard,model_leave_batchupdate_wizard,base.group_user,1,1,1,1
+access_th_allocation_batchupdate_wizard,access.th_allocation_batchupdate_wizard,model_allocation_batchupdate_wizard,base.group_user,1,1,1,1
+access_th_used_time_off,access.th_used_time_off,model_th_used_time_off,,1,1,1,1
+access_th_work_for_leave,access.th_work_for_leave,model_th_work_for_leave,,1,1,1,1
+access_th_leave_allocation_report,access.th_leave_allocation_report,model_th_leave_allocation_report,,1,1,1,1
+access_th_import_allocation,access.th_import_allocation,model_th_import_allocation,base.group_no_one,1,1,1,1
+access_th_import_employee,access.th_import_employee,model_th_import_employee,base.group_no_one,1,1,1,1
+access_th_leave_approval_rule,access.th_leave_approval_rule,model_th_leave_approval_rule,,1,1,1,1

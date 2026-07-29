@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_schedule_check_expiration_date_of_tuition_period" model="ir.cron">
+        <field name="name">SRM:schedule chạy hàm kiểm tra ngày hết hạn của đợt chăm sóc học phí</field>
+        <field name="model_id" ref="model_th_tuition_period"/>
+        <field name="state">code</field>
+        <field name="code">model.search([]).action_check_expiration_date_of_tuition_period()</field>
+        <field name="nextcall"
+               eval="(DateTime.now().replace(hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+
+    <record id="th_schedule_check_expiration_date_of_learning_period" model="ir.cron">
+        <field name="name">SRM:schedule chạy hàm kiểm tra ngày hết hạn của đợt chăm sóc học tập</field>
+        <field name="model_id" ref="model_th_learning_period"/>
+        <field name="state">code</field>
+        <field name="code">model.search([]).action_check_expiration_date_of_learning_period()</field>
+        <field name="nextcall"
+               eval="(DateTime.now().replace(hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+
+    <record id="ir_cron_revert_temp_assignments" model="ir.cron">
+        <field name="name">[SRM] Revert người phụ trách tạm thời khi hết hạn</field>
+        <field name="model_id" ref="model_th_student"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_revert_temp_assignments()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+
+
+        <record id="th_setup_parameters.th_crm_module" model="therp.module">
+        <field name="active">False</field>
+    </record>
+</odoo>

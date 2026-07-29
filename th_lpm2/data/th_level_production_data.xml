@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Level dài hạn L0-L8 -->
+        <record id="th_level_production_l0" model="th.level.production">
+            <field name="th_level_code">L0</field>
+            <field name="th_type_production">long_production</field>
+        </record>
+        <record id="th_level_production_l1" model="th.level.production">
+            <field name="th_level_code">L1</field>
+            <field name="th_type_production">long_production</field>
+        </record>
+        <record id="th_level_production_l2" model="th.level.production">
+            <field name="th_level_code">L2</field>
+            <field name="th_type_production">long_production</field>
+        </record>
+        <record id="th_level_production_l3" model="th.level.production">
+            <field name="th_level_code">L3</field>
+            <field name="th_type_production">long_production</field>
+        </record>
+        <record id="th_level_production_l4" model="th.level.production">
+            <field name="th_level_code">L4</field>
+            <field name="th_type_production">long_production</field>
+        </record>
+        <record id="th_level_production_l5" model="th.level.production">
+            <field name="th_level_code">L5</field>
+            <field name="th_type_production">long_production</field>
+        </record>
+        <record id="th_level_production_l6" model="th.level.production">
+            <field name="th_level_code">L6</field>
+            <field name="th_type_production">long_production</field>
+        </record>
+        <record id="th_level_production_l7" model="th.level.production">
+            <field name="th_level_code">L7</field>
+            <field name="th_type_production">long_production</field>
+        </record>
+        <record id="th_level_production_l8" model="th.level.production">
+            <field name="th_level_code">L8</field>
+            <field name="th_type_production">long_production</field>
+        </record>
+
+        <!-- Level ngắn hạn HB0-HB6 -->
+        <record id="th_level_production_hb0" model="th.level.production">
+            <field name="th_level_code">HB0</field>
+            <field name="th_type_production">short_production</field>
+        </record>
+        <record id="th_level_production_hb1" model="th.level.production">
+            <field name="th_level_code">HB1</field>
+            <field name="th_type_production">short_production</field>
+        </record>
+        <record id="th_level_production_hb2" model="th.level.production">
+            <field name="th_level_code">HB2</field>
+            <field name="th_type_production">short_production</field>
+        </record>
+        <record id="th_level_production_hb3" model="th.level.production">
+            <field name="th_level_code">HB3</field>
+            <field name="th_type_production">short_production</field>
+        </record>
+        <record id="th_level_production_hb4" model="th.level.production">
+            <field name="th_level_code">HB4</field>
+            <field name="th_type_production">short_production</field>
+        </record>
+        <record id="th_level_production_hb5" model="th.level.production">
+            <field name="th_level_code">HB5</field>
+            <field name="th_type_production">short_production</field>
+        </record>
+        <record id="th_level_production_hb6" model="th.level.production">
+            <field name="th_level_code">HB6</field>
+            <field name="th_type_production">short_production</field>
+        </record>
+    </data>
+</odoo>

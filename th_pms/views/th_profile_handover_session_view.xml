@@ -1,0 +1,73 @@
+<odoo>
+
+    <record id="th_profile_handover_session_tree_view" model="ir.ui.view">
+        <field name="name">th_profile_handover_session_tree_view</field>
+        <field name="model">th.profile.handover.session</field>
+        <field name="arch" type="xml">
+            <tree delete="0">
+                <field name="name"/>
+                <field name="th_origin_id"/>
+                <field name="th_date_of_delivery"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_profile_handover_session_form_view" model="ir.ui.view">
+        <field name="name">th_profile_handover_session_form_view</field>
+        <field name="model">th.profile.handover.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,waiting,completed"/>
+                    <button name="action_take_profile" type="object" string="Duyệt hồ sơ" class="btn btn-primary"
+                            attrs="{'invisible': [('th_student_profile_count', '!=', 0)]}"/>
+                    <button name="action_handover" type="object" string="BÀN GIAO HỒ SƠ" class="btn btn-info"
+                            attrs="{'invisible': [('th_student_profile_count', '!=', 0)]}"/>
+                    <button name="action_draft" type="object" string="TRỞ VỀ NHÁP" class="btn btn-info"
+                            attrs="{'invisible': [('state', '!=', 'waiting')]}"/>
+                    <button name="action_complete" type="object" string="HOÀN THÀNH BÀN GIAO" class="btn btn-info"
+                            attrs="{'invisible': [('state', '!=', 'waiting')]}"/>
+                    <button name="action_download_template" type="object" string="Tải file mẫu"
+                            attrs="{'invisible': [('th_student_profile_count', '!=', 0)]}" class="btn btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_profile" type="object" class="oe_stat_button" icon="fa-star"
+                                attrs="{'invisible': [('th_student_profile_count', '=', 0)]}">
+                            <field name="th_student_profile_count" widget="statinfo" string="Hồ sơ đã bàn giao"/>
+                        </button>
+                        <button name="action_open_selected_profile" type="object" class="oe_stat_button" icon="fa-star"
+                                attrs="{'invisible': ['|',('th_student_selected_profile_count', '=', 0),('th_student_profile_count', '!=', 0)]}">
+                            <field name="th_student_selected_profile_count" widget="statinfo" string="Hồ sơ đã chọn"/>
+                        </button>
+                    </div>
+                    <div>
+                        <h1>
+                            <field name="name" required="1" placeholder="Tên đợt bàn giao..."
+                                   attrs="{'readonly': [('th_student_profile_count', '!=', 0)]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="th_origin_id" required="1" options="{'no_create': True, 'no_open': True}"
+                               attrs="{'readonly': [('th_student_profile_count', '!=', 0)]}"
+                               domain="[('th_module_ids.name', 'in', ['CRM'])]"/>
+                        <field name="th_date_of_delivery"
+                               attrs="{'readonly': [('th_student_profile_count', '!=', 0)]}"/>
+                        <field name="th_handover_list" filename="th_file_name"
+                               attrs="{'readonly': [('th_student_profile_count', '!=', 0)]}"/>
+                        <field name="th_file_name" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_profile_handover_session_action_pms" model="ir.actions.act_window">
+        <field name="name">Đợt bàn giao hồ sơ</field>
+        <field name="res_model">th.profile.handover.session</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    <record id="category_user_of_ttts_root" model="ir.module.category">-->
+<!--        <field name="name">Tư vấn tuyển sinh</field>-->
+<!--        <field name="description">Nhóm quyền của trung tâm tuyển sinh</field>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+<!--    <record id="category_user_of_ttts" model="ir.module.category">-->
+<!--        <field name="name">TVTS</field>-->
+<!--        <field name="description">Nhóm quyền của trung tâm tuyển sinh</field>-->
+<!--        <field name="parent_id" ref="category_user_of_ttts_root"/>-->
+<!--        <field name="sequence">20</field>-->
+<!--    </record>-->
+
+
+    <record id="th_user_group_of_tvts" model="res.groups">
+        <field name="name">Nhân viên TVTS</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_template_user_base')),
+            (4, ref('th_crm.th_group_user_crm')),
+            (4, ref('th_crm.th_group_crm_tvts')),
+            (4, ref('th_apm.group_apm_user')),
+            (4, ref('th_srm.group_srm_user')),
+            ]"/>
+    </record>
+
+    <record id="th_leader_group_of_tvts" model="res.groups">
+        <field name="name">Trưởng nhóm TVTS</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_user_group_of_tvts')),
+            (4, ref('th_crm.th_group_leader_crm')),
+            (4, ref('th_apm.group_apm_leader')),
+            (4, ref('sales_team.group_sale_salesman_all_leads')),
+            (3, ref('hr_attendance.group_hr_attendance_user')),
+            (4, ref('hr_attendance.group_hr_attendance')),
+            (4, ref('hr_holidays.group_hr_holidays_user'))
+            ]"/>
+    </record>
+<!--    <record id="th_admin_group_of_tvts" model="res.groups">-->
+<!--        <field name="name">Quản trị viên</field>-->
+<!--        <field name="category_id" ref="category_user_of_ttts"/>-->
+<!--        <field name="implied_ids" eval="[-->
+<!--            (4, ref('th_leader_group_of_tvts')),-->
+<!--            ]"/>-->
+<!--    </record>-->
+
+</odoo>

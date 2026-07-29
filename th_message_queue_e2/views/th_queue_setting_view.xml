@@ -1,0 +1,20 @@
+<odoo>
+    <record id="view_queue_config_form_inherit_stop_connect" model="ir.ui.view">
+    <field name="name">view.queue.config.form.inherit.stop.connect</field>
+    <field name="model">th.queue.setting</field>
+    <field name="inherit_id" ref="th_message_queue.view_queue_config_form"/>
+    <field name="arch" type="xml">
+        <xpath expr="//header/button[@name='test_connect_queue']" position="after">
+             <button name="th_start_connect"
+                    string="kết nối"
+                    type="object"
+                     attrs="{'invisible': [('th_status', 'not in', ('draft','cancel'))]}"/>
+            <button name="th_stop_connect"
+                    string="Hủy kết nối"
+                    type="object"
+                    attrs="{'invisible': [('th_status', 'not in', ('connect'))]}"/>
+
+        </xpath>
+    </field>
+</record>
+</odoo>

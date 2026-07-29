@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_th_receipt_expenditure_book_srm_b2b_tree" model="ir.ui.view">
+        <field name="name">th.receipt.expenditure.book.srm_b2b.tree</field>
+        <field name="model">th.receipt.expenditure.book</field>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <tree string="Sổ thu chi SRM B2B" create="false" edit="false" delete="false">
+                <field name="th_accounting_date" string="Ngày thanh toán"/>
+                <field name="th_reference_invoice" string="Mã tham chiếu hóa đơn"/>
+                <field name="th_amount" string="Giá trị"/>
+                <field name="th_student_code" string="Mã sinh viên"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action window -->
+
+    <record id="action_th_receipt_expenditure_book_srm_b2b" model="ir.actions.act_window">
+        <field name="name">Sổ thu chi SRM B2B</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.receipt.expenditure.book</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('th_module', '=', 'srm'), ('th_payment_type', '=', 'inbound')]</field>
+        <field name="context">{'th_is_srm_b2b': True}</field>
+        <field name="view_id" ref="view_th_receipt_expenditure_book_srm_b2b_tree"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="order_form_inherit_srm" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.srm</field>
+        <field name="model">sale.order</field>
+        <field name="priority">999</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@id='create_invoice']" position="attributes">
+                <attribute name="invisible">context.get('th_is_srm_b2b')</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_quotation_send'][1]" position="attributes">
+                <attribute name="invisible">context.get('th_is_srm_b2b')</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_quotation_send'][4]" position="attributes">
+                <attribute name="invisible">context.get('th_is_srm_b2b')</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm']" position="after">
+                <field name="th_refund_invoice_srm" invisible="1"/>
+                <field name="th_refunded_invoice_srm" invisible="1"/>
+                <field name="th_status_refund" invisible="1"/>
+                    <button name="action_show_popup_refund_srm" string="Hoàn tiền" class="oe_highlight" type="object"
+                        attrs="{'invisible': ['|','|',('invoice_count', '=', 0),('th_sale_order', '!=', 'srm'),('th_status_refund','=', 'all_money')]}"
+                        invisible="context.get('th_is_srm_b2b')"
+                        confirm="Bạn có chắc muốn hoàn tiền đơn hàng này"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                <attribute name="invisible">context.get('th_is_srm_b2b')</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_draft']" position="attributes">
+                <attribute name="invisible">context.get('th_is_srm_b2b')</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" string="Phiếu Học Phí" type="object"
+                        name="action_view_tuition_ticket_from_sale_order" icon="fa-usd"
+                        invisible="context.get('th_is_srm_b2b')"
+                        attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}"/>
+            </xpath>
+<!--            <xpath expr="//button[@name='action_view_invoice_new']" position="attributes">-->
+<!--                <attribute name="invisible">context.get('th_is_srm_b2b')</attribute>-->
+<!--            </xpath>-->
+<!--web_ribbon đánh dấu đơn hàng hoàn tiền srm-->
+            <xpath expr="//div[hasclass('oe_button_box')]" position="after">
+                <widget name="web_ribbon" title="Đơn hàng chờ hoàn tiền"
+                        attrs="{'invisible': [('th_refund_invoice_srm', '!=', True)]}"/>
+                <widget name="web_ribbon" title="Đơn hàng đã hoàn"
+                        attrs="{'invisible': ['|','|',('th_status_refund', '!=', 'ex_money'),('th_refund_invoice_srm', '=', True),('th_sale_order', '!=', 'srm')]}" />
+                <widget name="web_ribbon" title="Đơn hàng đã hoàn toàn bộ"
+                        attrs="{'invisible': ['|','|',('th_status_refund','!=', 'all_money'),('th_refund_invoice_srm', '=', True),('th_sale_order', '!=', 'srm')]}" />
+            </xpath>
+            <xpath expr="sheet/div/button[@name='action_preview_sale_order']" position="attributes">
+                <attribute name="invisible">context.get('th_is_srm_b2b')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_invoice_id']" position="before">
+                <field name="th_student_code" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}"/>
+                <field name="th_crm_lead_name_srm" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}"/>
+                <field name="th_identifier_code" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}"/>
+            </xpath>
+            <xpath expr="sheet/group/group/field[@name='validity_date']" position="before">
+                <field name="th_srm_school" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}" options="{'no_create': True, 'no_open': True}"/>
+                <field name="th_srm_major" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}" options="{'no_create': True, 'no_open': True}"/>
+                <field name="th_srm_class" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}"/>
+                <field name="th_srm_specialization_class" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}"/>
+                <field name="th_semester" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}" readonly="1"/>
+            </xpath>
+            <xpath expr="sheet/group/group/field[@name='show_update_pricelist']" position="before">
+                <field name="th_expiration_date_of_ticket" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="th_responsibly" string="Nhân viên kinh doanh" options="{'no_create': True, 'no_open': True}" attrs="{'invisible': [('th_sale_order', '!=', 'srm')]}"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+<!--            <xpath expr="//notebook/page[@name='order_lines']/field/tree/field[@name='price_unit']" position="attributes">-->
+<!--                <attribute name="attrs">{'invisible': [('th_sale_order', '=', 'srm')]}</attribute>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//notebook/page[@name='order_lines']/field/tree/field[@name='price_subtotal']" position="attributes">-->
+<!--                <attribute name="attrs">{'invisible': [('th_sale_order', '=', 'srm')]}</attribute>-->
+<!--            </xpath>-->
+        </field>
+    </record>
+
+    <record id="th_srm_sale_order_form_inherit" model="ir.ui.view">
+        <field name="name">th_srm_sale_order_form_inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="th_select_module.th_sale_order_form_inherit"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//button[@name='action_view_invoice_new']" position="attributes">
+                <attribute name="invisible">context.get('th_is_srm_b2b')</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="sale_order_search_inherit_srm" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.srm</field>
+        <field name="model">sale.order</field>
+        <field name="priority">999</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <searchpanel>
+                    <field name="th_srm_school" icon="fa-user-circle" enable_counters="1" invisible="not context.get('sale_order_srm')"/>
+                    <field name="th_srm_major" icon="fa-user-circle" enable_counters="1" invisible="not context.get('sale_order_srm')"/>
+                </searchpanel>
+            </xpath>
+            <xpath expr="//search/group" position="inside">
+                <filter string="Khóa" name="class" domain="[]" context="{'group_by': 'th_srm_class'}"/>
+                <filter name="specialization class" string="Lớp chuyên ngành" domain="[]"
+                        context="{'group_by': 'th_srm_specialization_class'}"/>
+                <filter name="th_srm_need_payment" string="Đơn hàng cần thanh toán SRM"
+                            domain="[('th_sale_order','=', 'srm'),('th_paid_order', '=', False)]" invisible="not context.get('sale_order_srm')"/>
+                <filter name="th_srm_account_paid" string="Đơn hàng đã thanh toán SRM"
+                        domain="[('th_sale_order','=', 'srm'),('th_paid_order', '!=', False)]" invisible="not context.get('sale_order_srm')"/>
+                <filter name="th_crm_need_payment" string="Đơn hàng cần thanh toán CRM"
+                            domain="[('th_sale_order','=', 'crm'),('th_paid_order', '=', False)]" invisible="not context.get('sale_order_crm')"/>
+                <filter name="th_crm_account_paid" string="Đơn hàng đã thanh toán CRM"
+                        domain="[('th_sale_order','=', 'crm'),('th_paid_order', '!=', False)]" invisible=" not context.get('sale_order_crm')"/>
+                <filter name="th_srm_refund_invoice" string="Đơn hàng cần hoàn tiền SRM"
+                            domain="[('tuition_ticket_id', '!=', False),('th_refund_invoice_srm', '!=', False)]" invisible="not context.get('refund_srm')"/>
+                <filter name="th_srm_refunded_invoice" string="Đơn hàng đã hoàn tiền SRM"
+                        domain="[('tuition_ticket_id', '!=', False),('th_refunded_invoice_srm', '!=', False)]" invisible="not context.get('refund_srm')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="order_tree_inherit_srm" model="ir.ui.view">
+        <field name="name">sale.order.tree.inherit.srm</field>
+        <field name="model">sale.order</field>
+        <field name="priority">999</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="th_paid_order_compute" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="order_tree_view_inherit_srm" model="ir.ui.view">
+        <field name="name">sale.order.tree.view.inherit.srm</field>
+        <field name="model">sale.order</field>
+        <field name="priority">999</field>
+        <field name="inherit_id" ref="th_select_module.th_order_tree_no_invoice"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_order']" position="after">
+                <field name="th_tuition_completion_date_srm"
+                       invisible="not context.get('sale_order_srm')"
+                       optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="th_invoice_code" invisible=" not context.get('sale_order_srm')"/>
+                <field name="th_srm_class" invisible=" not context.get('sale_order_srm')" optional="hide"/>
+                <field name="th_srm_specialization_class" invisible=" not context.get('sale_order_srm')"
+                       optional="hide"/>
+                <field name="th_student_code" invisible=" not context.get('sale_order_srm')" optional="hide"/>
+                <field name="th_expiration_date_of_ticket" invisible=" not context.get('sale_order_srm')"
+                       optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+<!--    <record id="srm_view_order_form_inherit_sale_stock" model="ir.ui.view">-->
+<!--        <field name="name">srm.sale.order.form.sale.stock</field>-->
+<!--        <field name="model">sale.order</field>-->
+<!--        <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//button[@name='action_view_delivery']" position="attributes">-->
+<!--                <attribute name="invisible">context.get('th_is_srm_b2b')</attribute>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <record id="th_sale_orders_receive_invoice_srm" model="ir.actions.act_window">
+        <field name="name">Đơn hàng thu SRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="context">{'create':0, 'refund_srm': True}</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <!--        <field name="search_view_id" ref="th_view_orders_account_search"/>-->
+        <field name="domain">['|',('tuition_ticket_id', '!=', False),('th_sale_order', '=', 'srm')]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale.view_order_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            ]"/>
+    </record>
+
+    <record id="th_sale_orders_refunded_invoice_srm" model="ir.actions.act_window">
+        <field name="name">Đơn hàng đã hoàn tiền</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="context">{'create':0}</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <!--        <field name="search_view_id" ref="th_view_orders_account_search"/>-->
+        <field name="domain">[('tuition_ticket_id', '!=', False),('th_refunded_invoice_srm', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale.view_order_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            ]"/>
+    </record>
+    <record id="th_sale_orders_refund_invoice_srm" model="ir.actions.act_window">
+        <field name="name">Đơn hàng cần hoàn tiền</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="context">{'create':0, 'refund_srm': True}</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <!--        <field name="search_view_id" ref="th_view_orders_account_search"/>-->
+        <field name="domain">['|',('tuition_ticket_id', '!=', False),('th_sale_order', '=', 'srm'),('th_refund_invoice_srm', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale.view_order_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            ]"/>
+    </record>
+    <record id="th_refund_invoice_srm" model="ir.actions.act_window">
+        <field name="name">Phiếu chi SRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="context">{'create':0, 'refund_srm': True}</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <!--        <field name="search_view_id" ref="th_view_orders_account_search"/>-->
+        <field name="domain">[('tuition_ticket_id', '!=', False),'|',('th_refund_invoice_srm', '!=', False),('th_refunded_invoice_srm', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale.view_order_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            ]"/>
+    </record>
+<!--    <record id="th_srm_account_partial_orders" model="ir.actions.act_window">-->
+<!--        <field name="name">Đơn hàng đã thanh toán</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">sale.order</field>-->
+<!--        <field name="context">{'create':0}</field>-->
+<!--        <field name="view_mode">tree,form,pivot</field>-->
+<!--        <field name="domain">[('th_sale_order','=', 'srm'),('th_paid_order', '!=', False)]</field>-->
+<!--        <field name="view_ids" eval="[(5, 0, 0),-->
+<!--            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale.view_order_tree')}),-->
+<!--            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),-->
+<!--            ]"/>-->
+<!--    </record>-->
+<!--          <record id="th_srm_need_payment_action" model="ir.actions.act_window">-->
+<!--        <field name="name">Đơn hàng cần thanh toán</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">sale.order</field>-->
+<!--        <field name="context">{'create':0,'no_invoice': True}</field>-->
+<!--        <field name="view_mode">tree,form,pivot</field>-->
+<!--        <field name="domain">[('th_sale_order','=', 'srm'),('th_paid_order', '=', False)]</field>-->
+<!--        <field name="view_ids" eval="[(5, 0, 0),-->
+<!--            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale.view_order_tree')}),-->
+<!--            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),-->
+<!--            ]"/>-->
+<!--    </record>-->
+</odoo>

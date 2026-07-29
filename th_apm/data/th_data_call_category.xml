@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="th_no_process_category" model="th.status.category">
+            <field name="name">Chưa xử lý</field>
+            <field name="th_type">apm</field>
+        </record>
+        <record id="th_no_process_detail" model="th.status.detail">
+            <field name="name">Chưa xử lý</field>
+            <field name="th_type">apm</field>
+            <field name="th_status_category_id" eval="th_no_process_category"/>
+        </record>
+
+         <record id="th_no_process_source" model="th.source.group">
+            <field name="name">Chưa xử lý</field>
+        </record>
+
+    </data>
+</odoo>

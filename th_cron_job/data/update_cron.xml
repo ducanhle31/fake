@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<!--    Project-->
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'project'),('name', '=', 'ir_cron_recurring_tasks')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <record id="project.ir_cron_recurring_tasks" model="ir.cron">
+        <field name="active">False</field>
+    </record>
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'project'),('name', '=', 'ir_cron_recurring_tasks')]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+<!--    Project Itc-->
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_project_itc'),('name', '=', 'th_ir_cron_recurring_tasks')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <record id="th_project_itc.th_ir_cron_recurring_tasks" model="ir.cron">
+        <field name="active">False</field>
+    </record>
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_project_itc'),('name', '=', 'th_ir_cron_recurring_tasks')]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+<!--    Gamification-->
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'gamification'),('name', '=', 'ir_cron_check_challenge')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <record id="gamification.ir_cron_check_challenge" model="ir.cron">
+        <field name="active">False</field>
+    </record>
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'gamification'),('name', '=', 'ir_cron_check_challenge')]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+</odoo>

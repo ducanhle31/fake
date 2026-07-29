@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<odoo>
+
+    <data>
+
+        <!-- List view zns zalo account -->
+        <record id="th_zalo_account_view_tree" model="ir.ui.view">
+            <field name="name">th.zalo.account.view.tree</field>
+            <field name="model">th.zalo.account</field>
+            <field name="arch" type="xml">
+                <tree create="0" delete="0" edit="0">
+                    <field name="name"/>
+                    <field name="th_oa_zalo"/>
+                    <field name="th_daily_message_limit"/>
+                    <field name="th_tag"/>
+                </tree>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

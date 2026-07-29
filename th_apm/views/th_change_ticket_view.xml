@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record id="th_change_ticket_view_tree" model="ir.ui.view">
+            <field name="name">th.change.ticket.tree</field>
+            <field name="model">th.change.ticket</field>
+            <field name="arch" type="xml">
+                <tree string="Phiếu đổi hàng">
+                    <field name="sale_order_id"/>
+                    <field name="partner_id"/>
+                    <field name="th_phone"/>
+                    <field name="th_user_id"/>
+                    <field name="th_request_date"/>
+                    <field name="th_state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="th_change_ticket_view_form" model="ir.ui.view">
+            <field name="name">th.change.ticket.form</field>
+            <field name="model">th.change.ticket</field>
+            <field name="arch" type="xml">
+                <form string="Phiếu yêu cầu đổi hàng">
+                    <header>
+                        <field name="th_state" widget="statusbar" options="{'clickable': '1'}"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="sale_order_id" options="{'no_open': True, 'no_create': True}" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="partner_id" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="th_phone"/>
+                                <field name="th_user_id" options="{'no_open': True, 'no_create': True}"/>
+                                <field name="th_request_date"/>
+                            </group>
+                            <group>
+                                <field name="th_refund_code" readonly="1"/>
+                                <field name="th_reason" readonly="1"/>
+                                <field name="th_new_product_ids" widget="many2many_tags" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Hình ảnh minh chứng">
+                                <field name="th_image_attachment_ids"
+                                       nolabel="1"
+                                       mode="kanban">
+                                    <kanban create="false" delete="false">
+                                        <templates>
+                                            <t t-name="kanban-box">
+                                                <div class="oe_kanban_global_click_disabled" style="display:inline-block; margin:5px;">
+                                                    <img t-att-src="'/web/image/ir.attachment/%s/datas' % record.id.raw_value"
+                                                         style="width:120px; height:120px; object-fit:cover; border-radius:8px; border:1px solid #ddd; cursor:pointer;"/>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                            </page>
+                             <!-- PAGE VIDEO -->
+                            <page string="Video minh chứng">
+                                <field name="th_video_attachment_ids"
+                                       nolabel="1"
+                                       mode="kanban">
+                                    <kanban create="false" delete="false">
+                                        <templates>
+                                            <t t-name="kanban-box">
+                                                <div style="display:inline-block; margin:8px;">
+                                                    <video controls="controls"
+                                                           preload="metadata"
+                                                           style="width:220px; height:140px; border-radius:8px; border:1px solid #ddd;">
+                                                        <source t-att-src="'/web/content/ir.attachment/%s/datas' % record.id.raw_value"/>
+                                                    </video>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                            </page>
+                            <page string="Lý do từ chối">
+                                <field name="th_reason_reject"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="th_change_ticket_action" model="ir.actions.act_window">
+            <field name="name">Phiếu đổi hàng</field>
+            <field name="res_model">th.change.ticket</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

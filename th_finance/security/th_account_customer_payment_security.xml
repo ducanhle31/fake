@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="group_th_account_customer_payment" model="res.groups">
+            <field name="name">Thu tiền hóa đơn theo khách hàng</field>
+            <field name="category_id" ref="module_category_th_accounting"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+        </record>
+
+        <record id="base.user_root" model="res.users">
+            <field name="groups_id" eval="[(4, ref('th_finance.group_th_account_customer_payment'))]"/>
+        </record>
+
+    </data>
+</odoo>

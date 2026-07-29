@@ -1,0 +1,18 @@
+<odoo>
+    <!-- POM Lead -->
+    <record id="th_pom_lead_view_form_inherit_add_new_street" model="ir.ui.view">
+        <field name="name">pom.lead.form.inherit.add.new.street</field>
+        <field name="model">pom.lead</field>
+        <field name="inherit_id" ref="th_prm.pom_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_ward_id']" position="after">
+                <field name="th_new_state_id" placeholder="Tỉnh / TP (Mới)" class="o_address_state"
+                       options="{'no_create': True, 'no_open': True}"/>
+                <field name="th_new_ward_id" placeholder="Xã / Phường (Mới)" class="o_address_ward"
+                       options="{'no_create': True, 'no_open': True}"
+                       attrs="{'invisible': [('th_new_state_id', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

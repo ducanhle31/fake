@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_view_vstep_partner_tree" model="ir.ui.view">
+        <field name="name">vstep.res.partner.tree</field>
+        <field name="model">res.partner</field>
+        <field eval="16" name="priority"/>
+        <field name="arch" type="xml">
+            <tree string="Contacts" sample="1" multi_edit="1">
+                <header>
+                    <button name="th_create_lead_apm_after_sales_care" string="Tạo cơ hội" type="object" class="btn btn-primary" context="{'vstep': True, 'th_after_sales_care': True}"/>
+                    <button name="th_delete_lead_apm_after_sales_care" string="Xóa cơ hội" type="object" class="btn btn-secondary"/>
+                </header>
+                <field name="display_name" string="Tên"/>
+                <field name="function" invisible="1"/>
+                <field name="phone" class="o_force_ltr" optional="show"/>
+                <field name="email" optional="show"/>
+                <field name="user_id" optional="hide" domain="[('share', '=', False)]"/>
+                <field name="city" optional="show"/>
+                <field name="state_id" optional="hide" readonly="1"/>
+                <field name="country_id" optional="show" readonly="1"/>
+                <field name="vat" optional="hide" readonly="1"/>
+                <field name="category_id" optional="hide" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                <field name="is_company" invisible="1"/>
+                <field name="parent_id" invisible="1" readonly="1"/>
+                <field name="active" invisible="1"/>
+                <field name="th_origin_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action cho Liên hệ sau bán -->
+    <record id="th_apm_vstep_customers_after_sale_act_window" model="ir.actions.act_window">
+        <field name="name">Liên hệ sau bán</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree</field>
+        <field name="domain" eval="[('th_origin_ids', 'in', ref('th_setup_parameters.th_origin_vstep')), ('th_is_order_apm', '=', True)]"/>
+        <field name="context" eval="{'search_default_th_is_order_apm': 1, 'create': False, 'edit': False, 'delete': False}"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_view_vstep_partner_tree')}),
+        ]"/>
+    </record>
+</odoo>

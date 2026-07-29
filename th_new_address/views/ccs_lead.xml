@@ -1,0 +1,32 @@
+<odoo>
+    <!-- CCS Lead -->
+    <record id="th_ccs_lead_view_form_inherit_add_new_street" model="ir.ui.view">
+        <field name="name">th.ccs.lead.form.inherit.add.new.street</field>
+        <field name="model">ccs.lead</field>
+        <field name="inherit_id" ref="th_cfs.th_ccs_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm sau field trong tab thông tin liên hệ -->
+            <xpath expr="//page[@name='info_partner']//div[@class='o_address_format'][1]" position="after">
+                <label string="Địa chỉ sau sáp nhập" for="th_new_street"/>
+                <div class="o_address_format">
+                    <field name="th_new_province_id" string="Mã tỉnh (Mới)" invisible="1"/>
+                    <field name="th_new_street" placeholder="Địa chỉ sau sáp nhập" class="o_address_street"/>
+                    <field name="th_new_state_id" placeholder="Tỉnh / TP (Mới)" class="o_address_state"
+                       options="{'no_create': True, 'no_open': True}"/>
+                    <field name="th_new_ward_id" placeholder="Xã / Phường (Mới)" class="o_address_ward"
+                           options="{'no_create': True, 'no_open': True}"
+                           attrs="{'invisible': [('th_new_state_id', '=', False)]}"/>
+                </div>
+                <label string="Hộ khẩu thường trú sau sáp nhập" for="th_permanent_new_street"/>
+                <div>
+                    <field name="th_permanent_new_street" placeholder="Địa chỉ sau sáp nhập" class="o_address_street"/>
+                    <field name="th_permanent_new_state_id" placeholder="Tỉnh / TP (Mới)" class="o_address_state"
+                       options="{'no_create': True, 'no_open': True}"/>
+                    <field name="th_permanent_new_ward_id" placeholder="Xã / Phường (Mới)" class="o_address_ward"
+                           options="{'no_create': True, 'no_open': True}"
+                           attrs="{'invisible': [('th_new_state_id', '=', False)]}"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

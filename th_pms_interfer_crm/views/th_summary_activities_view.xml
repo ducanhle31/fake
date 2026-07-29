@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_th_summary_activity_form_inherit" model="ir.ui.view">
+        <field name="name">th.summary.activity.form.inherit</field>
+        <field name="model">th.summary.activity</field>
+        <field name="inherit_id" ref="th_crm.th_action_th_summary_activity_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='th_action_open_activity_form']" position="attributes">
+                <attribute name="groups">th_pms.th_group_user_pms, th_crm.th_group_leader_crm</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <field name="th_profile_state" widget="statusbar" attrs="{'invisible': [('th_res_model', '!=', 'th.student.profile')]}" />
+            </xpath>
+            <xpath expr="//button[@name='th_action_open_activity_form']" position="after">
+                <button name="th_processed_action"
+                                type="object"
+                                string="Đã xử lý"
+                                attrs="{'invisible': ['|', ('th_res_model', '!=', 'th.student.profile'), ('th_profile_state', '!=', 'processing')]}"/>
+                <button name="th_processing_action"
+                                type="object"
+                                string="Đang xử lý"
+                                attrs="{'invisible': ['|', ('th_res_model', '!=', 'th.student.profile'), ('th_profile_state', '!=', 'processed')]}"/>
+                <button name="th_action_mark_as_done"
+                                type="object"
+                                string="Hoàn thành"
+                                groups="th_pms.th_group_user_pms"
+                                attrs="{'invisible': ['|', ('th_res_model', '!=', 'th.student.profile'), ('th_profile_state', '!=', 'processed')]}"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="th_action_open_profile"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-user"
+                        attrs="{'invisible': [('th_res_model', '!=', 'th.student.profile')]}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Hồ sơ</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_th_summary_activity_tree_inherit" model="ir.ui.view">
+        <field name="name">th.summary.activity.tree.inherit</field>
+        <field name="model">th.summary.activity</field>
+        <field name="inherit_id" ref="th_crm.th_action_th_summary_activity_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="th_profile_state" />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_th_summary_activity_search_inherit_pms"
+            model="ir.ui.view">
+        <field name="name">th.summary.activity.search.inherit.profile.state</field>
+        <field name="model">th.summary.activity</field>
+        <field name="inherit_id" ref="th_crm.view_th_summary_activity_search"/>
+        <field name="arch" type="xml">
+
+            <!-- Chèn thêm field vào searchpanel -->
+            <xpath expr="//searchpanel" position="inside">
+                <field name="th_profile_state"
+                       string="Trạng thái hồ sơ"
+                       enable_counters="1"
+                       context="{'group_by': 'th_profile_state'}"/>
+            </xpath>
+            <xpath expr="//filter[@name='filter_pending']" position="after">
+                <filter string="Chưa xử lý xong" name="filter_process" domain="[('th_profile_state', '!=', 'done')]"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="action_th_summary_activity_pms" model="ir.actions.act_window">
+        <field name="name">Hồ sơ thiếu</field>
+        <field name="res_model">th.summary.activity</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_res_model', '=', 'th.student.profile')]</field>
+        <field name="search_view_id" ref="view_th_summary_activity_search_inherit_pms"/>
+        <field name="context">{'search_default_filter_process': 1}</field>
+    </record>
+
+
+</odoo>

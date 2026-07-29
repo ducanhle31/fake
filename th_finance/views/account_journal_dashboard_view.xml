@@ -1,0 +1,7 @@
+<odoo>
+
+    <record id="account.open_account_journal_dashboard_kanban" model="ir.actions.act_window">
+        <field name="domain">[('journal_group_ids.th_user_ids', 'in', uid)]</field>
+    </record>
+
+</odoo>

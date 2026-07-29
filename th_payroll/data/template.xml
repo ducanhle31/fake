@@ -1,0 +1,113 @@
+<odoo>
+    <record id="email_salary_tvh" model="mail.template">
+        <field name="name">Phiếu Lương - Trung tâm Vận Hành</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="body_html">
+            <![CDATA[
+            <t t-call="th_payroll.payroll_mail_header"/>
+            <t t-call="th_payroll.payroll_salary_daily"/>
+            <t t-call="th_payroll.payroll_allowance_table"/>
+            <t t-call="th_payroll.payroll_tvh_productivity_table"/>
+            <t t-call="th_payroll.payroll_additional_sections"/>
+            <t t-call="th_payroll.payroll_overall_summary"/>
+            <t t-call="th_payroll.payroll_mail_footer"/>
+        ]]>
+        </field>
+    </record>
+    <record id="email_salary_mkt" model="mail.template">
+        <field name="name">Phiếu Lương - Marketing</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="body_html">
+            <![CDATA[
+            <t t-call="th_payroll.payroll_mail_header"/>
+            <t t-call="th_payroll.payroll_salary_daily"/>
+            <t t-call="th_payroll.payroll_allowance_table"/>
+            <t t-call="th_payroll.payroll_mkt_productivity_table"/>
+            <t t-call="th_payroll.payroll_additional_sections"/>
+            <t t-call="th_payroll.payroll_overall_summary"/>
+            <t t-call="th_payroll.payroll_mail_footer"/>
+        ]]>
+        </field>
+    </record>
+    <record id="email_salary_hl" model="mail.template">
+        <field name="name">Phiếu Lương - Học Liệu</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="body_html">
+            <![CDATA[
+            <t t-call="th_payroll.payroll_mail_header"/>
+            <t t-call="th_payroll.payroll_salary_daily"/>
+            <t t-call="th_payroll.payroll_allowance_table"/>
+            <t t-call="th_payroll.payroll_hl_productivity_table"/>
+            <t t-call="th_payroll.payroll_additional_sections"/>
+            <t t-call="th_payroll.payroll_overall_summary"/>
+            <t t-call="th_payroll.payroll_mail_footer"/>
+        ]]>
+        </field>
+    </record>
+    <record id="email_salary_tts" model="mail.template">
+        <field name="name">Phiếu Lương - TTS</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="body_html">
+            <![CDATA[
+            <t t-call="th_payroll.payroll_mail_header"/>
+            <t t-call="th_payroll.payroll_salary_daily"/>
+            <t t-call="th_payroll.payroll_allowance_table"/>
+            <t t-call="th_payroll.payroll_tts_productivity_table"/>
+            <t t-call="th_payroll.payroll_additional_sections"/>
+            <t t-call="th_payroll.payroll_overall_summary"/>
+            <t t-call="th_payroll.payroll_mail_footer"/>
+        ]]>
+        </field>
+    </record>
+    <record id="email_salary_it" model="mail.template">
+        <field name="name">Phiếu Lương - IT</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="email_to">${object.employee_id.work_email}</field>
+        <field name="subject">Phiếu lương tháng</field>
+
+        <field name="body_html">
+            <![CDATA[
+            <t t-call="th_payroll.payroll_mail_header"/>
+            <t t-call="th_payroll.payroll_salary_daily"/>
+            <t t-call="th_payroll.payroll_allowance_table"/>
+            <t t-call="th_payroll.payroll_it_productivity_table"/>
+            <t t-call="th_payroll.payroll_additional_sections"/>
+            <t t-call="th_payroll.payroll_overall_summary"/>
+            <t t-call="th_payroll.payroll_mail_footer"/>
+        ]]>
+        </field>
+    </record>
+    <record id="email_salary_ml" model="mail.template">
+        <field name="name">Phiếu Lương - ML</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="email_to">${object.employee_id.work_email}</field>
+        <field name="body_html">
+            <![CDATA[
+            <t t-call="th_payroll.payroll_mail_header"/>
+            <t t-call="th_payroll.payroll_salary_daily"/>
+            <t t-call="th_payroll.payroll_allowance_table"/>
+            <t t-call="th_payroll.payroll_ml_productivity_table"/>
+            <t t-call="th_payroll.payroll_additional_sections"/>
+            <t t-call="th_payroll.payroll_overall_summary"/>
+            <t t-call="th_payroll.payroll_mail_footer"/>
+        ]]>
+        </field>
+    </record>
+
+    <record id="email_salary_bof" model="mail.template">
+        <field name="name">Phiếu Lương - BOF</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="body_html">
+            <![CDATA[
+            <t t-call="th_payroll.payroll_mail_header"/>
+            <t t-call="th_payroll.payroll_salary_daily"/>
+            <t t-call="th_payroll.payroll_allowance_table"/>
+            <t t-call="th_payroll.payroll_it_productivity_table"/>
+            <t t-call="th_payroll.payroll_additional_sections"/>
+            <t t-call="th_payroll.payroll_overall_summary"/>
+            <t t-call="th_payroll.payroll_mail_footer"/>
+        ]]>
+        </field>
+    </record>
+
+</odoo>

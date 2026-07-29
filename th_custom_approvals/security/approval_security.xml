@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_custom_approval_category" model="ir.module.category">
+        <field name="name">Phê duyệt AUM</field>
+        <field name="sequence">9</field>
+    </record>
+
+    <record id="th_approvals_external_user" model="res.groups">
+        <field name="name">Người dùng phê duyệt bên ngoài hệ thống AUM</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="th_group_approval_manager_user" model="res.groups">
+        <field name="name">Quản lý: Xem được tất cả các phiếu của nhân viên</field>
+        <field name="comment">Quản lý có thể xem tất cả các phiếu của nhân viên trong phòng ban.</field>
+        <field name="category_id" ref="th_custom_approval_category"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+    </record>
+
+    <record id="group_th_custom_approval_user" model="res.groups">
+        <field name="name">Người phụ trách: Phê duyệt tất cả các yêu cầu</field>
+        <field name="category_id" ref="th_custom_approval_category"/>
+        <field name="implied_ids" eval="[(6, 0, [ref('th_group_approval_manager_user')])]"/>
+        <field name="comment">Người dùng có thể truy cập tất cả các yêu cầu và phê duyệt/từ chối chúng.</field>
+    </record>
+
+    <record id="group_th_custom_approval_manager" model="res.groups">
+        <field name="name">Quản trị viên</field>
+        <field name="comment">Người dùng sẽ có quyền truy cập vào cấu hình phê duyệt..</field>
+        <field name="category_id" ref="th_custom_approval_category"/>
+        <field name="implied_ids" eval="[(4, ref('group_th_custom_approval_user'))]"/>
+    </record>
+
+    <data noupdate="1">
+        <record id="th_approval_request_request_owner_rule" model="ir.rule">
+            <field name="name">Approval Request: request owner rule</field>
+            <field name="model_id" ref="model_th_custom_approval_request"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="domain_force">[('th_request_owner_id','=', user.id)]</field>
+        </record>
+
+        <record id="th_approval_request_request_approver_rule" model="ir.rule">
+            <field name="name">Approval Request: request approver rule</field>
+            <field name="model_id" ref="model_th_custom_approval_request"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="domain_force">['|', '|',
+                                        ('th_request_owner_id', '=', user.id),
+                                        ('th_approver_ids.th_user_id','=', user.id),
+                                        '&amp;',
+                                        ('th_category_id.th_manager_approval', 'in', ['approver', 'required']),
+                                        ('th_request_owner_id.employee_id.parent_id.user_id', '=', user.id)]</field>
+        </record>
+
+        <record id="th_approval_request_unlink_request_owner_rule" model="ir.rule">
+            <field name="name">Approval Request: unlink request owner rule</field>
+            <field name="model_id" ref="model_th_custom_approval_request"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="0"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="domain_force">[('th_request_owner_id', '=', user.id), ('th_request_status', 'in', ['cancel', 'new'])]</field>
+        </record>
+
+        <record id="th_approval_request_approvers_rule" model="ir.rule">
+            <field name="name">Approval Request: approvers rule</field>
+            <field name="model_id" ref="model_th_custom_approval_request"/>
+            <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="domain_force">[('th_approver_ids.th_user_id','=', user.id)]</field>
+        </record>
+
+        <record id="th_approval_request_user" model="ir.rule">
+            <field name="name">Approval Request: user</field>
+            <field name="model_id" ref="model_th_custom_approval_request"/>
+            <field name="groups" eval="[(4, ref('group_th_custom_approval_user'))]"/>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="th_approval_request_user_unlink" model="ir.rule">
+            <field name="name">Approval Request: user unlink</field>
+            <field name="model_id" ref="model_th_custom_approval_request"/>
+            <field name="groups" eval="[(4, ref('group_th_custom_approval_user'))]"/>
+            <field name="perm_read" eval="0"/>
+            <field name="perm_write" eval="0"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="domain_force">[('th_request_status','=','cancel')]</field>
+        </record>
+
+        <!-- Multi-company rules -->
+        <record model="ir.rule" id="th_approval_request_rule">
+            <field name="name">approval_request multi-company</field>
+            <field name="model_id" search="[('model','=','th.custom.approval.request')]" model="ir.model"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record model="ir.rule" id="th_approval_category_rule">
+            <field name="name">approval_category multi-company</field>
+            <field name="model_id" search="[('model','=','th.custom.approval.category')]" model="ir.model"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record model="ir.rule" id="th_approval_approver_rule">
+            <field name="name">approval_approver multi-company</field>
+            <field name="model_id" search="[('model','=','th.custom.approval.approver')]" model="ir.model"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record model="ir.rule" id="th_approval_product_line_rule">
+            <field name="name">approval_product_line multi-company</field>
+            <field name="model_id" search="[('model','=','th.custom.approval.product.line')]" model="ir.model"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <record id="th_approval_manager_user_rule" model="ir.rule">
+            <field name="name">Department Manager Approval Rule</field>
+            <field name="model_id" ref="model_th_custom_approval_request"/>
+            <field name="groups" eval="[(4, ref('th_group_approval_manager_user'))]"/>
+            <field name="domain_force">[
+                '&amp;',
+                    ('th_request_owner_id.employee_id', 'child_of', user.employee_id.id or 0),
+                    ('th_request_owner_id.employee_id', '!=', user.employee_id.id or 0)
+            ]
+            </field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+        </record>
+    </data>
+</odoo>

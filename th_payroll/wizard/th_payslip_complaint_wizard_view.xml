@@ -1,0 +1,34 @@
+<odoo>
+    <!-- View cho Wizard -->
+    <record id="th_payslip_complaint_wizard_form" model="ir.ui.view">
+        <field name="name">th.payslip.complaint.wizard.form</field>
+        <field name="model">th.payslip.complaint.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Khiếu nại phiếu lương">
+                <group>
+                     <field name="th_complaint_handler_domain" invisible="1"/>
+                     <field name="th_complaint_reason" required="1" options='{"no_open": True, "no_create": True}'/>
+                     <field name="th_complaint_handler_id" required="1" options='{"no_open": True, "no_create": True}' domain="th_complaint_handler_domain"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Gửi khiếu nại" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="th_payslip_complaint_confirm_wizard_form" model="ir.ui.view">
+        <field name="name">th.payslip.complaint.confirm.wizard.form</field>
+        <field name="model">th.payslip.complaint.confirm.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xác nhận Hoàn thành Xử lý Khiếu nại">
+                <div class="oe_form_warning w-100">Bạn có chắc chắn muốn đổi trạng thái sang thành hoàn thành xử lý khiếu nại ?</div>
+                <div class="oe_form_warning w-100">Khi xác nhận, các thay đổi sẽ được ghi vào nhật ký hoạt động của phiếu lương.</div>
+                <footer>
+                    <button string="Xác nhận" name="action_confirm" type="object" class="btn-primary"/>
+                    <button string="Hủy" name="action_cancel" type="object" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

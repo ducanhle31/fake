@@ -1,0 +1,287 @@
+<odoo>
+    <record id="th_student_profile_view_tree" model="ir.ui.view">
+        <field name="name">th_student_profile_view_tree</field>
+        <field name="model">th.student.profile</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" invisible="1" />
+                <field name="th_gender" optional="show" />
+                <field name="th_birthday" optional="show" />
+                <field name="th_origin_id" optional="show" />
+                <field name="th_profile_status" optional="show" />
+                <field name="th_date_of_delivery" optional="show" />
+                <field name="th_handover_status" optional="show" />
+                <field name="th_reason" optional="hide" />
+                <field name="th_missing_file" optional="hide" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_student_profile_view_form" model="ir.ui.view">
+        <field name="name">th_student_profile_view_form</field>
+        <field name="model">th.student.profile</field>
+        <field name="arch" type="xml">
+            <form string="" create="0">
+                <sheet>
+                    <!--                    <div class="oe_button_box" name="button_box">-->
+                    <!--                        <button class="oe_stat_button o_res_partner_tip_opp" type="object"-->
+                    <!--                                name="action_view_crm_lead"-->
+                    <!--                                icon="fa-star" invisible="context.get('from_srm_b2b', False)">-->
+                    <!--                            <div class="o_stat_info">-->
+                    <!--                                <span class="o_stat_text">Cơ hội</span>-->
+                    <!--                            </div>-->
+                    <!--                        </button>-->
+                    <!--                    </div>-->
+                    <div class="oe_title">
+                        <h1>
+                            <field class="text-break" name="name" placeholder="Hồ sơ ..." />
+                        </h1>
+                    </div>
+                    <group name="state_profile">
+                        <group name="state_profile1" string="Trạng thái hồ sơ">
+
+                            <!--                            <field name="th_reason"/>-->
+                        </group>
+                        <group string="">
+                            <field name="th_date_of_delivery" />
+                            <field name="th_check_date_of_delivery" invisible="1" />
+                            <field name="th_handover_status" />
+                            <field name="th_date_of_receipt" />
+                            <field name="th_profile_status" required="1" />
+                            <field name="th_reason" />
+                        </group>
+                    </group>
+                    <group name="admission_decision"
+                        attrs="{'invisible': [('th_decision_name', '=', False)]}">
+                        <group name="admission_decision_name" string="Quyết định trúng tuyển">
+                            <field name="th_decision_name" readonly="1" />
+                            <field name="th_decision_date" readonly="1" />
+                        </group>
+                        <group name="th_student" string="">
+                            <field name="th_student_code" readonly="1" />
+                        </group>
+                    </group>
+                    <group>
+                        <group name="info_partner" string="Thông tin cá nhân">
+                            <!--                            <field name="th_partner_id" options="{'no_create': True, 'no_open':
+                            True}"/>-->
+                            <field name="th_first_and_last_name" invisible="1" />
+                            <field name="th_gender" />
+                            <field name="th_place_of_birth_id"
+                                options='{"no_open": True, "no_create": True}' />
+                            <field name="th_birthday" />
+                            <field name="th_citizen_identification" />
+                            <field name="th_date_iden" />
+                            <label for="th_street_permanent" string="Hộ khẩu thường trú" />
+                            <div class="o_address_format">
+                                <field name="th_country_permanent_id" invisible="1" />
+                                <field name="th_district_permanent_id" invisible="1" />
+                                <field name="th_street_permanent" placeholder="Hộ khẩu thường trú" />
+                                <field name="th_ward_permanent_id" options="{'no_open': True, 'no_create': True}" placeholder="Xã / Phường " />
+                                <field name="th_state_permanent_id" options="{'no_open': True, 'no_create': True}" placeholder="Tỉnh" />
+                            </div>
+                        </group>
+                        <group string="">
+
+                            <field name="th_ethnicity_id"
+                                options='{"no_open": True, "no_create": True}' />
+                            <field name="th_religion_id"
+                                options='{"no_open": True, "no_create": True}' />
+                            <field name="th_job" />
+                            <field name="th_unit_for_work" />
+                            <label for="th_street" string="Địa chỉ" />
+                            <div class="o_address_format">
+                                <field name="th_country_id" invisible="1"/>
+                                <field name="th_district_id" invisible="1"/>
+                                <field name="th_street" placeholder="Địa chỉ hiện tại" />
+                                <field name="th_ward_id" options="{'no_open': True, 'no_create': True}" placeholder="Xã / Phường" />
+                                <field name="th_state_id" options="{'no_open': True, 'no_create': True}" placeholder="Tỉnh" />
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="info_profile" string="Thông tin hồ sơ">
+                            <group>
+                                <group string="Hồ sơ">
+                                    <field name="th_cover_profile" />
+                                    <field name="th_profile_image" />
+                                    <field name="th_profile_degree" />
+                                    <field name="th_profile_graduate" />
+                                    <field name="th_profile_transcript" />
+                                    <field name="th_school_profile" />
+                                </group>
+                                <group string="">
+                                    <field name="th_pdk" />
+                                    <field name="th_birth_certificate" />
+                                    <field name="th_citizen_identification_submitted" />
+                                    <field name="th_curriculum_vitae" />
+                                    <field name="th_score_transfer" />
+                                    <field name="th_other" />
+                                    <!-- <field name="th_missing_file" /> -->
+                                </group>
+                                <group string="Thông tin bằng và bảng điểm">
+                                    <field name="th_awarding_diplomas" />
+                                     <field name="th_high_school" />
+                                    <field name="th_graduation_year" />
+                                    <field name="th_major_studied" />
+                                    <field name="th_certificate_number" />
+                                    <field name="th_reference_number" />
+                                    <field name="th_origin_id" invisible="1" />
+                                </group>
+                                <group string="">
+                                    <field name="th_graduation_rank" />
+<!--                                     <field name="th_graduation_year" />-->
+                                    <field name="th_form_of_train" />
+                                    <field name="th_medium_score_in4" />
+                                    <field name="th_medium_score_in10" />
+                                    <field name="th_train_system" invisible="1" />
+                                    <!--<field name="th_reusable_source_name"/>-->
+                                </group>
+                                <group string="Thông tin điểm cấp 3" colspan="2">
+                                  
+                                    <div colspan="2" style="display: flex; gap: 12px; width: 100%; margin-bottom: 8px;">
+                                     <div style="flex: 1;">
+                                            <group>
+                                                <field name="th_high_school_diploma_number" />
+                                                <field name="th_high_school_ref_number" />
+                                                <field name="th_high_school_graduation_date" />
+                                                <field name="th_combination_sub_id"
+                                                    options='{"no_open": True, "no_create": True}' />
+                                    </group>
+                                        </div>
+                                        <div style="flex: 1; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px;">
+                                            <div style="font-weight: 600; color: #495057; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #dee2e6;">Lớp 10</div>
+                                            <group>
+                                                <field name="th_subject_score_10_1" />
+                                                <field name="th_subject_score_10_2" />
+                                                <field name="th_subject_score_10_3" />
+                                                <field name="th_10_performance" />
+                                                <field name="th_10_conduct" />
+                                            </group>
+                                        </div>
+                                        <div style="flex: 1; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px;">
+                                            <div style="font-weight: 600; color: #495057; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #dee2e6;">Lớp 11</div>
+                                            <group>
+                                                <field name="th_subject_score_11_1" />
+                                                <field name="th_subject_score_11_2" />
+                                                <field name="th_subject_score_11_3" />
+                                                <field name="th_11_performance" />
+                                                <field name="th_11_conduct" />
+                                            </group>
+                                        </div>
+                                        <div style="flex: 1; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px;">
+                                            <div style="font-weight: 600; color: #495057; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #dee2e6;">Lớp 12</div>
+                                            <group>
+                                                <field name="th_subject_score_1" />
+                                                <field name="th_subject_score_2" />
+                                                <field name="th_subject_score_3" />
+                                                <field name="th_12_performance" />
+                                                <field name="th_12_conduct" />
+                                            </group>
+                                        </div>
+                                    </div>
+                                    <group colspan="2" string="">
+                                       
+                                    </group>
+                                </group>
+                                <group string="Thông tin gia đình" colspan="2">
+                                    <div colspan="2" style="display: flex; gap: 16px; flex-wrap: wrap; width: 100%;">
+                                        <!-- Thông tin Cha -->
+                                        <div style="flex: 1; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px;">
+                                            <div style="font-weight: 600; color: #495057; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #dee2e6; text-transform: uppercase; font-size: 0.75rem;">Thông tin cha</div>
+                                            <group>
+                                                <field name="th_father_name" />
+                                                <field name="th_father_birther" />
+                                                <field name="th_father_job" />
+                                            </group>
+                                        </div>
+                                        <!-- Thông tin Mẹ -->
+                                        <div style="flex: 1; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px;">
+                                            <div style="font-weight: 600; color: #495057; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #dee2e6; text-transform: uppercase; font-size: 0.75rem;">Thông tin mẹ</div>
+                                            <group>
+                                                <field name="th_mother_name" />
+                                                <field name="th_mother_birther" />
+                                                <field name="th_mother_job" />
+                                            </group>
+                                        </div>
+                                        <!-- Thông tin Người thân -->
+                                        <div style="flex: 1; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px;">
+                                            <div style="font-weight: 600; color: #495057; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid #dee2e6; text-transform: uppercase; font-size: 0.75rem;">Thông tin người thân</div>
+                                            <group>
+                                                <field name="th_relative_name" />
+                                                <field name="th_relative_birther" />
+                                                <field name="th_relative_job" />
+                                            </group>
+                                        </div>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                        <!--                        <page string="Thông tin điểm số" name="score_info">-->
+                        <!--                            <group>-->
+                        <!--                                <group string="Thông tin điểm cấp 3">-->
+                        <!--                                    <field name="th_high_school"/>-->
+                        <!--                                    <field name="th_combination_sub_id" options='{"no_open": True,
+                        "no_create": True}'/>-->
+                        <!--                                    <field name="th_subject_score_1"/>-->
+                        <!--                                    <field name="th_subject_score_2"/>-->
+                        <!--                                    <field name="th_subject_score_3"/>-->
+                        <!--                                </group>-->
+                        <!--                                <group string="">-->
+                        <!--                                    <field name="th_medium_score_in4"/>-->
+                        <!--                                    <field name="th_medium_score_in10"/>-->
+                        <!--                                </group>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                        <!--                        <page name="family_relationship" string="Quan hệ gia đình">-->
+                        <!--                            <group>-->
+                        <!--                                <group name="info_father" string="Thông tin cha">-->
+                        <!--                                    <field name="th_father_name"/>-->
+                        <!--                                    <field name="th_father_birther"/>-->
+                        <!--                                    <field name="th_father_job"/>-->
+                        <!--                                </group>-->
+                        <!--                                <group name="info_mother" string="Thông tin mẹ">-->
+                        <!--                                    <field name="th_mother_name"/>-->
+                        <!--                                    <field name="th_mother_birther"/>-->
+                        <!--                                    <field name="th_mother_job"/>-->
+                        <!--                                </group>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                        <!--                        <page name="other_info" string="Thông tin khác">-->
+                        <!--                            <group>-->
+                        <!--                                <group string="Thông tin khác">-->
+                        <!--                                    <field name="th_graduation_rank"/>-->
+                        <!--                                    <field name="th_job"/>-->
+                        <!--                                    <field name="th_unit_for_work"/>-->
+                        <!--                                    <field name="th_awarding_diplomas"/>-->
+                        <!--                                    <field name="th_major_studied"/>-->
+                        <!--                                    <field name="th_origin_id" invisible="1"/>-->
+                        <!--                                </group>-->
+                        <!--                                <group string="">-->
+                        <!--                                    <field name="th_graduation_year"/>-->
+                        <!--                                    <field name="th_form_of_train"/>-->
+                        <!--                                    <field name="th_certificate_number"/>-->
+                        <!--                                    <field name="th_reference_number"/>-->
+                        <!--                                    <field name="th_reusable_source_name"/>-->
+                        <!--                                </group>-->
+                        <!--                            </group>-->
+                        <!--                        </page>-->
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_student_profile_view_act" model="ir.actions.act_window">
+        <field name="name">Hồ sơ</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student.profile</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('th_origin_id', '=', active_id),('active', '=',True)]</field>
+    </record>
+</odoo>

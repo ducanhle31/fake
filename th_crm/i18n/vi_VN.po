@@ -1,0 +1,105 @@
+#. module: crm
+#: model:ir.model.fields,field_description:crm.field_crm_stage__is_won
+msgid "Is Won Stage?"
+msgstr "Tình trạng Thắng?"
+
+#. module: crm
+#: model:ir.ui.menu,name:crm.crm_team_config
+msgid "Sales Teams"
+msgstr "Đội tư vấn"
+
+#. module: crm
+#: model:ir.actions.act_window,name:crm.crm_stage_action
+#: model:ir.ui.menu,name:crm.menu_crm_lead_stage_act
+#: model_terms:ir.ui.view,arch_db:crm.crm_stage_tree
+msgid "Stages"
+msgstr "Mối quan hệ"
+
+#. module: crm
+#: model:ir.ui.menu,name:crm.menu_crm_opportunities
+#: model_terms:ir.ui.view,arch_db:crm.crm_opportunity_report_view_search
+#: model_terms:ir.ui.view,arch_db:crm.view_crm_case_opportunities_filter
+msgid "My Pipeline"
+msgstr "Danh sách cơ hội"
+
+#. module: crm
+#: code:addons/crm/models/crm_team.py:0
+#: model:ir.actions.act_window,name:crm.crm_lead_action_pipeline
+#, python-format
+msgid "Pipeline"
+msgstr "Cơ hội"
+
+#. module: crm
+#: code:addons/crm/models/res_config_settings.py:0
+#: code:addons/crm/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:crm.field_crm_activity_report__stage_id
+#: model:ir.model.fields,field_description:crm.field_crm_lead__stage_id
+#: model_terms:ir.ui.view,arch_db:crm.crm_activity_report_view_search
+#: model_terms:ir.ui.view,arch_db:crm.crm_opportunity_report_view_search
+#: model_terms:ir.ui.view,arch_db:crm.crm_stage_form
+#: model_terms:ir.ui.view,arch_db:crm.view_crm_case_opportunities_filter
+#, python-format
+msgid "Stage"
+msgstr "Mối quan hệ"
+
+#. module: crm
+#: model:crm.lead.scoring.frequency.field,name:crm.frequency_field_tag_ids
+#: model:ir.model.fields,field_description:crm.field_crm_lead__tag_ids
+#: model:ir.ui.menu,name:crm.menu_crm_lead_categ
+msgid "Nhóm cơ hội"
+msgstr "Nhóm cơ hội"
+
+
+#. module: th_crm
+#: model_terms:ir.ui.view,arch_db:th_crm.view_popup_refund_th_invoice
+msgid "Reversal Date"
+msgstr "Ngày đảo ngược"
+
+#. module: th_crm
+#: model:ir.model.fields,field_description:th_crm.field_th_refund_invoice__date
+msgid "Reversal date"
+msgstr "Ngày hoàn tiền"
+
+#. module: th_crm
+#. odoo-python
+#: code:addons/th_crm/wizard/th_refund_invoice.py:0
+#, python-format
+msgid "Reversal of: %(move_name)s, %(reason)s"
+msgstr "Đảo ngược của: %(move_name)s, %(reason)s"
+
+#. module: th_crm
+#: model_terms:ir.ui.view,arch_db:th_crm.view_popup_refund_th_invoice
+msgid "Reverse Journal Entry"
+msgstr "Nhật ký đảo ngược"
+
+#. module: th_crm
+#. odoo-python
+#: code:addons/th_crm/wizard/th_refund_invoice.py:0
+#, python-format
+msgid "You can only reverse posted moves."
+msgstr "Bạn chỉ có thể đảo ngược các hóa đơn chưa có hóa đơn đảo."
+
+#. module: crm
+#: model:ir.ui.menu,name:crm.crm_menu_sales
+msgid "Sales"
+msgstr "Cơ hội"
+
+#. module: sales_team
+#: model:ir.actions.act_window,name:sales_team.crm_team_action_config
+#: model:ir.actions.act_window,name:sales_team.crm_team_action_sales
+#: model:ir.model.fields,field_description:sales_team.field_res_users__crm_team_ids
+msgid "Sales Teams"
+msgstr "Đội tư vấn"
+
+#. module: crm
+#: model:ir.model.fields,field_description:crm.field_crm_activity_report__user_id
+#: model:ir.model.fields,field_description:crm.field_crm_lead2opportunity_partner__user_id
+#: model:ir.model.fields,field_description:crm.field_crm_lead2opportunity_partner_mass__user_id
+#: model:ir.model.fields,field_description:crm.field_crm_lead__user_id
+#: model:ir.model.fields,field_description:crm.field_crm_merge_opportunity__user_id
+#: model_terms:ir.ui.view,arch_db:crm.crm_activity_report_view_search
+#: model_terms:ir.ui.view,arch_db:crm.crm_opportunity_report_view_search
+#: model_terms:ir.ui.view,arch_db:crm.view_crm_case_leads_filter
+#: model_terms:ir.ui.view,arch_db:crm.view_crm_case_opportunities_filter
+msgid "Salesperson"
+msgstr "Người phụ trách"

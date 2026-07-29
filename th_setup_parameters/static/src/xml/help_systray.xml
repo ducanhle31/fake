@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="th_setup_parameters.HelpFloatingIcon" owl="1">
+        <div class="th-help-floating-container">
+            <div class="th-help-floating-btn" t-on-click="onClickNavigate" title="Hướng dẫn sử dụng">
+                <i class="fa fa-book" aria-hidden="true"></i>
+            </div>
+        </div>
+    </t>
+</templates>

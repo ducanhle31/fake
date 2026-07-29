@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Default Data -->
+    <data noupdate="1">
+        <record id="hr_recruitment_stage_l0" model="hr.recruitment.stage">
+            <field name="name">L0</field>
+            <field name="sequence">0</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l1" model="hr.recruitment.stage">
+            <field name="name">L1</field>
+            <field name="sequence">1</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l2" model="hr.recruitment.stage">
+            <field name="name">L2</field>
+            <field name="sequence">2</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l3a" model="hr.recruitment.stage">
+            <field name="name">L3A</field>
+            <field name="sequence">3</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l3b" model="hr.recruitment.stage">
+            <field name="name">L3B</field>
+            <field name="sequence">4</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l4a" model="hr.recruitment.stage">
+            <field name="name">L4A</field>
+            <field name="sequence">5</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l4b" model="hr.recruitment.stage">
+            <field name="name">L4B</field>
+            <field name="sequence">6</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l5a" model="hr.recruitment.stage">
+            <field name="name">L5A</field>
+            <field name="sequence">7</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">True</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l5b" model="hr.recruitment.stage">
+            <field name="name">L5B</field>
+            <field name="sequence">8</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l6a" model="hr.recruitment.stage">
+            <field name="name">L6A</field>
+            <field name="sequence">9</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">True</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l6b" model="hr.recruitment.stage">
+            <field name="name">L6B</field>
+            <field name="sequence">10</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l7" model="hr.recruitment.stage">
+            <field name="name">L7</field>
+            <field name="sequence">11</field>
+            <field name="fold">False</field>
+            <field name="hired_stage">False</field>
+        </record>
+
+        <record id="hr_recruitment_stage_l8" model="hr.recruitment.stage">
+            <field name="name">L8</field>
+            <field name="sequence">12</field>
+            <field name="fold">True</field>
+            <field name="hired_stage">True</field>
+        </record>
+    </data>
+</odoo>

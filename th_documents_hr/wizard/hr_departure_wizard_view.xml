@@ -1,0 +1,16 @@
+<odoo>
+    <record id="hr_departure_wizard_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr_departure_wizard_view_form_inherit</field>
+        <field name="model">hr.departure.wizard</field>
+        <field name="inherit_id" ref="documents_hr.hr_departure_wizard_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='send_hr_documents_access_link']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="documents_hr.ir_actions_server_send_access_link" model="ir.actions.server">
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_no_one')])]"/>
+    </record>
+</odoo>

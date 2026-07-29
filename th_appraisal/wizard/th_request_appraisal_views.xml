@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_appraisal_request_appraisal_form" model="ir.ui.view">
+        <field name="name">th.appraisal.request.appraisal.form</field>
+        <field name="model">th.request.appraisal</field>
+        <field name="arch" type="xml">
+            <form string="Yêu cầu đánh giá">
+                <sheet>
+                    <group>
+                        <field name="recipient_ids" widget="many2many_tags" placeholder="Thêm người nhận..." required="1"/>
+                        <field name="subject" placeholder="Yêu cầu đánh giá" required="1" string="Chủ đề"/>
+                    </group>
+                    <field name="user_body" class="oe-bordered-editor" placeholder="Nhập nội dung tại đây..."/>
+                    <footer>
+                        <button string="Gửi" name="action_invite" type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

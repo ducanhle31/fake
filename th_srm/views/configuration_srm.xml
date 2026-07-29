@@ -1,0 +1,124 @@
+<odoo>
+    <record id="th_internship_conditions_view_tree" model="ir.ui.view">
+        <field name="name">th.internship.conditions.view.tree</field>
+        <field name="model">th.internship.conditions</field>
+        <field name="arch" type="xml">
+            <tree string="Internship Conditions" create="1" delete="1" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_exempted_subject_view_tree" model="ir.ui.view">
+        <field name="name">th.exempted.subject.view.tree</field>
+        <field name="model">th.exempted.subject</field>
+        <field name="arch" type="xml">
+            <tree string="Exempted Subject" create="1" delete="1" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_status_student_particular_view_tree" model="ir.ui.view">
+        <field name="name">th.status.student.particular.view.tree</field>
+        <field name="model">th.status.student.particular</field>
+        <field name="arch" type="xml">
+            <tree string="Status Student Particular" create="1" delete="1" editable="bottom">
+                <field name="th_status_student_particular"/>
+                <field name="th_status"/>
+                <field name="th_stop_learning_particular"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_status_student_vstep_view_tree" model="ir.ui.view">
+        <field name="name">th.status.student.vstep.view.tree</field>
+        <field name="model">th.status.student.particular</field>
+        <field name="arch" type="xml">
+            <tree string="Status Student VSTEP" create="1" delete="1" editable="bottom">
+                <field name="th_status_student_particular"/>
+                <field name="th_status_vstep"/>
+                <field name="th_on_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'on_learning')]}"
+                                                    options="{'no_create': True}"/>
+                <field name="th_stop_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'stop_learning')]}"
+                                                    options="{'no_create': True}"/>
+                <field name="th_completed_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'completed')]}"
+                                                    options="{'no_create': True}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_fee_status_particular_view_tree" model="ir.ui.view">
+        <field name="name">th.fee.status.particular.view.tree</field>
+        <field name="model">th.fee.status.particular</field>
+        <field name="arch" type="xml">
+            <tree string="Fee Status Particular" create="1" delete="1" editable="bottom">
+                <field name="th_fee_status_particular"/>
+                <field name="th_fee_status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_care_schedule_of_defer_view_tree" model="ir.ui.view">
+        <field name="name">th.care.schedule.of.defer.view.tree</field>
+        <field name="model">th.care.schedule.of.defer</field>
+        <field name="arch" type="xml">
+            <tree string="Care Schedule Of Defer" create="1" delete="1" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_subject_registration_status_view_tree" model="ir.ui.view">
+        <field name="name">th.subject.registration.status.view.tree</field>
+        <field name="model">th.subject.registration.status</field>
+        <field name="arch" type="xml">
+            <tree string="Subject Registration Status" create="1" delete="1" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+
+
+    <record id="th_status_category_view_form_srm" model="ir.ui.view">
+        <field name="name">th_status_category_view_form_srm</field>
+        <field name="model">th.status.category</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="th_type" invisible="1"/>
+                        <field name="th_description"/>
+                    </group>
+                    <notebook>
+                        <page string="Trang thái chi tiết">
+                            <field name="th_status_detail_ids">
+                                    <tree editable="bottom">
+                                        <field name="sequence"  widget="handle"/>
+                                        <field name="name"/>
+                                        <field name="th_description"/>
+                                        <field name="th_type" invisible="1"/>
+                                    </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_status_category_view_srm_act" model="ir.actions.act_window">
+        <field name="name">Nhóm tình trạng</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.status.category</field>
+         <field name="domain">[('th_type','=','srm')]</field>
+        <field name="context">{'default_th_type': 'srm'}</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_setup_parameters.th_call_status_category_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_status_category_view_form_srm')})]"/>
+    </record>
+
+</odoo>

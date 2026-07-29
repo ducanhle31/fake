@@ -1,0 +1,75 @@
+<odoo>
+    <template id="th_report_helpdesk_ticket_document">
+        <t t-call="web.basic_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.env.lang)"/>
+            <div class="main">
+                <div class="text-center" style=" margin-top: 20px;">
+                    <h2><t t-esc="o.name"/></h2>
+                </div>
+                <table class="table table-sm text-center" style="margin-top: 20px;">
+                    <tbody style="text-align: left;">
+                        <tr>
+                            <td style="border: 0px solid black; margin-left: 20px;"><b>Customer:</b></td>
+                            <td style="border: 0px solid black;"><t t-esc="o.partner_id.name"/></td>
+                            <td style="border: 0px solid black;"><b>Help Ticket Type:</b></td>
+                            <td style="border: 0px solid black;">
+                                <t t-if="o.th_type_ticket == 'internal'">Internal Help Ticket</t>
+                                <t t-if="o.th_type_ticket == 'external'">External Help Ticket</t>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="border: 0px solid black;"><b>Customer Email:</b></td>
+                            <td style="border: 0px solid black;"><t t-esc="o.partner_email"/></td>
+                            <td style="border: 0px solid black;"><b>Help Category:</b></td>
+                            <td style="border: 0px solid black;"><t t-esc="o.th_help_category.name"/></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 0px solid black;"><b>Customer Phone:</b></td>
+                            <td style="border: 0px solid black;"><t t-esc="o.partner_phone"/></td>
+                            <td style="border: 0px solid black;"><b>Help Topic:</b></td>
+                            <td style="border: 0px solid black;"><t t-esc="o.th_help_topic.name"/></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 0px solid black;"><b>Created by:</b></td>
+                            <td style="border: 0px solid black;"><t t-esc="o.create_uid.name"/></td>
+                            <td style="border: 0px solid black;"><b>Helpdesk Team:</b></td>
+                            <td style="border: 0px solid black;"><t t-esc="o.team_id.name"/></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 0px solid black;"><b></b></td>
+                            <td style="border: 0px solid black;"></td>
+                            <td style="border: 0px solid black;"><b>Assigned to:</b></td>
+                            <td style="border: 0px solid black;"><t t-esc="o.th_user_id.name"/></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 0px solid black;"><b></b></td>
+                            <td style="border: 0px solid black;"></td>
+                            <td style="border: 0px solid black;"><b>SLA Deadline:</b></td>
+                            <td style="border: 0px solid black;"><t t-esc="o.th_sla_deadline.date()"/></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 0px solid black;">Description:</td>
+                            <td colspan="3" style="border: 0px solid black;"><t t-esc="o.description"/></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 0px solid black;">Corrective Actions:</td>
+                            <td colspan="3" style="border: 0px solid black;"><t t-esc="o.x_actions"/></td>
+                        </tr>
+                        <tr>
+                            <td style="border: 0px solid black;">Further suggestion:</td>
+                            <td colspan="3" style="border: 0px solid black;"><t t-esc="o.x_suggestion"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="th_helpdesk_ticket_payslip">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="th_helpdesk.th_report_helpdesk_ticket_document" t-lang="o.env.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

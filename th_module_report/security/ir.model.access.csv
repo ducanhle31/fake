@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_report_th_apm_export_user,report_th_apm_export_user,model_report_th_apm_export_user,,1,1,1,1
+access_report_th_report_partner_apm,report_th_apm_export_partner,model_report_th_apm_export_partner,,1,1,1,1

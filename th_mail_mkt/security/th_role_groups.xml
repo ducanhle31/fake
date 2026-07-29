@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'mass_mailing'), ('name', '=', 'group_mass_mailing_user')]"/>
+            </function>
+            <value eval="{'noupdate': False}"/>
+        </function>
+        <record id="mass_mailing.group_mass_mailing_user" model="res.groups">
+            <field name="name">Nhân viên</field>
+            <field name="implied_ids" eval="[
+                (4, ref('base.group_user')),
+                (4, ref('th_limited_th_mail_mkt_employee')),
+                (4, ref('th_template_th_mail_mkt_employee'))
+            ]"/>
+        </record>
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'mass_mailing'), ('name', '=', 'group_mass_mailing_user')]"/>
+            </function>
+            <value eval="{'noupdate': True}"/>
+        </function>
+        <!-- Vai trò Trưởng nhóm -->
+        <record id="th_role_th_mail_mkt_team_manager" model="res.groups">
+            <field name="name">Trưởng nhóm</field>
+            <field name="category_id" ref="base.module_category_marketing_email_marketing"/>
+            <field name="implied_ids" eval="[
+                (4, ref('th_template_th_mail_mkt_team_manager')),
+                (4, ref('th_limited_th_mail_mkt_team_manager')),
+                (4, ref('mass_mailing.group_mass_mailing_user')),
+            ]"/>
+        </record>
+
+        <!-- Vai trò admin -->
+        <record id="th_role_th_mail_mkt_admin" model="res.groups">
+            <field name="name">Admin</field>
+            <field name="category_id" ref="base.module_category_marketing_email_marketing"/>
+            <field name="implied_ids" eval="[
+                (4, ref('th_role_th_mail_mkt_team_manager')),
+                (4, ref('th_template_th_mail_mkt_admin')),
+                (4, ref('th_limited_th_mail_mkt_admin')),
+            ]"/>
+        </record>
+
+    </data> 
+</odoo>

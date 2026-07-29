@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="utm_campaign_view_form" model="ir.ui.view">
+        <field name="name">utm.campaign.view.form</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.utm_campaign_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@class='oe_highlight']" position="attributes">
+                <attribute name="attrs">{'invisible': [('th_state', '!=', 'approved')]}</attribute>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <field name="th_state" widget="statusbar"/>
+                <button name="th_action_send_for_approval"
+                        type="object"
+                        string="Gửi phê duyệt"
+                        class="btn-primary"
+                        attrs="{'invisible': [('th_state', '!=', 'draft')]}"
+                />
+
+                <button name="th_action_approve"
+                        type="object"
+                        string="Phê duyệt"
+                        class="btn-primary"
+                        attrs="{'invisible': [('th_state', '!=', 'waiting')]}"
+                        groups="th_mail_mkt.th_role_th_mail_mkt_team_manager, th_mail_mkt.th_role_th_mail_mkt_admin"
+                />
+                <button name="th_action_completed"
+                        type="object"
+                        string="Hoàn thành"
+                        class="btn-primary"
+                        attrs="{'invisible': [('th_state', '!=', 'approved')]}"
+                        groups="th_mail_mkt.th_role_th_mail_mkt_team_manager, th_mail_mkt.th_role_th_mail_mkt_admin"
+                />
+
+                <button name="action_open_reject_wizard"
+                        type="object"
+                        string="Từ chối"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('th_state', '!=', 'waiting')]}"
+                        groups="th_mail_mkt.th_role_th_mail_mkt_team_manager, th_mail_mkt.th_role_th_mail_mkt_admin"
+                />
+
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="th_mailing_team_domain"  invisible="1" required="1"/>
+                <field name="th_mailing_team_id" domain="th_mailing_team_domain" required="1" options="{'no_open': True, 'no_create': True}"/>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="utm_campaign_kanban_inherit_state" model="ir.ui.view">
+        <field name="name">utm.campaign.kanban.inherit.state</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.utm_campaign_view_kanban"/>
+        <field name="arch" type="xml">
+
+            <!-- 1. Thay group_by -->
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="default_group_by">th_state</attribute>
+            </xpath>
+
+            <!-- 2. Thay field stage_id trong thẻ <kanban> -->
+            <xpath expr="//kanban/field[@name='stage_id']" position="replace">
+                <field name="th_state"/>
+            </xpath>
+
+            <xpath expr="//div[@class='o_kanban_record_body']" position="inside">
+                <field name="th_mailing_team_domain"  invisible="1"/>
+                <field name="th_mailing_team_id" domain="th_mailing_team_domain" required="1" options="{'no_open': True, 'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="utm_campaign_quick_create_inherit" model="ir.ui.view">
+        <field name="name">utm.campaign.quick.create.inherit</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.utm_campaign_view_form_quick_create"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="th_mailing_team_domain"  invisible="1"/>
+                <field name="th_mailing_team_id" domain="th_mailing_team_domain" required="1" options="{'no_open': True, 'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

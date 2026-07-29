@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_user_audit_log_root"
+              name="User Audit Log"
+              sequence="1"
+              web_icon="th_user_audit_log,static/description/icon.png"/>
+
+    <!--Wizard-->
+    <menuitem id="menu_user_activity_wizard"
+              name="User Activity"
+              parent="menu_user_audit_log_root"
+              action="action_user_activity_wizard"
+              sequence="5"
+              groups="th_user_audit_log.th_group_user_audit_log_view"/>
+</odoo>

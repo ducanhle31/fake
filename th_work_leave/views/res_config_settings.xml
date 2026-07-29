@@ -1,0 +1,86 @@
+<odoo>
+    <record id="th_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">th.res.config.settings.view.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='attendance_type_setting_container']" position="after">
+                <h2>Forgotten Attendances</h2>
+                <div class="row mt16 o_settings_container" name="pincode_setting_container">
+                    <div class="col-12 col-lg-12 o_setting_box" title="When employees forget to check-in or check-out, emails will be sent to their manager">
+                        <div class="o_setting_left_pane">
+                            <field name="th_late_att_noti"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Notificatons for Forgotten Attendances</span>
+                            <div class="text-muted">
+                                When employees forget to check-in or check-out, emails will be sent to them and their manager
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt16 o_settings_container" name="attendance_type_setting_container" attrs="{'invisible': [('th_late_att_noti', '=', False)]}">
+                    <div class="col-xs-12 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <label for="th_hr_manager_id" string="Hr manager"/>
+                            <field name="th_hr_manager_id"/>
+                            <div class="text-muted">
+                                This person will receive notifications about all missing attendances
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label" name="project_forecast_msg">
+                                    Send notifications email
+                            </span>
+                             <div class="content-group">
+                                <div class="mt16">
+                                    <label for="th_att_notify_interval" class="o_light_label" string="Send missing attendance in the last"/>
+                                    <field name="th_att_notify_interval" class="oe_inline col-4 col-lg-2 mr-1 text-center"/>
+                                    <span>days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='overtime_settings']" position="after">
+                <h2>Thiết bị sinh trắc học</h2>
+                <div class="row mt16 o_settings_container" name="schedule_downloads">
+                    <div class="col-12 col-lg-6 o_setting_box">
+                        <div class="o_setting_left_pane"
+                             title="Kích hoạt số giờ làm thêm của nhân viên.">
+                            <field name="schedule_attendance_downloads"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="hr_attendance_overtime" string="Lên lịch tải xuống" class="o_form_label">
+                                Lên lịch tải xuống
+                            </label>
+                            <div class="text-muted">
+                                Nếu bật Lên lịch tải xuống, bạn sẽ tự động nhận được tất cả thông tin chấm công từ thiết
+                                bị Sinh trắc học theo thời gian đã lên lịch.
+                            </div>
+                            <div class="mt16"
+                                 attrs="{'invisible': [('schedule_attendance_downloads', '=', False)], 'required': [('schedule_attendance_downloads', '=', True)]}">
+                                <div class="mt16 row"
+                                     title="Số giờ làm thêm được tính từ ngày này. Số giờ làm thêm tiềm năng trước ngày này không được tính.">
+                                    <label for="schedule_time_interval"
+                                           class="o_light_label col-lg-4"/>
+                                    <field name="schedule_time_interval"
+                                           class="col-lg-2 w-30 "
+                                           style="width:90px;"
+                                           attrs="{'required':[('schedule_attendance_downloads', '=', True)]}"/>
+                                    <field name="schedule_time_period"
+                                           class="col-lg-2 w-30"
+                                           style="width:190px;"
+                                           attrs="{'required':[('schedule_attendance_downloads', '=', True)]}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

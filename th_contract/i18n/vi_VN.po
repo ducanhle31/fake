@@ -1,0 +1,4 @@
+#. module: hr_contract
+#: model:res.groups,name:hr_contract.group_hr_contract_employee_manager
+msgid "Employee Manager"
+msgstr "Quản lý hợp đồng"

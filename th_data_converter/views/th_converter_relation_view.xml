@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View của Quan hệ ID -->
+    <record id="th_converter_relation_view_tree" model="ir.ui.view">
+        <field name="name">th.converter.relation.tree</field>
+        <field name="model">th.converter.relation</field>
+        <field name="arch" type="xml">
+            <tree string="Quan hệ ID chuyển đổi" create="false" edit="false">
+                <field name="mapping_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="th_source_id"/>
+                <field name="th_target_id"/>
+                <button string="Xem nguồn" type="object" name="action_open_source_record" icon="fa-search" title="Mở bản ghi nguồn"/>
+                <button string="Xem đích" type="object" name="action_open_target_record" icon="fa-search" title="Mở bản ghi đích"/>
+                <button string="Lịch sử" type="object" name="action_view_logs" icon="fa-history" title="Xem lịch sử chuyển đổi"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View của Quan hệ ID -->
+    <record id="th_converter_relation_view_form" model="ir.ui.view">
+        <field name="name">th.converter.relation.form</field>
+        <field name="model">th.converter.relation</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết Quan hệ ID" create="false" edit="false">
+                <header>
+                    <button string="Xem bản ghi nguồn" type="object" name="action_open_source_record" class="btn-primary"/>
+                    <button string="Xem bản ghi đích" type="object" name="action_open_target_record" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Thông tin Mapping">
+                            <field name="mapping_id" readonly="1"/>
+                        </group>
+                        <group string="Thông tin ID">
+                            <field name="th_source_id" readonly="1"/>
+                            <field name="th_target_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lịch sử chuyển đổi (Logs)">
+                            <field name="log_ids" readonly="1">
+                                <tree string="Nhật ký chuyển đổi"
+                                      decoration-success="th_status == 'success'"
+                                      decoration-danger="th_status == 'fail'"
+                                      decoration-muted="th_status == 'skipped'"
+                                      default_order="id desc">
+                                    <field name="th_start_date" string="Bắt đầu"/>
+                                    <field name="th_status" widget="badge"
+                                           decoration-success="th_status == 'success'"
+                                           decoration-danger="th_status == 'fail'"
+                                           decoration-muted="th_status == 'skipped'"/>
+                                    <field name="th_is_dry_run" string="Dry Run"/>
+                                    <field name="th_duration" string="Thời gian (s)"/>
+                                    <field name="th_error_msg" string="Lỗi"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action Window của Quan hệ ID -->
+    <record id="th_converter_relation_action" model="ir.actions.act_window">
+        <field name="name">Quan hệ ID chuyển đổi</field>
+        <field name="res_model">th.converter.relation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>
+                Không có dữ liệu quan hệ ID nào.
+            </p>
+            <p>
+                Các bản ghi quan hệ ID sẽ tự động được tạo ra khi chạy chuyển đổi dữ liệu thành công.
+            </p>
+        </field>
+    </record>
+</odoo>

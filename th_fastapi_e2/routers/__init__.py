@@ -1,0 +1,1 @@
+from .th_e2_router import router as th_e2_router

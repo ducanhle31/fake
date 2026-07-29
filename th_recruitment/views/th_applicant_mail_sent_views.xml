@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Tree View cho Mail đã gửi -->
+    <record id="th_applicant_mail_sent_tree_view" model="ir.ui.view">
+        <field name="name">th.applicant.mail.sent.tree</field>
+        <field name="model">th.applicant.mail.sent</field>
+        <field name="arch" type="xml">
+            <tree string="Mail đã gửi" create="false" edit="false" delete="false">
+                <field name="th_applicant_name" string="Tên ứng viên"/>
+                <field name="th_job_name" string="Vị trí"/>
+                <field name="th_stage_name" string="Giai đoạn"/>
+                <field name="subject" string="Tiêu đề"/>
+                <field name="email_to" string="Email đến"/>
+                <field name="date" string="Ngày gửi"/>
+                <field name="state" string="Trạng thái" 
+                       decoration-success="state == 'sent'"
+                       decoration-info="state == 'outgoing'"
+                       decoration-danger="state == 'exception'"
+                       decoration-muted="state == 'cancel'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View cho Mail đã gửi -->
+    <record id="th_applicant_mail_sent_form_view" model="ir.ui.view">
+        <field name="name">th.applicant.mail.sent.form</field>
+        <field name="model">th.applicant.mail.sent</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết Mail" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="th_applicant_id" string="Ứng viên"/>
+                            <field name="th_applicant_name" string="Tên ứng viên"/>
+                            <field name="th_job_name" string="Vị trí"/>
+                            <field name="th_stage_name" string="Giai đoạn"/>
+                        </group>
+                        <group>
+                            <field name="email_from" string="Email từ"/>
+                            <field name="email_to" string="Email đến"/>
+                            <field name="date" string="Ngày gửi"/>
+                            <field name="state" string="Trạng thái"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="subject" string="Tiêu đề"/>
+                    </group>
+                    <notebook>
+                        <page string="Nội dung Email">
+                            <field name="body_html" string="Nội dung" widget="html"/>
+                        </page>
+                        <page string="Lý do thất bại" attrs="{'invisible': [('state', '!=', 'exception')]}">
+                            <field name="failure_reason" string="Lý do thất bại"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View cho Mail đã gửi -->
+    <record id="th_applicant_mail_sent_search_view" model="ir.ui.view">
+        <field name="name">th.applicant.mail.sent.search</field>
+        <field name="model">th.applicant.mail.sent</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Mail">
+                <field name="th_applicant_name" string="Tên ứng viên" 
+                       filter_domain="[('th_applicant_name', 'ilike', self)]"/>
+                <field name="subject" string="Tiêu đề"
+                       filter_domain="[('subject', 'ilike', self)]"/>
+                <field name="email_to" string="Email đến"
+                       filter_domain="[('email_to', 'ilike', self)]"/>
+                <field name="th_job_name" string="Vị trí"/>
+                <field name="th_stage_name" string="Giai đoạn"/>
+                
+                <separator/>
+                
+                <!-- Filters -->
+                <filter name="filter_sent" string="Đã gửi" 
+                        domain="[('state', '=', 'sent')]"/>
+                <filter name="filter_outgoing" string="Đang gửi" 
+                        domain="[('state', '=', 'outgoing')]"/>
+                <filter name="filter_exception" string="Lỗi" 
+                        domain="[('state', '=', 'exception')]"/>
+                <filter name="filter_cancel" string="Đã hủy" 
+                        domain="[('state', '=', 'cancel')]"/>
+                
+                <separator/>
+                
+                <!-- Group By -->
+                <group expand="1" string="Nhóm theo">
+                    <filter name="group_by_applicant" string="Ứng viên" 
+                            context="{'group_by': 'th_applicant_name'}"/>
+                    <filter name="group_by_job" string="Vị trí" 
+                            context="{'group_by': 'th_job_name'}"/>
+                    <filter name="group_by_stage" string="Giai đoạn" 
+                            context="{'group_by': 'th_stage_name'}"/>
+                    <filter name="group_by_state" string="Trạng thái" 
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_by_date" string="Ngày gửi" 
+                            context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action cho Mail đã gửi -->
+    <record id="th_applicant_mail_sent_action" model="ir.actions.act_window">
+        <field name="name">Mail đã gửi</field>
+        <field name="res_model">th.applicant.mail.sent</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="th_applicant_mail_sent_search_view"/>
+        <field name="context">{'group_by': 'th_applicant_name'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có mail nào được gửi
+            </p>
+            <p>
+                Danh sách mail đã gửi cho ứng viên sẽ hiển thị ở đây.<br/>
+                Sử dụng wizard "Gửi email hàng loạt" để gửi email cho ứng viên.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu cho Mail đã gửi -->
+    <menuitem id="th_applicant_mail_sent_menu"
+              name="Mail đã gửi"
+              parent="hr_recruitment.menu_hr_recruitment_root"
+              action="th_applicant_mail_sent_action"
+              sequence="5"
+              groups="hr_recruitment.group_hr_recruitment_user"/>
+</odoo>

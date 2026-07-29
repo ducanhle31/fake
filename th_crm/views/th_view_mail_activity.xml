@@ -1,0 +1,18 @@
+<odoo>
+
+    <record id="th_custom_mail_activity_form_popup" model="ir.ui.view">
+    <field name="name">custom.mail.activity.view.form.popup</field>
+    <field name="model">mail.activity</field>
+    <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+    <field name="arch" type="xml">
+        <xpath expr="//field[@name='date_deadline']" position="after">
+            <field name="th_time_deadline" widget="float_time"
+                   attrs="{'invisible': [('res_model', '!=', 'crm.lead')]}" />
+            <field name="th_datetime_deadline"
+                   attrs="{'invisible': [('res_model', '!=', 'crm.lead')]}" />
+            <field name="res_model" invisible="1"/>
+        </xpath>
+    </field>
+</record>
+
+</odoo>

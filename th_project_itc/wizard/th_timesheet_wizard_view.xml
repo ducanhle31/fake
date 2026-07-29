@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--popup tạo chấm công-->
+        <record id="th_project_timesheet_task" model="ir.ui.view">
+        <field name="name">th.project.timesheet.wizard.task</field>
+        <field name="model">th.project.timesheet.wizard</field>
+        <field name="arch" type="xml">
+            <form string="create timesheet">
+                <sheet>
+                    <group>
+
+                        <field name="th_time_spent" widget="float_time"/>
+                        <field name="th_project_task_id" readonly="1"/>
+                        <field name="th_task_description" />
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Lưu" name="th_action_create_new_timesheet" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Thoát" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_project_timesheet_task_action" model="ir.actions.act_window">
+        <field name="name">Xác nhận thời gian đã dùng</field>
+        <field name="res_model">th.project.timesheet.wizard</field>
+        <field name="binding_model_id" ref="model_th_project_timesheet_wizard"/>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    </odoo>

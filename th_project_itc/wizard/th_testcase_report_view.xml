@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_testcase_report_user_xlsx" model="ir.actions.report">
+        <field name="name">Báo cáo testcase của đối tác</field>
+        <field name="model">report.th.testcase.report</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th.testcase.report</field>
+        <field name="report_file">th.testcase.report</field>
+        <field name="print_report_name">"Báo cáo testcase của nhân viên"</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="th_testcase_report_user_view_form" model="ir.ui.view">
+        <field name="name">report.th.testcase.report.view.form</field>
+        <field name="model">report.th.testcase.report</field>
+        <field name="arch" type="xml">
+            <form string="Share Project">
+                <sheet>
+                    <group colspan="2">
+                        <field name="th_export_type" required="1"/>
+                    </group>
+                    <group>
+                        <field name="th_project_ids" options="{'no_create':True}" widget="many2many_tags"/>
+                        <field name="th_project_team_id" options="{'no_create':True}" attrs="{'invisible': [('th_export_type', '!=', 'team')]}"/>
+                        <field name="th_user_id" options="{'no_create':True}" attrs="{'invisible': [('th_export_type', '!=', 'user')]}"/>
+                    </group>
+                    <group>
+                        <separator string="Khoảng thời gian"/>
+                        <field name="th_date_from"/>
+                        <field name="th_date_to"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Xuất" type="object" name="action_export_report_testcase" class="btn-primary"/>
+                    <button string="Hủy" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_testcase_report_user_action" model="ir.actions.act_window">
+        <field name="name">Xuất báo cáo testcase</field>
+        <field name="res_model">report.th.testcase.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

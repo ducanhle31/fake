@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_th_area,access_th_area,model_th_area,,1,1,1,1
+access_th_channel_conf,access_th_channel_conf,model_th_channel_conf,,1,1,1,1
+access_th_recruitment_campaign,access_th_recruitment_campaign,model_th_recruitment_campaign,,1,1,1,1
+access_th_applicant_send_mail,th.applicant.send.mail.user,model_th_applicant_send_mail,base.group_user,1,1,1,1
+access_th_applicant_send_mail_confirm,th.applicant.send.mail.confirm.user,model_th_applicant_send_mail_confirm,base.group_user,1,1,1,1
+access_th_applicant_mail_sent,th.applicant.mail.sent.user,model_th_applicant_mail_sent,hr_recruitment.group_hr_recruitment_user,1,0,0,0
+access_th_applicant_send_mail_duplicate_confirm,access_th_applicant_send_mail_duplicate_confirm,model_th_applicant_send_mail_duplicate_confirm,,1,1,1,1
+access_th_recruitment_report_wizard,th.recruitment.report.wizard,model_th_recruitment_report_wizard,base.group_user,1,1,1,1

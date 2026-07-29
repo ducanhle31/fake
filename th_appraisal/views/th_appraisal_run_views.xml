@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_appraisal_run_tree" model="ir.ui.view">
+        <field name="name">th.appraisal.run.tree</field>
+        <field name="model">th.appraisal.run</field>
+        <field name="arch" type="xml">
+            <tree string="Đợt đánh giá">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_appraisal_run_form" model="ir.ui.view">
+        <field name="name">th.appraisal.run.form</field>
+        <field name="model">th.appraisal.run</field>
+        <field name="arch" type="xml">
+            <form string="Đợt đánh giá">
+                <header>
+                    <button name="th_action_generate_appraisal" type="object" string="Tạo phiếu đánh giá" class="btn-primary" states="draft"/>
+                    <button name="th_action_confirm" type="object" string="Xác nhận" class="btn-primary" states="new"/>
+                    <button name="th_action_done" type="object" string="Hoàn thành" class="btn-primary" states="pending"/>
+                    <button name="th_action_cancel" type="object" string="Hủy" class="btn-secondary" states="pending"/>
+                    <field name="state" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box" groups="base.group_user">
+                        <button class="oe_stat_button" type="object"
+                            name="th_action_open_appraisal"
+                            icon="fa-list-alt">
+                            <field string="Đánh giá" name="th_appraisal_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <h1>
+                        <field name="name" placeholder="e.g. April 2023" required="1"/>
+                    </h1>
+                    <group>
+                        <field name="th_dead_line" required="1"/>
+                        <field name="th_appraisal_type_id" required="1"/>
+                        <field name="th_rule_employee_domain" widget="domain" options="{'model': 'hr.employee', 'in_dialog': true}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_appraisal_run_action" model="ir.actions.act_window">
+        <field name="name">Đợt đánh giá</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.appraisal.run</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

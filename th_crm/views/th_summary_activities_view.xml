@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <record id="view_th_summary_activity_search" model="ir.ui.view">
+            <field name="name">th.summary.activity.search</field>
+            <field name="model">th.summary.activity</field>
+            <field name="arch" type="xml">
+                <search string="Tổng hợp lịch làm việc">
+                    <!-- Search Panel -->
+                    <filter string="Hôm nay" name="dl_today" domain="[('th_deadline_group_filter', '=', '1_today')]"/>
+                    <filter string="Tuần này" name="dl_thisweek" domain="[('th_deadline_group_filter', '=', '2_this_week')]"/>
+                    <filter string="Quá hạn" name="dl_late" domain="[('th_deadline_group_filter', '=', '3_overdue')]"/>
+
+                    <searchpanel>
+                        <field name="th_origin_id" string="Trường" enable_counters="1"/>
+                        <field name="th_stage_id" string="Mối quan hệ" enable_counters="1"/>
+                        <field name="th_activity_type_id" string="Kiểu hoạt động" context="{'group_by': 'th_activity_type_id'}" enable_counters="1"/>
+                        <field name="state" string="Trạng thái" context="{'group_by': 'state'}" enable_counters="1"/>
+                        <field name="user_id" string="Người được phân công" context="{'group_by': 'user_id'}" enable_counters="1"/>
+<!--                        <field name="th_deadline_group_filter" string="Theo ngày đến hạn" context="{'group_by': 'th_deadline_group_filter'}"/>-->
+                    </searchpanel>
+
+                    <filter string="Chưa hoàn thành" name="filter_pending" domain="[('state', '=', 'pending')]"/>
+                    <filter string="Đã hoàn thành" name="filter_done" domain="[('state', '=', 'done')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_th_summary_activity2" model="ir.actions.act_window">
+            <field name="name">Lịch làm việc</field>
+            <field name="res_model">th.summary.activity</field>
+            <field name="view_mode">tree,form,pivot</field>
+            <field name="search_view_id" ref="view_th_summary_activity_search"/>
+            <field name="context">{'search_default_filter_pending': 1}</field>
+        </record>
+
+        <menuitem id="menu_mail_crm_activity_report"
+                  name="Tổng hợp lịch làm việc"
+                  parent="crm.crm_menu_root"
+                  action="action_th_summary_activity2"/>
+
+        <record id="th_action_th_summary_activity_tree" model="ir.ui.view">
+            <field name="name">th_action_th_summary_activity_tree</field>
+            <field name="model">th.summary.activity</field>
+            <field name="arch" type="xml">
+                <tree create="false"    decoration-success="state == 'done'"
+                                        decoration-danger="state == 'pending'">
+                    <field name="th_res_name" />
+                    <field name="th_activity_type_id"/>
+                    <field name="create_date" string="Tạo vào" optional="hide"/>
+                    <field name="create_uid" string="Người tạo" optional="hide"/>
+                    <field name="user_id"/>
+                    <field name="th_datetime_deadline" />
+                    <field name="th_datetime_done" />
+                    <field name="state" />
+                    <field name="th_origin_id" optional="hide"/>
+                    <field name="th_stage_id" optional="hide"/>
+                    <field name="th_level_up_date_getfly" optional="hide"/>
+                    <field name="th_note" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+
+    <record id="th_action_th_summary_activity_form" model="ir.ui.view">
+            <field name="name">th_action_th_summary_activity_form</field>
+            <field name="model">th.summary.activity</field>
+            <field name="arch" type="xml">
+                <form create="0">
+                    <header>
+                        <button name="th_action_open_activity_form"
+                                type="object"
+                                string="Chỉnh sửa hoạt động"
+                                class="oe_highlight"
+                                groups="th_crm.th_group_leader_crm"
+                                attrs="{'invisible': ['|', ('th_activity_id', '=', False), ('th_is_creator', '=', False)]}"/>
+
+                        <button name="th_action_mark_as_done"
+                                type="object"
+                                string="Hoàn thành"
+                                groups="th_crm.th_group_user_crm"
+                                confirm="Bạn muốn hoàn thành"
+                                attrs="{'invisible': ['|', ('th_res_model', '!=', 'crm.lead'), ('state', '!=' ,'pending')]}"/>
+
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="th_action_open_crm_lead"
+                                            type="object"
+                                            class="oe_stat_button"
+                                            icon="fa-arrow-right"
+                                            attrs="{'invisible': [('th_res_model', '!=', 'crm.lead')]}"
+                                            context="{'default_res_id': th_res_id}">
+                                    <div class="o_stat_info">
+                                        <span class="o_stat_text">Cơ hội</span>
+                                    </div>
+                            </button>
+                        </div>
+                        <field name="th_activity_id" invisible="1"/>
+                        <field name="th_is_creator" invisible="1"/>
+                        <field name="th_res_model" invisible="1"/>
+                        <field name="th_res_id" invisible="1"/>
+                        <field name="th_deadline_group_filter" invisible="1"/>
+                        <div class="oe_title">
+                            <h1><field name="th_res_name" nolabel="1" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group string="Thông tin cơ hội" colspan="2">
+                                <group>
+                                    <field name="th_origin_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                                <group>
+                                    <field name="th_stage_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                            </group>
+
+                            <group string="Thông tin lịch làm việc" colspan="2">
+                                <group>
+                                    <field name="th_activity_type_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="user_id" readonly="1" options="{'no_open': True}"/>
+                                    <field name="th_summary" readonly="1" options="{'no_open': True}"/>
+                                    <field name="th_note" readonly="1" options="{'no_open': True}"/>
+                                </group>
+                                <group>
+                                    <field name="th_datetime_deadline" readonly="1"/>
+                                    <field name="th_datetime_done" readonly="1"/>
+                                    <field name="state" readonly="1"/>
+                                    <field name="create_date" string="Tạo vào"/>
+                                    <field name="create_uid" string="Người tạo"/>
+                                </group>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="crm_lead_view_form_for_activity" model="ir.ui.view">
+        <field name="name">crm.lead.form.for.activity</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="th_crm.th_crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+
+    <record id="th_action_th_summary_activity_mark_done" model="ir.actions.server">
+        <field name="name">Đánh dấu là hoàn thành</field>
+        <field name="model_id" ref="model_th_summary_activity"/>
+        <field name="binding_model_id" ref="model_th_summary_activity"/>
+        <field name="state">code</field>
+        <field name="code">records.th_action_mark_as_done()</field>
+    </record>
+
+</odoo>

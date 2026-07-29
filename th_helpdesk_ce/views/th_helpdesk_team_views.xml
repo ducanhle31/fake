@@ -1,0 +1,169 @@
+<odoo>
+    <record id="view_th_helpdesk_team_form" model="ir.ui.view">
+        <field name="name">th.helpdesk.team.ce.form</field>
+        <field name="model">th.helpdesk.team.ce</field>
+        <field name="arch" type="xml">
+            <form string="Đội">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_th_view_tickets"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-life-ring">
+                            <field name="th_ticket_count" widget="statinfo" string="Phiếu"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Nhóm hỗ trợ"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <field name="th_description"
+                               placeholder="Mô tả nhóm hỗ trợ..."/>
+                        <field name="th_user_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="th_company_id" groups="base.group_multi_company" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+
+                    <separator string="Phân công &amp; Hiển thị"/>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                                <field name="th_auto_assignment"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="th_auto_assignment"/>
+                                <div class="text-muted">
+                                    Tự động phân công phiếu hỗ trợ cho người thích hợp, và đảm bảo tất cả phiếu hỗ trợ đều được xử lý.
+                                </div>
+
+                                <div attrs="{'invisible': [('th_auto_assignment', '=', False)]}">
+                                    <field name="th_assign_method" widget="radio"/>
+                                    <div>
+                                        <field name="th_member_ids"
+                                            widget="many2many_tags"
+                                            options="{'no_create': True, 'no_create_edit': True}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-lg-6">
+                            <div class="o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="th_ticket_type"/>
+                                    <div>
+                                        <field name="th_ticket_type" widget="radio" required="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+                    </div>
+
+                    <separator string="Hiệu suất"/>
+
+                    <div class="o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="th_use_sla"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="th_use_sla"/>
+                            <div class="text-muted">
+                                Bảo đảm xử lý vé đúng thời hạn
+                            </div>
+                            <field name="th_resource_calendar_id"
+                                   attrs="{'invisible': [('th_use_sla', '=', False)]}" options="{'no_create': True, 'no_open': True}"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_th_helpdesk_team_tree" model="ir.ui.view">
+        <field name="name">th.helpdesk.team.ce.tree</field>
+        <field name="model">th.helpdesk.team.ce</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="alias_value"/>
+                <field name="th_company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_th_helpdesk_team_kanban" model="ir.ui.view">
+        <field name="name">th.helpdesk.team.ce.kanban</field>
+        <field name="model">th.helpdesk.team.ce</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard">
+                <field name="name"/>
+                <field name="th_description"/>
+                <field name="th_ticket_count"/>
+                <field name="th_unassigned_ticket_count"/>
+                <field name="th_overdue_ticket_count"/>
+                <field name="th_color"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <strong>
+                                        <field name="name"/>
+                                    </strong>
+                                    <div class="text-muted">
+                                        <field name="th_description"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container o_kanban_card_content">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <button name="action_th_view_tickets"
+                                                type="object"
+                                                class="btn btn-primary">
+                                            PHIẾU
+                                        </button>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <field name="th_unassigned_ticket_count"/>
+                                        <span> Phiếu chưa phân công</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_th_helpdesk_team_search" model="ir.ui.view">
+        <field name="name">th.helpdesk.team.ce.search</field>
+        <field name="model">th.helpdesk.team.ce</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="th_user_id"/>
+                <field name="th_company_id"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="inactive" string="Inactive" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_by_user" string="Quản trị viên" context="{'group_by': 'th_user_id'}"/>
+                    <filter name="group_by_company" string="Công ty" context="{'group_by': 'th_company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_th_helpdesk_team" model="ir.actions.act_window">
+        <field name="name">Đội</field>
+        <field name="res_model">th.helpdesk.team.ce</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="search_view_id" ref="view_th_helpdesk_team_search"/>
+        <field name="context">{}</field>
+    </record>
+</odoo>

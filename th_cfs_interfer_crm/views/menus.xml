@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--  Chăm sóc khách hàng  -->
+    <menuitem id="th_menu_cfs_root" name="Chăm sóc khách hàng" groups="th_cskh_collaborator" sequence="20" web_icon="th_cfs,static/description/icon.png"/>
+
+    <menuitem id="th_ccs_menu_all" sequence="5" parent="th_menu_cfs_root" name="Chăm sóc khách hàng">
+        <!--  Chăm sóc khách hàng  -->
+        <menuitem id="th_ccs_lead_of_origin_menu"
+                  name="Chăm sóc khách hàng"
+                  action="th_cfs.th_university_of_ccs_view_kanban_action"
+                  sequence="1" />
+
+        <!--  Kho CSKH tổng  -->
+        <menuitem id="th_ccs_lead_menu_all"
+                  name="Kho CSKH tổng"
+                  action="th_all_ccs_lead_action"
+                  sequence="2" />
+
+    </menuitem>
+
+    <!--  Danh sách đen  -->
+    <menuitem id="th_ccs_lead_block_menu"
+              name="Danh sách đen"
+              action="th_ccs_lead_block_action"
+              parent="th_menu_cfs_root"
+              sequence="10" />
+
+    <menuitem id="th_ccs_menu_config" sequence="15" parent="th_menu_cfs_root" name="Cấu hình" groups="th_cskh_admin">
+        <!--  Nhóm CSKH  -->
+        <menuitem id="th_ccs_team_menu"
+                  name="Đội CSKH"
+                  action="th_ccs_team_action_config"
+                  sequence="1" />
+        <menuitem id="th_status_detail_view_ccs_menu"
+                  name="Tình trạng gọi CSKH"
+                  action="th_status_detail_view_ssc_act"
+                  sequence="10" />
+        <menuitem id="th_customer_attitude_view_ccs_menu"
+                  name="Phân loại thái độ KH"
+                  action="th_crm.th_customer_attitude_view_act"
+                  sequence="15" />
+        <menuitem id="th_stage_view_ccs_menu"
+                  name="Mối quan hệ CSKH"
+                  action="crm.crm_stage_action"
+                  sequence="20" />
+    </menuitem>
+</odoo>

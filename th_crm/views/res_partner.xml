@@ -1,0 +1,34 @@
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="th_crm_view_partners_form_crm1" model="ir.ui.view">
+        <field name="name">th_crm_view_partners_form_crm1</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="crm.view_partners_form_crm1"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//button[@name='action_view_opportunity']//field[@name='opportunity_count']" position="attributes">
+                <attribute name="string">Cơ hội CRM</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="th_view_res_partner_filter" model="ir.ui.view">
+        <field name="name">th_view_res_partner_filter</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='inactive']" position="before">
+                <filter string="Liên hệ tiềm năng(CRM)" name="th_potential_customers_crm_groupby"
+                        domain="[('th_module_ids.name', '=', 'CRM')]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="th_action_partner_crm" model="ir.actions.act_window">
+        <field name="name">Liên hệ</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="context">{'search_default_th_potential_customers_crm_groupby': 1, 'crm_contact': True, 'create':0}</field>
+    </record>
+</odoo>

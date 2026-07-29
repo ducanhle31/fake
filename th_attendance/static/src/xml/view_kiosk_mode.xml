@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="HrAttendanceKioskMode">
+        <t t-jquery="div.o_hr_attendance_kiosk_mode" t-operation="replace">
+            <div class="o_hr_attendance_kiosk_mode o_barcode_main">
+                <div style="margin:0px;padding:0px;float:right">
+                    <button type="button" class="btn btn-secondary o_btn_help_content_kiosk" title="Help User Manual" style="box-shadow:none;">
+                        <i class="fa fa-book"/>
+                    </button>
+                </div>
+                <h2><small>Welcome to</small> <t t-esc="widget.company_name"/></h2>
+                <img t-attf-src="{{widget.company_image_url}}" alt="Company Logo" class="o_hr_attendance_kiosk_company_image"/>
+                <div>
+                    <div>
+                        <button class="o_hr_attendance_button_employees btn btn-primary" style="margin: 0 auto;">
+                            <div class="mb16 mt16">External Attendance</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </t>
+</templates>

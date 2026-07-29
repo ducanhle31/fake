@@ -1,0 +1,47 @@
+<odoo>
+    <record id="th_sla_policy_tree" model="ir.ui.view">
+        <field name="name">th_sla_policy_tree</field>
+        <field name="model">th.sla.policy</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name"/>
+                <field name="th_description"/>
+                <field name="th_hour" widget="float_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_sla_policy_form" model="ir.ui.view">
+        <field name="name">th_sla_policy_form</field>
+        <field name="model">th.sla.policy</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ví dụ: Xử lý lỗi khẩn cấp trong vòng 4 giờ"/>
+                        </h1>
+                    </div>
+                    <field name="th_description" placeholder="Mô tả chính sách..."/>
+                    <group>
+                        <group>
+                            <separator colspan="2" string="Mục tiêu" class="mt32"/>
+                            <label for="th_hour" string="Xử lý trong thời gian"/>
+                            <div class="o_row">
+                                <field name="th_hour" widget="float_time"/>
+                                <span class="o_field_widget o_readonly_modifier">Giờ làm việc</span>
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_sla_policy_action" model="ir.actions.act_window">
+        <field name="name">Chính sách SLA</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.sla.policy</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

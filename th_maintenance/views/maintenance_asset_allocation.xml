@@ -1,0 +1,88 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_asset_allocation_tree" model="ir.ui.view">
+        <field name="name">th.asset.allocation.tree</field>
+        <field name="model">th.asset.allocation</field>
+        <field name="arch" type="xml">
+            <tree create="false" string="Danh sách cấp phát tài sản">
+                <field name="th_request_owner_id"/>
+                <field name="th_department_id"/>
+                <field name="th_sector"/>
+                <field name="th_category_asset"/>
+                <field name="th_product_info"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_asset_allocation_form" model="ir.ui.view">
+        <field name="name">th.asset.allocation.form</field>
+        <field name="model">th.asset.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết cấp phát tài sản">
+                <header>
+                    <field name="state_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="th_request_owner_id"/>
+                        <field name="th_department_id"/>
+                        <field name="th_sector"/>
+                        <field name="th_category_asset"/>
+                        <field name="th_equipment_id"
+                               domain="[('employee_id', '=', False), ('department_id', '=', False)]"
+                               options="{'no_create': True, 'no_create_edit':True}"/>
+                        <field name="th_equipment_code"/>
+                        <field name="th_equipment_category"/>
+                        <field name="th_employee_id" invisible="1"/>
+                        <field name="th_department_equipment_id" invisible="1"/>
+<!--                        <field name="th_damage_confirmed" invisible="1"/>-->
+                    </group>
+
+                    <notebook>
+                        <page string="Mô tả">
+                            <field name="th_product_info"/>
+                        </page>
+                        <page string="Thông số kỹ thuật" name="equipment_specifications">
+                            <field name="th_specification_line_ids">
+                                <tree editable="bottom">
+                                    <field name="specification_type_id"
+                                           options="{'no_create': True, 'no_create_edit':True, 'no_open': True}"
+                                           required="True"/>
+                                    <field name="value" required="True"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Thông tin sản phẩm">
+                            <group>
+                                <group>
+                                    <field name="th_partner_id"/>
+                                    <field name="th_partner_ref"/>
+                                    <field name="th_model"/>
+                                    <field name="th_serial_no"/>
+                                </group>
+                                <group>
+                                    <field name="th_effective_date"/>
+                                    <field name="th_cost" groups="maintenance.group_equipment_manager"/>
+                                    <field name="th_warranty_date"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_asset_allocation" model="ir.actions.act_window">
+        <field name="name">Cấp phát tài sản</field>
+        <field name="res_model">th.asset.allocation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

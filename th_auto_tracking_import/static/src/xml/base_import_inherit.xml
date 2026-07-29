@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <t t-extend="ImportView.side_panel">
+        <t t-jquery="#oe_import_tracking" t-operation="attributes" t-att-name="checked">
+            <attribute name="checked">checked</attribute>
+        </t>
+    </t>
+</odoo>
+
+
+

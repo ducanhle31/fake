@@ -1,0 +1,119 @@
+<odoo>
+    <!-- Tích hợp thông tin VAT vào Sale Order -->
+    <record id="th_sale_order_form_inherit_vat_apm" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.vat.apm</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm trường th_apm_id vào view để dùng cho attrs -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="th_apm_id" invisible="1"/>
+                <field name="ecm_type" invisible="1"/>
+                <field name="th_status_payment_invoiced" invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Thông tin xuất hóa đơn GTGT" name="vat_invoice_info" 
+                      attrs="{'invisible': ['|', ('th_apm_id', '=', False), ('ecm_type', 'not in', ['ome', 'ecm_ome'])]}">
+                    <group>
+                        <group>
+                            <field name="th_request_invoice"/>
+                            <field name="th_vat_type" attrs="{'required': [('th_request_invoice', '=', True)]}"/>
+                            <field name="th_buyer_name"/>
+                            <field name="th_phone_number"/>
+                            <field name="th_invoice_email"/>
+                            <field name="th_vat_payment_method"/>
+                        </group>
+                        <group>
+                            <field name="th_company_name" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_vat_number" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_budget_unit_code" attrs="{'invisible': [('th_vat_type', '!=', 'company')]}"/>
+                            <field name="th_company_address" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_citizen_id" attrs="{'invisible': [('th_vat_type', '!=', 'personal')]}"/>
+                            <field name="th_personal_address" attrs="{'invisible': [('th_vat_type', '!=', 'personal')]}"/>
+
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Kế thừa View Đơn hàng riêng của APM -->
+    <record id="th_sale_order_form_inherit_vat_apm_custom" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.vat.apm.custom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="th_apm.th_view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="th_apm_id" invisible="1"/>
+                <field name="ecm_type" invisible="1"/>
+                <field name="th_status_payment_invoiced" invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Thông tin xuất hóa đơn GTGT" name="vat_invoice_info" 
+                      attrs="{'invisible': ['|', ('th_apm_id', '=', False), ('ecm_type', 'not in', ['ome', 'ecm_ome'])]}">
+                    <group>
+                        <group>
+                            <field name="th_request_invoice"/>
+                            <field name="th_vat_type" attrs="{'required': [('th_request_invoice', '=', True)]}"/>
+                            <field name="th_buyer_name"/>
+                            <field name="th_phone_number"/>
+                            <field name="th_invoice_email"/>
+                            <field name="th_vat_payment_method"/>
+                        </group>
+                        <group>
+                            <field name="th_company_name" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_vat_number" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_budget_unit_code" attrs="{'invisible': [('th_vat_type', '!=', 'company')]}"/>
+                            <field name="th_company_address" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_citizen_id" attrs="{'invisible': [('th_vat_type', '!=', 'personal')]}"/>
+                            <field name="th_personal_address" attrs="{'invisible': [('th_vat_type', '!=', 'personal')]}"/>
+
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Tích hợp thông tin VAT vào Account Move (Invoice) -->
+    <record id="th_view_move_form_inherit_vat_apm" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.vat.apm</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm trường th_apm_lead_id vào view để dùng cho attrs -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="th_apm_lead_id" invisible="1"/>
+                <field name="ecm_type" invisible="1"/>
+                <field name="th_payment_status" invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Thông tin xuất hóa đơn GTGT" name="vat_invoice_info"
+                      attrs="{'invisible': ['|', ('th_apm_lead_id', '=', False), ('ecm_type', 'not in', ['ome', 'ecm_ome'])]}">
+                    <group>
+                        <group>
+                            <field name="th_request_invoice"/>
+                            <field name="th_vat_type" attrs="{'required': [('th_request_invoice', '=', True)]}"/>
+                            <field name="th_buyer_name"/>
+                            <field name="th_phone_number"/>
+                            <field name="th_invoice_email"/>
+                            <field name="th_vat_payment_method"/>
+                        </group>
+                        <group>
+                            <field name="th_company_name" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_vat_number" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_budget_unit_code" attrs="{'invisible': [('th_vat_type', '!=', 'company')]}"/>
+                            <field name="th_company_address" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_citizen_id" attrs="{'invisible': [('th_vat_type', '!=', 'personal')]}"/>
+                            <field name="th_personal_address" attrs="{'invisible': [('th_vat_type', '!=', 'personal')]}"/>
+                            <field name="th_vat_invoice_type" attrs="{'invisible': [('th_payment_status', '!=', 'paid')]}"/>
+                            <field name="th_rejection_reason" attrs="{'invisible': [('th_vat_invoice_type', '!=', 'rejected')], 'required': [('th_apm_lead_id', '!=', False), ('ecm_type', 'in', ['ome', 'ecm_ome']), ('th_payment_status', '=', 'paid'), ('th_vat_invoice_type', '=', 'rejected')]}"/>
+                            <field name="th_vat_invoice_date" attrs="{'invisible': ['|', '|', ('th_payment_status', '!=', 'paid'), ('th_vat_invoice_type', '=', False), ('th_vat_invoice_type', '=', 'rejected')], 'required': [('th_apm_lead_id', '!=', False), ('ecm_type', 'in', ['ome', 'ecm_ome']), ('th_payment_status', '=', 'paid'), ('th_vat_invoice_type', 'not in', [False, 'rejected'])]}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

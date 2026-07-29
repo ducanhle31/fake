@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_action_approval_convert_to_task" model="ir.actions.server">
+        <field name="name">Convert to Task</field>
+        <field name="model_id" ref="th_custom_approvals.model_th_custom_approval_request"/>
+        <field name="binding_model_id" ref="th_custom_approvals.model_th_custom_approval_request"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="groups_id" eval="[Command.link(ref('base.group_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_convert_to_task()</field>
+    </record>
+
+    <!-- Inherit Form View to Modify it -->
+    <record id="th_project_approval_request_view_form" model="ir.ui.view">
+        <field name="name">th_project_approval_request_view_form</field>
+        <field name="model">th.custom.approval.request</field>
+        <field name="inherit_id" ref="th_custom_approvals.th_custom_approval_request_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="th_task_itc_ids" invisible="1"/>
+                <button class="oe_stat_button" name="th_open_task" string="Nhiệm vụ" type="object" icon="fa-puzzle-piece" attrs="{'invisible': [('th_task_itc_ids', '=', [])]}"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

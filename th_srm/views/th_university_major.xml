@@ -1,0 +1,12 @@
+<odoo>
+    <record id="th_university_view_form_inherit" model="ir.ui.view">
+        <field name="name">th_university_view_form_inherit</field>
+        <field name="model">th.origin</field>
+        <field name="inherit_id" ref="th_setup_parameters.th_university_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_major_id']" position="after">
+                <field name="th_subject" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="th_apm_icon" model="mail.activity.type">
+            <field name="name">Cơ hội</field>
+            <field name="icon">/th_apm/static/description/icon.png</field>
+            <field name="res_model">th.apm</field>
+        </record>
+        <record id="campaign_lead_auto" model="th.apm.campaign">
+            <field name="name">Chiến dịch tự chốt</field>
+            <field name="th_system_campaign">True</field>
+            <field name="state">approve</field>
+        </record>
+        <record id="campaign_lead_formio" model="th.apm.campaign">
+            <field name="name">Chiến dịch form</field>
+            <field name="th_system_campaign">True</field>
+            <field name="state">approve</field>
+        </record>
+        <record id="campaign_after_sales_care" model="th.apm.campaign">
+            <field name="name"> Chăm sóc sau bán hàng</field>
+            <field name="th_system_campaign">True</field>
+            <field name="state">approve</field>
+        </record>
+        <record id="campaign_aff" model="th.apm.campaign">
+            <field name="name">Chiến dịch đối tác</field>
+            <field name="th_system_campaign">True</field>
+            <field name="state">approve</field>
+        </record>
+        <record id="campaign_getfly" model="th.apm.campaign">
+            <field name="name">Chiến dịch getfly</field>
+            <field name="th_system_campaign">True</field>
+            <field name="state">approve</field>
+        </record>
+        <record id="campaign_lead_vstep" model="th.apm.campaign">
+            <field name="name">Chiến dịch Vstep</field>
+            <field name="th_system_campaign">True</field>
+            <field name="state">approve</field>
+        </record>
+        <record id="e-commerce" model="th.source.group">
+            <field name="name">E-Commerce</field>
+        </record>
+        <record id="campaign_lead_ome" model="th.apm.campaign">
+            <field name="name">Chiến dịch Ome</field>
+            <field name="th_system_campaign">True</field>
+            <field name="state">approve</field>
+        </record>
+    </data>
+</odoo>

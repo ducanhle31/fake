@@ -1,0 +1,32 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* th_project_approvals
+#
+
+#. module: th_project_approvals
+#: code:addons/th_project_approvals/models/approval_request.py:0
+#: model:ir.actions.server,name:th_project_approvals.th_action_approval_convert_to_task
+#: model_terms:ir.ui.view,arch_db:th_project_approvals.th_approval_convert_to_task_wizard_view_form
+#, python-format
+msgid "Convert to Task"
+msgstr "Chuyển thành nhiệm vụ"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__project_id
+msgid "Project"
+msgstr "Dự án"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__stage_id
+msgid "Stage"
+msgstr "Giai đoạn"
+
+#. module: th_project_approvals
+#: model_terms:ir.ui.view,arch_db:th_project_approvals.th_approval_convert_to_task_wizard_view_form
+msgid "Convert"
+msgstr "Chuyển"
+
+#. module: th_project_approvals
+#: model_terms:ir.ui.view,arch_db:th_project_approvals.th_approval_convert_to_task_wizard_view_form
+msgid "Cancel"
+msgstr "Hủy"

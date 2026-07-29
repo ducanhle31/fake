@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_group_user_audit_log_view" model="res.groups">
+        <field name="name">View User Audit Log</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+</odoo>

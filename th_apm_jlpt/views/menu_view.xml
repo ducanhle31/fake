@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="th_menu_apm_jlpt_root" name="APM eJLPT" sequence="20"/>
+
+        <record id="th_action_switch_to_jlpt" model="ir.actions.client">
+            <field name="name">Switch to JLPT</field>
+            <field name="tag">reload</field>
+            <field name="params" eval="{'menu_id': ref('th_apm_jlpt.th_menu_apm_jlpt_root')}"/>
+        </record>
+        <menuitem id="th_menu_switch_to_jlpt" name="eJLPT" parent="th_apm.th_menu_origin_root"
+                  action="th_action_switch_to_jlpt" sequence="3"/>
+
+        <menuitem id="th_menu_apm_jlpt_lead_root" name="Cơ hội" parent="th_menu_apm_jlpt_root" sequence="1"
+                  groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_jlpt_lead" name="Cơ hội eJLPT" parent="th_menu_apm_jlpt_lead_root"
+                  action="th_apm_jlpt_lead_act_window" sequence="1" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_jlpt_lead_duplicate" name="Cơ hội đang trùng" parent="th_menu_apm_jlpt_lead_root" action="th_apm_jlpt_lead_duplicate_act_window" sequence="2" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_jlpt_lead_apm" name="Cơ hội APM" parent="th_menu_apm_jlpt_lead_root" action="th_apm_jlpt.th_action_switch_to_apm" sequence="3" groups="th_apm.group_apm_user"/>
+
+        <menuitem id="th_menu_apm_jlpt_campaign" name="Chiến dịch" parent="th_menu_apm_jlpt_root" action="th_apm_jlpt_campaign_act_window" sequence="2" groups="th_apm.group_apm_leader,th_apm.group_leader_apm_after_order"/>
+        <menuitem id="th_menu_apm_jlpt_after_sale_care" name="Chăm sóc sau bán" parent="th_menu_apm_jlpt_root" sequence="4" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_jlpt_customers_after_sale" name="Liên hệ sau bán" parent="th_menu_apm_jlpt_after_sale_care" action="th_apm_jlpt_customers_after_sale_act_window" sequence="0" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_jlpt_lead_after_sale" name="Cơ hội sau bán" parent="th_menu_apm_jlpt_after_sale_care" action="th_apm_jlpt_lead_after_sale_act_window" sequence="1" groups="th_apm.group_apm_after_order"/>
+        <menuitem id="th_menu_apm_jlpt_sale_order" name="Đơn hàng" parent="th_menu_apm_jlpt_root" action="th_apm_jlpt_sale_orders_act_window" sequence="5" groups="th_apm.group_apm_user,th_apm.group_apm_after_order"/>
+        <menuitem id="th_menu_apm_jlpt_product" name="Sản phẩm" parent="th_menu_apm_jlpt_root" action="th_apm_jlpt_product_act_window" sequence="6" groups="th_apm.group_apm_administrator"/>
+        <menuitem id="th_menu_apm_jlpt_check_interact" name="Kiểm tra tương tác nhân viên" parent="th_menu_apm_jlpt_root" action="th_jlpt_check_interact_action" sequence="7" groups="th_apm.group_apm_after_order"/>
+        <menuitem id="th_menu_apm_jlpt_active_account" parent="th_menu_apm_jlpt_root" name="Trạng thái kích hoạt tài khoản" sequence="8" action="th_apm_jlpt_active_account_act_window" groups="th_apm.group_apm_user"/>
+
+        <menuitem id="th_menu_apm_jlpt_duplicate_root" name="Cơ hội trùng" parent="th_menu_apm_jlpt_root" sequence="9" groups="th_apm.group_apm_administrator"/>
+            <menuitem id="th_menu_apm_jlpt_duplicate_complaint" name="Khiếu nại cơ hội trùng" parent="th_menu_apm_jlpt_duplicate_root" action="th_apm_jlpt_complaint_duplicate_act_window" sequence="1" groups="th_apm.group_apm_administrator"/>
+            <menuitem id="th_menu_apm_jlpt_duplicate_check_history" name="Lịch sử kiểm tra trùng" parent="th_menu_apm_jlpt_duplicate_root" action="th_apm_jlpt_duplicate_check_history_act_window" sequence="2" groups="th_apm.group_apm_administrator"/>
+
+    </data>
+</odoo>

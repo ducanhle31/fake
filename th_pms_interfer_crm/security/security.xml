@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_group_user_crm_profile_rule" model="ir.rule">
+        <field name="name">th_group_user_crm_profile_rule</field>
+        <field name="model_id" ref="model_th_student_profile"/>
+        <field name="groups" eval="[(4, ref('th_crm.th_group_user_crm'))]"/>
+        <field name="domain_force">['|',('th_lead_id.user_id', '=', user.id),('th_origin_id.th_profile_crm_ids', 'in', user.ids)]</field>
+    </record>
+
+    <record id="th_group_leader_crm_profile_rule" model="ir.rule">
+        <field name="name">th_group_leader_crm_profile_rule</field>
+        <field name="model_id" ref="model_th_student_profile"/>
+        <field name="groups" eval="[(4, ref('th_crm.th_group_leader_crm'))]"/>
+        <field name="domain_force">['|', ('th_lead_id.user_id.th_manager_crm_ids', 'in', user.ids), ('th_lead_id.user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="th_group_admin_crm_profile_rule" model="ir.rule">
+        <field name="name">th_group_admin_crm_profile_rule</field>
+        <field name="model_id" ref="model_th_student_profile"/>
+        <field name="groups" eval="[(4, ref('th_crm.th_group_admin_crm')), (4, ref('th_crm.th_group_crm_ttdl'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="th_crm_b2b_partner_rule_profile" model="ir.rule">
+        <field name="name">ĐT. Chỉ xem hồ sơ của mình</field>
+        <field name="model_id" ref="model_th_student_profile"/>
+        <field name="groups" eval="[(4, ref('th_crm_b2b.th_crm_b2b_partner_group'))]"/>
+        <field name="domain_force">[('th_lead_id.th_ownership_id.th_user_partner_b2b_ids', 'in', user.ids)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <!--
+        - Thêm domain_force th_storage để lọc theo kho lưu trữ CRM
+        - Rule nhóm "Nhân viên hồ sơ": Được xem và sửa các cơ hội ngoài kho CRM nếu:
+            + cơ hội có hồ sơ
+    -->
+    <record id="th_group_pms_crm_rule" model="ir.rule">
+        <field name="name">Nhân viên hồ sơ xem và sửa được các cơ hội có hồ sơ không ở trong kho CRM</field>
+        <field name="model_id" ref="model_crm_lead"/>
+        <field name="groups" eval="[(4, ref('th_pms.th_group_user_pms'))]"/>
+        <field name="domain_force">[('th_storage', '!=', True), ('th_student_profile_id', '!=', False)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!--
+        - Thêm domain_force th_storage để lọc theo kho lưu trữ CRM
+        - Rule nhóm "Nhân viên hồ sơ": chỉ xem các cơ hội trong kho CRM nếu:
+            + cơ hội có hồ sơ
+    -->
+    <record id="th_group_pms_crm_rule_archive" model="ir.rule">
+        <field name="name">Nhân viên hồ sơ xem các cơ hội có hồ sơ trong kho CRM</field>
+        <field name="model_id" ref="model_crm_lead"/>
+        <field name="groups" eval="[(4, ref('th_pms.th_group_user_pms'))]"/>
+        <field name="domain_force">[('th_storage', '=', True), ('th_student_profile_id', '!=', False)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="th_group_user_pms_profile_rule" model="ir.rule">
+        <field name="name">Nhân viên hồ sơ xem và sửa được các hồ sơ chưa nhập học hặc chưa đủ</field>
+        <field name="model_id" ref="model_th_student_profile"/>
+        <field name="groups" eval="[(4, ref('th_pms.th_group_user_pms'))]"/>
+        <field name="domain_force">['&amp;',('th_status_detail_lead_id','not ilike','Nhập học thành công'),('th_profile_status','!=','full')]</field>
+    </record>
+
+</odoo>

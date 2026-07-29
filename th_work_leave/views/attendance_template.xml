@@ -1,0 +1,71 @@
+<odoo>
+    <template id="th_work_numbers">
+        <div class="main" style="color: # 0000CD">
+            <div>
+                <p style="font-size:15px; color: #0000CD;">
+                    <span style=" font-style: italic; text-decoration: underline">Số ngày làm việc:</span>
+                    <span t-esc="number_of_working_days"/>
+                </p>
+            </div>
+            <p style="font-size:15px; color: #0000CD"><u><i>Details of actual workday data:</i></u></p>
+            <table class="table table-bordered table-sm text-center" style="font-size:15px; border: 1pt solid black;">
+                <thead>
+                    <tr style="background-color:#FFFF33;">
+                        <td style="width:200px; color: #0000CD"><b> </b></td>
+                        <td style="width:100px; color: #0000CD"><b>Mon</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Tues</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Wed</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Thurs</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Fri</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Sat</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Sun</b></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="body" t-as="dates">
+                        <tr style="background-color:#80dfff;">
+                            <td style="width:100px; color: #0000CD">Day</td>
+                            <t t-foreach="dates" t-as="date">
+                                <td style="width:100px; color: #0000CD" t-if="date != 0"><span t-esc="date"> </span></td>
+                                <td style="width:100px; color: #0000CD" t-if="date == 0"/>
+                            </t>
+                        </tr>
+                        <tr >
+                            <td style="width:100px; color: #0000CD">Work day</td>
+                            <t t-foreach="dates" t-as="date">
+                                <td style="width:100px; color: #0000CD">
+                                    <span t-if="date in time_off_days and date not in public_holiday" style="color: #ff9900" ><b t-esc="datas.get(date)"/></span>
+                                    <span t-if="date in offset_date and date not in time_off_days and date not in public_holiday" style="color: red" ><b t-esc="datas.get(date)"/></span>
+                                    <span t-if="date in wfh and date not in public_holiday and date not in time_off_days and date not in offset_date" style="color: green" t-esc="datas.get(date)"><b t-esc="datas.get(date)"/></span>
+                                    <span t-if="date in public_holiday" style="color: #ad40fd"><b t-esc="datas.get(date)"/></span>
+<!--                                    <span t-if="date not in time_off_days and date not in wfh" style="color: #0000CD" t-esc="datas.get(date)"><b t-esc="datas.get(date)"/></span>-->
+                                    <span t-if="date not in time_off_days and date not in wfh  and date not in offset_date and date and date not in public_holiday" style="color: #0000CD" t-esc="datas.get(date)"><b t-esc="datas.get(date)"/></span>
+                                </td>
+                            </t>
+
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+
+            <div style="display: flex; justify-content:space-between">
+                <div>
+                    <p style="font-size:15px; color: #0000CD">
+                        <i><u>Total work:</u></i>
+                        <span t-esc="datas.get('total')"/>
+                    </p>
+                </div>
+                <div style="margin-right:80px">
+                    <ul>
+                        <li style="color: #0000CD">Blue: Normal Attendance</li>
+                        <li style="color: green">Green: External Attendance</li>
+                        <li style="color: #ff9900">Orange: On leave</li>
+                        <li style="color: red">Màu đỏ: Ngày làm bù</li>
+                        <li style="color: #ad40fd">Màu tím: Ngày nghỉ lễ</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </template>
+</odoo>

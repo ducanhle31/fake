@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<templates>
+    <t t-extend="ImportView.side_panel">
+        <t t-jquery="label[for='oe_import_queue']" t-operation="after">
+            <div class="mt-2" id="chunk_size_wrapper" style="display: none;">
+                <label for="oe_chunk_size">Chunk size (dòng/job):</label>
+                <input
+                    type="number"
+                    class="form-control"
+                    id="oe_chunk_size"
+                    min="1"
+                    placeholder="100"
+                />
+            </div>
+        </t>
+    </t>
+</templates>

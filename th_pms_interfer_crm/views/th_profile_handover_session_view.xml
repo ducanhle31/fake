@@ -1,0 +1,26 @@
+<odoo>
+
+
+    <record id="th_profile_handover_session_form_view_inherit" model="ir.ui.view">
+        <field name="name">th_profile_handover_session_form_view_inherit</field>
+        <field name="model">th.profile.handover.session</field>
+        <field name="inherit_id" ref="th_pms.th_profile_handover_session_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="th_student_profile_count" invisible="1"/>
+                <button name="action_export_profile" type="object" string="XUẤT HỒ SƠ BÀN GIAO"
+                        class="btn btn-success"
+                        attrs="{'invisible': [('th_student_profile_count', '=', 0)]}"/>
+                <button name="action_export_admission_list" type="object" string="DANH SÁCH XÉT TUYỂN"
+                    attrs="{'invisible': [('th_student_profile_count', '=', 0)]}" class="btn btn-success"/>
+            </xpath>
+            <xpath expr="//header//button[@name='action_take_profile']" position="after">
+                <button name="action_take_upload_profile" type="object" string="Duyệt hồ sơ tải lên"
+                            class="btn btn-primary"
+                            attrs="{'invisible': [('th_student_profile_count', '!=', 0)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Form view kế thừa cho hr.recruitment.stage -->
+        <record id="th_hr_recruitment_stage_view_form_inherit" model="ir.ui.view">
+            <field name="name">hr.recruitment.stage.form.inherit</field>
+            <field name="model">hr.recruitment.stage</field>
+            <field name="inherit_id" ref="hr_recruitment.hr_recruitment_stage_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='template_id']" position="after">
+                    <!-- Thêm checkbox tự động gửi email -->
+                    <field name="th_auto_send_email" attrs="{'invisible': [('template_id', '=', False)]}"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

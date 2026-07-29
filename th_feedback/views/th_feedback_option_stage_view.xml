@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_feedback_option_stage_form_view" model="ir.ui.view">
+        <field name="name">th.feedback.option.stage.form</field>
+        <field name="model">th.feedback.stage</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <!-- <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_open_feedback_ticket" icon="fa-life-ring" attrs="{'invisible': [('ticket_count', '=', 1)]}">
+                            <field name="ticket_count" widget="statinfo" string="Tickets"/>
+                        </button>
+                    </div> -->
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="th_ticket_stage"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="fold"/>
+                        </group>
+                    </group>
+                    <group string="Mô tả giai đoạn và ý nghĩa trạng thái">
+                        <group>
+                            <p class="text-muted mt-2" colspan="2">
+                                Thêm mô tả để giúp các cộng sự hiểu ý nghĩa và mục đích của giai đoạn.
+                            </p>
+                            <field name="description" placeholder="Add a description..." nolabel="1" colspan="2"/>
+                            <!-- <p class="text-muted" colspan="2">
+                                Tại mỗi giai đoạn, nhân viên có thể chặn phiếu hoặc đánh dấu chúng sẵn sàng cho bước tiếp theo.
+                                Bạn có thể tùy chỉnh ý nghĩa của mỗi trạng thái.
+                            </p>    
+                            <div class="row g-0 ms-1" colspan="2">
+                                <label for="legend_normal" string=" " class="o_status mt4" title="Task in progress. Click to block or set as done." aria-label="Task in progress. Click to block or set as done." role="img"/>
+                                <div class="col-11 ps-0">
+                                    <field name="legend_normal"/>
+                                </div>
+                            </div>
+                            <div class="row g-0 ms-1" colspan="2">
+                                <label for="legend_blocked" string=" " class="o_status o_status_red mt4" title="Task is blocked. Click to unblock or set as done." aria-label="Task is blocked. Click to unblock or set as done." role="img"/>
+                                <div class="col-11 ps-0">
+                                    <field name="legend_blocked"/>
+                                </div>
+                            </div>
+                            <div class="row g-0 ms-1" colspan="2">
+                                <label for="legend_done" string=" " class="o_status o_status_green mt4" title="This step is done. Click to block or set in progress." aria-label="This step is done. Click to block or set in progress." role="img"/>
+                                <div class="col-11 ps-0">
+                                    <field name="legend_done"/>
+                                </div>
+                            </div> -->
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id = "th_feedback_option_stage_tree_view" model = "ir.ui.view">
+        <field name = "name">th.feedback.option.stage.tree</field>
+        <field name = "model">th.feedback.stage</field>
+        <field name = "arch" type = "xml">
+            <tree>
+                <field name="name"/>
+                <field name="fold"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_feedback_option_stage_action" model="ir.actions.act_window">
+        <field name="name">Giai đoạn feedback</field>
+        <field name="res_model">th.feedback.stage</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+</odoo>

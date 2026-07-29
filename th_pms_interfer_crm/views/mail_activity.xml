@@ -1,0 +1,19 @@
+<odoo>
+
+    <record id="th_mail_activity_form_popup_pms_inherit" model="ir.ui.view">
+    <field name="name">mail.activity.view.form.popup.pms.inherit</field>
+    <field name="model">mail.activity</field>
+    <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+    <field name="arch" type="xml">
+        <xpath expr="//field[@name='user_id']" position="attributes">
+            <attribute name="attrs">{'invisible': [('res_model', '=', 'th.student.profile')]}</attribute>
+        </xpath>
+        <xpath expr="//field[@name='user_id']" position="after">
+            <field name="user_id_profile"
+                   attrs="{'invisible': [('res_model', '!=', 'th.student.profile')]}" />
+            <field name="res_model" invisible="1"/>
+        </xpath>
+    </field>
+</record>
+
+</odoo>

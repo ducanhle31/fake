@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_appraisal_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.inherit.th_appraisal</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="th_action_open_goals" class="oe_stat_button" icon="fa-bullseye" type="object" groups="hr.group_hr_user">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">
+                            <field name="th_uncomplete_goals_count"/> Goals
+                        </span>
+                    </div>
+                </button>
+                <button name="th_action_open_appraisals" class="oe_stat_button" icon="fa-star-half-o" type="object" groups="hr.group_hr_user">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="th_appraisal_count"/></span>
+                        <span class="o_stat_text">Appraisals</span>
+                    </div>
+                </button>
+            </div>
+            <xpath expr="//page[@name='resume_tab']" position="before">
+                <page string="Appraisal CE" name="th_appraisal_page" groups="hr.group_hr_user">
+                    <group>
+                        <field name="th_next_appraisal_date"/>
+                        <field name="th_last_appraisal_date"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

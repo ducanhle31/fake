@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="th_contract_expired_remind_template" model="mail.template">
+            <field name="name">TH Employee Contract Expired</field>
+            <field name="model_id" ref="th_contract.model_hr_contract"/>
+            <field name="email_from">hr@sambala.net</field>
+            <field name="email_to">{{object.hr_responsible_id.employee_id.work_email}}</field>
+            <field name="lang">{{object.hr_responsible_id.lang}}</field>
+            <field name="subject">Hợp đồng lao động của {{object.employee_id.name}} sẽ sớm hết hạn.</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+                <table border="0" cellpadding="0" cellspacing="0" style="background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+            <tbody>
+                <tr>
+                    <td align="center" style="min-width: 590px;">
+                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                            <td style="text-align : left">
+                            </td>
+                            <tr><td valign="top" style="font-size: 13px;">
+                                <div>
+                                    <span style="font-family:Arial;font-size:13.5px;">Chào <t t-out="object.hr_responsible_id.name"/></span>,<br/> <br/>
+                                    <span style="font-family:Arial;font-size:13.5px;">Hợp đồng lao động của <t t-out="object.employee_id.name"/> sẽ hết hạn vào ngày <t t-out="object.date_end.strftime('%d/%m/%Y')"/>. Vui lòng kiểm tra nó thông qua hệ thống Sambala hoặc theo đường link dưới đây:</span>
+                                    <br/>
+                                    <div style="margin: 16px 0px 16px 0px;text-align:center;">
+                                        <a t-attf-href="{{ctx.get('url')}}" style="text-align:center;display:inline-block;font-size:13.5px;">
+                                            Xem hợp đồng
+                                        </a>
+                                </div>
+                                    <br /><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Xin cảm ơn,</span><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Bộ phận hành chính nhân sự</span><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">AUM</span><br/><br/><br/>
+                                </div>
+                            </td></tr>
+                            <tr><td style="text-align:center;">
+                              <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                            </td></tr>
+                             <tr><td style="text-align:right;">
+                                <span style="font-size:8px;margin:0px 0px 0px 0px;">Đây là thư được gửi từ hệ thống, thay mặt cho bộ phận hành chính nhân sự AUM.</span>
+                            </td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+            </table>
+            </td></tr>
+            </table>
+            </field>
+        </record>
+    </data>
+</odoo>

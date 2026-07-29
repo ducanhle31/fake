@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_project_tasks_report_xlsx" model="ir.actions.report">
+        <field name="name">Báo cáo nhiệm vụ của nhân viên</field>
+        <field name="model">report.th.project.export.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th.project.export.wizard</field>
+        <field name="report_file">th.project.export.wizard</field>
+        <field name="print_report_name">'Báo cáo nhiệm vụ của đội %s' % (object.th_project_team_id.display_name)</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="th_export_wizard_tasks_member_view_form" model="ir.ui.view">
+        <field name="name">project.export.wizard.view.form</field>
+        <field name="model">report.th.project.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Share Project">
+                <sheet>
+                    <group>
+                        <field name="th_export_type" required="1"/>
+                        <field name="th_project_team_id" options="{'no_create':True}" attrs="{'invisible':[('th_export_type', '=', 'user')], 'required':[('th_export_type', '=', 'team')]}"/>
+                        <field name="th_user_id" options="{'no_create':True}" attrs="{'invisible':[('th_export_type', '=', 'team')], 'required':[('th_export_type', '=', 'user')]}"/>
+                        <field name="th_number_working_day"/>
+                    </group>
+                    <group>
+                        <label for="th_date_from" string="Khoảng thời gian"/>
+                        <div class="o_row">
+                            from
+                            <field name="th_date_from" class="oe_inline" required="1"/>
+                            to
+                            <field name="th_date_to" class="oe_inline" required="1"/>
+                        </div>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Export" name="action_export_member_task" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_task_analysis_popup_form" model="ir.ui.view">
+        <field name="name">th_task_analysis_popup_form</field>
+        <field name="model">report.th.project.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Share Project">
+                <sheet>
+                    <group>
+                        <field name="th_project_team_id" options="{'no_create':True}" required="1" style="width:50%;"/>
+                        <field name="th_project_id" options="{'no_create':True}" style="width:50%;"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Phân tích" name="th_action_task_analysis" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel" data-hotkey="z" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_export_wizard_tasks_member_action" model="ir.actions.act_window">
+        <field name="name">Export Task</field>
+        <field name="res_model">report.th.project.export.wizard</field>
+        <field name="binding_model_id" ref="model_report_th_project_export_wizard"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="th_export_wizard_tasks_member_view_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="th_task_analysis_popup_action" model="ir.actions.act_window">
+        <field name="name">Phân tích nhiệm vụ</field>
+        <field name="res_model">report.th.project.export.wizard</field>
+        <field name="binding_model_id" ref="model_report_th_project_export_wizard"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="th_task_analysis_popup_form"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

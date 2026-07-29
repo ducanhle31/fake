@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Confirm Mail Template -->
+        <record id="mail_template_appraisal_confirm" model="mail.template">
+            <field name="name">HR CE: Appraisal Confirmation</field>
+            <field name="model_id" ref="th_appraisal.model_th_appraisal_appraisal"/>
+            <field name="subject">{{ object.th_employee_id.name }}: Appraisal Confirmed</field>
+            <field name="description">Sent automatically to both employee and manager when appraisal is confirmed</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        An appraisal of <t t-out="ctx.get('employee_to_name', 'employee')">employee</t> has been confirmed.
+                        <br/><br/>
+                        Please schedule an appraisal date together.
+                        <br/><br/>
+                        <t t-if="ctx.get('recipient_users')">
+                            <p style="margin: 16px 0px 16px 0px; text-align: center;">
+                                <a t-att-href="ctx.get('url')"
+                                    style="background-color:#875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;">
+                                    View Appraisal
+                                </a>
+                            </p>
+                        </t>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Request Mail Template from Manager -->
+        <record id="mail_template_appraisal_request" model="mail.template">
+            <field name="name">HR CE: Manager appraisal request</field>
+            <field name="model_id" ref="th_appraisal.model_th_appraisal_appraisal"/>
+            <field name="subject">Appraisal Requested</field>
+            <field name="description">Sent manually to the manager by the employee who wants an appraisal</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Dear <t t-out="ctx.get('employee_to_name', 'employee')">employee</t>,
+                        <br/>
+                        An appraisal has been requested by <t t-out="ctx.get('author_name', '')">Addison Olson</t>
+                        <br/>
+                        (<t t-out="ctx.get('author_mail', '')">addison.olson28@example.com</t>).
+                        <t t-if="ctx.get('user_body')">
+                            <div style="margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; background-color: #F1F1F1;">
+                                <t t-out="ctx.get('user_body')">Annual appraisal.</t>
+                            </div>
+                        </t>
+                        <t t-if="ctx.get('recipient_users')">
+                            <p style="margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; text-align: center;">
+                                <a t-att-href="ctx.get('url')"
+                                    style=" margin: auto; background-color:#875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;">
+                                    View Appraisal
+                                </a>
+                            </p>
+                        </t>
+                        <br/>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Request Mail Template from Employee -->
+        <record id="mail_template_appraisal_request_from_employee" model="mail.template">
+            <field name="name">HR CE: Employee Appraisal Request</field>
+            <field name="model_id" ref="th_appraisal.model_th_appraisal_appraisal"/>
+            <field name="subject">{{ object.th_employee_id.name }} requests an Appraisal</field>
+            <field name="description">Sent manually to the employee by the manager who wants to do an appraisal</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Dear <t t-out="ctx.get('employee_to_name', 'employee')">employee</t>,
+                        <br/>
+                        <t t-out="ctx.get('author_name', '')">Addison Olson</t> (<t t-out="ctx.get('author_mail', '')">addison.olson28@example.com</t>) wishes an appraisal.
+                        <t t-if="ctx.get('user_body')">
+                            <div style="margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; background-color: #F1F1F1;">
+                                <t t-out="ctx.get('user_body')">Annual appraisal.</t>
+                            </div>
+                        </t>
+                        <t t-if="ctx.get('recipient_users')">
+                            <p style="margin: 16px 0px 16px 0px; padding: 8px 16px 8px 16px; text-align: center;">
+                                <a t-att-href="ctx.get('url')"
+                                    style=" margin: auto; background-color:#875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;">
+                                    View Appraisal
+                                </a>
+                            </p>
+                        </t>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- Cron Scheduler for Plan Generation -->
+        <record forcecreate="True" id="ir_cron_scheduler_appraisal" model="ir.cron">
+            <field name="name">Appraisal CE: Run employee appraisal plans</field>
+            <field name="model_id" ref="base.model_res_company"/>
+            <field name="state">code</field>
+            <field name="code">model._run_employee_appraisal_plans()</field>
+            <field eval="True" name="active"/>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+        <!-- Config Parameter for advance generation days -->
+        <record forcecreate="True" id="appraisal_create_in_advance_days" model="ir.config_parameter">
+            <field name="key">th_appraisal.appraisal_create_in_advance_days</field>
+            <field name="value">8</field>
+        </record>
+    </data>
+</odoo>

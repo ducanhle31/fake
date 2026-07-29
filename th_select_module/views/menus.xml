@@ -1,0 +1,208 @@
+<odoo>
+    <!--    Root Menu Sao kê-->
+    <!--    <menuitem id="th_statement_menu"-->
+    <!--              name="Sao kê"-->
+    <!--              parent="account_accountant.menu_accounting"-->
+    <!--              sequence="9"/>-->
+
+    <!--    <menuitem id="th_reconciled_menu"-->
+    <!--              name="Đã đối soát"-->
+    <!--              parent="th_statement_menu"-->
+    <!--              action="th_reconciled_bank_statement_line_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="1"/>-->
+    <!--    <menuitem id="th_unreconciled_menu"-->
+    <!--              name="Chưa đối soát"-->
+    <!--              parent="th_statement_menu"-->
+    <!--              action="th_unreconciled_bank_statement_line_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="2"/>-->
+    <!--    <menuitem id="th_undetermined_menu"-->
+    <!--              name="Chưa xác định"-->
+    <!--              parent="th_statement_menu"-->
+    <!--              action="th_undetermined_bank_statement_line_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="3"/>-->
+
+    <!--    Root Menu Sao kê CRM-->
+    <!--    <menuitem id="th_statement_crm_menu"-->
+    <!--              name="Sao kê"-->
+    <!--              parent="crm.crm_menu_root"-->
+    <!--              groups="th_crm.th_group_user_crm"-->
+    <!--              sequence="26"/>-->
+
+    <!--    <menuitem id="th_undetermined_crm_menu"-->
+    <!--              name="Chưa xác định"-->
+    <!--              parent="th_statement_crm_menu"-->
+    <!--              action="th_undetermined_bank_statement_line_action"-->
+    <!--              groups="th_crm.th_group_user_crm"-->
+    <!--              sequence="0"/>-->
+
+    <!--    Root Menu Sao kê APM-->
+    <!--    <menuitem id="th_statement_apm_menu"-->
+    <!--              name="Sao kê"-->
+    <!--              parent="th_apm.th_menu_apm_root"-->
+    <!--              groups="th_apm.group_apm_user"-->
+    <!--              sequence="9"/>-->
+
+    <!--    <menuitem id="th_undetermined_apm_menu"-->
+    <!--              name="Chưa xác định"-->
+    <!--              parent="th_statement_apm_menu"-->
+    <!--              action="th_undetermined_bank_statement_line_action"-->
+    <!--              groups="th_apm.group_apm_user"-->
+    <!--              sequence="0"/>-->
+
+    <!--    Root Menu Sao kê SRM-->
+    <!--    <menuitem id="th_statement_srm_menu"-->
+    <!--              name="Sao kê"-->
+    <!--              parent="th_srm.menu_srm_root"-->
+    <!--              groups="th_srm.group_srm_user"-->
+    <!--              sequence="55"/>-->
+
+    <!--    <menuitem id="th_undetermined_srm_menu"-->
+    <!--              name="Chưa xác định"-->
+    <!--              parent="th_statement_srm_menu"-->
+    <!--              action="th_undetermined_bank_statement_line_action"-->
+    <!--              groups="th_srm.group_srm_user"-->
+    <!--              sequence="0"/>-->
+
+    <!--    Root Menu Phiếu thu chi-->
+    <!--    <menuitem id="th_receipt_and_payment_voucher_menu"-->
+    <!--              name="Phiếu thu chi"-->
+    <!--              parent="account_accountant.menu_accounting"-->
+    <!--              sequence="11"/>-->
+
+    <!--    Phiếu thu-->
+    <!--    <menuitem id="th_receipt_voucher_menu"-->
+    <!--              name="Phiếu thu"-->
+    <!--              parent="th_receipt_and_payment_voucher_menu"-->
+    <!--              sequence="0"/>-->
+    <!--    <menuitem id="th_crm_receipt_voucher_menu"-->
+    <!--              name="Phiếu thu CRM"-->
+    <!--              parent="th_receipt_voucher_menu"-->
+    <!--              action="th_crm_receipt_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="0"/>-->
+    <!--    <menuitem id="th_apm_receipt_voucher_menu"-->
+    <!--              name="Phiếu thu APM"-->
+    <!--              parent="th_receipt_voucher_menu"-->
+    <!--              action="th_apm_receipt_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="1"/>-->
+    <!--    <menuitem id="th_srm_receipt_voucher_menu"-->
+    <!--              name="Phiếu thu SRM"-->
+    <!--              parent="th_receipt_voucher_menu"-->
+    <!--              action="th_srm_receipt_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="2"/>-->
+    <!--    <menuitem id="th_internal_receipt_voucher_menu"-->
+    <!--              name="Phiếu thu nội bộ"-->
+    <!--              parent="th_receipt_voucher_menu"-->
+    <!--              action="th_internal_receipt_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="3"/>-->
+    <!--    <menuitem id="th_other_receipt_voucher_menu"-->
+    <!--              name="Phiếu thu khác"-->
+    <!--              parent="th_receipt_voucher_menu"-->
+    <!--              action="th_other_receipt_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="4"/>-->
+
+    <!--    Phiếu chi-->
+    <!--    <menuitem id="th_payment_voucher_menu"-->
+    <!--              name="Phiếu chi"-->
+    <!--              parent="th_receipt_and_payment_voucher_menu"-->
+    <!--              sequence="1"/>-->
+    <!--    <menuitem id="th_crm_payment_voucher_menu"-->
+    <!--              name="Phiếu chi CRM"-->
+    <!--              parent="th_payment_voucher_menu"-->
+    <!--              action="th_crm_payment_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="0"/>-->
+    <!--    <menuitem id="th_apm_payment_voucher_menu"-->
+    <!--              name="Phiếu chi APM"-->
+    <!--              parent="th_payment_voucher_menu"-->
+    <!--              action="th_apm_payment_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="1"/>-->
+    <!--    <menuitem id="th_srm_payment_voucher_menu"-->
+    <!--              name="Phiếu chi SRM"-->
+    <!--              parent="th_payment_voucher_menu"-->
+    <!--              action="th_srm_payment_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="2"/>-->
+    <!--    <menuitem id="th_internal_payment_voucher_menu"-->
+    <!--              name="Phiếu chi nội bộ"-->
+    <!--              parent="th_payment_voucher_menu"-->
+    <!--              action="th_internal_payment_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="3"/>-->
+    <!--    <menuitem id="th_other_payment_voucher_menu"-->
+    <!--              name="Phiếu chi khác"-->
+    <!--              parent="th_payment_voucher_menu"-->
+    <!--              action="th_other_payment_voucher_action"-->
+    <!--              groups="account.group_account_user"-->
+    <!--              sequence="4"/>-->
+
+    <!--    Sổ thu-->
+    <menuitem id="th_crm_inbound_receipt_expenditure_book_menu"
+              name="Sổ thu CRM"
+              parent="th_finance.th_inbound_receipt_expenditure_book_menu"
+              action="th_select_module.th_crm_inbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="1"/>
+    <menuitem id="th_apm_inbound_receipt_expenditure_book_menu"
+              name="Sổ thu APM"
+              parent="th_finance.th_inbound_receipt_expenditure_book_menu"
+              action="th_select_module.th_apm_inbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="2"/>
+    <menuitem id="th_srm_inbound_receipt_expenditure_book_menu"
+              name="Sổ thu SRM"
+              parent="th_finance.th_inbound_receipt_expenditure_book_menu"
+              action="th_select_module.th_srm_inbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="3"/>
+    <menuitem id="th_other_inbound_receipt_expenditure_book_menu"
+              name="Sổ thu khác"
+              parent="th_finance.th_inbound_receipt_expenditure_book_menu"
+              action="th_select_module.th_other_inbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="5"/>
+
+    <!--    Sổ chi-->
+    <menuitem id="th_crm_outbound_receipt_expenditure_book_menu"
+              name="Sổ chi CRM"
+              parent="th_finance.th_outbound_receipt_expenditure_book_menu"
+              action="th_select_module.th_crm_outbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="1"/>
+    <menuitem id="th_apm_outbound_receipt_expenditure_book_menu"
+              name="Sổ chi APM"
+              parent="th_finance.th_outbound_receipt_expenditure_book_menu"
+              action="th_select_module.th_apm_outbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="2"/>
+    <menuitem id="th_srm_outbound_receipt_expenditure_book_menu"
+              name="Sổ chi SRM"
+              parent="th_finance.th_outbound_receipt_expenditure_book_menu"
+              action="th_select_module.th_srm_outbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="3"/>
+    <menuitem id="th_other_outbound_receipt_expenditure_book_menu"
+              name="Sổ chi khác"
+              parent="th_finance.th_outbound_receipt_expenditure_book_menu"
+              action="th_select_module.th_other_outbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="5"/>
+    <menuitem id="action_th_receipt_matrix_menu"
+              name="Ma trận hạch toán"
+              parent="account.menu_finance_configuration"
+              action="th_select_module.action_th_receipt_matrix"
+              sequence="1"/>
+
+
+    <!-- Mở bảng cấu hình mã số thuế  -->
+    <menuitem id="menu_action_tax_configuration" name="Mã số thuế" action="action_tax_configuration" parent="account.account_account_menu" sequence="1" groups="base.group_no_one"/>
+
+</odoo>

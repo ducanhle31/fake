@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+<t t-extend="group_add_item">
+    <t t-jquery=".o_resume_empty_helper" t-operation="replace">
+        <t t-name="th.group_add_item">
+             <div t-if="empty" class="o_resume_empty_helper o_horizontal_separator text-muted my-0">
+                <em>Education level is empty</em>
+            </div>
+        </t>
+    </t>
+</t>
+
+
+</templates>

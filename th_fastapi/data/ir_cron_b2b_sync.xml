@@ -1,0 +1,41 @@
+<odoo>
+    <!-- Cron job đồng bộ dữ liệu xuất xứ từ Sam -> B2B -->
+    <record id="th_ir_cron_sync_th_origin_to_b2b" model="ir.cron">
+        <field name="name">Đồng bộ dữ liệu xuất xứ từ Sam to B2B</field>
+        <field name="model_id" ref="model_th_origin"/>
+        <field name="state">code</field>
+        <field name="code">model._th_cron_sync_origin()</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=2, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">False</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+
+    <!-- Cron job đồng bộ dữ liệu đơn vị sở hữu từ Sam -> B2B -->
+    <record id="th_ir_cron_sync_th_ownership_unit_to_b2b" model="ir.cron">
+        <field name="name">Đồng bộ dữ liệu đơn vị sở hữu từ Sam to B2B</field>
+        <field name="model_id" ref="model_th_ownership_unit"/>
+        <field name="state">code</field>
+        <field name="code">model._th_cron_sync_ownership_unit()</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=2, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">False</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+    </record>
+
+    <record id="th_cron_process_queued_outbox_other_b2b" model="ir.cron">
+        <field name="name">Samp Outbox: Xử lý sự kiện chờ đồng bộ b2b loại khác</field>
+        <field name="model_id" ref="th_fastapi.model_th_b2b_sync_outbox"/>
+        <field name="state">code</field>
+        <field name="code">model.th_cron_process_queued_outbox(module='other', max_records=1000, max_batches=10, batch_size=100)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>  
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

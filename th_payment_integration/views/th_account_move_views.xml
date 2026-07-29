@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_account_move_payment_gateway_form_inherit_view" model="ir.ui.view">
+            <field name="name">account.move.payment.gateway.form.inherit</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='invoice_date']" position="after">
+                    <field name="th_journal_id"
+                           options="{'no_create': True, 'no_open': True}"
+                           attrs="{'readonly': [('th_qr_code_invoice', '!=', False)]}"/>
+                </xpath>
+                <xpath expr="//notebook" position="inside">
+                    <page string="Mã thanh toán hóa đơn">
+                        <button name="action_create_qr_code"
+                                string="TẠO MÃ QR THANH TOÁN"
+                                type="object"
+                                class="btn-primary"
+                                groups="th_payment_gateway.th_group_create_qr_code"
+                                attrs="{'invisible': ['!', '|', ('th_qr_code_invoice', '=', False), ('th_qr_code_invoice', '=', '')]}"/>
+                        <group>
+                            <group>
+                                <field name="th_user_reference" readonly="1" class="oe_left" invisible="1"/>
+                                <div style="display:flex; align-items:center">
+                                    <field name="th_qr_code_invoice" widget="image" class="oe_left"
+                                            style="width: 200px; height: 200px; min-width:200px; min-height:200px;"/>
+                                    <button name="download_qr_image"
+                                            type="object"
+                                            icon="fa-download"
+                                            class="btn-secondary btn-sm"
+                                            title="Tải xuống mã QR"
+                                            attrs="{'invisible': ['|', ('th_qr_code_invoice', '=', False), ('th_qr_code_invoice', '=', '')]}"/>
+                                </div>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

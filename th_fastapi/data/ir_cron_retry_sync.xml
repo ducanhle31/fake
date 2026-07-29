@@ -1,0 +1,27 @@
+
+<odoo>
+    <record id="th_cron_global_retry_b2b_sync" model="ir.cron">
+        <field name="name">Global Retry: B2B Sync (tất cả models)</field>
+        <field name="model_id" ref="th_setup_parameters.model_th_origin"/>
+        <field name="state">code</field>
+        <field name="code">model.th_cron_global_retry_failed_sync(limit_per_model=200)</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=3, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">False</field>
+        <field name="doall" eval="False"/>
+    </record>
+    <record id="th_cron_cleanup_b2b_sync_outbox" model="ir.cron">
+        <field name="name">Cleanup: Dọn dẹp B2B Sync Outbox (7 ngày)</field>
+        <field name="model_id" ref="th_fastapi.model_th_b2b_sync_outbox"/>
+        <field name="state">code</field>
+        <field name="code">model.th_cron_cleanup_done_events(days_to_keep=7)</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

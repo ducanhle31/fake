@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_check_interact_view_form_crm" model="ir.ui.view">
+            <field name="name">th_check_interact_view_form_crm</field>
+            <field name="model">th.check.interact.wizard.crm</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <group>
+                        <field name="th_team_user" widget="radio" options="{'horizontal': true}"/>
+                        <field name="th_crm_user_id" attrs="{'invisible': [('th_team_user', '=', 'team')], 'required': [('th_team_user', '=', 'individual')]}"/>
+                        <field name="th_crm_team_id" attrs="{'invisible': [('th_team_user', '=', 'individual')], 'required': [('th_team_user', '=', 'team')]}"/>
+                            <label for="th_start_date" string="Từ"/>
+                            <div class="o_row">
+                                <field name="th_start_date" widget="daterange"
+                                       options='{"related_end_date": "th_end_date"}'
+                                      />
+                                <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon"
+                                   title="Arrow"/>
+                                <i class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon"
+                                   title="Arrow"
+                                  />
+                                <field name="th_end_date" widget="daterange"
+                                       options='{"related_start_date": "th_start_date"}'
+                                       />
+                            </div>
+
+                        <field name="th_number_of_interactive" readonly="1"/>
+                    </group>
+                    <div>
+                        <field name="th_message_ids" readonly="1">
+                            <tree string="Children" create="0" delete="0" edit="0" no_open="1" default_order="th_lognote_creator desc">
+                                <field name="th_lognote_creator"/>
+                                <field name="name"/>
+                                <field name="th_description"/>
+                                <field name="th_date" string="Ngày"/>
+                            </tree>
+                        </field>
+                    </div>
+                    <footer>
+                        <button string="Hủy" special="cancel" class="btn-primary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_check_interact_action_crm" model="ir.actions.act_window">
+            <field name="name">Kiểm tra tương tác của nhân viên CRM</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.check.interact.wizard.crm</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

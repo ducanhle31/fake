@@ -1,0 +1,42 @@
+<odoo>
+    <record id="th_x_transferred_view_form" model="ir.ui.view">
+        <field name="name">th_x_transferred_view_form</field>
+        <field name="model">th.transferred</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="th_transferor_user" invisible="1"/>
+                        <field name="th_user_groups" invisible="1"/>
+                        <field name="th_transfer_date" required="1"/>
+                        <field name="th_reason" required="1"/>
+<!--                        <field name="th_type_ticket" attrs="{'invisible': [('th_user_groups', '=', False)], 'required': [('th_user_groups', '=', True)]}"/>-->
+                        <field name="th_support_area_id" options="{'no_create': True, 'no_open': True}" attrs="{'invisible': [('th_user_groups', '=', False)], 'required': [('th_user_groups', '=', True)]}"/>
+                        <field name="th_help_category" options="{'no_create': True, 'no_open': True}" attrs="{'invisible': [('th_user_groups', '=', False)], 'required': [('th_user_groups', '=', True)]}"/>
+                        <field name="th_category_characteristic_id" options="{'no_create': True, 'no_open': True}" attrs="{'invisible': [('th_user_groups', '=', False)], 'required': [('th_user_groups', '=', True)]}"/>
+                        <field name="th_help_topic" options="{'no_create': True, 'no_open': True}" attrs="{'invisible': [('th_user_groups', '=', False)], 'required': [('th_user_groups', '=', True)]}"/>
+                        <field name="th_team_id" options="{'no_create': True, 'no_open': True}" attrs="{'invisible': [('th_user_groups', '=', False)], 'required': [('th_user_groups', '=', True)]}"/>
+                        <field name="th_transfer_to_id" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="th_ticket_id" invisible="1"/>
+                    </group>
+                </sheet>
+                <footer invisible="not context.get('wizard')">
+                    <button name="action_add"
+                            type="object"
+                            string="Save"
+                            class="oe_highlight"
+                    />
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_x_transferred_view_act" model="ir.actions.act_window">
+        <field name="name">Transferred</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.transferred</field>
+        <field name="view_mode">form</field>
+    </record>
+
+</odoo>

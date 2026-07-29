@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_inherit_view_account_journal_group_tree" model="ir.ui.view">
+            <field name="name">th_inherit_view_account_journal_group_tree</field>
+            <field name="model">account.journal.group</field>
+            <field name="inherit_id" ref="account.view_account_journal_group_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree/field[@name='excluded_journal_ids']" position="after">
+                    <field name="th_user_ids"
+                           widget="many2many_tags"
+                           options="{'no_create': True}"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

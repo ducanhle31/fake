@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_view_attendance_tree_inherit" model="ir.ui.view">
+        <field name="name">th_view_attendance_tree</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="th_work_numbers" optional="hide"/>
+                <field name="th_is_morning_att" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="th_view_attendance_worked_days_tree_inherit1" model="ir.ui.view">
+        <field name="name">hr.attendance.tree</field>
+        <field name="model">hr.attendance</field>
+        <field name="groups_id" eval="[(4, ref('hr_attendance.group_hr_attendance_user'))]"/>
+        <field name="arch" type="xml">
+            <tree string="Employee attendances" edit="0" editable="bottom" export_xlsx="0" sample="1">
+                <field name="employee_id"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="worked_hours" sum="Total" string="Work Hours" widget="float_time"/>
+                <field name="state" widget="badge" decoration-muted="state == 'refused'" decoration-warning="state == 'wait'" decoration-success="state == 'approved'"/>
+                <field name="th_work_numbers" sum="Total" />
+                <field name="th_att_code" optional="hide"/>
+                <field name="th_attendance_date" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_view_attendance_worked_days_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.attendance.tree</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="th_attendance.th_view_attendance_worked_days_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='check_out']" position="after">
+                <field name="worked_hours" sum="Total" string="Work Hours" widget="float_time"/>
+                <field name="th_work_numbers" sum="Total" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

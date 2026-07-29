@@ -1,0 +1,60 @@
+<odoo>
+    <record id="view_th_helpdesk_rating_tree" model="ir.ui.view">
+        <field name="name">th.helpdesk.rating.tree</field>
+        <field name="model">th.helpdesk.rating</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="th_rating in ('4','5')">
+                <field name="th_ticket_id"/>
+                <field name="th_rating"/>
+                <field name="th_comment"/>
+                <field name="th_team_id"/>
+                <field name="th_user_id"/>
+                <field name="th_partner_id"/>
+                <field name="th_rated_date"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_th_helpdesk_rating_form" model="ir.ui.view">
+        <field name="name">th.helpdesk.rating.form</field>
+        <field name="model">th.helpdesk.rating</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="th_ticket_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="th_rating"/>
+                        <field name="th_team_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="th_user_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="th_partner_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="th_rated_date"/>
+                        <field name="th_readonly"/>
+                    </group>
+                    <field name="th_comment"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_th_helpdesk_rating_readonly_form" model="ir.ui.view">
+        <field name="name">th.helpdesk.rating.readonly.form</field>
+        <field name="model">th.helpdesk.rating</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu đánh giá" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="th_ticket_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="th_rating" readonly="1"/>
+                        <field name="th_comment" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Đóng ý" special="cancel" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_th_helpdesk_rating" model="ir.actions.act_window">
+        <field name="name">Đánh giá</field>
+        <field name="res_model">th.helpdesk.rating</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

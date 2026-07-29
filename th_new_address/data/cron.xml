@@ -1,0 +1,19 @@
+<odoo>
+    <record id="ir_cron_fix_th_type_address" model="ir.cron">
+        <field name="name">Sửa th_type_address</field>
+
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="state">code</field>
+
+        <field name="code">model.cron_fix_th_type_address(limit=1000)</field>
+
+        <!-- chạy mỗi 1 phút -->
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+
+        <!-- chạy đúng 1 lần -->
+        <field name="numbercall">1</field>
+
+        <field name="active">True</field>
+    </record>
+</odoo>

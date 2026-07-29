@@ -1,0 +1,67 @@
+<odoo>
+    <record id="th_helpdesk_category_view_tree" model="ir.ui.view">
+        <field name="name">th_helpdesk_category_view_tree</field>
+        <field name="model">th.helpdesk.category</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name"/>
+                <field name="th_description"
+                       optional="show"/>
+                <field name="th_support_area_id"
+                       optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_helpdesk_category_view_form" model="ir.ui.view">
+        <field name="name">th_helpdesk_category_view_form</field>
+        <field name="model">th.helpdesk.category</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"
+                                   placeholder="Name..."
+                                   required="1"/>
+                            <field name="th_description"
+                                   placeholder="Description..."/>
+                            <field name="th_support_area_id"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_helpdesk_category_act" model="ir.actions.act_window">
+        <field name="name">Helpdesk Category</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.helpdesk.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="th_helpdesk_topic_view_tree" model="ir.ui.view">
+        <field name="name">th_helpdesk_topic_view_tree</field>
+        <field name="model">th.help.topic</field>
+        <field name="arch" type="xml">
+            <tree string="" editable="bottom">
+                <field name="name"/>
+                <field name="th_category_characteristic_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_helpdesk_topic_act" model="ir.actions.act_window">
+        <field name="name">Chủ đề hỗ trợ</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.help.topic</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+
+    <!-- This Menu Item must have a parent and an action -->
+    <menuitem id="th_helpdesk_category_menu" name="Help Category" parent="helpdesk.helpdesk_menu_config" action="th_helpdesk_category_act" sequence="97"/>
+    <menuitem id="th_helpdesk_topic_menu" name="Chủ đề hỗ trợ" parent="helpdesk.helpdesk_menu_config" action="th_helpdesk_topic_act" sequence="100" groups="base.group_no_one"/>
+</odoo>

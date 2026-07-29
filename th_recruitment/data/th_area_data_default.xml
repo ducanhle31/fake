@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Default Data -->
+    <data noupdate="1">
+        <record id="th_area_hanoi" model="th.area">
+            <field name="name">Hà Nội</field>
+            <field name="th_area_code">kv01</field>
+        </record>
+        <record id="th_area_hcm" model="th.area">
+            <field name="name">TPHCM</field>
+            <field name="th_area_code">kv02</field>
+        </record>
+    </data>
+</odoo>

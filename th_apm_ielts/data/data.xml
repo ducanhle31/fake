@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Chiến dịch eIELTS -->
+        <record id="campaign_lead_ielts" model="th.apm.campaign">
+            <field name="name">Chiến dịch eIELTS</field>
+            <field name="th_system_campaign">True</field>
+            <field name="th_origin_id" ref="th_setup_parameters.th_origin_ielts"/>
+            <field name="state">approve</field>
+        </record>
+    </data>
+</odoo>

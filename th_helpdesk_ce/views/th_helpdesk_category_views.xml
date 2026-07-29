@@ -1,0 +1,114 @@
+<odoo>
+    <record id="view_th_helpdesk_category_dashboard_kanban" model="ir.ui.view">
+        <field name="name">th.helpdesk.category.ce.dashboard.kanban</field>
+        <field name="model">th.helpdesk.category.ce</field>
+        <field name="arch" type="xml">
+            <kanban class="oe_background_grey o_kanban_dashboard o_helpdesk_kanban" group_create="0" create="0">
+                <field name="name"/>
+                <field name="th_color"/>
+                <field name="th_description"/>
+                <field name="th_unassigned_ticket_count"/>
+                <field name="th_ticket_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="#{!selection_mode ? kanban_color(record.th_color.raw_value) : ''} oe_kanban_global_click">
+                            <span class="oe_kanban_color_help" t-attf-title="Màu #{kanban_getcolorname(record.th_color.raw_value)}" role="img" t-attf-aria-label="Màu #{kanban_getcolorname(record.th_color.raw_value)}"/>
+                            <div class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_primary">
+                                        <field name="name"/>
+                                    </div>
+                                    <small t-if="record.th_description.value">
+                                        <i class="fa fa-info-circle" title="Mô tả" role="img" aria-label="Mô tả"/>&amp;nbsp;
+                                        <t t-esc="record.th_description.value"/>
+                                    </small>
+                                </div>
+                                <div class="o_kanban_manage_button_section" t-if="!selection_mode">
+                                    <a class="o_kanban_manage_toggle_button" href="#">
+                                        <i class="fa fa-ellipsis-v" role="img" aria-label="Quản lý" title="Quản lý"/>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="container o_kanban_card_content" t-if="!selection_mode">
+                                <div class="row">
+                                    <div class="col-6 o_kanban_primary_left">
+                                        <button class="btn btn-primary o_helpdesk_ticket_btn" name="action_th_create_ticket" type="object">Tạo phiếu</button>
+                                    </div>
+                                    <div class="col-6 o_kanban_primary_right text-end" groups="th_helpdesk_ce.th_helpdesk_group_team_member">
+                                        <div class="mb4">
+                                            <span><t t-esc="record.th_ticket_count.raw_value"/> Tổng phiếu</span>
+                                        </div>
+                                        <div>
+                                            <span><t t-esc="record.th_unassigned_ticket_count.raw_value"/> Phiếu chưa phân công</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container o_kanban_card_manage_pane dropdown-menu" role="menu">
+                                <div t-if="widget.editable" class="o_kanban_card_manage_settings row">
+                                    <div role="menuitem" aria-haspopup="true" class="col-8">
+                                        <ul class="oe_kanban_colorpicker" data-field="th_color" role="menu"/>
+                                    </div>
+                                    <div role="menuitem" class="col-4 text-right">
+                                        <a type="edit">Settings</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_th_helpdesk_category_tree" model="ir.ui.view">
+        <field name="name">th.helpdesk.category.ce.tree</field>
+        <field name="model">th.helpdesk.category.ce</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" string="Tên danh mục"/>
+                <field name="th_description" string="Mô tả"/>
+                <field name="th_support_area_id" string="Khu vực hỗ trợ"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_th_helpdesk_category_form" model="ir.ui.view">
+        <field name="name">th.helpdesk.category.ce.form</field>
+        <field name="model">th.helpdesk.category.ce</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" string="Tên danh mục" required="true" placeholder="Tên danh mục hỗ trợ"/>
+                        <field name="th_description" placeholder="Thêm mô tả..."/>
+                        <field name="th_support_area_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_th_helpdesk_category_search" model="ir.ui.view">
+        <field name="name">th.helpdesk.category.ce.search</field>
+        <field name="model">th.helpdesk.category.ce</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_th_helpdesk_category_dashboard" model="ir.actions.act_window">
+        <field name="name">Tổng quan hỗ trợ</field>
+        <field name="res_model">th.helpdesk.category.ce</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_id" ref="view_th_helpdesk_category_dashboard_kanban"/>
+    </record>
+    <record id="action_th_helpdesk_category" model="ir.actions.act_window">
+        <field name="name">Danh mục hỗ trợ</field>
+        <field name="res_model">th.helpdesk.category.ce</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+</odoo>

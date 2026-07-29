@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_appraisal_goal_form" model="ir.ui.view">
+        <field name="name">th.appraisal.goal.form</field>
+        <field name="model">th.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <form class="o_appraisal_goal_form">
+                <header>
+                    <button name="th_action_confirm" type="object" string="Đánh dấu hoàn thành" class="oe_highlight" attrs="{'invisible': [('th_progression', '=', '100')]}"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Mục tiêu" bg_color="bg-success" attrs="{'invisible': [('th_progression', '!=', '100')]}"/>
+                    <div class="oe_title">
+                        <label for="name" string="Mục tiêu"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Present yourself to your new team" required="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_is_manager" invisible="1"/>
+                            <field name="th_employee_autocomplete_ids" invisible="1"/>
+                            <field name="th_is_implicit_manager" invisible="1"/>
+                            <field name="th_employee_id" domain="[['id', 'in', th_employee_autocomplete_ids]]" attrs="{'readonly': [('th_is_manager', '=', False), ('th_is_implicit_manager', '=', False)]}" string="Nhân viên"/>
+                            <field name="th_progression" widget="selection_badge" required="1"/>
+                        </group>
+                        <group>
+                            <field name="th_manager_id" force_save="1" attrs="{'readonly': [('th_is_manager', '=', False)]}" string="Người quản lý"/>
+                            <field name="th_deadline" string="Hạn chót"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Mô tả">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_appraisal_goal_tree" model="ir.ui.view">
+        <field name="name">th.appraisal.goal.tree</field>
+        <field name="model">th.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" class="fw-bold"/>
+                <field name="th_deadline" widget="remaining_days" string="Hạn chót"/>
+                <field name="th_progression" widget="badge" decoration-success="th_progression == '100'"/>
+                <field name="th_employee_id" widget="many2one_avatar_employee" string="Nhân viên"/>
+                <field name="th_manager_id" widget="many2one_avatar_employee" string="Người quản lý"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_appraisal_goal_kanban" model="ir.ui.view">
+        <field name="name">th.appraisal.goal.kanban</field>
+        <field name="model">th.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <kanban quick_create="false" class="o_hr_employee_kanban">
+                <field name="description"/>
+                <field name="th_progression"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click oe_kanban_content" style="position: relative !important; overflow: hidden !important;">
+                            <div class="ribbon ribbon-top-right" attrs="{'invisible': [('th_progression', '!=', '100')]}">
+                                <span style="font-size: 12px !important;" class="bg-success">Done</span>
+                            </div>
+                            <div class="o_kanban_record_top mb-0">
+                                <div class="o_kanban_record_top_left">
+                                    <span><field name="name"/></span>
+                                </div>
+                                <t t-if="record.th_progression.raw_value != 100">
+                                    <div class="o_kanban_top_right me-2 fw-bold">
+                                        <t t-esc="record.th_progression.value"/>
+                                    </div>
+                                </t>
+                            </div>
+                            <div class="o_kanban_record_subtitle">
+                                <field name="th_employee_id" string="Nhân viên"/>
+                            </div>
+                            <div class="o_kanban_record_bottom mt-auto d-flex justify-content-between align-items-end">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="activity_ids" widget="kanban_activity"/>
+                                    <field name="th_deadline" widget="remaining_days"/>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="th_employee_id" widget="many2one_avatar_employee"/>
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="th_appraisal_goal_graph" model="ir.ui.view">
+        <field name="name">th.appraisal.goal.graph</field>
+        <field name="model">th.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <graph string="Mục tiêu" type="bar" stacked="0" order="asc">
+                <field name="th_employee_id"/>
+                <field name="th_progression"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="th_appraisal_goal_search" model="ir.ui.view">
+        <field name="name">th.appraisal.goal.search</field>
+        <field name="model">th.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="th_employee_id"/>
+                <field name="th_manager_id"/>
+                <filter string="Mục tiêu của tôi" name="filter_my_goals" domain="[('th_employee_id.user_id', '=', uid)]"/>
+                <filter string="Nhân viên tôi quản lý" name="people_i_manage" domain="[('th_employee_id.parent_id.user_id', '=', uid)]" groups="th_appraisal.group_th_appraisal_user"/>
+                <separator/>
+                <filter string="Quá hạn" name="filter_late" domain="[('th_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter string="Hạn chót" name="filter_deadline" date="th_deadline"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="th_appraisal_goal_action" model="ir.actions.act_window">
+        <field name="name">Mục tiêu</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.appraisal.goal</field>
+        <field name="view_mode">kanban,tree,form,graph</field>
+    </record>
+</odoo>

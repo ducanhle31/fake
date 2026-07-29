@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="th_apm_jlpt_report_user_view_form" model="ir.ui.view">
+        <field name="name">th_apm_jlpt_report_user_view_form</field>
+        <field name="model">report.th.apm.export.user</field>
+        <field name="arch" type="xml">
+            <form string="Báo cáo doanh thu nhân viên">
+                <header>
+                    <button string="Xuất file" name="action_export_report_apm" type="object" class="btn-primary"
+                            data-hotkey="s"/>
+                    <button string="Xem trước" name="th_preview_report_apm_user" type="object" class="btn-primary"
+                            data-hotkey="q"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="th_user_apm_ids" options="{'no_create':True}" widget="many2many_tags" groups="th_apm.group_apm_leader"/>
+                        <field name="th_product_ids" options="{'no_create':True}" widget="many2many_tags" domain="[('id', 'in', th_product_domain_ids)]"/>
+                        <field name="th_product_domain_ids" invisible="1"/>
+                    </group>
+                    <group>
+                        <label for="th_date_from" string="Khoảng thời gian"/>
+                        <div class="o_row">
+                            Từ
+                            <field name="th_date_from" class="oe_inline"/>
+                            đến
+                            <field name="th_date_to" class="oe_inline"/>
+                        </div>
+                    </group>
+                    <div>
+                        <field name="preview" readonly="1"/>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_apm_jlpt_report_user_action" model="ir.actions.act_window">
+        <field name="name">Báo cáo doanh thu nhân viên JLPT</field>
+        <field name="res_model">report.th.apm.export.user</field>
+        <field name="context">{'origin':'jlpt'}</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="th_apm_jlpt_report_user_view_form"/>
+        <field name="target">main</field>
+    </record>
+</odoo>

@@ -1,0 +1,196 @@
+<odoo>
+<!--    <record id="th_student_profile_view_tree_inherit" model="ir.ui.view">-->
+<!--        <field name="name">th_student_profile_view_tree_inherit</field>-->
+<!--        <field name="model">th.student.profile</field>-->
+<!--        <field name="inherit_id" ref="th_setup_parameters.th_student_profile_view_tree"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//tree//field[@name='name']" position="after">-->
+<!--                <field name="th_customer_code" optional="show"/>-->
+<!--                <field name="th_customer_code_aum" optional="show" invisible="1"/>-->
+<!--                <field name="th_name" optional="show"/>-->
+<!--                <field name="th_customer_code_gf" invisible="1" readonly="1" optional="hide"/>-->
+<!--                <field name="th_last_check" widget="remaining_days" readonly="1" optional="show"/>-->
+<!--                <field name="th_partner_name" optional="show"/>-->
+<!--                <field name="th_partner_email" optional="hide"/>-->
+<!--                <field name="th_place_of_birth_id" optional="hide"/>-->
+<!--                <field name="th_district_id" optional="hide"/>-->
+<!--                <field name="th_street" optional="hide"/>-->
+<!--                <field name="th_residential" optional="hide"/>-->
+<!--                <field name="th_ward_id" optional="hide"/>-->
+<!--            </xpath>-->
+<!--             <xpath expr="//tree//field[@name='th_profile_status']" position="after">-->
+<!--&lt;!&ndash;                <field name="th_status_detail_id" optional="hide"/>&ndash;&gt;-->
+<!--                <field name="th_calling_status_id" optional="show"/>-->
+<!--                <field name="th_admissions_region_id" optional="show"/>-->
+<!--                <field name="th_origin_id_compute" optional="hide"/>-->
+<!--                <field name="th_admissions_station_id" optional="show"/>-->
+<!--                <field name="th_major_id" optional="show"/>-->
+<!--                <field name="th_graduation_system_id" optional="hide"/>-->
+<!--                <field name="user_id" optional="show"/>-->
+<!--                <field name="th_settlement_date" optional="hide"/>-->
+<!--                <field name="th_partner_phone" optional="hide"/>-->
+<!--                <field name="th_partner_phone2" optional="hide"/>-->
+<!--                <field name="th_level_up_date_getfly" optional="hide"/>-->
+<!--                <field name="stage_id" optional="hide"/>-->
+<!--                <field name="th_date_of_receipt" optional="hide"/>-->
+<!--                <field name="th_l8_aof_date" optional="hide"/>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//tree" position="inside">-->
+<!--                <header>-->
+<!--                    <button class="btn btn-primary" name="th_action_check_dup" type="object"-->
+<!--                            string="Đánh dấu trùng"-->
+<!--                            groups="th_crm.th_group_admin_crm"/>-->
+<!--                    <button class="btn btn-primary" name="th_action_select_profile_handover" type="object"-->
+<!--                            string="Thêm vào danh sách"-->
+<!--                            invisible="not context.get('change_handover_status')"/>-->
+<!--                    <button class="btn btn-primary" name="th_action_cancel_select_profile_handover" type="object"-->
+<!--                            string="Xóa khỏi danh sách"-->
+<!--                            invisible="not context.get('cancel_profile')"/>-->
+<!--                </header>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="th_student_profile_view_form_inherit" model="ir.ui.view">-->
+<!--        <field name="name">th_student_profile_view_form_inherit</field>-->
+<!--        <field name="model">th.student.profile</field>-->
+<!--        <field name="inherit_id" ref="th_setup_parameters.th_student_profile_view_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--&lt;!&ndash;            <xpath expr="//group[@name='state_profile']" position="inside">&ndash;&gt;-->
+<!--&lt;!&ndash;               &ndash;&gt;-->
+<!--&lt;!&ndash;            </xpath>&ndash;&gt;-->
+<!--&lt;!&ndash;            <xpath expr="//div[hasclass('oe_title')]" position="before">&ndash;&gt;-->
+<!--&lt;!&ndash;                <div class="oe_button_box" name="button_box">&ndash;&gt;-->
+<!--&lt;!&ndash;                    <button class="oe_stat_button o_res_partner_tip_opp" type="object" name="action_view_crm_lead"&ndash;&gt;-->
+<!--&lt;!&ndash;                            icon="fa-star" invisible="context.get('from_srm_b2b', False)">&ndash;&gt;-->
+<!--&lt;!&ndash;                        <div class="o_stat_info">&ndash;&gt;-->
+<!--&lt;!&ndash;                            <span class="o_stat_text">Cơ hội</span>&ndash;&gt;-->
+<!--&lt;!&ndash;                        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;                    </button>&ndash;&gt;-->
+<!--&lt;!&ndash;                </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            </xpath>&ndash;&gt;-->
+<!--            <xpath expr="//group[@name='state_profile1']" position="inside">-->
+<!--                 <label for="th_last_check" class="oe_edit_only pb-1"/>-->
+<!--                <div class="d-flex align-items-end">-->
+<!--                    <field name="th_last_check" widget="remaining_days" readonly="1"/>-->
+<!--                </div>-->
+<!--&lt;!&ndash;                <field name="th_status_detail_id" string="Tình trạng gọi"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                <field name="th_profile_batches_id"  options="{'no_create': True, 'no_open': True}"/>&ndash;&gt;-->
+<!--                <field name="th_handover_list_id" options="{'no_create': True, 'no_open': True}" invisible="1"/>-->
+<!--                <field name="th_handover_session"/>-->
+<!--                <field name="th_status_group_lead_id" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                <field name="th_status_detail_lead_id" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                <field name="th_admissions_region_id" string="Vùng tuyển sinh" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                <field name="th_admissions_station_id" string="Trạm tuyển sinh" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                <field name="th_major_id" string="Ngành đăng ký" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                <field name="th_graduation_system_id" string="Hệ tốt nghiệp" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                <field name="th_training_system_id" string="Hệ đào tạo" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                <field name="user_id"/>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='th_profile_status']" position="after">-->
+<!--                <field name="th_calling_status_id" options="{'no_create': True, 'no_open': True}"/>-->
+<!--                <field name="th_check_handover" invisible="1"/>-->
+<!--                <field name="th_selected_handover" invisible="1"/>-->
+
+<!--            </xpath>-->
+<!--&lt;!&ndash;            <xpath expr="//field[@name='th_awarding_diplomas']" position="after">&ndash;&gt;-->
+<!--&lt;!&ndash;                <field name="th_status_group_id"  options="{'no_create': True, 'no_open': True}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                <field name="th_status_detail_id"  options="{'no_create': True, 'no_open': True}"/>&ndash;&gt;-->
+
+<!--&lt;!&ndash;            </xpath>&ndash;&gt;-->
+<!--            <xpath expr="//div[hasclass('oe_title')]" position="after">-->
+<!--                <group name="profile_addon">-->
+<!--                    <group>-->
+<!--                        <field name="th_partner_name"/>-->
+<!--                        <field name="th_partner_phone"/>-->
+<!--                        <field name="th_partner_phone2"/>-->
+<!--                        <field name="th_partner_email"/>-->
+<!--                    </group>-->
+<!--                    <group>-->
+
+<!--                        <field name="th_name"/>-->
+<!--                        <field name="th_origin_id"/>-->
+<!--                        <field name="th_level_up_date_getfly"/>-->
+<!--                        <field name="th_l8_aof_date"/>-->
+<!--                        <field name="th_customer_code" readonly="1" />-->
+<!--                        <field name="th_customer_code_aum" readonly="1" invisible="1"/>-->
+<!--                        <field name="stage_id" options="{'no_create': True, 'no_open': True}"/>-->
+<!--&lt;!&ndash;                        <field name="th_status_group_lead_id" options="{'no_create': True, 'no_open': True}"/>&ndash;&gt;-->
+<!--&lt;!&ndash;                        <field name="is_refund_opportunity"/>&ndash;&gt;-->
+<!--                    </group>-->
+<!--                </group>-->
+<!--            </xpath>-->
+<!--            <xpath expr="//field[@name='stage_id']" position="after">-->
+<!--                <field name="th_settlement_date" string="Ngày thanh toán"/>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+
+<!--    <record id="th_university_view_kanban_action_profile" model="ir.actions.act_window">-->
+<!--        <field name="name">Hồ sơ</field>-->
+<!--        <field name="res_model">th.origin</field>-->
+<!--        <field name="view_mode">kanban,form</field>-->
+<!--        <field name="context">{'create': 0, 'profile': True}</field>-->
+<!--        <field name="domain">[('th_module_ids.name', '=', 'CRM')]</field>-->
+<!--        <field name="view_id" ref="th_university_view_kanban"/>-->
+<!--        <field name="help" type="html">-->
+<!--            <p class="oe_view_nocontent_create">-->
+<!--                &lt;!&ndash; Add Text Here &ndash;&gt;-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                &lt;!&ndash; More details about what a user can do with this object will be OK &ndash;&gt;-->
+<!--            </p>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+    <data>
+
+        <!-- Action: Tất cả hồ sơ -->
+        <record id="th_student_profile_all_view_act_pms"
+                model="ir.actions.act_window">
+            <field name="name">Tất cả hồ sơ</field>
+            <field name="res_model">th.student.profile</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('active', '=', True), ('th_storage', '=', False)]</field>
+        </record>
+
+        <!-- Server Action: Đưa vào kho lưu trữ -->
+        <record id="action_archive_student_profile"
+                model="ir.actions.server">
+            <field name="name">Thêm vào kho lưu trữ</field>
+            <field name="model_id" ref="model_th_student_profile"/>
+            <field name="binding_model_id" ref="model_th_student_profile"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = records.action_archive()
+            </field>
+        </record>
+
+        <!-- Server Action: Lấy ra khỏi kho lưu trữ -->
+        <record id="action_unarchive_student_profile"
+                model="ir.actions.server">
+            <field name="name">Lấy ra khỏi kho lưu trữ</field>
+            <field name="model_id" ref="model_th_student_profile"/>
+            <field name="binding_model_id" ref="model_th_student_profile"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                action = records.action_unarchive()
+            </field>
+        </record>
+
+        <!-- Action: Kho lưu trữ -->
+        <record id="th_action_student_profile_archive"
+                model="ir.actions.act_window">
+            <field name="name">Kho lưu trữ</field>
+            <field name="res_model">th.student.profile</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('th_storage', '=', True)]</field>
+            <field name="context">{'from_archive_view': 1}</field>
+            <field name="groups_id" eval="[(4, ref('th_pms.th_group_leader_pms'))]"/>
+        </record>
+
+    </data>
+</odoo>

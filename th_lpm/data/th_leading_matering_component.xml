@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <record id="lpm_outline" model="th.learning.material.components">
+            <field name="name">Đề cương chi tiết</field>
+            <field name="th_code">DC</field>
+        </record>
+        <record id="lpm_electronic_lectures" model="th.learning.material.components">
+            <field name="name">Bài giảng điện tử</field>
+            <field name="th_code">BG</field>
+        </record>
+        <record id="lpm_electronic_textbook" model="th.learning.material.components">
+            <field name="name">Giáo trình điện tử</field>
+            <field name="th_code">GT</field>
+        </record>
+        <record id="lpm_question_bank" model="th.learning.material.components">
+            <field name="name">Ngân hàng câu hỏi</field>
+            <field name="th_code">CH</field>
+        </record>
+        <record id="lpm_test" model="th.learning.material.components">
+            <field name="name">Bài kiểm tra</field>
+            <field name="th_code">KT</field>
+        </record>
+        <record id="lpm_vocabulary" model="th.learning.material.components">
+            <field name="name">Từ vựng</field>
+            <field name="th_code">TV</field>
+        </record>
+        <record id="lpm_dictionary_of_terms" model="th.learning.material.components">
+            <field name="name">Từ điển thuật ngữ</field>
+            <field name="th_code">TN</field>
+        </record>
+        <record id="lpm_professional_content" model="th.learning.material.components">
+            <field name="name">Nội dung chuyên môn</field>
+            <field name="th_code">CM</field>
+        </record>
+    </data>
+</odoo>

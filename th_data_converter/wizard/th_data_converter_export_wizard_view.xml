@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Giao diện xuất Excel -->
+    <record id="th_data_converter_export_wizard_view_form" model="ir.ui.view">
+        <field name="name">th.data.converter.export.wizard.form</field>
+        <field name="model">th.data.converter.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xuất dữ liệu Excel">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        File Excel cấu hình đã được khởi tạo thành công. Vui lòng bấm vào liên kết bên dưới để tải về máy để import vào môi trường khác.
+                    </div>
+                    <group>
+                        <field name="file_name" invisible="1"/>
+                        <field name="file_data" filename="file_name" readonly="1" string="Tệp tải về"/>
+                    </group>
+                    <footer>
+                        <button string="Đóng" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Giao diện nhập Excel -->
+    <record id="th_data_converter_import_wizard_view_form" model="ir.ui.view">
+        <field name="name">th.data.converter.import.wizard.form</field>
+        <field name="model">th.data.converter.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Nhập cấu hình từ Excel">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        Chọn tệp Excel chứa dữ liệu cấu hình tương thích để nhập vào hệ thống. 
+                        Hệ thống sẽ tự động tạo mới hoặc ghi đè cấu hình cũ nếu trùng tên mapping/bộ chuyển đổi.
+                    </div>
+                    <group>
+                        <field name="file_name" invisible="1"/>
+                        <field name="file_data" filename="file_name" string="Tệp cấu hình (.xlsx)" required="1"/>
+                    </group>
+                    <footer>
+                        <button string="Nhập cấu hình" type="object" name="action_import_excel" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_data_converter_import_wizard_action" model="ir.actions.act_window">
+        <field name="name">Nhập cấu hình từ Excel</field>
+        <field name="res_model">th.data.converter.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

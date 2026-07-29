@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_mkt_export_channel_report_wizard_form" model="ir.ui.view">
+        <field name="model">th.mkt.user.channel.report.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <label for="th_date_from" string="Ngày "/>
+                    <div name="dates" class="o_row">
+                        <field name="th_date_from" widget="daterange" options='{"related_end_date": "th_date_to"}'/>
+                        <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>
+                        <i class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon" title="Arrow" attrs="{'invisible': [('th_date_from', '=', False), ('th_date_to', '=', False)]}"/>
+                        <field name="th_date_to" widget="daterange" options='{"related_start_date": "th_date_from"}'/>
+                    </div>
+                </group>
+                <group attrs="{'invisible': [('th_report_file', '=', False)]}">
+                    <field name="th_report_file" filename="th_file_name" readonly="1" widget="download"/>
+                    <field name="th_file_name" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_export_excel" type="object" string="Xuất Excel" class="btn-primary"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mkt_export_channel_report_wizard" model="ir.actions.act_window">
+        <field name="name">Xuất báo cáo nhân sự theo kênh</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.mkt.user.channel.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

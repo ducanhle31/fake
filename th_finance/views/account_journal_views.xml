@@ -1,0 +1,13 @@
+<odoo>
+    <record id="th_account_journal_payment_form_inherit_view" model="ir.ui.view">
+        <field name="name">account.journal.form.inherit.vnpay</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="th_payment_auto"/>
+                <field name="th_receipt_location"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree view cho cấu hình tái sử dụng -->
+    <record id="th_apm_reuse_tree_view" model="ir.ui.view">
+        <field name="name">th.apm.reuse.tree</field>
+        <field name="model">th.apm.reuse</field>
+        <field name="arch" type="xml">
+            <tree string="Cấu hình tái sử dụng" editable="bottom">
+                <field name="th_code" string="Mã TSD"/>
+                <field name="th_description" string="Mô tả"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view cho cấu hình tái sử dụng -->
+    <record id="th_apm_reuse_form_view" model="ir.ui.view">
+        <field name="name">th.apm.reuse.form</field>
+        <field name="model">th.apm.reuse</field>
+        <field name="arch" type="xml">
+            <form string="Cấu hình tái sử dụng">
+                <sheet>
+                    <group>
+                        <field name="th_code" string="Mã TSD" required="1"/>
+                    </group>
+                    <group>
+                        <field name="th_description" string="Mô tả"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action cho cấu hình tái sử dụng -->
+    <record id="th_apm_reuse_action" model="ir.actions.act_window">
+        <field name="name">Cấu hình tái sử dụng</field>
+        <field name="res_model">th.apm.reuse</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+</odoo>

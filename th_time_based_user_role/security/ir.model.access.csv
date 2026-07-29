@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_user_role,th.user.role,model_th_user_role,base.group_user,1,1,1,1
+access_th_user_role_line,th.user.role.line,model_th_user_role_line,base.group_user,1,1,1,1
+access_th_role_category,th.role.category,model_th_role_category,base.group_user,1,1,1,1
+access_th_role_history,th.role.history,model_th_role_history,base.group_user,1,1,1,1

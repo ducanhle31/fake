@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <menuitem id="th_feedback_menu" name="Feedback" web_icon="th_feedback,static/description/icon.png"/>
+            <menuitem id="th_feedback_dashboard" name="Tổng quan" parent="th_feedback_menu" action="th_feedback.th_feedback_dashboard_action" sequence="1"/>
+            <menuitem id="th_feedback_ticket" name="Phiếu feedback" parent="th_feedback_menu" action="th_feedback.th_feedback_ticket_action" sequence="2"/>
+
+            <menuitem id="menu_th_feedback_option" name="Cấu Hình" parent="th_feedback_menu" sequence="3" groups="th_feedback.group_feedback_admin"/>
+
+                <menuitem id="menu_th_feedback_option_category" name="Danh Mục" parent="menu_th_feedback_option" sequence="1" action="th_feedback.th_feedback_category_action"/>
+                <menuitem id="menu_th_feedback_option_stage" name="Giai Đoạn" parent="menu_th_feedback_option" sequence="2" action="th_feedback.th_feedback_option_stage_action"/>
+                <menuitem id="menu_th_feedback_option_team" name="Đội" parent="menu_th_feedback_option" sequence="3" action="th_feedback.th_feedback_team_action"/>
+                <menuitem id="menu_th_feedback_option_partner" name="Đối tác" parent="menu_th_feedback_option" sequence="4" action="th_feedback.th_feedback_partner_action"/>
+                <menuitem id="menu_th_feedback_option_position" name="Vị trí thành phần" parent="menu_th_feedback_option" sequence="6" action="th_feedback.th_feedback_position_action"/>
+                <menuitem id="menu_th_feedback_option_option_error" name="Cấu hình phân loại" parent="menu_th_feedback_option" sequence="7" action="th_feedback.th_feedback_option_error_action"/>
+                <menuitem id="menu_th_sla_policy" name="Chính sách SLA" parent="menu_th_feedback_option" sequence="8" action="th_feedback.th_sla_policy_action"/>
+    </data>
+</odoo>

@@ -1,0 +1,15 @@
+<odoo>
+    <record id="view_th_srm_staff_interact_log_tree" model="ir.ui.view">
+        <field name="name">view_th_srm_staff_interact_log_tree</field>
+        <field name="model">th.staff.interact.log</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách Lognote">
+                <field name="user_id"/>
+                <field name="record_name" optional="hide"/>
+                <field name="target_display_url" widget="html" string="Sinh viên"/>
+                <field name="body" widget="html" string="Mô tả"/>
+                <field name="date"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

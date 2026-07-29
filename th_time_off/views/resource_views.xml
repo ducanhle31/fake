@@ -1,0 +1,95 @@
+<odoo>
+    <record id="th_resource_calendar_leaves_tree_inherit" model="ir.ui.view">
+        <field name="name">th.resource.calendar.leaves.tree.inherit</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="inherit_id" ref="resource.resource_calendar_leave_tree"/>
+        <field name="mode">primary</field>
+        <field name="priority">9</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="string">Name</attribute>
+            </xpath>
+            <xpath expr="//field[@name='resource_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='date_to']" position="after">
+                <xpath expr="//field[@name='calendar_id']" position="move"/>
+            </xpath>
+            <xpath expr="//field[@name='date_to']" position="after">
+                <field name="th_work_for_leave_state"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_resource_calendar_leaves_form" model="ir.ui.view">
+        <field name="name">th.resource.calendar.leaves.form</field>
+        <field name="model">resource.calendar.leaves</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <div class="oe_title">
+<!--                        <label for="name" string="Name"/>-->
+                        <h1>
+                            <field name="name" placeholder="Date time" nolabel="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <label for="date_from" string="Dates" id="label_dates"/>
+                        <div>
+                            <field name="date_from" invisible="1"/>
+                            <field name="date_to" invisible="1"/>
+                            <div class="o_row o_row_readonly">
+                                <span class="oe_inline">
+                                    From
+                                </span>
+                                <field name="date_from" class="oe_inline" nolabel="1"/>
+                                <span class="oe_inline">
+                                    To
+                                </span>
+                                <field name="date_to" class="oe_inline"/>
+                            </div>
+                        </div>
+                        <field name="work_entry_type_id" options="{'no_create': True, 'no_open': True}"/>
+                        <label for="th_work_for_leave_state" string="Work for leave" id="label_work_for_leave"/>
+                        <div name="th_work_for_leave_state">
+                            <div class="o_row">
+                                <field name="th_work_for_leave_state" nolabel="1" class="oe_inline"/>
+                            </div>
+                        </div>
+
+<!--                        <label for="calendar_id" string="Working Hours" id="label_work_for_leave"/>-->
+<!--                        <div name="calendar_id">-->
+<!--                            <div class="o_row">-->
+<!--                                <field name="calendar_id" nolabel="1" class="oe_inline"/>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+<!--                        <field name="company_id" groups="base.group_multi_company"/>-->
+<!--                        <field name="calendar_id"/>-->
+
+                    </group>
+
+                    <notebook attrs="{'invisible': [('th_work_for_leave_state','==',False)]}">
+                        <page string="Select offset date">
+                            <field name="th_calendar_wfl_ids">
+                                <tree string="Record Rules" editable="bottom">
+                                    <field name="th_compensated_date" width="30%"/>
+                                    <field name="th_wfl_date" width="30%" string="Ngày làm bù"/>
+                                    <field name="th_wfl_select_session"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_holidays.open_view_public_holiday" model="ir.actions.act_window">
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('th_time_off.th_resource_calendar_leaves_tree_inherit')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('th_time_off.th_resource_calendar_leaves_form')}),
+                ]"/>
+    </record>
+</odoo>

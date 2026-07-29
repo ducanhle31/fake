@@ -1,0 +1,320 @@
+<odoo>
+    <!--  sms.res_partner_view_form  -->
+    <record id="view_sms_res_partner_inherit_remove_phone_widget" model="ir.ui.view">
+        <field name="name">sms.res.partner.form.inherit.remove.phone.widget</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="sms.res_partner_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='mobile']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  base.view_partner_simple_form  -->
+    <record id="view_base_partner_simple_inherit_remove_phone_widget" model="ir.ui.view">
+        <field name="name">base.partner.simple.form.inherit.remove.phone.widget</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_simple_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='mobile']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  base.view_partner_form  -->
+    <record id="view_base_partner_inherit_remove_phone_widget" model="ir.ui.view">
+        <field name="name">base.partner.form.inherit.remove.phone.widget</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='child_ids']/form//field[@name='phone']" position="replace">
+                <field name="phone"/>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']/form//field[@name='mobile']" position="replace">
+                <field name="mobile"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  base.res_partner_view_form_private  -->
+    <record id="view_base_partner_private_remove_phone_widget" model="ir.ui.view">
+        <field name="name">base.partner.form.private.inherit.remove.phone.widget</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.res_partner_view_form_private"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='mobile']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  base.view_users_simple_form  -->
+    <record id="view_base_users_simple_remove_phone_widget" model="ir.ui.view">
+        <field name="name">base.users.simple.form.inherit.remove.phone.widget</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_simple_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='mobile']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  calendar.view_calendar_event_form  -->
+    <record id="view_calendar_event_remove_phone_widget" model="ir.ui.view">
+        <field name="name">calendar.event.form.inherit.remove.phone.widget</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  th_helpdesk_ce.view_th_helpdesk_ticket_form  -->
+    <record id="view_helpdesk_ticket_remove_phone_widget" model="ir.ui.view">
+        <field name="name">th.helpdesk.ticket.form.inherit.remove.phone.widget</field>
+        <field name="model">th.helpdesk.ticket</field>
+        <field name="inherit_id" ref="th_helpdesk_ce.view_th_helpdesk_ticket_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_partner_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  hr.hr_employee_public_view_form  -->
+    <record id="view_hr_employee_public_inherit_remove_phone_widget" model="ir.ui.view">
+        <field name="name">hr.employee.public.form.inherit.remove.phone.widget</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mobile_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  hr.view_employee_form  -->
+    <record id="view_hr_employee_remove_phone_widget" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.remove.phone.widget</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mobile_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  hr.res_users_view_form_profile  -->
+    <record id="view_hr_res_users_profile_remove_phone_widget" model="ir.ui.view">
+        <field name="name">hr.res.users.profile.form.inherit.remove.phone.widget</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="hr.res_users_view_form_profile"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mobile_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='work_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='emergency_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  hr_recruitment.crm_case_tree_view_job  -->
+    <record id="view_hr_recruitment_crm_case_remove_phone_widget" model="ir.ui.view">
+        <field name="name">hr.recruitment.crm.case.inherit.remove.phone.widget</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_mobile']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  hr_recruitment.hr_applicant_view_form  -->
+    <record id="view_hr_recruitment_applicant_remove_phone_widget" model="ir.ui.view">
+        <field name="name">hr.recruitment.applicant.form.inherit.remove.phone.widget</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_mobile']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  hr_recruitment.hr_kanban_view_applicant  -->
+    <record id="view_hr_recruitment_applicant_kanban_remove_phone_widget" model="ir.ui.view">
+        <field name="name">hr.recruitment.applicant.kanban.inherit.remove.phone.widget</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_kanban_view_applicant"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_mobile']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  payment.payment_transaction_form  -->
+    <record id="view_payment_transaction_remove_phone_widget" model="ir.ui.view">
+        <field name="name">payment.transaction.form.inherit.remove.phone.widget</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  project.view_task_form2  -->
+    <record id="view_project_task_remove_phone_widget" model="ir.ui.view">
+        <field name="name">project.task.form.inherit.remove.phone.widget</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  website_sms.website_visitor_view_kanban  -->
+    <!-- <record id="view_website_sms_visitor_remove_phone_widget" model="ir.ui.view">
+        <field name="name">website.sms.visitor.kanban.inherit.remove.phone.widget</field>
+        <field name="model">website.visitor</field>
+        <field name="inherit_id" ref="website_sms.website_visitor_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mobile']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record> -->
+
+    <!--  th_apm.th_partner_view_form_after_sale  -->
+    <record id="view_th_apm_partner_remove_phone_widget" model="ir.ui.view">
+        <field name="name">th.apm.partner.form.inherit.remove.phone.widget</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="th_apm.th_partner_view_form_after_sale"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='th_phone2']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='mobile']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  th_crm.th_ccs_lead_view_form  -->
+    <record id="view_th_crm_ccs_lead_remove_phone_widget" model="ir.ui.view">
+        <field name="name">th.crm.ccs.lead.inherit.remove.phone.widget</field>
+        <field name="model">ccs.lead</field>
+        <field name="inherit_id" ref="th_crm.th_ccs_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_phone_partner']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='th_phone2_partner']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='th_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='th_phone2']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  th_crm_b2b.th_ccs_b2b_lead_view_form  -->
+    <record id="view_th_crm_b2b_ccs_b2b_lead_remove_phone_widget" model="ir.ui.view">
+        <field name="name">th.crm.b2b.ccs.b2b.lead.inherit.remove.phone.widget</field>
+        <field name="model">ccs.lead</field>
+        <field name="inherit_id" ref="th_crm_b2b.th_ccs_b2b_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='th_phone2']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  th_crm_b2b.th_crm_lead_b2b_view  -->
+    <record id="view_th_crm_b2b_crm_lead_b2b_remove_phone_widget" model="ir.ui.view">
+        <field name="name">th.crm.b2b.crm.lead.b2b.inherit.remove.phone.widget</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="th_crm_b2b.th_crm_lead_b2b_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//field[@name='th_phone2']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  th_project_itc.th_view_task_form2  -->
+    <record id="view_th_project_itc_task_remove_phone_widget" model="ir.ui.view">
+        <field name="name">th.project.itc.task.inherit.remove.phone.widget</field>
+        <field name="model">th.project.task</field>
+        <field name="inherit_id" ref="th_project_itc.th_view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_phone']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  th_setup_parameters.th_view_partner_form_inherit  -->
+    <record id="view_th_setup_parameters_partner_remove_phone_widget" model="ir.ui.view">
+        <field name="name">th.setup.parameters.partner.inherit.remove.phone.widget</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="th_setup_parameters.th_view_partner_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_phone2']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

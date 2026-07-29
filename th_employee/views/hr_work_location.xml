@@ -1,0 +1,38 @@
+<odoo>
+    <record id="th_work_location_view_form" model="ir.ui.view">
+        <field name="name">th.work.location.view.form</field>
+        <field name="model">hr.work.location</field>
+        <field name="inherit_id" ref="hr.hr_work_location_form_view"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='address_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='location_number']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="th_address"/>
+            </xpath>
+
+        </field>
+    </record>
+    <record id="th_work_location_view_tree" model="ir.ui.view">
+        <field name="name">th.work.location.view.tree</field>
+        <field name="model">hr.work.location</field>
+        <field name="inherit_id" ref="hr.hr_work_location_tree_view"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//tree" position="attributes">
+                <attribute name="editable">bottom</attribute>
+            </xpath>
+            <xpath expr="//field[@name='address_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="th_address"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="th_channel_conf_tree_view" model="ir.ui.view">
+        <field name="name">th.channel.tree</field>
+        <field name="model">th.channel.conf</field>
+        <field name="arch" type="xml">
+            <tree string="Nguồn">
+                <field name="name"/>
+                <field name="th_channel_code"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="th_channel_conf_form_view" model="ir.ui.view">
+        <field name="name">th.channel.form</field>
+        <field name="model">th.channel.conf</field>
+        <field name="arch" type="xml">
+            <form string="Nguồn">
+                <sheet>
+                    <group>
+                        <field name="name" required="1"/>
+                        <field name="th_channel_code" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="th_channel_conf_action" model="ir.actions.act_window">
+        <field name="name">Nguồn</field>
+        <field name="res_model">th.channel.conf</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

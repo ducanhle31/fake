@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="th_apm_trait_value_tree_view" model="ir.ui.view">
+        <field name="name">th.apm.trait.value.tree.view</field>
+        <field name="model">th.apm.trait.value</field>
+        <field name="arch" type="xml">
+            <tree string="Giá trị đặc điểm" editable="top">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_apm_trait_value_action" model="ir.actions.act_window">
+        <field name="name">Giá trị đặc điểm</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.apm.trait.value</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

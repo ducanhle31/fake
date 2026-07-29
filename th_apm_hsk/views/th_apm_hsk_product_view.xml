@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_apm_hsk_product_act_window" model="ir.actions.act_window">
+        <field name="name">Sản phẩm</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain" eval="[('th_origin_id', '=', ref('th_setup_parameters.th_origin_hsk'))]"/>
+        <field name="context" eval="{'search_default_filter_to_sell': 1, 'default_categ_id': False, 'view_product_apm': True}"/>
+    </record>
+</odoo>

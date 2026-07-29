@@ -1,0 +1,25 @@
+<odoo>
+    <!-- Student -->
+    <record id="th_student_view_form_inherit_add_new_street" model="ir.ui.view">
+        <field name="name">th.student.form.inherit.add.new.street</field>
+        <field name="model">th.student</field>
+        <field name="inherit_id" ref="th_srm.th_student_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm sau field trong tab thông tin liên hệ -->
+            <xpath expr="//div[@class='o_address_format'][1]" position="after">
+                <label string="Địa chỉ sau sáp nhập" for="th_new_label_street"/>
+                <div class="o_address_format">
+                    <field name="th_new_label_street" placeholder="Địa chỉ sau sáp nhập" class="o_address_street" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="th_new_ward_id" placeholder="Xã / Phường (Mới)" class="o_address_ward" style="width:50%" options="{'no_open': True, 'no_create': True}"/>
+                    <field name="th_new_state_id" placeholder="Tỉnh / TP (Mới)" class="o_address_state" style="width:50%" options="{'no_open': True, 'no_create': True}"/>
+                </div>
+                <label string="Hộ khẩu thường trú sau sáp nhập" for="th_permanent_new_label_street"/>
+                <div class="o_address_format">
+                    <field name="th_permanent_new_label_street" placeholder="Hộ khẩu thường trú sau sáp nhập" class="o_address_street" options="{'no_open': True, 'no_quick_create': True}"/>
+                    <field name="th_permanent_new_ward_id" placeholder="Xã / Phường (Mới)" class="o_address_ward" style="width:50%" options="{'no_open': True, 'no_quick_create': True}"/>
+                    <field name="th_permanent_new_state_id" placeholder="Tỉnh / TP (Mới)" class="o_address_state" style="width:50%" options="{'no_open': True, 'no_quick_create': True}"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

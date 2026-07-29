@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="approval_request_expanse_view_form_inherit" model="ir.ui.view">
+            <field name="name">approval.request.expanse.view.form.inherit</field>
+            <field name="model">th.custom.approval.request</field>
+            <field name="inherit_id" ref="th_custom_approvals.th_custom_approval_request_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[@name='request_main']" position="after">
+                    <group attrs="{'invisible':[('approval_zalo_wallet', '=', False)]}">
+                        <field name="approval_zalo_wallet" readonly="1" />
+                        <field name="th_amount" />
+                        <field name="th_zns_wallet_id" />
+                    </group>
+                </xpath>
+                <xpath expr="//group[@name='request_details']/field[@name='th_amount']" position="attributes">
+                    <attribute name="attrs">{'invisible':['|', ('approval_zalo_wallet', '=', True), ('th_has_amount','==','no')], 'required': [('th_has_amount','==','required')], 'readonly':[('th_request_status','not in',('new', 'pending'))]}</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

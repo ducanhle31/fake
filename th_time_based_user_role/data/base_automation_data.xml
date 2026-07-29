@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Automation Rule: Kích hoạt vai trò -->
+        <record id="base_automation_activate_role" model="base.automation">
+            <field name="name">Activate Time-Based Role</field>
+            <field name="model_id" ref="model_th_user_role_line"/>
+            <field name="state">code</field>
+            <field name="trigger">on_time</field>
+            <field name="trg_date_id" ref="th_time_based_user_role.field_th_user_role_line__th_date_from"/>
+            <field name="filter_domain">[('th_active', '=', True), ('th_is_enabled', '=', False)]</field>
+            <field name="code">
+for record in records:
+    record._check_and_update_role_status()
+            </field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Automation Rule: Xóa vai trò-->
+        <record id="base_automation_deactivate_role" model="base.automation">
+            <field name="name">Deactivate Time-Based Role</field>
+            <field name="model_id" ref="model_th_user_role_line"/>
+            <field name="state">code</field>
+            <field name="trigger">on_time</field>
+            <field name="trg_date_id" ref="th_time_based_user_role.field_th_user_role_line__th_date_to"/>
+            <field name="filter_domain">[('th_active', '=', True), ('th_is_enabled', '=', True)]</field>
+            <field name="code">
+for record in records:
+    record._check_and_update_role_status()
+            </field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- TỰ động hóa tạo nhật ký -->
+        <record id="base_automation_log_role_creation" model="base.automation">
+            <field name="name">Log Role Assignment Creation</field>
+            <field name="model_id" ref="model_th_user_role_line"/>
+            <field name="state">code</field>
+            <field name="trigger">on_create</field>
+            <field name="code">
+for record in records:
+    env['th.role.history'].create({
+        'th_user_id': record.th_user_id.id,
+        'th_role_id': record.th_role_id.id,
+        'th_action': 'created',
+        'th_role_line_id': record.id,
+        'th_reason': 'Role assignment created'
+    })
+            </field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- Tự động xóa lịch sử -->
+        <record id="base_automation_log_role_deletion" model="base.automation">
+            <field name="name">Log Role Assignment Deletion</field>
+            <field name="model_id" ref="model_th_user_role_line"/>
+            <field name="state">code</field>
+            <field name="trigger">on_unlink</field>
+            <field name="code">
+for record in records:
+    env['th.role.history'].create({
+        'th_user_id': record.th_user_id.id,
+        'th_role_id': record.th_role_id.id,
+        'th_action': 'deleted',
+        'th_reason': 'Role assignment deleted'
+    })
+            </field>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

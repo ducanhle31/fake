@@ -1,0 +1,48 @@
+<odoo>
+    <record id="aum_x_helpdesk_rating_view_form" model="ir.ui.view">
+        <field name="name">aum.x.helpdesk.rating.view.form</field>
+        <field name="model">x.helpdesk.rating</field>
+        <field name="arch" type="xml">
+            <form string="Rating">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="x_helpdesk_ticket_id" readonly="1"/>
+                            <field name="x_rating" attrs="{'readonly': [('th_readonly', '=', True)]}"/>
+                            <field name="x_comment" attrs="{'readonly': [('th_readonly', '=', True)]}"/>
+                            <field name="th_readonly" invisible="1"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                    <footer invisible="not context.get('wizard')">
+                        <button special="save" string="Save" type="object" class="btn-primary"/>
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="aum_x_helpdesk_rating_view_pivot" model="ir.ui.view">
+        <field name="name">th_view_hr_payslip_pivot</field>
+        <field name="model">x.helpdesk.rating</field>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <pivot string="Báo cáo năng suất lao động">
+                <field name="th_team_id" type="row"/>
+                <field name="x_rating" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="aum_x_helpdesk_rating_view_act" model="ir.actions.act_window">
+        <field name="name">Satisfaction Analysis</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">x.helpdesk.rating</field>
+        <field name="view_mode">pivot</field>
+        <field name="context">{'pivot_row_groupby': ['th_team_id', 'th_user_id']}</field>
+    </record>
+
+    <menuitem id="aum_x_helpdesk_rating_view_menu" name="Satisfaction Analysis" parent="helpdesk.helpdesk_ticket_report_menu_main" action="aum_x_helpdesk_rating_view_act" sequence="99"/>
+</odoo>

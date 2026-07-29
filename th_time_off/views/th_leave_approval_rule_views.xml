@@ -1,0 +1,45 @@
+<odoo>
+    <data>
+        <record id="th_leave_approval_rule_tree_view" model="ir.ui.view">
+            <field name="name">th_leave_approval_rule_tree_view</field>
+            <field name="model">th.leave.approval.rule</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="min_days"/>
+                    <field name="max_days"/>
+                    <field name="management_code"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="th_leave_approval_rule_form_view" model="ir.ui.view">
+            <field name="name">th_leave_approval_rule_form_view</field>
+            <field name="model">th.leave.approval.rule</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="min_days"/>
+                            <field name="max_days"/>
+                            <field name="management_code"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_leave_approval_rule_action" model="ir.actions.act_window">
+            <field name="name">Quy tắc phê duyệt nghỉ phép</field>
+            <field name="res_model">th.leave.approval.rule</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Xác định các quy tắc phê duyệt nghỉ phép dựa trên số ngày.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

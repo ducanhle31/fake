@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_select_module_receipt_expenditure_book_search_view" model="ir.ui.view">
+        <field name="name">th_select_module_receipt_expenditure_book_search_view</field>
+        <field name="model">th.receipt.expenditure.book</field>
+        <field name="inherit_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search/searchpanel/field[@name='th_account_journal_id']" position="before">
+                <field name="th_module" icon="fa-user-circle" enable_counters="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_select_module_receipt_expenditure_book_tree_view" model="ir.ui.view">
+        <field name="name">th_select_module_receipt_expenditure_book_tree_view</field>
+        <field name="model">th.receipt.expenditure.book</field>
+        <field name="inherit_id" ref="th_finance.th_receipt_expenditure_book_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='th_amount']" position="after">
+                <field name="th_module"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_select_module_receipt_expenditure_book_form_view" model="ir.ui.view">
+        <field name="name">th_select_module_receipt_expenditure_book_form_view</field>
+        <field name="model">th.receipt.expenditure.book</field>
+        <field name="inherit_id" ref="th_finance.th_receipt_expenditure_book_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_is_internal']" position="after">
+                <field name="th_module" readonly="1"/>
+            </xpath>
+<!--            thêm notebook bút toán-->
+            <xpath expr="//form/sheet" position="inside">
+                <notebook>
+                    <page string="Bút toán phiếu thu">
+                        <field name="th_account_move_line_ids" readonly="1">
+                            <tree no_open="1">
+<!--                                <field name="th_account_id"/>-->
+                                <field name="th_product_id"/>
+                                <field name="th_name"/>
+                                <field name="th_debit" widget='monetary' invisible="1"/>
+                                <field name="th_account_debit_id"/>
+                                <field name="th_credit" widget='monetary' invisible="1"/>
+                                <field name="th_account_credit_id"/>
+                                <field name="th_amount_total" widget='monetary'/>
+                                <field name="th_accounting_date"/>
+                                <field name="th_revenue_school" widget='monetary'/>
+                                <field name="th_revenue_aum" widget='monetary'/>
+                                <field name="is_outstanding" readonly="1"/>
+                                <field name="th_move_id" optional="hide" />
+                                <field name="th_partner_id" optional="hide" />
+                                <field name="currency_id" optional="hide" />
+                                <field name="th_receipt_expenditure_book_id" optional="hide" />
+                                <field name="th_tax_line_id" optional="hide" />
+                                <field name="th_analytic_account_id" optional="hide" />
+                                <field name="th_account_journal_id" optional="hide" />
+                                <field name="th_receipt_location" optional="hide" />
+                                <field name="th_module" optional="hide" />
+                                <field name="th_invoice_birthday" optional="hide" />
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+<!--            thêm nút tạo bút toán-->
+            <xpath expr="//form/header" position="inside">
+                <button name="th_action_create_entry"
+                                string="Tạo bút toán"
+                                class="oe_highlight"
+                                type="object"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_crm_inbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+        <field name="name">Sổ thu CRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.receipt.expenditure.book</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_module', '=', 'crm'), ('th_payment_type', '=', 'inbound')]</field>
+        <field name="context">{'default_th_module': 'crm', 'default_th_payment_type': 'inbound'}</field>
+        <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+    </record>
+
+    <record id="th_apm_inbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+        <field name="name">Sổ thu APM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.receipt.expenditure.book</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_module', '=', 'apm'), ('th_payment_type', '=', 'inbound')]</field>
+        <field name="context">{'default_th_module': 'apm', 'default_th_payment_type': 'inbound'}</field>
+        <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+    </record>
+
+    <record id="th_srm_inbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+        <field name="name">Sổ thu SRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.receipt.expenditure.book</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_module', '=', 'srm'), ('th_payment_type', '=', 'inbound')]</field>
+        <field name="context">{'default_th_module': 'srm', 'default_th_payment_type': 'inbound'}</field>
+        <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+    </record>
+
+    <record id="th_other_inbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+        <field name="name">Sổ thu khác</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.receipt.expenditure.book</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_is_internal', '=', False), ('th_module', '=', None),
+            ('th_payment_type', '=', 'inbound'), ('th_no_invoice', '=', True)]
+        </field>
+        <field name="context">{'default_th_is_internal': False, 'default_th_module': None,
+            'default_th_payment_type': 'inbound', 'default_th_no_invoice': True}
+        </field>
+        <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+    </record>
+
+    <record id="th_crm_outbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+        <field name="name">Sổ chi CRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.receipt.expenditure.book</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_module', '=', 'crm'), ('th_payment_type', '=', 'outbound')]</field>
+        <field name="context">{'default_th_module': 'crm', 'default_th_payment_type': 'outbound'}</field>
+        <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+    </record>
+
+    <record id="th_apm_outbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+        <field name="name">Sổ chi APM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.receipt.expenditure.book</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_module', '=', 'apm'), ('th_payment_type', '=', 'outbound')]</field>
+        <field name="context">{'default_th_module': 'apm', 'default_th_payment_type': 'outbound'}</field>
+        <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+    </record>
+
+    <record id="th_srm_outbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+        <field name="name">Sổ chi SRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.receipt.expenditure.book</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_module', '=', 'srm'), ('th_payment_type', '=', 'outbound')]</field>
+        <field name="context">{'default_th_module': 'srm', 'default_th_payment_type': 'outbound'}</field>
+        <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+    </record>
+
+    <record id="th_other_outbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+        <field name="name">Sổ chi khác</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.receipt.expenditure.book</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_is_internal', '=', False), ('th_module', '=', None),
+            ('th_payment_type', '=', 'outbound'), ('th_no_invoice', '=', True)]
+        </field>
+        <field name="context">{'default_th_is_internal': False, 'default_th_module': None,
+            'default_th_payment_type': 'outbound', 'default_th_no_invoice': True}
+        </field>
+        <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+    </record>
+
+    <record id="th_action_generate_receipt_multi" model="ir.actions.server">
+        <field name="name">Xuất biên lai</field>
+        <field name="model_id" ref="model_th_receipt_expenditure_book"/>
+        <field name="binding_model_id" ref="model_th_receipt_expenditure_book"/>
+        <field name="state">code</field>
+        <field name="binding_view_types">list</field>
+        <field name="code">
+            action = records.action_generate_receipt_multi()
+        </field>
+    </record>
+
+    <record id="action_th_receipt_book_multiple_create_entry" model="ir.actions.server">
+    <field name="name">Tạo bút toán hàng loạt</field>
+    <field name="model_id" ref="model_th_receipt_expenditure_book"/>
+    <field name="binding_model_id" ref="model_th_receipt_expenditure_book"/>
+    <field name="binding_view_types">list</field>
+    <field name="state">code</field>
+    <field name="code">
+action = records.th_multiple_create_entry_action()
+    </field>
+</record>
+
+    <record id="th_action_server_open_split_book" model="ir.actions.server">
+        <field name="name">Tách phiếu</field>
+        <field name="model_id" ref="model_th_receipt_expenditure_book"/>
+        <field name="binding_model_id" ref="model_th_receipt_expenditure_book"/>
+        <field name="state">code</field>
+        <field name="binding_view_types">form</field>
+        <field name="code">
+            action = records.action_open_split_book()
+        </field>
+    </record>
+</odoo>

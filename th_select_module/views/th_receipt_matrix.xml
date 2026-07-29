@@ -1,0 +1,32 @@
+<odoo>
+    <record id="view_th_receipt_matrix_tree" model="ir.ui.view">
+        <field name="name">th.receipt.matrix.tree</field>
+        <field name="model">th.receipt.matrix</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="th_product_id"/>
+                <field name="th_pay_method"/>
+                <field name="th_receipt_location"/>
+                <field name="th_origin_id"/>
+                <field name="th_priority"/>
+                <field name="th_outstanding_balance"/>
+                <field name="th_undetermined"/>
+                <field name="th_account_debit_id"/>
+                <field name="th_account_credit_id"/>
+                <field name="th_module"/>
+                <field name="th_percentage_school" />
+                <field name="th_percentage_aum" />
+            </tree>
+        </field>
+    </record>
+    <odoo>
+    <record id="action_th_receipt_matrix" model="ir.actions.act_window">
+        <field name="name">Ma trận hạch toán</field>
+        <field name="res_model">th.receipt.matrix</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="domain">[]</field>
+    </record>
+</odoo>
+
+</odoo>

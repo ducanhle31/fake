@@ -1,0 +1,142 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* th_project_approvals
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0+e-20230313\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-03-25 10:12+0000\n"
+"PO-Revision-Date: 2024-03-25 10:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: th_project_approvals
+#: model:mail.template,body_html:th_project_approvals.th_project_approvals_mail_template_data1
+msgid ""
+"<div>\n"
+"        Kính gửi <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"        Yêu cầu Phê duyệt của bạn đã được chấp nhận và chuyển thành nhiệm vụ\n"
+"        <t t-if=\"object.get_portal_url()\">\n"
+"            <a t-attf-href=\"/my/tasks/{{ object.id }}\" t-out=\"object.sudo().display_name or ''\"/>\n"
+"        </t>.\n"
+"        Bạn có thể chủ động theo dõi tiến độ và ngày dự kiến hoàn thành thông qua nhiệm vụ trên. Chúng tôi sẽ thông báo cho bạn khi nhiệm vụ hoàn thành.<br/>\n"
+"        Trân trọng,<br/><br/>\n"
+"        Trung tâm Công nghệ thông tin.\n"
+"    </div>\n"
+"            "
+msgstr ""
+
+#. module: th_project_approvals
+#: model:ir.model,name:th_project_approvals.model_approval_request
+msgid "Approval Request"
+msgstr "Yêu cầu Phê duyệt"
+
+#. module: th_project_approvals
+#: model_terms:ir.ui.view,arch_db:th_project_approvals.th_approval_convert_to_task_wizard_view_form
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: th_project_approvals
+#: model_terms:ir.ui.view,arch_db:th_project_approvals.th_approval_convert_to_task_wizard_view_form
+msgid "Convert"
+msgstr "Chuyển"
+
+#. module: th_project_approvals
+#: model:ir.model,name:th_project_approvals.model_th_approval_convert_wizard
+msgid "Convert Approvals to Tasks"
+msgstr "Chuyển đổi phê duyệt thành nhiệm vụ"
+
+#. module: th_project_approvals
+#. odoo-python
+#: code:addons/th_project_approvals/models/approval_request.py:0
+#: model:ir.actions.server,name:th_project_approvals.th_action_approval_convert_to_task
+#: model_terms:ir.ui.view,arch_db:th_project_approvals.th_approval_convert_to_task_wizard_view_form
+#, python-format
+msgid "Convert to Task"
+msgstr "Chuyển thành nhiệm vụ IT"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__create_uid
+msgid "Created by"
+msgstr "Được tạo vào"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__create_date
+msgid "Created on"
+msgstr "Được tạo bỏi"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__display_name
+msgid "Display Name"
+msgstr "Tên hiển hị"
+
+#. module: th_project_approvals
+#: model:mail.template,name:th_project_approvals.th_project_approvals_mail_template_data1
+msgid "Helpdesk: Request Acknowledgment"
+msgstr "Bộ phận trợ giúp: Yêu cầu xác nhận"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard____last_update
+msgid "Last Modified on"
+msgstr "Sửa đổi lần cuối vào"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_approval_request__th_task_ids
+#: model_terms:ir.ui.view,arch_db:th_project_approvals.th_project_approval_request_view_form
+msgid "Nhiệm vụ"
+msgstr ""
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_approval_request__th_task_itc_ids
+msgid "Nhiệm vụ ITC"
+msgstr ""
+
+#. module: th_project_approvals
+#. odoo-python
+#: code:addons/th_project_approvals/models/approval_request.py:0
+#, python-format
+msgid "Nhiệm vụ đã chuyển đổi"
+msgstr ""
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__project_id
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__th_project_id
+msgid "Project"
+msgstr "Dự án"
+
+#. module: th_project_approvals
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__stage_id
+#: model:ir.model.fields,field_description:th_project_approvals.field_th_approval_convert_wizard__th_stage_id
+msgid "Stage"
+msgstr "Giai đoạn"
+
+#. module: th_project_approvals
+#: model:ir.model,name:th_project_approvals.model_project_task
+#: model:ir.model,name:th_project_approvals.model_th_project_task
+msgid "Task"
+msgstr "Công việc"
+
+#. module: th_project_approvals
+#: model:mail.template,subject:th_project_approvals.th_project_approvals_mail_template_data1
+msgid "{{ object.partner_id.name }}"
+msgstr "{{ object.partner_id.name }}"

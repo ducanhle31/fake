@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_create_out_refund_invoice,access_th_create_out_refund_invoice,model_th_create_out_refund_invoice,,1,1,1,1
+
+access_th_receipt_matrix,access_th_receipt_matrix,model_th_receipt_matrix,,1,1,1,1
+
+access_th_account_move_line,access_th_account_move_line,model_th_account_move_line,,1,1,1,1
+
+
+access_th_tax_configuration,access_th_tax_configuration,model_th_tax_configuration,,1,1,1,1
+
+access_th_split_receipt_book,access_th_split_receipt_book,model_th_split_receipt_book,,1,1,1,1
+

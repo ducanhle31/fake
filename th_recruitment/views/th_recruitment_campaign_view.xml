@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="th_recruitment_campaign_tree_view" model="ir.ui.view">
+        <field name="name">th.recruitment.campaign.tree</field>
+        <field name="model">th.recruitment.campaign</field>
+        <field name="arch" type="xml">
+            <tree string="Đợt chiêu binh">
+                <field name="th_recruitment_campaign_code"/>
+                <field name="name"/>
+                <field name="th_start_date"/>
+                <field name="th_end_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="th_recruitment_campaign_form_view" model="ir.ui.view">
+        <field name="name">th.recruitment.campaign.form</field>
+        <field name="model">th.recruitment.campaign</field>
+        <field name="arch" type="xml">
+            <form string="Đợt chiêu binh">
+                <sheet>
+                    <group>
+                        <field name="th_recruitment_campaign_code" readonly="1"/>
+                        <field name="name" required="1"/>
+                        <field name="th_start_date"/>
+                        <field name="th_end_date"/>
+                    </group>
+                    <notebook>
+                        <page string="Danh sách chiêu binh">
+                            <field name="th_recruitment_ids">
+                                <tree create="0" edit="0" delete="0">
+                                    <field name="partner_name"/>
+                                    <field name="email_from"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="th_recruitment_campaign_action" model="ir.actions.act_window">
+        <field name="name">Đợt Chiêu Binh</field>
+        <field name="res_model">th.recruitment.campaign</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,12 @@
+<odoo>
+    <record id="th_student_status_detail_view_tree" model="ir.ui.view">
+        <field name="name">th.student.status.detail.view.tree</field>
+        <field name="model">th.student.status.detail</field>
+        <field name="arch" type="xml">
+            <tree string="Tuition Fee" create="1" delete="1" editable="bottom">
+                <field name="name"/>
+                <field name="th_student_status_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

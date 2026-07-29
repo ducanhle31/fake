@@ -1,0 +1,26 @@
+<odoo>
+    <data>
+        <menuitem id="th_srm_b2b_root" name="SRM-B2B" sequence="10" web_icon="th_srm_b2b,static/description/icon.png" groups="th_srm_b2b_partner_group">
+            <menuitem id="th_srm_b2b_menu_student" name="Sinh Viên" sequence="1">
+                <menuitem id="th_crm_b2b_lead_university_menu" name="Danh sác sinh viên" action="th_srm_b2b_lead_university_view_kanban_main" sequence="10"/>
+<!--                <menuitem id="th_crm_b2b_menu_student_warehouse" name="Kho Tiếp Nhận" action="th_srm_b2b_action_menu_student_warehouse" sequence="20"/>-->
+                <menuitem id="th_crm_b2b_menu_all_student_for_manager" name="Danh Sách Toàn Bộ Sinh Viên"
+                      action="th_srm_b2b_action_menu_all_student_for_manager" sequence="20"/>
+            </menuitem>
+<!--            <menuitem id="th_srm_b2b_menu_tuition_root" name="Học Phí" sequence="30">-->
+<!--                <menuitem id="th_srm_b2b_tuition_period" name="Đợt Chăm Sóc Học Phí" action="th_srm_b2b_action_tuition_period"-->
+<!--                          sequence="10"/>-->
+<!--                <menuitem id="th_srm_b2b_tuition_ticket" name="Phiếu Chăm Sóc Học Phí" action="th_srm_b2b_action_tuition_ticket"-->
+<!--                          sequence="20"/>-->
+<!--            </menuitem>-->
+<!--            <menuitem id="th_srm_b2b_menu_learning_root" name="Học Tập" sequence="40">-->
+<!--                <menuitem id="th_srm_b2b_menu_learning_period" name="Đợt Chăm Sóc Học Tập" action="th_srm_b2b_action_learning_period"-->
+<!--                          sequence="10"/>-->
+<!--                <menuitem id="th_srm_b2b_menu_learning_ticket" name="Phiếu Chăm Sóc Học Tập"-->
+<!--                          action="th_srm_b2b_action_learning_ticket" sequence="20"/>-->
+<!--            </menuitem>-->
+            <menuitem id="srm_menu_sale_order_srm" name="Đơn hàng" action="th_srm_b2b_sale_orders_action" sequence="50"/>
+            <menuitem id="menu_th_receipt_expenditure_book_srm_b2b" name="Sổ thu chi SRM B2B" action="action_th_receipt_expenditure_book_srm_b2b" sequence="60"/>
+        </menuitem>
+    </data>
+</odoo>

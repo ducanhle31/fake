@@ -1,0 +1,41 @@
+<odoo>
+    <record id="th_crm_stage_form" model="ir.ui.view">
+        <field name="name">th_crm_stage_form</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='fold']" position="after">
+<!--                <field name="th_quotation_and_profiles" />-->
+                <field name="th_type" />
+                <field name="th_auto" />
+                <field name="th_auto_move_into_warehouse" />
+                <field name="th_required_fill" />
+            </xpath>
+            <xpath expr="//field[@name='fold']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='team_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='is_won']" position="attributes">
+                <attribute name="string">Trạng thái cuối</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="th_crm_stage_tree" model="ir.ui.view">
+        <field name="name">th_crm_stage_tree</field>
+        <field name="model">crm.stage</field>
+        <field name="inherit_id" ref="crm.crm_stage_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_won']" position="attributes">
+                <attribute name="string">Trạng thái cuối</attribute>
+            </xpath>
+            <xpath expr="//field[@name='is_won']" position="after">
+<!--                <field name="th_quotation_and_profiles" />-->
+                <field name="th_auto_move_into_warehouse" />
+                <field name="th_required_fill" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

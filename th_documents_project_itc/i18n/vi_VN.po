@@ -1,0 +1,283 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* th_documents_project_itc
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0+e-20230313\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-03-25 08:19+0000\n"
+"PO-Revision-Date: 2024-03-25 08:19+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/project_project.py:0
+#, python-format
+msgid "%(project_name)s's Documents"
+msgstr "%(project_name)s's tài liệu"
+
+#. module: th_documents_project_itc
+#: model:ir.model,name:th_documents_project_itc.model_documents_workflow_rule
+msgid ""
+"A set of condition and actions which will be available to all attachments "
+"matching the conditions"
+msgstr ""
+"Loạt các điều kiện và hành động có sẵn cho tất cả các tệp đính kèm phù hợp "
+"với các điều kiện"
+
+#. module: th_documents_project_itc
+#: model:documents.workflow.rule,name:th_documents_project_itc.documents_project_rule_ask_for_validation
+msgid "Ask for Validation"
+msgstr "Yêu cầu xác thực"
+
+#. module: th_documents_project_itc
+#: model:ir.model,name:th_documents_project_itc.model_ir_attachment
+msgid "Attachment"
+msgstr "Đính kèm"
+
+#. module: th_documents_project_itc
+#: model_terms:ir.ui.view,arch_db:th_documents_project_itc.th_edit_project_document_form_inherit
+msgid "Categorize and share your documents with your customers"
+msgstr "Phân loại và chia sẻ tài liệu của bạn với khách hàng"
+
+#. module: th_documents_project_itc
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_documents_workflow_rule__create_model
+msgid "Create"
+msgstr "Tạo"
+
+#. module: th_documents_project_itc
+#: model:documents.workflow.rule,name:th_documents_project_itc.documents_project_rule
+msgid "Create a Task"
+msgstr "Tạo nhiệm vụ"
+
+#. module: th_documents_project_itc
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_th_project_project__documents_tag_ids
+msgid "Default Tags"
+msgstr "Thẻ mặc định"
+
+#. module: th_documents_project_itc
+#: model:documents.workflow.rule,name:th_documents_project_itc.documents_project_rule_deprecate
+msgid "Deprecate"
+msgstr "Không tán thành"
+
+#. module: th_documents_project_itc
+#: model:documents.tag,name:th_documents_project_itc.documents_project_status_deprecated
+msgid "Deprecated"
+msgstr "Không được dùng nữa"
+
+#. module: th_documents_project_itc
+#: model:ir.model,name:th_documents_project_itc.model_documents_document
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_ir_attachment__document_ids
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_mrp_document__document_ids
+msgid "Document"
+msgstr "Tài liệu"
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/project_project.py:0
+#: model:ir.actions.act_window,name:th_documents_project_itc.th_action_view_documents_project_task
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_th_project_task__document_ids
+#: model_terms:ir.ui.view,arch_db:th_documents_project_itc.th_project_view_kanban_inherit_documents
+#: model_terms:ir.ui.view,arch_db:th_documents_project_itc.th_view_task_form2_document_inherit
+#, python-format
+msgid "Documents"
+msgstr "Tài liệu"
+
+#. module: th_documents_project_itc
+#: model_terms:ir.ui.view,arch_db:th_documents_project_itc.th_edit_project_document_form_inherit
+msgid "Documents &amp; Analytics"
+msgstr "Tài liệu &amp; phân tích"
+
+#. module: th_documents_project_itc
+#: model:ir.model,name:th_documents_project_itc.model_documents_folder
+msgid "Documents Workspace"
+msgstr "Không gian làm việc của tài liệu"
+
+#. module: th_documents_project_itc
+#: model:documents.tag,name:th_documents_project_itc.documents_project_status_draft
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: th_documents_project_itc
+#: model:documents.folder,name:th_documents_project_itc.documents_project_folder
+msgid "Dự án ITC"
+msgstr ""
+
+#. module: th_documents_project_itc
+#: model:documents.workflow.rule,name:th_documents_project_itc.documents_project_rule_mark_as_draft
+msgid "Mark As Draft"
+msgstr "Đưa về nháp"
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/folder.py:0
+#, python-format
+msgid "Merged Workspace"
+msgstr "Hợp nhất không gian làm việc"
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/workflow.py:0
+#, python-format
+msgid "New task from Documents"
+msgstr "Nhiệm vụ mới từ Tài liệu"
+
+#. module: th_documents_project_itc
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_th_project_project__document_count
+msgid "Number of documents in Project"
+msgstr "Số lượng tài liệu trong Dự án"
+
+#. module: th_documents_project_itc
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_th_project_task__document_count
+msgid "Number of documents in Task"
+msgstr "Số lượng tài liệu trong Nhiệm vụ"
+
+#. module: th_documents_project_itc
+#: model:ir.model,name:th_documents_project_itc.model_th_project_project
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_documents_folder__project_ids
+msgid "Project"
+msgstr "Dự án"
+
+#. module: th_documents_project_itc
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_th_project_task__shared_document_ids
+msgid "Shared Documents"
+msgstr "Chia sẻ tài liệu"
+
+#. module: th_documents_project_itc
+#: model:documents.facet,name:th_documents_project_itc.documents_project_status
+msgid "Status"
+msgstr "Trạng thái"
+
+#. module: th_documents_project_itc
+#: model:ir.model,name:th_documents_project_itc.model_th_project_task
+#: model:ir.model.fields.selection,name:th_documents_project_itc.selection__documents_workflow_rule__create_model__th_project_task
+msgid "Task"
+msgstr "Nhiệm vụ"
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/workflow.py:0
+#, python-format
+msgid "Task created from document"
+msgstr "Nhiệm vụ được tạo từ tài liệu"
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/folder.py:0
+#, python-format
+msgid ""
+"The \"%s\" workspace is required by the Project application and cannot be "
+"deleted."
+msgstr ""
+"Không gian làm việc \"%s\" được yêu cầu bởi ứng dụng Dự án và không thể "
+"đã xóa."
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/project_project.py:0
+#, python-format
+msgid ""
+"The \"%s\" workspace should either be in the \"%s\" company like this "
+"project or be open to all companies."
+msgstr ""
+"Không gian làm việc \"%s\" phải ở trong công ty \"%s\" như thế này "
+"dự án hoặc mở cửa cho tất cả các công ty."
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/folder.py:0
+#, python-format
+msgid ""
+"This workspace should remain in the same company as the \"%s\" project to "
+"which it is linked. Please update the company of the \"%s\" project, or "
+"leave the company of this workspace empty."
+msgstr ""
+"Không gian làm việc này phải nằm trong cùng công ty với dự án \"%s\" để "
+"mà nó được liên kết. Vui lòng cập nhật công ty của dự án \"%s\" hoặc "
+"để trống không gian làm việc này của công ty."
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/folder.py:0
+#, python-format
+msgid ""
+"This workspace should remain in the same company as the following projects to which it is linked:\n"
+"%s\n"
+"\n"
+"Please update the company of those projects, or leave the company of this workspace empty."
+msgstr ""
+"Không gian làm việc này phải thuộc cùng một công ty với các dự án được liên kết với nó sau đây:\n"
+"%s\n"
+"\N"
+"Vui lòng cập nhật công ty về những dự án đó hoặc để trống không gian làm việc này của công ty."
+
+#. module: th_documents_project_itc
+#: model:documents.tag,name:th_documents_project_itc.documents_project_status_to_validate
+msgid "To Validate"
+msgstr "Để xác nhận"
+
+#. module: th_documents_project_itc
+#: model_terms:ir.actions.act_window,help:th_documents_project_itc.th_action_view_documents_project_task
+msgid ""
+"Upload <span class=\"fw-normal\">a file or </span>drag <span class=\"fw-"
+"normal\">it here.</span>"
+msgstr ""
+"Tải lên <span class=\"fw-normal\">một tệp hoặc </span>kéo <span class=\"fw-"
+"bình thường\">nó ở đây.</span>"
+
+#. module: th_documents_project_itc
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_th_project_project__use_documents
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_th_project_task__project_use_documents
+msgid "Use Documents"
+msgstr "Sử dụng tài liệu"
+
+#. module: th_documents_project_itc
+#: model:documents.workflow.rule,name:th_documents_project_itc.documents_project_rule_validate
+msgid "Validate"
+msgstr "Xác nhận"
+
+#. module: th_documents_project_itc
+#: model:documents.tag,name:th_documents_project_itc.documents_project_status_validated
+msgid "Validated"
+msgstr "Đã xác nhận"
+
+#. module: th_documents_project_itc
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_th_project_project__documents_folder_id
+#: model:ir.model.fields,field_description:th_documents_project_itc.field_th_project_task__documents_folder_id
+msgid "Workspace"
+msgstr "Không gian làm việc"
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/project_project.py:0
+#, python-format
+msgid ""
+"You cannot change the company of this project, because its workspace is linked to the other following projects that are still in the \"%s\" company:\n"
+"%s\n"
+"\n"
+"Please update the company of all projects so that they remain in the same company as their workspace, or leave the company of the \"%s\" workspace blank."
+msgstr ""
+"Bạn không thể thay đổi công ty của dự án này, vì không gian làm việc của nó được liên kết với các dự án khác sau vẫn thuộc công ty \"%s\":\n"
+"%s\n"
+"\N"
+"Vui lòng cập nhật công ty của tất cả các dự án để chúng vẫn ở cùng công ty với không gian làm việc của họ hoặc để trống công ty của không gian làm việc \"%s\"."
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/folder.py:0
+#, python-format
+msgid "You cannot set a company on the Projects workspace."
+msgstr "Bạn không thể đặt công ty trên không gian làm việc của Dự án."
+
+#. module: th_documents_project_itc
+#. odoo-python
+#: code:addons/th_documents_project_itc/models/workflow.py:0
+#, python-format
+msgid "new %s from %s"
+msgstr "%s mới từ %s"

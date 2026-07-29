@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+    <record id="th_student_profile_not_enough" model="mail.activity.type">
+        <field name="sequence">100</field>
+        <field name="name">Hồ sơ thiếu</field>
+        <field name="res_model">th.student.profile</field>
+    </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,25 @@
+<odoo>
+    <template id="report_th_helpdesk_ticket_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o"/>
+            <div class="page">
+                <h2>Phiếu hỗ trợ <span t-field="o.th_number"/></h2>
+                <p><strong>Tiêu đề:</strong> <span t-field="o.name"/></p>
+                <p><strong>Khách hàng:</strong> <span t-field="o.th_partner_id"/></p>
+                <p><strong>Giai đoạn:</strong> <span t-field="o.th_stage_id"/></p>
+                <p><strong>Người xử lý:</strong> <span t-field="o.th_user_id"/></p>
+                <h3>Mô tả</h3>
+                <div t-field="o.th_description"/>
+                <h3>Phương án</h3>
+                <div t-field="o.th_actions"/>
+            </div>
+        </t>
+    </template>
+    <template id="report_th_helpdesk_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="th_helpdesk_ce.report_th_helpdesk_ticket_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

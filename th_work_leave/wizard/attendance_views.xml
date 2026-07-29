@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_th_attendance_wizard_view_form" model="ir.ui.view">
+            <field name="name">th_th_attendance_wizard_view_form</field>
+            <field name="model">th.attendance.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Import Attendance">
+                    <group>
+                        <field name="th_month"/>
+                        <field name="th_year" widget="year_picker"/>
+                    </group>
+                    <div>
+                        <field name="preview"/>
+                    </div>
+                    <footer invisible="not context.get('wizard')">
+                        <button string="Hủy" special="cancel" class="btn-primary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_th_attendance_wizard_action" model="ir.actions.act_window">
+            <field name="name">Monthly Attendances</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.attendance.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+    </data>
+</odoo>

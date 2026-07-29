@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    <record id="category_user_of_mkt_root" model="ir.module.category">-->
+<!--        <field name="name">Marketing</field>-->
+<!--        <field name="description">Nhóm quyền của trung tâm Marketing</field>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+<!--    <record id="category_user_of_ttmkt" model="ir.module.category">-->
+<!--        <field name="name">Marketing</field>-->
+<!--        <field name="description">Nhóm quyền của trung tâm Marketing</field>-->
+<!--        <field name="parent_id" ref="category_user_of_mkt_root"/>-->
+<!--        <field name="sequence">20</field>-->
+<!--    </record>-->
+
+
+    <record id="th_user_group_of_mkt" model="res.groups">
+        <field name="name">Nhân viên MKT</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_template_user_base')),
+            (4, ref('th_crm.th_group_user_crm')),
+            (4, ref('th_crm.th_group_crm_can_create')),
+            (4, ref('th_apm.group_apm_user')),
+            (4, ref('th_mkt.group_mkt_user')),
+            (4, ref('th_maintenance.group_maintenance_normal_user'))
+            ]"/>
+    </record>
+
+    <record id="th_leader_group_of_ttmkt" model="res.groups">
+        <field name="name">Trưởng nhóm MKT</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_user_group_of_mkt')),
+            (4, ref('th_crm.th_group_leader_crm')),
+            (4, ref('th_apm.group_apm_leader')),
+            (4, ref('th_mkt.group_mkt_leader')),
+            (3, ref('hr_attendance.group_hr_attendance_user')),
+            (4, ref('hr_attendance.group_hr_attendance')),
+            (4, ref('hr_holidays.group_hr_holidays_user'))
+            ]"/>
+    </record>
+
+<!--    Chú thích các nhóm quyền-->
+<!--    th_group_user_crm: CRM:Nhân viên-->
+<!--    th_group_crm_can_create: CRM bổ sung: Quyền tạo và theo dõi cơ hội-->
+<!--    group_apm_user: APM:Nhân viên-->
+<!--    -->
+<!--    th_group_leader_crm: CRM:Trưởng nhóm-->
+<!--    group_apm_leader: APM:Trưởng nhóm-->
+<!--    group_hr_attendance: Chấm công:Người dùng-->
+
+
+
+
+<!--    <record id="th_admin_group_of_ttmkt" model="res.groups">-->
+<!--        <field name="name">Quản trị viên</field>-->
+<!--        <field name="category_id" ref="category_user_of_ttmkt"/>-->
+<!--        <field name="implied_ids" eval="[-->
+<!--            (4, ref('th_leader_group_of_ttmkt')),-->
+<!--            ]"/>-->
+<!--    </record>-->
+
+</odoo>

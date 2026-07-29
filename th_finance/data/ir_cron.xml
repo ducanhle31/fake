@@ -1,0 +1,20 @@
+<odoo>
+    <!--    Đã tắt-->
+
+    <!--    Đã tắt-->
+    <data>
+        <record id="th_cron_change_th_payment_status_from_base_payment_state" model="ir.cron">
+            <field name="name">Change TH Payment Status From Base Payment State (Finance's Module ITC)</field>
+            <field name="model_id" ref="account.model_account_move"/>
+            <field name="state">code</field>
+            <field name="code">model.change_th_payment_status_from_base_payment_state()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="False"/>
+            <field name="doall" eval="True"/>
+            <field name="nextcall"
+                   eval="DateTime.now().replace(hour=15, minute=0, second=0).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+    </data>
+</odoo>

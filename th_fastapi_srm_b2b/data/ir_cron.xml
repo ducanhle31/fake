@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+
+    <!-- Cron: Xử lý outbox events queued (từ create/write/unlink) -->
+    <!-- Chạy mỗi ngày lúc 20h00 (UTC+7 = 13h00 UTC) -->
+    <record id="th_cron_process_queued_outbox_srm_b2b" model="ir.cron">
+        <field name="name">B2B Outbox: Xử lý sự kiện chờ đồng bộ SRM</field>
+        <field name="model_id" ref="th_fastapi.model_th_b2b_sync_outbox"/>
+        <field name="state">code</field>
+        <field name="code">model.th_cron_process_queued_outbox(module='srm', max_records=1000, max_batches=10, batch_size=100)</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- Cron: Legacy sync dữ liệu cũ SRM B2B -->
+    <record id="th_cron_legacy_sync_srm_b2b" model="ir.cron">
+        <field name="name">Legacy Sync: SRM B2B (dữ liệu cũ)</field>
+        <field name="model_id" ref="th_srm.model_th_student"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[sequence_srm = [
+    {'model': 'th.student'},
+    {
+        'model': 'th.tuition.ticket',
+        'depends_on': 'th.student',
+        'eta_seconds': 60,
+    },
+    {
+        'model': 'th.learning.ticket',
+        'depends_on': 'th.student',
+        'eta_seconds': 60,
+    },
+    {'model': 'th.receipt.expenditure.book'},
+]
+model.th_cron_orchestrate_legacy_sync(limit=1000, sequence_list=sequence_srm)
+        ]]></field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+    </record>
+</odoo>

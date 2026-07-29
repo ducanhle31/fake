@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="aum_helpdesk_ticket_report_analysis_view_search" model="ir.ui.view">
+        <field name="name">aum.helpdesk.ticket.report.analysis.view.search</field>
+        <field name="model">helpdesk.ticket.report.analysis</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_report_analysis_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='assignee']" position="before">
+                <filter string="Satisfied rating" name="x_ticket_rating" context="{'group_by':'x_ticket_rating'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_helpdesk_ticket_view_pivot_analysis" model="ir.ui.view">
+        <field name="name">th_helpdesk_ticket_view_pivot_analysis</field>
+        <field name="model">helpdesk.ticket.report.analysis</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_pivot_analysis"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//pivot" position="replace">
+                <pivot string="Ticket Analysis" disable_linking="1" sample="1">
+                    <field name="th_in_progress_hours" widget="float_time" type="measure"/>
+                    <field name="ticket_close_hours" widget="float_time" type="measure"/>
+                    <field name="th_sla_deadline" type="col" interval="day"/>
+                    <field name="ticket_id" type="col"/>
+                </pivot>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

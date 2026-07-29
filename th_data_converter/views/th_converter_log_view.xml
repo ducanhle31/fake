@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_converter_log_view_tree" model="ir.ui.view">
+        <field name="name">th.converter.log.tree</field>
+        <field name="model">th.converter.log</field>
+        <field name="arch" type="xml">
+            <tree string="Nhật ký chuyển đổi" decoration-success="th_status == 'success'" decoration-danger="th_status == 'fail'" decoration-muted="th_status == 'skipped'" default_order="id desc">
+                <field name="mapping_id"/>
+                <field name="th_status" widget="badge" decoration-success="th_status == 'success'" decoration-danger="th_status == 'fail'" decoration-muted="th_status == 'skipped'"/>
+                <field name="th_is_dry_run" string="Dry Run"/>
+                <field name="th_source_model" string="Model nguồn"/>
+                <field name="th_source_id" string="ID nguồn"/>
+                <field name="th_source_name" string="Tên nguồn" optional="show"/>
+                <field name="th_target_model" string="Model đích"/>
+                <field name="th_target_id" string="ID đích"/>
+                <field name="th_target_name" string="Tên đích" optional="show"/>
+                <field name="th_start_date" string="Bắt đầu"/>
+                <field name="th_duration" string="Thời gian (s)" digits="[10,3]"/>
+                <field name="th_error_msg" string="Lỗi" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_converter_log_view_form" model="ir.ui.view">
+        <field name="name">th.converter.log.form</field>
+        <field name="model">th.converter.log</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết Nhật ký" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group string="Thông tin chung">
+                            <field name="mapping_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="relation_id" readonly="1" options="{'no_create': True}"/>
+                            <field name="th_status" readonly="1" widget="badge" decoration-success="th_status == 'success'" decoration-danger="th_status == 'fail'"/>
+                            <field name="th_is_dry_run" readonly="1"/>
+                        </group>
+                        <group string="Thời gian">
+                            <field name="th_start_date" readonly="1"/>
+                            <field name="th_end_date" readonly="1"/>
+                            <field name="th_duration" readonly="1" string="Thời gian (giây)"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Bản ghi nguồn">
+                            <field name="th_source_model" readonly="1"/>
+                            <label for="th_source_id" string="ID nguồn"/>
+                            <div class="o_row">
+                                <button type="object" name="action_open_source_record" class="oe_link font-weight-bold p-0 align-baseline" attrs="{'invisible': [('th_source_id', '=', 0)]}">
+                                    <field name="th_source_id" readonly="1"/>
+                                </button>
+                                <span attrs="{'invisible': [('th_source_id', '!=', 0)]}">0</span>
+                            </div>
+                            <field name="th_source_name" readonly="1" attrs="{'invisible': [('th_source_name', '=', False)]}"/>
+                        </group>
+                        <group string="Bản ghi đích">
+                            <field name="th_target_model" readonly="1"/>
+                            <label for="th_target_id" string="ID đích"/>
+                            <div class="o_row">
+                                <button type="object" name="action_open_target_record" class="oe_link font-weight-bold p-0 align-baseline" attrs="{'invisible': [('th_target_id', '=', 0)]}">
+                                    <field name="th_target_id" readonly="1"/>
+                                </button>
+                                <span attrs="{'invisible': [('th_target_id', '!=', 0)]}">0</span>
+                            </div>
+                            <field name="th_target_name" readonly="1" attrs="{'invisible': [('th_target_name', '=', False)]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="error" string="Chi tiết lỗi" attrs="{'invisible': [('th_error_msg', '=', False)]}">
+                            <field name="th_error_msg" readonly="1"/>
+                        </page>
+                        <page name="preview" string="Giá trị mapping (json)">
+                            <field name="th_values_preview" widget="ace" options="{'mode': 'json'}" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_converter_log_view_search" model="ir.ui.view">
+        <field name="name">th.converter.log.search</field>
+        <field name="model">th.converter.log</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Nhật ký">
+                <field name="mapping_id"/>
+                <field name="relation_id"/>
+                <field name="th_source_model"/>
+                <field name="th_error_msg"/>
+                <!-- Bộ lọc nhanh -->
+                <filter name="filter_success" string="Thành công" domain="[('th_status', '=', 'success')]"/>
+                <filter name="filter_fail" string="Thất bại" domain="[('th_status', '=', 'fail')]"/>
+                <filter name="filter_dry_run" string="Chỉ Dry Run" domain="[('th_is_dry_run', '=', True)]"/>
+                <filter name="filter_real_run" string="Chỉ chạy thật" domain="[('th_is_dry_run', '=', False)]"/>
+                <separator/>
+                <!-- Nhóm theo -->
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_mapping" string="Cấu hình Mapping" context="{'group_by': 'mapping_id'}"/>
+                    <filter name="group_status" string="Kết quả" context="{'group_by': 'th_status'}"/>
+                    <filter name="group_date" string="Ngày chạy" context="{'group_by': 'th_start_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="th_converter_log_action" model="ir.actions.act_window">
+        <field name="name">Nhật ký chuyển đổi</field>
+        <field name="res_model">th.converter.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="th_converter_log_view_search"/>
+        <field name="context">{'search_default_filter_fail': 0}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Chưa có nhật ký nào
+            </p>
+            <p>
+                Nhật ký sẽ được tạo tự động khi chạy chuyển đổi dữ liệu.
+            </p>
+        </field>
+    </record>
+</odoo>

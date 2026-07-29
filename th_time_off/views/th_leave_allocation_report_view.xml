@@ -1,0 +1,52 @@
+<odoo>
+    <record id="th_leave_allocation_report_tree_view" model="ir.ui.view">
+        <field name="name">th_leave_allocation_report_tree_view</field>
+        <field name="model">th.leave.allocation.report</field>
+        <field name="arch" type="xml">
+            <tree string="" create="0" edit="0" delete="1" js_class="leave_allocation_list">
+                <field name="th_holiday_status_id"/>
+                <field name="th_registration_number"/>
+                <field name="th_employee_id"/>
+                <field name="th_department_id"/>
+                <field name="th_max_leaves" string="Số ngày nghỉ được cấp"/>
+                <field name="th_leaves_taken" string="Số ngày nghỉ đã dùng"/>
+                <field name="th_remaining_days"/>
+                <field name="th_date_from" invisible="1"/>
+                <field name="th_date_to" invisible="1"/>
+                <field name="th_leave_allocation_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_leave_allocation_report_tree_view_search" model="ir.ui.view">
+        <field name="name">th_leave_allocation_report_tree_view_search</field>
+        <field name="model">th.leave.allocation.report</field>
+        <field name="arch" type="xml">
+            <search string="">
+                <field name="th_employee_id"/>
+                <filter name="filter_this_year" string="Năm Nay"
+                    domain="[('th_date_from', '&gt;=', context_today().strftime('%Y-1-1')),('th_date_from', '&lt;=', context_today().strftime('%Y-12-31'))]"
+                    context="{}"/>
+                <filter name="filter_last_year" string="Năm Trước"
+                    domain="[('th_date_from', '&gt;=', (context_today() + relativedelta(years=-1, month=1, day=1)).strftime('%Y-%m-%d')), ('th_date_from', '&lt;=', (context_today() + relativedelta(years=-1, month=12, day=31)).strftime('%Y-%m-%d'))]"
+                    context="{}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="th_leave_allocation_report_view_action" model="ir.actions.act_window">
+        <field name="name">Báo cáo thống kê số ngày nghỉ phép</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.leave.allocation.report</field>
+        <field name="domain">[]</field>
+        <field name="view_mode">tree</field>
+        <field name="view_ids"
+                   eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'tree', 'view_id': ref('th_leave_allocation_report_tree_view')}),]"/>
+        <field name="search_view_id" ref="th_leave_allocation_report_tree_view_search"/>
+        <field name="context">{'is_new': True, 'search_default_filter_this_year': 1}</field>
+    </record>
+
+    <!-- This Menu Item must have a parent and an action -->
+    <menuitem id="th_leave_allocation_report_view_menu" name="Báo cáo thống kê số ngày nghỉ phép" parent="hr_holidays.menu_hr_holidays_report" action="th_leave_allocation_report_view_action" sequence="99"/>
+</odoo>

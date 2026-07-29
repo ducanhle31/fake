@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    <record id="th_category_role_cskh_root" model="ir.module.category">-->
+<!--        <field name="name">Chăm sóc khách hàng</field>-->
+<!--        <field name="description">Nhóm quyền của chăm sóc khách hàng</field>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_category_role_cskh" model="ir.module.category">-->
+<!--        <field name="name">CSKH</field>-->
+<!--        <field name="description">Nhóm quyền của chăm sóc khách hàng</field>-->
+<!--        <field name="parent_id" ref="th_category_role_cskh_root"/>-->
+<!--        <field name="sequence">10</field>-->
+<!--    </record>-->
+
+     <record id="th_role_cskh_collaborator" model="res.groups">
+        <field name="name">Cộng tác viên CSKH</field>
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_template_user_base')),
+            (4, ref('th_cfs_interfer_crm.th_cskh_collaborator'))
+        ]"/>
+    </record>
+
+    <record id="th_role_cskh_user" model="res.groups">
+        <field name="name">Nhân viên CSKH</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_template_user_base')),
+            (4, ref('th_srm.group_srm_user')),
+            (4, ref('sales_team.group_sale_salesman')),
+            (4, ref('th_maintenance.group_maintenance_normal_user')),
+            (4, ref('th_cfs_interfer_crm.th_cskh_employee'))
+        ]"/>
+    </record>
+
+    <record id="th_role_cskh_admin" model="res.groups">
+        <field name="name">Trưởng nhóm CSKH</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_role_cskh_user')),
+            (4, ref('sales_team.group_sale_salesman_all_leads')),
+            (4, ref('hr_holidays.group_hr_holidays_user')),
+            (3, ref('hr_attendance.group_hr_attendance_user')),
+            (4, ref('hr_attendance.group_hr_attendance')),
+            (4, ref('th_cfs_interfer_crm.th_cskh_leader')),
+        ]"/>
+    </record>
+<!--    Chú thích các nhóm quyền -->
+<!--    th_group_user_crm: CRM: Nhân viên-->
+<!--    th_group_crm_cskh: CRM bổ sung: Chăm sóc khách hàng.-->
+<!--    group_apm_user: APM: Nhân viên-->
+<!--    group_srm_user: SRM: Nhân viên-->
+<!--    group_srm_user: Bán hàng:chỉ xem đơn của mình-->
+<!--    group_sale_salesman_all_leads: Bán hàng: Tất cả tài liệu-->
+<!--    group_hr_attendance: Chấm công:Người dùng-->
+
+</odoo>

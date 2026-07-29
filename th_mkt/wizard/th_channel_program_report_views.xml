@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_channel_program_xlsx_action" model="ir.actions.report">
+        <field name="name">Xuất báo cáo dự án theo kênh triển khai theo chương trình</field>
+        <field name="model">report.th.channel.program</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th.channel.program</field>
+        <field name="report_file">th.channel.program</field>
+        <field name="print_report_name">"Báo cáo dự án theo kênh triển khai theo chương trình"</field>
+        <field name="binding_type">report</field>
+    </record>
+    
+    <record id="th_channel_program_view_form" model="ir.ui.view">
+        <field name="name">th.channel.program.view.form</field>
+        <field name="model">report.th.channel.program</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="th_mkt_project_id" options="{'no_create':True}" />
+                        <field name="th_mkt_channel_ids" options="{'no_create':True}" widget="many2many_tags" />
+                        <field name="th_university_id" options="{'no_create':True}" />
+                    </group>
+                    <group>
+                        <separator string="Khoảng thời gian"/>
+                        <field name="th_date_from"/>
+                        <field name="th_date_to"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_export_report_channel_program" type="object" string="Xuất" class="oe_highlight"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_channel_program_action" model="ir.actions.act_window">
+        <field name="name">Xuất báo cáo dự án theo kênh triển khai theo chương trình</field>
+        <field name="res_model">report.th.channel.program</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="mkt_menu_report_channel_program"
+        name="Báo cáo theo kênh triển khai theo chương trình"
+        action="th_mkt.th_channel_program_action" groups="group_mkt_user"
+        parent="th_mkt.mkt_menu_mkt_report" />
+
+</odoo>

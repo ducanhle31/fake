@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="hr_appraisal_type_view_tree" model="ir.ui.view">
+            <field name="name">hr_appraisal_type_view_tree</field>
+            <field name="model">hr.appraisal.type</field>
+            <field name="arch" type="xml">
+                <tree string="hr_appraisal_type_tree">
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="hr_appraisal_type_view_form" model="ir.ui.view">
+            <field name="name">hr_appraisal_type_view_form</field>
+            <field name="model">hr.appraisal.type</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <h1>
+                            <field name="name" placeholder="e.g. Yearly Appraisal"/>
+                        </h1>
+                        <notebook>
+                            <page string="Appraisal Templates" name="appraisal">
+                                <div class="o_appraisal_both_feedback d-flex flex-column flex-md-row flex-wrap align-items-stretch">
+                                    <div class="o_appraisal_feedback col-12 col-md-6">
+                                        <div class="row">
+                                            <div class="o_appraisal_feedback_title col-12 d-flex justify-content-between">
+                                                <h3>Employee's Feedback</h3>
+                                            </div>
+                                            <div class="col-12 o_appraisal_input position-relative">
+                                                <field name="appraisal_employee_feedback_template" options="{'collaborative': true, 'resizeable': true, 'codeview': true}" class="o_appraisal_template" nolabel="1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="o_appraisal_feedback o_appraisal_manager_feedback col-12 col-md-6">
+                                        <div class="row">
+                                            <div class="o_appraisal_feedback_title col-12 d-flex justify-content-between">
+                                                <h3>Manager's Feedback</h3>
+                                            </div>
+                                            <div class="col-12 o_appraisal_input position-relative">
+                                                <field name="appraisal_manager_feedback_template" options="{'collaborative': true, 'resizeable': true, 'codeview': true}" class="o_appraisal_template" nolabel="1"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="hr_appraisal_type_action" model="ir.actions.act_window">
+            <field name="name">Appraisal Type</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hr.appraisal.type</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem id="hr_appraisal_type_categ" name="Appraisal Type" parent="hr_appraisal.menu_hr_appraisal_configuration" action="hr_appraisal_type_action" groups="hr_appraisal.group_hr_appraisal_manager" sequence="20"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="th_export_inbound_account_payment_template">
+        <t t-call="web.html_container">
+            <t t-set="type_report" t-value="type_report"/>
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.basic_layout">
+                    <link href="/th_finance/static/src/css/th_export_account_payment_style.css" rel="stylesheet"/>
+                    <div class="page" style="font-family:LiberationSans">
+                        <div class="body">
+                            <t>
+                                <table class="header" style="border:0px solid transparent;">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-left">
+                                                <p>Đơn vị:
+                                                    <t t-esc="doc.company_id.name"/>
+                                                </p>
+                                            </th>
+                                            <th class="text-left">
+                                                <p>Mẫu số 02 - TT</p>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th>
+                                                <p>Địa chỉ:
+                                                    <t t-esc="doc.company_id.street"/>
+                                                </p>
+                                            </th>
+                                            <th>
+                                                <P>Ban hành theo thông tư số 200/2014/TT-BTC</P>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th>
+                                                <p></p>
+                                            </th>
+                                            <th>
+                                                <P>Ngày 22/12/2014 của bộ tài chính</P>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                                <table style="border:0px solid transparent;">
+                                    <thead>
+                                        <tr>
+                                            <th class="th1">
+                                                <p></p>
+                                            </th>
+                                            <th class="th1">
+                                                <h2>PHIẾU THU</h2>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="th1">
+                                                <p></p>
+                                            </th>
+                                            <th class="th1">
+                                                <span>Ngày
+                                                    <t t-esc="doc.date.day"/>
+                                                </span>
+                                                <span>tháng
+                                                    <t t-esc="doc.date.month"/>
+                                                </span>
+                                                <span>năm
+                                                    <t t-esc="doc.date.year"/>
+                                                </span>
+                                            </th>
+                                            <th class="th1">
+                                                <P>Số:
+                                                    <t t-esc="doc.name"/>
+                                                </P>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                                <table style="border:0px solid transparent;">
+                                    <thead>
+                                        <tr class="text-left">
+                                            <p>Sổ nhật ký:
+                                                <t t-esc="doc.journal_id.name"/>
+                                            </p>
+                                        </tr>
+                                        <tr class="text-left">
+                                            <p>Họ và tên người nộp tiền:
+                                                <t t-esc="doc.partner_id.name"/>
+                                            </p>
+                                        </tr>
+                                        <tr class="text-left">
+                                            <p>Địa chỉ:
+                                                <t t-esc="doc.partner_id.contact_address"/>
+                                            </p>
+                                        </tr>
+                                        <tr class="text-left">
+                                            <p>Nội dung giao dịch:
+                                                <t t-esc="doc.ref"/>
+                                            </p>
+                                        </tr>
+                                        <t t-set="data" t-value="doc.amount"/>
+                                        <t t-set="result" t-value="doc.th_convert_num2word(data)"/>
+                                        <tr class="text-left">
+                                            <p>Số tiền:
+                                                <t t-esc="doc.amount"/>
+                                            </p>
+                                            <p>(Viết bằng chữ):
+                                                <t t-esc="result"/>
+                                            </p>
+                                        </tr>
+                                        <tr class="text-left">
+                                            <p>Kèm theo:.............................................chứng từ gốc.
+                                            </p>
+                                        </tr>
+                                        <tr class="text-left">
+                                            <span>Ngày
+                                                <t t-esc="doc.date.day"/>
+                                            </span>
+                                            <span>tháng
+                                                <t t-esc="doc.date.month"/>
+                                            </span>
+                                            <span>năm
+                                                <t t-esc="doc.date.year"/>
+                                            </span>
+                                        </tr>
+                                        <tr>
+                                            <th class="th1">
+                                                <P>Giám đốc</P>
+                                            </th>
+                                            <th class="th1">
+                                                <P>Kế toán trưởng</P>
+                                            </th>
+                                            <th class="th1">
+                                                <P>Người nộp</P>
+                                            </th>
+                                            <th class="th1">
+                                                <P>Người lập phiếu</P>
+                                            </th>
+                                            <th class="th1">
+                                                <P>Thủ quỹ</P>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="th1">
+                                                <P></P>
+                                            </th>
+                                            <th class="th1">
+                                                <P></P>
+                                            </th>
+                                            <th class="th1">
+                                                <P></P>
+                                            </th>
+                                            <th class="th1">
+                                                <P></P>
+                                            </th>
+                                            <th class="th1">
+                                                <P></P>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th class="th1">
+                                                <P>(Ký, họ tên, đóng dấu)</P>
+                                            </th>
+                                            <th class="th1">
+                                                <P>(Ký, họ tên)</P>
+                                            </th>
+                                            <th class="th1">
+                                                <P>(Ký, họ tên)</P>
+                                            </th>
+                                            <th class="th1">
+                                                <P>(Ký, họ tên)</P>
+                                            </th>
+                                            <th class="th1">
+                                                <P>(Ký, họ tên)</P>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                </table>
+                                <table style="border:0px solid transparent;">
+                                    <thead>
+                                        <tr class="text-left">
+                                            <p>Đã nhận đủ số tiền (viết bằng chữ):
+                                                <t t-esc="result"/>
+                                            </p>
+                                        </tr>
+                                        <tr class="text-left">
+                                            <p>Tỷ giá ngoại tệ (vàng bạc, đá quý):
+                                                <t t-esc="doc.currency_id.rate"/>
+                                            </p>
+                                        </tr>
+                                        <tr class="text-left">
+                                            <p>Số tiền quy đổi:
+                                                <t t-esc="doc.amount"/>
+                                            </p>
+                                        </tr>
+                                        <tr class="text-left">
+                                            <p>(Liên gửi ra ngoài phải đóng dấu)</p>
+                                        </tr>
+                                        <tr></tr>
+                                        <tr></tr>
+                                        <tr></tr>
+                                        <tr></tr>
+                                        <tr></tr>
+                                    </thead>
+                                </table>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

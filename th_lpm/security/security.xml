@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_lpm_management" model="ir.module.category">
+        <field name="name">Quản lý Kế hoạch sản xuất</field>
+        <field name="description">Phân quyền quản lý LPM</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="module_category_lpm" model="ir.module.category">
+        <field name="parent_id" ref="module_category_lpm_management"/>
+        <field name="name">LPM1</field>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="group_lpm_user" model="res.groups">
+        <field name="name">Nhân viên</field>
+        <field name="category_id" ref="module_category_lpm"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_lpm_leader" model="res.groups">
+        <field name="name">Quản lý nhóm</field>
+        <field name="category_id" ref="module_category_lpm"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm_user'))]"/>
+    </record>
+
+    <record id="group_lpm_center_manager" model="res.groups">
+        <field name="name">Quản lý trung tâm</field>
+        <field name="category_id" ref="module_category_lpm"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm_leader'))]"/>
+    </record>
+
+    <record id="group_lpm_administrator" model="res.groups">
+        <field name="name">Quản trị viên</field>
+        <field name="category_id" ref="module_category_lpm"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm_center_manager'))]"/>
+    </record>
+
+    <!-- Rule cho nhân viên (thành viên dự án) chỉ xem dự án mà họ tham gia -->
+    <record id="th_project_lpm_rule_user" model="ir.rule">
+        <field name="name">Nhân viên chỉ xem dự án mà họ tham gia</field>
+        <field name="model_id" ref="model_th_project_lpm"/>
+        <field name="domain_force">['|', ('th_lead_the_project', '=', user.id),('th_project_members', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_lpm_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="th_approve_project_rule_user" model="ir.rule">
+        <field name="name">Nhân viên chỉ xem dự án phê duyệt mà họ tham gia</field>
+        <field name="model_id" ref="model_th_approve_project"/>
+        <field name="domain_force">['|', ('th_lead_the_project', '=', user.id),('th_project_members', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_lpm_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Rule cho chủ trì dự án chỉ xem được dự án của mình -->
+    <record id="th_project_lpm_rule_lpm_leader" model="ir.rule">
+        <field name="name">Chủ trì dự án chỉ xem dự án của mình</field>
+        <field name="model_id" ref="model_th_project_lpm"/>
+        <field name="domain_force">['|', ('th_lead_the_project', '=', user.id), ('th_project_members', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_lpm_leader'))]"/>
+    </record>
+
+    <record id="th_approve_project_rule_lpm_leader" model="ir.rule">
+        <field name="name">Chủ trì dự án chỉ xem dự án phê duyệt của mình</field>
+        <field name="model_id" ref="model_th_approve_project"/>
+        <field name="domain_force">['|', ('th_lead_the_project', '=', user.id), ('th_project_members', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_lpm_leader'))]"/>
+    </record>
+
+    <!-- Rule cho quản lý trung tâm xem hết tất cả dữ liệu -->
+    <record id="th_project_lpm_rule_center_manager" model="ir.rule">
+        <field name="name">Quản lý trung tâm xem tất cả dự án</field>
+        <field name="model_id" ref="model_th_project_lpm"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm_center_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="th_approve_project_rule_center_manager" model="ir.rule">
+        <field name="name">Quản lý trung tâm xem tất cả dự án phê duyệt</field>
+        <field name="model_id" ref="model_th_approve_project"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm_center_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+</odoo>

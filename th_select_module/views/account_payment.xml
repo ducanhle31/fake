@@ -1,0 +1,157 @@
+<odoo>
+    <record id="th_select_module_account_payment_search_inherit" model="ir.ui.view">
+        <field name="name">th_select_module_account_payment_search_inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="th_receipt_number"/>
+                <field name="partner_id" filter_domain="[('partner_id.th_customer_code', 'ilike', self)]"
+                       string="Mã Khách Hàng"/>
+                <field name="partner_id" filter_domain="[('partner_id.name', 'ilike', self)]" string="Họ và tên"/>
+                <field name="th_invoice_birthday" type="date"/>
+                <field name="partner_id"
+                       filter_domain="['|',('partner_id.phone', 'ilike', self),('partner_id.th_phone2', 'ilike', self)]"
+                       string="Số điện thoại"/>
+                <field name="name" filter_domain="[('name', 'ilike', self)]" string="Mã hóa đơn"/>
+            </xpath>
+            <xpath expr="//search/searchpanel" position="inside">
+                <field name="th_account_pay" icon="fa-user-circle" enable_counters="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_select_module_account_payment_tree_inherit" model="ir.ui.view">
+        <field name="name">th_select_module_account_payment_tree_inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_method_line_id']" position="after">
+                <field name="th_receipt_number"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_select_module_account_payment_form_inherit" model="ir.ui.view">
+        <field name="name">th_select_module_account_payment_form_inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_bank_id'][3]" position="after">
+                <field name="th_receipt_number"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_crm_receipt_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu thu CRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'inbound', 'default_th_account_pay': 'crm'}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'inbound'), ('th_account_pay', '=', 'crm'),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+
+    <record id="th_apm_receipt_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu thu APM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'inbound', 'default_th_account_pay': 'apm'}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'inbound'), ('th_account_pay', '=', 'apm'),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+
+    <record id="th_srm_receipt_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu thu SRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'inbound', 'default_th_account_pay': 'srm'}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'inbound'), ('th_account_pay', '=', 'srm'),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+
+    <record id="th_internal_receipt_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu thu nội bộ</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'inbound', 'is_internal_transfer': True}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'inbound'), ('is_internal_transfer', '=', True),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+
+    <record id="th_other_receipt_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu thu khác</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'inbound', 'th_account_pay': None}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'inbound'), ('th_account_pay', '=', None),
+            ('is_internal_transfer', '=', False),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+
+    <record id="th_crm_payment_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu chi CRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'outbound', 'default_th_account_pay': 'crm'}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'outbound'), ('th_account_pay', '=', 'crm'),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+
+    <record id="th_apm_payment_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu chi APM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'outbound', 'default_th_account_pay': 'apm'}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'outbound'), ('th_account_pay', '=', 'apm'),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+
+    <record id="th_srm_payment_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu chi SRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'outbound', 'default_th_account_pay': 'srm'}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'outbound'), ('th_account_pay', '=', 'srm'),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+
+    <record id="th_internal_payment_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu chi nội bộ</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'outbound', 'is_internal_transfer': True}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'outbound'), ('is_internal_transfer', '=', True),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+
+    <record id="th_other_payment_voucher_action" model="ir.actions.act_window">
+        <field name="name">Phiếu chi khác</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">account.payment</field>
+        <field name="context">{'default_payment_type': 'outbound', 'th_account_pay': None}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('payment_type', '=', 'outbound'), ('th_account_pay', '=', None),
+            ('is_internal_transfer', '=', False),
+            ('journal_id.journal_group_ids.th_user_ids', 'in', uid)]
+        </field>
+    </record>
+</odoo>

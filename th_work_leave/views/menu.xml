@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="th_final_work_menu" name="Chốt công" parent="hr_attendance.menu_hr_attendance_root" groups="th_attendance.group_closing_the_attacks" sequence="30"/>
+        <menuitem id="th_attendance_period_menu" name="Report For Specific Employee" parent="th_final_work_menu" action="th_employee_attendance_report_action" sequence="80" groups="hr_attendance.group_hr_attendance_user"/>
+        <menuitem id="th_attendance_period_all_menu" name="Report For All Employee" parent="th_final_work_menu" action="th_employee_attendance_report_all_action" sequence="90" groups="hr_attendance.group_hr_attendance_user"/>
+    <menuitem id="th_hr_attendance_view_check_worked_days_menu" name="Monthly Attendances" parent="th_attendance.th_attendance_menuitem" sequence="20" groups="hr_attendance.group_hr_attendance" action="th_th_attendance_wizard_action"/>
+    <menuitem id="th_biometric_device_menu" name="Máy chấm công sinh trắc học" action="th_biometric_device_action" parent="th_attendance.th_fingerprint_machine_menuitem" sequence="20" groups="hr_attendance.group_hr_attendance_manager"/>
+    <menuitem id="th_attendance_download_wizard_menu" name="Lấy chấm công từ máy" action="th_attendance_download_wizard_action" parent="th_attendance.th_fingerprint_machine_menuitem" sequence="30" groups="hr_attendance.group_hr_attendance_manager"/>
+    <menuitem id="th_biometric_attendance_log_menu" name="Bảng tạm chấm công" action="action_th_biometric_attendance_log" parent="th_attendance.th_fingerprint_machine_menuitem" sequence="40" groups="base.group_no_one"/>
+    <menuitem id="th_spec_att_menu" name="Làm tròn công" parent="hr_attendance.menu_hr_attendance_root" sequence="20" action="th_spec_att_action"/>
+    <menuitem id="th_attendance_report_menu_root" name="Báo cáo chấm công" parent="hr_attendance.menu_hr_attendance_root" sequence="25" groups="hr_attendance.group_hr_attendance_manager"/>
+        <menuitem id="th_late_in_attendance_menu" name="Báo cáo đi muộn nhân viên" parent="th_attendance_report_menu_root" action="th_late_in_attendance_action" sequence="0"/>
+        <menuitem id="th_late_in_attendance_manager_menu" name="Báo cáo đi muộn quản lý" parent="th_attendance_report_menu_root" action="th_late_in_attendance_manager_action" sequence="1"/>
+        <menuitem id="th_late_in_attendance_maternity_menu" name="Báo cáo đi muộn thai sản" parent="th_attendance_report_menu_root" action="th_late_in_attendance_maternity_action" sequence="2"/>
+    <record model="ir.ui.menu" id="th_spec_att_menu">
+        <field name="groups_id" eval="[(6, 0, [ref('hr_attendance.group_hr_attendance_manager')])]"/>
+    </record>
+</odoo>

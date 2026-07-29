@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Template cho Database Mask Manager -->
+        <template id="database_mask_manager_template" name="Database Mask Manager">
+            <t t-call="web.frontend_layout">
+                <t t-set="title">Database Mask Manager</t>
+                
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="card-title mb-0">
+                                        <i class="fa fa-database mr-2"></i>
+                                        Quản lý mask Cơ sở Dữ liệu
+                                    </h3>
+                                </div>
+                                
+                                <div class="card-body">
+                                    <!-- Thông tin database hiện tại -->
+                                    <div class="alert alert-info">
+                                        <i class="fa fa-info-circle mr-2"></i>
+                                        <strong>Cơ sở dữ liệu hiện tại:</strong> <t t-esc="current_db"/>
+                                    </div>
+                                    
+                                    <!-- Hiển thị thông báo -->
+                                    <t t-if="request.params.get('success')">
+                                        <div class="alert alert-success alert-dismissible">
+                                            <button type="button" class="close" data-dismiss="alert">×</button>
+                                            <i class="fa fa-check-circle mr-2"></i>
+                                            Quá trình mask database đã được khởi tạo thành công!
+                                        </div>
+                                    </t>
+                                    
+                                    <t t-if="request.params.get('error')">
+                                        <div class="alert alert-danger alert-dismissible">
+                                            <button type="button" class="close" data-dismiss="alert">×</button>
+                                            <i class="fa fa-exclamation-triangle mr-2"></i>
+                                            Lỗi: <t t-esc="request.params.get('error')"/>
+                                        </div>
+                                    </t>
+                                    
+                                    <!-- Form tạo masked backup -->
+                                    <div class="row">
+                                        <div class="col-md-8">
+                                            <h5 class="mb-3">Tạo Sao lưu đã mask</h5>
+                                            
+                                            <form method="post" action="/web/database/manager">
+                                                <div class="form-group">
+                                                    <label for="backup_format">Định dạng Sao lưu:</label>
+                                                    <select name="backup_format" id="backup_format" class="form-control">
+                                                        <option value="zip">ZIP (bao gồm filestore)</option>
+                                                        <option value="dump">Chỉ SQL</option>
+                                                    </select>
+                                                </div>
+                                                
+                                                <div class="form-group">
+                                                    <div class="form-check">
+                                                        <input type="checkbox" class="form-check-input" id="include_all_rules" 
+                                                               name="include_all_rules" checked="checked" 
+                                                               onchange="toggleRuleSelection()"/>
+                                                        <label class="form-check-label" for="include_all_rules">
+                                                            Áp dụng tất cả quy tắc mask
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="form-group" id="rule_selection" style="display: none;">
+                                                    <label>Chọn quy tắc mask:</label>
+                                                    <div class="border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+                                                        <t t-foreach="masking_rules" t-as="rule">
+                                                            <div class="form-check">
+                                                                <input type="checkbox" class="form-check-input" 
+                                                                       t-att-id="'rule_' + str(rule.id)"
+                                                                       name="masking_rule_ids" 
+                                                                       t-att-value="rule.id"/>
+                                                                <label class="form-check-label" t-att-for="'rule_' + str(rule.id)">
+                                                                    <strong t-esc="rule.th_field_name or rule.field_id.field_description"/> 
+                                                                    trong <em t-esc="rule.th_model_id.name or rule.model_id.name"/>
+                                                                    (<t t-esc="rule.th_strategy_name or rule.th_strategy_id.name"/>)
+                                                                </label>
+                                                            </div>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="form-group mt-4">
+                                                    <button type="submit" class="btn btn-success btn-lg">
+                                                        <i class="fa fa-play mr-2"></i>
+                                                        Bắt đầu Mask Database
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        
+                                        <!-- Danh sách backup đã tạo -->
+                                        <div class="col-md-4">
+                                            <h5 class="mb-3">Sao lưu gần đây</h5>
+                                            
+                                            <t t-if="existing_backups">
+                                                <div class="list-group">
+                                                    <t t-foreach="existing_backups" t-as="backup">
+                                                        <div class="list-group-item">
+                                                            <div class="d-flex w-100 justify-content-between">
+                                                                <small class="text-muted">
+                                                                    <t t-esc="backup.create_date.strftime('%d/%m/%Y %H:%M')"/>
+                                                                </small>
+                                                                <span class="badge" 
+                                                                      t-att-class="'badge-success' if backup.th_status == 'done' else 'badge-warning' if backup.th_status == 'running' else 'badge-danger'">
+                                                                    <t t-if="backup.th_status == 'done'">Hoàn thành</t>
+                                                                    <t t-elif="backup.th_status == 'running'">Đang chạy</t>
+                                                                    <t t-elif="backup.th_status == 'failed'">Thất bại</t>
+                                                                    <t t-else="">Nháp</t>
+                                                                </span>
+                                                            </div>
+                                                            <p class="mb-1">
+                                                                <small t-esc="backup.th_filename"/>
+                                                            </p>
+                                                            <small class="text-muted">
+                                                                <t t-esc="backup.th_masked_field_count"/> trường đã mask
+                                                                <t t-if="backup.th_file_size"> | 
+                                                                    <t t-esc="'%.1f' % (backup.th_file_size / 1024.0)"/> MB
+                                                                </t>
+                                                            </small>
+                                                            
+                                                            <t t-if="backup.th_status == 'done' and backup.th_backup_path">
+                                                                <div class="mt-2">
+                                                                    <a t-att-href="'/web/database/manager/' + str(backup.id) + '/backup_file'" 
+                                                                       class="btn btn-sm btn-outline-primary">
+                                                                        <i class="fa fa-download mr-1"></i>
+                                                                        Tải xuống
+                                                                    </a>
+                                                                </div>
+                                                            </t>
+                                                        </div>
+                                                    </t>
+                                                </div>
+                                            </t>
+                                            <t t-else="">
+                                                <div class="alert alert-light">
+                                                    <small class="text-muted">
+                                                        <i class="fa fa-info-circle mr-1"></i>
+                                                        Chưa có sao lưu nào được tạo
+                                                    </small>
+                                                </div>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <script>
+                    function toggleRuleSelection() {
+                        var checkbox = document.getElementById('include_all_rules');
+                        var ruleSelection = document.getElementById('rule_selection');
+                        
+                        if (checkbox.checked) {
+                            ruleSelection.style.display = 'none';
+                        } else {
+                            ruleSelection.style.display = 'block';
+                        }
+                    }
+                    
+                    // Auto refresh cho các backup đang chạy
+                    document.addEventListener('DOMContentLoaded', function() {
+                        var runningBackups = document.querySelectorAll('.badge-warning');
+                        if (runningBackups.length > 0) {
+                            setTimeout(function() {
+                                window.location.reload();
+                            }, 30000); // Refresh sau 30 giây
+                        }
+                    });
+                </script>
+            </t>
+        </template>
+    </data>
+</odoo>

@@ -1,0 +1,17 @@
+<odoo>
+    <record id="th_srm_b2b_action_tuition_period" model="ir.actions.act_window">
+        <field name="name">Đợt Chăm Sóc Học Phí</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="search_view_id" ref="th_srm.srm_tuition_period_view_search" />
+        <field name="res_model">th.tuition.period</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+
+    <record id="th_srm_b2b_action_tuition_ticket" model="ir.actions.act_window">
+        <field name="name">Phiếu Chăm Sóc Học Phí</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="search_view_id" ref="th_srm.srm_tuition_ticket_view_search" />
+        <field name="res_model">th.tuition.ticket</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+</odoo>

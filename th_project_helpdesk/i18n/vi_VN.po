@@ -1,0 +1,109 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* th_project_helpdesk
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0+e-20230313\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-03-25 10:10+0000\n"
+"PO-Revision-Date: 2024-03-25 10:10+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: th_project_helpdesk
+#: model:mail.template,body_html:th_project_helpdesk.th_ticket_request_email_template1
+#: model:mail.template,body_html:th_project_helpdesk.th_ticket_request_email_template2
+msgid ""
+"<div>\n"
+"        Kính gửi <t t-out=\"object.partner_id.name\"/>,<br/><br/>\n"
+"        Yêu cầu Hỗ trợ của bạn đã được chấp nhận và chuyển thành nhiệm vụ\n"
+"        <t t-if=\"object.get_portal_url()\">\n"
+"            <a t-attf-href=\"/my/tasks/{{ object.id }}\" t-out=\"object.sudo().display_name or ''\"/>\n"
+"        </t>.\n"
+"        Bạn có thể chủ động theo dõi tiến độ và ngày dự kiến hoàn thành thông qua nhiệm vụ trên. Chúng tôi sẽ thông báo cho bạn khi nhiệm vụ hoàn thành.<br/>\n"
+"        Trân trọng,<br/><br/>\n"
+"        Trung tâm Công nghệ thông tin.\n"
+"    </div>\n"
+"            "
+msgstr ""
+
+#. module: th_project_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_project_helpdesk.th_helpdesk_ticket_convert_to_task_wizard_view_form
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: th_project_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_project_helpdesk.th_helpdesk_ticket_convert_to_task_wizard_view_form
+msgid "Convert"
+msgstr "Chuyển đổi"
+
+#. module: th_project_helpdesk
+#: model:ir.model,name:th_project_helpdesk.model_helpdesk_ticket_convert_wizard
+msgid "Convert Helpdesk Tickets to Tasks"
+msgstr "Chuyển đổi vé trợ giúp thành nhiệm vụ"
+
+#. module: th_project_helpdesk
+#. odoo-python
+#: code:addons/th_project_helpdesk/models/helpdesk_ticket.py:0
+#: model:ir.actions.server,name:th_project_helpdesk.th_action_ticket_convert_to_task
+#: model_terms:ir.ui.view,arch_db:th_project_helpdesk.th_helpdesk_ticket_convert_to_task_wizard_view_form
+#, python-format
+msgid "Convert to Task"
+msgstr "Chuyển thành nhiệm vụ IT"
+
+#. module: th_project_helpdesk
+#: model:ir.model,name:th_project_helpdesk.model_helpdesk_ticket
+msgid "Helpdesk Ticket"
+msgstr "Thẻ hỗ trợ"
+
+#. module: th_project_helpdesk
+#: model:mail.template,name:th_project_helpdesk.th_ticket_request_email_template1
+#: model:mail.template,name:th_project_helpdesk.th_ticket_request_email_template2
+msgid "Helpdesk: Request Acknowledgment"
+msgstr "Bộ phận trợ giúp: Yêu cầu xác nhận"
+
+#. module: th_project_helpdesk
+#: model:ir.model.fields,field_description:th_project_helpdesk.field_helpdesk_ticket__th_task_ids
+#: model_terms:ir.ui.view,arch_db:th_project_helpdesk.th_project_helpdesk_ticket_view_form
+msgid "Nhiệm vụ"
+msgstr ""
+
+#. module: th_project_helpdesk
+#: model:ir.model.fields,field_description:th_project_helpdesk.field_helpdesk_ticket__th_task_itc_ids
+msgid "Nhiệm vụ ITC"
+msgstr ""
+
+#. module: th_project_helpdesk
+#. odoo-python
+#: code:addons/th_project_helpdesk/models/helpdesk_ticket.py:0
+#, python-format
+msgid "Nhiệm vụ đã chuyển đổi"
+msgstr ""
+
+#. module: th_project_helpdesk
+#: model:ir.model.fields,field_description:th_project_helpdesk.field_helpdesk_ticket_convert_wizard__th_project_id
+msgid "Project"
+msgstr "Dự án"
+
+#. module: th_project_helpdesk
+#: model:ir.model.fields,field_description:th_project_helpdesk.field_helpdesk_ticket_convert_wizard__stage_id
+#: model:ir.model.fields,field_description:th_project_helpdesk.field_helpdesk_ticket_convert_wizard__th_stage_id
+msgid "Stage"
+msgstr "Giai đoạn"
+
+#. module: th_project_helpdesk
+#: model:ir.model,name:th_project_helpdesk.model_project_task
+#: model:ir.model,name:th_project_helpdesk.model_th_project_task
+msgid "Task"
+msgstr "Công việc"
+
+#. module: th_project_helpdesk
+#: model:mail.template,subject:th_project_helpdesk.th_ticket_request_email_template1
+#: model:mail.template,subject:th_project_helpdesk.th_ticket_request_email_template2
+msgid "{{ object.partner_id.name }}"
+msgstr "{{ object.partner_id.name }}"

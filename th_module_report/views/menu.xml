@@ -1,0 +1,24 @@
+<odoo>
+    <data>
+        <menuitem id="th_apm_report_user_menu" sequence="10" parent="th_apm.th_menu_apm_root" name="Báo cáo doanh thu" groups="th_apm.group_apm_user">
+            <menuitem id="th_apm_report_user_action_ref" name="Báo cáo doanh thu nhân viên" action="th_apm_report_user_action" sequence="66" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_apm_report_partner_action_ref" name="Báo cáo doanh thu đơn vị sở hữu" action="th_apm_report_partner_action" sequence="67" groups="th_apm.group_apm_user"/>
+        </menuitem>
+        <menuitem id="th_menu_apm_ome_report" name="Báo cáo doanh thu" parent="th_apm_ome.th_menu_apm_ome_root" sequence="8" groups="th_apm.group_apm_user" />
+            <menuitem id="th_menu_apm_ome_report_user" name="Báo cáo doanh thu nhân viên" parent="th_menu_apm_ome_report" action="th_apm_ome_report_user_action" sequence="1" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_ome_report_partner" name="Báo cáo doanh thu đơn vị sở hữu" parent="th_menu_apm_ome_report" action="th_apm_ome_report_partner_action" sequence="2" groups="th_apm.group_apm_user"/>
+         <menuitem id="th_menu_apm_vstep_report" name="Báo cáo doanh thu" parent="th_apm_vstep.th_menu_apm_vstep_root" sequence="8" groups="th_apm.group_apm_user" />
+            <menuitem id="th_menu_apm_vstep_report_partner" name="Báo cáo doanh thu đơn vị sở hữu" parent="th_menu_apm_vstep_report" action="th_apm_vstep_report_partner_action" sequence="2" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_vstep_report_user" name="Báo cáo doanh thu nhân viên" parent="th_menu_apm_vstep_report" action="th_apm_vstep_report_user_action" sequence="1" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_ielts_report" name="Báo cáo doanh thu" parent="th_apm_ielts.th_menu_apm_ielts_root" sequence="8" groups="th_apm.group_apm_user" />
+            <menuitem id="th_menu_apm_ielts_report_partner" name="Báo cáo doanh thu đơn vị sở hữu" parent="th_menu_apm_ielts_report" action="th_apm_ielts_report_partner_action" sequence="2" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_ielts_report_user" name="Báo cáo doanh thu nhân viên" parent="th_menu_apm_ielts_report" action="th_apm_ielts_report_user_action" sequence="1" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_hsk_report" name="Báo cáo doanh thu" parent="th_apm_hsk.th_menu_apm_hsk_root" sequence="9" groups="th_apm.group_apm_user" />
+            <menuitem id="th_menu_apm_hsk_report_partner" name="Báo cáo doanh thu đơn vị sở hữu" parent="th_menu_apm_hsk_report" action="th_apm_hsk_report_partner_action" sequence="2" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_hsk_report_user" name="Báo cáo doanh thu nhân viên" parent="th_menu_apm_hsk_report" action="th_apm_hsk_report_user_action" sequence="1" groups="th_apm.group_apm_user"/>
+        <menuitem id="th_menu_apm_jlpt_report" name="Báo cáo doanh thu" parent="th_apm_jlpt.th_menu_apm_jlpt_root" sequence="9" groups="th_apm.group_apm_user" />
+            <menuitem id="th_menu_apm_jlpt_report_partner" name="Báo cáo doanh thu đơn vị sở hữu" parent="th_menu_apm_jlpt_report" action="th_apm_jlpt_report_partner_action" sequence="2" groups="th_apm.group_apm_user"/>
+            <menuitem id="th_menu_apm_jlpt_report_user" name="Báo cáo doanh thu nhân viên" parent="th_menu_apm_jlpt_report" action="th_apm_jlpt_report_user_action" sequence="1" groups="th_apm.group_apm_user"/>
+
+    </data>
+</odoo>

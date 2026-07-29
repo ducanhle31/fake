@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="button_sync_data_order_vmc.buttons" t-inherit="web.ListView.Buttons" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('o_list_buttons')]" position="inside">
+            <button t-if="props.resModel == 'sale.order' and isModel and props.context.view_apm and !props.context.th_is_apm_b2b" type="button" class="btn btn-primary"
+                    t-on-click="onClickSyncDataOrder" style="margin-left: 5px;">
+                Đồng bộ dữ liệu Đơn hàng
+            </button>
+        </xpath>
+    </t>
+</templates>

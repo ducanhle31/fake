@@ -1,0 +1,25 @@
+<odoo>
+    <record id="th_customer_attitude_view_tree" model="ir.ui.view">
+        <field name="name">th_customer_attitude_view_tree</field>
+        <field name="model">th.customer.attitude</field>
+        <field name="arch" type="xml">
+            <tree string="" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_customer_attitude_view_act" model="ir.actions.act_window">
+        <field name="name">Phân loại thái độ khách hàng</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.customer.attitude</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+          <p class="oe_view_nocontent_create">
+            <!-- Add Text Here -->
+          </p><p>
+            <!-- More details about what a user can do with this object will be OK -->
+          </p>
+        </field>
+    </record>
+</odoo>

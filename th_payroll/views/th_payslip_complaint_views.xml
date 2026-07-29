@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree view cho Khiếu nại lương -->
+    <record id="th_payslip_complaint_tree_view" model="ir.ui.view">
+        <field name="name">th.payslip.complaint.tree</field>
+        <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <tree string="Khiếu nại lương" create="0">
+                <field name="name" string="Mã phiếu lương"/>
+                <field name="payslip_run_id" string="Đợt lương"/>
+                <field name="employee_id" string="Nhân viên"/>
+                <field name="th_complaint_date" string="Ngày khiếu nại"/>
+                <field name="th_complaint_status" string="Trạng thái"/>
+                <field name="th_complaint_handler_id" string="Người xử lý"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_payslip_complaint_form_view" model="ir.ui.view">
+        <field name="name">th.payslip.complaint.form</field>
+        <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <form string="Khiếu nại phiếu lương" create="0" delete="0">
+                <header>
+                    <!-- Statusbar hiển thị trạng thái khiếu nại - Chỉ cho click new/processing -->
+                    <field name="th_complaint_status" widget="statusbar" statusbar_visible="new,processing,resolved,rejected" attrs="{'readonly': [('th_complaint_status', 'in', ('resolved', 'rejected'))]}"/>
+
+                    <!-- Button chỉnh sửa phiếu lương -->
+                    <button name="th_action_compute_sheet_and_process" type="object" string="Tính lại phiếu lương" attrs="{'invisible': [('th_complaint_status', 'in', ('resolved', 'rejected'))]}"/>
+
+                    <!-- Button xử lý khiếu nại -->
+                    <button name="th_action_confirm_complaint_resolved" type="object" string="Đánh dấu Đã giải quyết" class="oe_highlight" attrs="{'invisible': [('th_complaint_status', 'in', ('resolved', 'rejected'))]}"/>
+                    <button name="th_action_confirm_complaint_rejected" type="object" string="Đánh dấu Từ chối" attrs="{'invisible': [('th_complaint_status', 'in', ('resolved', 'rejected'))]}"/>
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title" name="title">
+                        <h1>
+                            <field name="employee_id" placeholder="Employee"/>
+                        </h1>
+                        <h2>
+                            <field name="number" attrs="{'invisible': [('state', '=', 'draft')]}"/>
+                        </h2>
+                    </div>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('warning_message','=',False)]}">
+                        <field name="warning_message" readonly="1"/>
+                    </div>
+                    <group col="4">
+                        <label for="date_from" string="Chu kỳ"/>
+                        <div class="d-flex">
+                            <field name="date_from" class="oe_inline" readonly="1"/>
+ -                            <field name="date_to" class="oe_inline" readonly="1"/>
+                        </div>
+                        <field name="state" invisible="1"/>
+                        <field name="company_id" invisible="1"/>
+                        <field name="contract_id" context="{'default_employee_id': employee_id}" required="1" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="country_id" invisible="1"/>
+                        <field name="country_code" invisible="1"/>
+                        <field name="payslip_run_id" string="Đợt lương" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="struct_id" required="1" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="salary_attachment_ids" invisible="1" force_save="1"/>
+                        <field name="wage_type" invisible="1"/>
+                        <field name="sum_worked_hours" invisible="1"/>
+                        <field name="normal_wage" invisible="1"/>
+                        <field name="credit_note" invisible="1"/>
+                        <field name="is_superuser" invisible="1"/>
+                        <field name="has_refund_slip" invisible="1"/>
+                    </group>
+
+                    <notebook>
+                        <page name="processing_response" string="Phản hồi xử lý">
+                            <group>
+                                <field name="th_complaint_date" readonly="1"/>
+                                <field name="th_complaint_handler_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                <field name="th_complaint_reason" readonly="1"/>
+                                <field name="th_complaint_response" attrs="{'readonly': [('th_complaint_status', 'in', ('resolved', 'rejected'))]}"/>
+                            </group>
+                        </page>
+                        <page string="Dữ liệu công">
+                            <field name="worked_days_line_ids" readonly="1">
+                                <tree >
+                                    <field name="work_entry_type_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_applicable_employee"/>
+                                    <field name="name"/>
+                                    <field name="number_of_days" sum="Tổng số ngày"/>
+                                    <field name="number_of_hours" sum="Tổng số giờ"/>
+                                    <field name="amount" sum="Tổng tiền"/>
+                                </tree>
+                                <form string="Worked Day">
+                                    <group col="4">
+                                        <field name="work_entry_type_id" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="name"/>
+                                        <field name="sequence"/>
+                                        <field name="number_of_days"/>
+                                        <field name="number_of_hours" widget="float_time"/>
+                                        <field name="amount"/>
+                                        <field name="is_paid"/>
+                                        <field name="contract_id" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="currency_id" invisible="1"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Dữ liệu nhập ngoài">
+                            <field name="input_line_ids" colspan="4" nolabel="1" >
+                                <tree string="Input Data" editable="bottom" >
+                                    <field name="payslip_id" invisible="1" required="0"/>
+                                    <field name="_allowed_input_type_ids" invisible="1"/>
+                                    <field name="input_type_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="name"/>
+                                    <field name="th_quantity"/>
+                                    <field name="amount" string="Số tiền"/>
+                                    <field name="contract_id" invisible="True"/>
+                                    <field name="sequence" invisible="True"/>
+                                </tree>
+                                <form string="Payslip Line">
+                                    <group col="4">
+                                        <field name="payslip_id" invisible="1"/>
+                                        <field name="_allowed_input_type_ids" invisible="1"/>
+                                        <field name="input_type_id" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="name"/>
+                                        <field name="sequence"/>
+                                        <field name="th_quantity"/>
+                                        <field name="amount"/>
+                                        <field name="contract_id" options="{'no_create': True, 'no_open': True}"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Chi tiết lương">
+                            <field name="line_ids" readonly="1">
+                                <tree>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="quantity"/>
+                                    <field name="rate"/>
+                                    <field name="amount"/>
+                                    <field name="total"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Thông tin nhân viên" name="employee_info">
+                            <group>
+                                <group string="Thông tin cơ bản">
+                                    <field name="th_employee_code" readonly="1"/>
+                                    <field name="th_work_email" readonly="1"/>
+                                </group>
+                                <group string="Chức danh và đơn vị">
+                                    <field name="th_job_title" readonly="1"/>
+                                    <field name="th_job_code" readonly="1"/>
+                                    <field name="th_department_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_department_code" readonly="1"/>
+                                </group>
+                            </group>
+
+                            <group>
+                                <group string="Thông tin hợp đồng và mốc thời gian">
+                                    <field name="th_joined_date" readonly="1"/>
+                                    <field name="th_probation_end_date" readonly="1"/>
+                                    <field name="th_official_date" readonly="1"/>
+                                    <field name="th_last_working_date" readonly="1"/>
+                                    <field name="th_maternity_leave_start" readonly="1"/>
+                                    <field name="th_maternity_leave_end" readonly="1"/>
+                                </group>
+                                <group string="Thuế và BHXH">
+                                    <field name="th_tax_identification" readonly="1"/>
+                                    <field name="th_dependent_count" readonly="1"/>
+                                    <field name="th_social_insurance_salary" readonly="1" widget="monetary"/>
+                                    <field name="th_rank_code_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                            </group>
+
+                            <group>
+                                <group string="Lương và phụ cấp cơ bản">
+                                    <field name="th_responsibility_allowance" readonly="1" widget="monetary"/>
+                                    <field name="th_basic_wage" readonly="1" widget="monetary"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action cho menu Khiếu nại lương -->
+    <record id="th_payslip_complaint_action" model="ir.actions.act_window">
+        <field name="name">Khiếu nại lương</field>
+        <field name="res_model">hr.payslip</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('th_complaint_date', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_payroll.th_payslip_complaint_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_payroll.th_payslip_complaint_form_view')}),
+        ]"/>
+    </record>
+</odoo>

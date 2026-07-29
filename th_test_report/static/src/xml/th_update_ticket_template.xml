@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+    <t t-name="th_test_report.UpdateTicket" owl="1">
+        <!--  Popup nhập token  -->
+        <t t-if="!state.tokenValid">
+            <div class="token-overlay">
+                <div class="token-box p-4 rounded shadow">
+                    <h5>Nhập Access Token OpenProject</h5>
+                    <input class="form-control mt-2" t-model="state.userToken"
+                           placeholder="Nhập Open Project access token của bạn"/>
+                    <button class="btn btn-primary mt-3"
+                            t-on-click="saveToken">Lưu Token</button>
+                </div>
+            </div>
+        </t>
+
+        <!--  Popup update hàng loạt  -->
+        <t t-if="state.showUpdatePopup">
+            <div class="token-overlay">
+                <div class="token-box p-4 rounded shadow">
+                    <h5>Cập nhật hàng loạt</h5>
+                    <select class="form-select mt-3 rounded"
+                            t-model="state.updateValue">
+                        <option value="">-- Chọn hệ thống --</option>
+                        <option value="UAT">UAT</option>
+                        <option value="STAGING">STAGING</option>
+                    </select>
+                    <div class="mt-4 d-flex gap-2">
+                        <button class="btn btn-primary rounded"
+                                t-att-disabled="!state.updateValue"
+                                t-on-click="confirmBulkUpdate">
+                            Xác nhận
+                        </button>
+                        <button class="btn btn-secondary"
+                                t-on-click="() => { state.showUpdatePopup = false }">
+                            Hủy
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </t>
+
+        <div class="p-4 rounded" t-if="state.tokenValid">
+            <!-- Form filter -->
+            <div class="filter-bar mb-4 d-flex justify-content-between align-items-center bg-white p-2 pe-4 rounded">
+                <div class="d-flex gap-3">
+                    <div class="d-flex align-items-center gap-1 mb-0">
+                        <label class="mb-0"><strong>Hệ thống:</strong></label>
+                        <select t-model="state.pendingSystem" class="form-select w-auto rounded">
+                            <t t-foreach="['UAT','STAGING']" t-as="f" t-key="f">
+                                <option t-att-value="f" t-esc="f"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-1 mb-0">
+                        <label class="mb-0"><strong>Năm:</strong></label>
+                        <select t-model="state.year" class="form-select w-auto rounded">
+                            <t t-foreach="['2024','2025','2026']" t-as="y" t-key="y">
+                                <option t-att-value="y" t-esc="y"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-1 mb-0">
+                        <label class="mb-0"><strong>Tháng:</strong></label>
+                        <select t-model="state.month" class="form-select w-auto rounded">
+                            <t t-foreach="['1','2','3','4','5','6','7','8','9','10','11','12']" t-as="m" t-key="m">
+                                <option t-att-value="m" t-esc="m"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-1 mb-0">
+                        <label class="mb-0"><strong>Tuần:</strong></label>
+                        <select t-model="state.week" class="form-select w-auto rounded">
+                            <t t-foreach="['1','2','3','4','5']" t-as="w" t-key="w">
+                                <option t-att-value="w" t-esc="w"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-1 mb-0">
+                        <label class="mb-0"><strong>Lần:</strong></label>
+                        <input t-model="state.time" type="number" class="form-control rounded" style="width: 60px;" min="0"/>
+                    </div>
+
+                    <button t-on-click="onFilter" class="btn btn-primary btn-sm rounded">Áp dụng</button>
+                </div>
+                <div>
+                    <button class="btn btn-warning rounded"
+                            t-att-disabled="state.selectedForUpdate.size === 0"
+                            t-on-click="() => { state.updateValue = ''; state.showUpdatePopup = true }">
+                        Update
+                    </button>
+                </div>
+            </div>
+
+            <!--  Table  -->
+            <t t-if="state.loading">
+                <p>Loading...</p>
+            </t>
+            <t t-else="">
+                <div class="table-wrapper table-responsive">
+                    <table class="table table-custom table-striped table-bordered table-hover mb-0 sticky-table">
+                        <thead class="align-middle table-header">
+                            <tr>
+                                <th>
+                                    <input type="checkbox"
+                                           t-att-checked="state.selectedForUpdate.size === state.filteredRows.length"
+                                           t-on-click="toggleSelectAll" />
+                                </th>
+                                <th>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        Module
+                                        <div class="dropdown" style="margin-left: 5px;">
+                                            <button class="btn btn-sm btn-light rounded dropdown-toggle p-0 px-1"
+                                                    type="button"
+                                                    data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                <i class="fa fa-filter"/>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-custom p-2" style="max-height: 250px; overflow-y: auto;">
+                                                <li>
+                                                    <button class="dropdown-item text-primary"
+                                                            t-on-click="resetProject">Tất cả</button>
+                                                </li>
+                                                <li><hr class="dropdown-divider"/></li>
+                                                <t t-foreach="state.projectList" t-as="project" t-key="project">
+                                                    <li>
+                                                        <label class="dropdown-item">
+                                                            <input type="checkbox" style="margin-right: 5px;"
+                                                                   t-on-click="() => this.toggleProjectFilter(project)"
+                                                                   t-att-checked="state.selectedProject.has(project) ? true : false"/>
+                                                            <t t-esc="project"/>
+                                                        </label>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th class="text-center">Tính năng</th>
+                                <th>Module ảnh hưởng</th>
+                                <th>Phương án rollback</th>
+                                <th>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        QA
+                                        <div class="dropdown" style="margin-left: 5px;">
+                                            <button class="btn btn-sm btn-light rounded dropdown-toggle p-0 px-1"
+                                                    type="button"
+                                                    data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                <i class="fa fa-filter"/>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-custom p-2" style="max-height: 250px; overflow-y: auto;">
+                                                <li>
+                                                    <button class="dropdown-item text-primary"
+                                                            t-on-click="resetQa">Tất cả</button>
+                                                </li>
+                                                <li><hr class="dropdown-divider"/></li>
+                                                <t t-foreach="state.qaList" t-as="qa" t-key="qa">
+                                                    <li>
+                                                        <label class="dropdown-item">
+                                                            <input type="checkbox" style="margin-right: 5px;"
+                                                                   t-on-click="() => this.toggleQaFilter(qa)"
+                                                                   t-att-checked="state.selectedQa.has(qa) ? true : false"/>
+                                                            <t t-esc="qa"/>
+                                                        </label>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        DEV
+                                        <div class="dropdown" style="margin-left: 5px;">
+                                            <button class="btn btn-sm btn-light rounded dropdown-toggle p-0 px-1"
+                                                    type="button"
+                                                    data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                <i class="fa fa-filter"/>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-custom p-2" style="max-height: 250px; overflow-y: auto;">
+                                                <li>
+                                                    <button class="dropdown-item text-primary"
+                                                            t-on-click="resetDev">Tất cả</button>
+                                                </li>
+                                                <li><hr class="dropdown-divider"/></li>
+                                                <t t-foreach="state.devList" t-as="dev" t-key="dev">
+                                                    <li>
+                                                        <label class="dropdown-item">
+                                                            <input type="checkbox" style="margin-right: 5px;"
+                                                                   t-on-click="() => this.toggleDevFilter(dev)"
+                                                                   t-att-checked="state.selectedDev.has(dev) ? true : false"/>
+                                                            <t t-esc="dev"/>
+                                                        </label>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th class="text-center">Tuần</th>
+                                <th>Ngày dự kiến golive</th>
+                                <th>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        Test nội bộ
+                                        <div class="dropdown" style="margin-left: 5px;">
+                                            <button class="btn btn-sm btn-light rounded dropdown-toggle p-0 px-1"
+                                                    type="button"
+                                                    data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                <i class="fa fa-filter"/>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-custom p-2" style="max-height: 250px; overflow-y: auto;">
+                                                <li>
+                                                    <button class="dropdown-item text-primary"
+                                                            t-on-click="resetStatus">Tất cả</button>
+                                                </li>
+                                                <li><hr class="dropdown-divider"/></li>
+                                                <t t-foreach="state.statusList" t-as="status" t-key="status">
+                                                    <li>
+                                                        <label class="dropdown-item">
+                                                            <input type="checkbox" style="margin-right: 5px;"
+                                                                   t-on-click="() => this.toggleStatusFilter(status)"
+                                                                   t-att-checked="state.selectedStatus.has(status) ? true : false"/>
+                                                            <t t-esc="status"/>
+                                                        </label>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        Hệ thống triển khai
+                                        <div class="dropdown" style="margin-left: 5px;">
+                                            <button class="btn btn-sm btn-light rounded dropdown-toggle p-0 px-1"
+                                                    type="button"
+                                                    data-bs-toggle="dropdown"
+                                                    aria-expanded="false">
+                                                <i class="fa fa-filter"/>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-custom p-2" style="max-height: 250px; overflow-y: auto;">
+                                                <li>
+                                                    <button class="dropdown-item text-primary"
+                                                            t-on-click="resetSystem">Tất cả</button>
+                                                </li>
+                                                <li><hr class="dropdown-divider"/></li>
+                                                <t t-foreach="state.systemList" t-as="s" t-key="s">
+                                                    <li>
+                                                        <label class="dropdown-item">
+                                                            <input type="checkbox" style="margin-right: 5px;"
+                                                                   t-on-click="() => this.toggleSystemFilter(s)"
+                                                                   t-att-checked="state.selectedSystem.has(s) ? true : false"/>
+                                                            <t t-esc="s"/>
+                                                        </label>
+                                                    </li>
+                                                </t>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </th>
+                                <th class="text-center">Link PR</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="align-middle">
+                            <t t-foreach="state.filteredRows" t-as="row" t-key="row.id">
+                                <tr t-att-class="this.getRowClass(row)">
+                                    <td>
+                                        <input type="checkbox"
+                                               t-att-checked="state.selectedForUpdate.has(row.id)"
+                                               t-on-click="() => this.toggleSelectTask(row.id)" />
+                                    </td>
+                                    <td class="fw-bold">
+                                        <t t-esc="row._links.project?.title || ''"/>
+                                    </td>
+                                    <td>
+                                        <a t-att-href="'https://pm.aum.edu.vn/work_packages/' + (row.id | string)"
+                                            target="_blank">
+                                            <t t-esc="row.subject || ''"/>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <t t-esc="row.customField132 or ''"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="row.customField133 or ''"/>
+                                    </td>
+                                    <td>
+                                        <t t-if="row._links.customField98?.title">
+                                            <span class="pill-tag"
+                                                  t-att-style="'background-color:' + row.qaColor.bg + '; color:' + row.qaColor.text + ';'">
+                                                <t t-esc="row._links.customField98.title"/>
+                                            </span>
+                                        </t>
+                                    </td>
+                                    <td>
+                                        <t t-if="row._links.assignee?.title">
+                                            <span class="pill-tag"
+                                                  t-att-style="'background-color:' + row.devColor.bg + '; color:' + row.devColor.text + ';'">
+                                                <t t-esc="row._links.assignee.title"/>
+                                            </span>
+                                        </t>
+                                    </td>
+                                    <td>
+                                        <t t-esc="this.state.system == 'UAT' ? row.customField119 : row.customField120"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="row.customField96
+                                            ? row.customField96.split('-').reverse().join('-')
+                                            : ''"/>
+                                    </td>
+                                    <td><t t-esc="row._links.customField121?.title || ''"/></td>
+                                    <td class="fw-bold">
+                                        <t t-if="row._links.customField122">
+                                            <t t-if="row._links.customField122.length > 0">
+                                                <t t-foreach="row._links.customField122" t-as="field" t-key="field.href">
+                                                    <t t-esc="field.title"/>
+                                                    <t t-if="field !== row._links.customField122[row._links.customField122.length - 1]">,<br/></t>
+                                                </t>
+                                            </t>
+                                        </t>
+                                    </td>
+                                    <td>
+                                        <t t-if="row.pr_links">
+                                            <t t-set="links" t-value="row.pr_links"/>
+                                            <t t-foreach="links" t-as="link" t-key="link">
+                                                <a t-att-href="link" target="_blank">
+                                                    <t t-esc="link"/>
+                                                </a>
+                                                <t t-if="links.indexOf(link) != links.length - 1">,<br/></t>
+                                            </t>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <tfoot style="background-color: #535fc1; color: white;">
+                            <tr>
+                                <td/>
+                                <td/>
+                                <td/>
+                                <td/>
+                                <td/>
+                                <td/>
+                                <td/>
+                                <td/>
+                                <td class="text-center">
+                                    <strong>
+                                        Golive: <t t-esc="state.totalGoLive"/><br/>
+                                        Tổng: <t t-esc="state.totalTasks"/>
+                                    </strong>
+                                </td>
+                                <td/>
+                                <td/>
+                                <td/>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <!--  Bảng sắp xếp link PR  -->
+                    <div class="mt-4 d-flex flex-wrap gap-4">
+                        <t t-foreach="Object.keys(state.prGroups)" t-as="system" t-key="system">
+                            <div>
+                                <table class="table table-bordered table-striped table-hover">
+                                    <thead style="background-color: #535fc1; color: white;">
+                                        <tr>
+                                            <th class="text-center">Link PR <t t-esc="system"/></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="state.prGroups[system]" t-as="pr" t-key="pr.prId">
+                                            <tr>
+                                                <td>
+                                                    <a t-att-href="pr.link" target="_blank" t-esc="pr.link"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </div>
+
+                </div>
+            </t>
+
+        </div>
+    </t>
+</templates>

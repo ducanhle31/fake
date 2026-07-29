@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'ABS Approvals',
+    'author': "TH Company",
+    'summary': 'ABS Approvals',
+    "version": "16.0.0.1.31122024",
+    'category': 'AUM Business System/ Approvals',
+    'website': 'https://aum.edu.vn/',
+    'description': "",
+    'license': 'LGPL-3',
+    'depends': ['approvals'],
+    'data': [
+        'security/ir.model.access.csv',
+        'security/th_approval_security.xml',
+        'data/ir_cron_data.xml',
+        'report/report.xml',
+        'views/approval_sector_view.xml',
+        'views/approval_request_view.xml',
+        'views/approval_category_view.xml',
+        'views/th_approval_menu_views.xml',
+        'views/res_config_settings_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}

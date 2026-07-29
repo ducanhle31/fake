@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="helpdesk_ticket_action_category" model="ir.actions.act_window">
+            <field name="name">Tickets</field>
+            <field name="res_model">helpdesk.ticket</field>
+            <field name="view_mode">kanban,list,form,activity</field>
+            <field name="domain">[('th_help_category', '=', active_id)]</field>
+            <field name="context">{'default_th_help_category': active_id}</field>
+            <field name="search_view_id" ref="helpdesk.helpdesk_tickets_view_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No tickets found. Let's create one!
+                </p>
+                <p>To get things done, use activities and statuses on tickets.
+                    <br/>
+                    Chat in real-time or by email to collaborate efficiently.
+                </p>
+            </field>
+        </record>
+
+        <record id="helpdesk_ticket_action_unassigned_by_categ" model="ir.actions.act_window">
+            <field name="name">Tickets</field>
+            <field name="res_model">helpdesk.ticket</field>
+            <field name="view_mode">kanban,list,form,activity</field>
+            <field name="context">{'search_default_th_help_category': active_id, 'search_default_unassigned': True}
+            </field>
+            <field name="search_view_id" ref="th_helpdesk.th_helpdesk_tickets_view_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No tickets found. Let's create one!
+                </p>
+                <p>To get things done, use activities and statuses on tickets.
+                    <br/>
+                    Chat in real-time or by email to collaborate efficiently.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

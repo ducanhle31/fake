@@ -1,0 +1,47 @@
+<odoo noupdate="0">
+    <record id="th_helpdesk_stage_new" model="th.helpdesk.stage">
+        <field name="th_name">Mới</field>
+        <field name="th_ticket_stage">new</field>
+        <field name="th_is_new_stage">1</field>
+        <field name="th_unattended">1</field>
+        <field name="active">False</field>
+    </record>
+    <record id="th_helpdesk_stage_in_progress" model="th.helpdesk.stage">
+        <field name="th_name">Đang thực hiện</field>
+        <field name="th_ticket_stage">in_progress</field>
+        <field name="active">False</field>
+    </record>
+    <record id="th_helpdesk_stage_waiting" model="th.helpdesk.stage">
+        <field name="th_name">Chờ phản hồi</field>
+        <field name="th_ticket_stage">waiting</field>
+        <field name="active">False</field>
+    </record>
+    <record id="th_helpdesk_stage_test" model="th.helpdesk.stage">
+        <field name="th_name">Nghiệm thu</field>
+        <field name="th_ticket_stage">test</field>
+        <field name="active">False</field>
+    </record>
+    <record id="th_helpdesk_stage_done" model="th.helpdesk.stage">
+        <field name="th_name">Hoàn thành</field>
+        <field name="th_ticket_stage">solved</field>
+        <field name="th_is_done_stage">1</field>
+        <field name="th_closed">1</field>
+        <field name="th_close_from_portal">1</field>
+        <field name="th_fold">1</field>
+        <field name="active">False</field>
+    </record>
+    <record id="th_helpdesk_stage_cancel" model="th.helpdesk.stage">
+        <field name="th_name">Hủy</field>
+        <field name="th_ticket_stage">cancel</field>
+        <field name="th_closed">1</field>
+        <field name="th_fold">1</field>
+        <field name="active">False</field>
+    </record>
+    <record id="th_helpdesk_stage_refused" model="th.helpdesk.stage">
+        <field name="th_name">Từ chối</field>
+        <field name="th_ticket_stage">refused</field>
+        <field name="th_closed">1</field>
+        <field name="th_fold">1</field>
+        <field name="active">False</field>
+    </record>
+</odoo>

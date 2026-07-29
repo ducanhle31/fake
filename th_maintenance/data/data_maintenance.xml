@@ -1,0 +1,35 @@
+<odoo>
+    <data noupdate="1">
+        <record id="th_location_tag1" model="th.location.tag">
+            <field name="name">HN</field>
+        </record>
+        <record id="th_location_tag2" model="th.location.tag">
+            <field name="name">HCM</field>
+        </record>
+        <record id="th_unit_tag1" model="th.unit.used">
+            <field name="name">AUM</field>
+        </record>
+        <record id="th_unit_tag2" model="th.unit.used">
+            <field name="name">VMC</field>
+        </record>
+        <record id="th_unit_tag3" model="th.unit.used">
+            <field name="name">TH</field>
+        </record>
+
+        <record id="th_maintenance_owner1" model="th.owner.equipment">
+            <field name="name">Cá nhân</field>
+        </record>
+
+        <record id="th_maintenance_owner2" model="th.owner.equipment">
+            <field name="name">Dùng chung</field>
+        </record>
+
+        <record id="th_asset_type1" model="th.asset.type">
+            <field name="name">Vô hình</field>
+        </record>
+
+        <record id="th_asset_type2" model="th.asset.type">
+            <field name="name">Hữu hình</field>
+        </record>
+    </data>
+</odoo>

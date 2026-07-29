@@ -1,0 +1,13 @@
+.o_multi_row_notebook {
+  .nav.nav-tabs {
+    flex-wrap: wrap !important; /* Cho phép các phần tử con xuống dòng */
+
+    .nav-item {
+      margin-bottom: 1px; /* Tạo khoảng cách nhỏ giữa các dòng tab */
+    }
+  }
+
+  .o_notebook_headers {
+    overflow: visible !important; /* Ẩn thanh cuộn ngang hoặc mũi tên điều hướng nếu có */
+  }
+}

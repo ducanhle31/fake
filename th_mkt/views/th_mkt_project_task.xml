@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List view Mkt project task -->
+    <record id="th_mkt_project_task_view_tree" model="ir.ui.view">
+        <field name="name">th.mkt.project.task.view.tree</field>
+        <field name="model">th.mkt.project.task</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="th_mkt_project_id" />
+                <field name="th_start_date" />
+                <field name="th_deadline" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Kanban view mkt project task -->
+    <record id="th_mkt_project_task_view_kanban" model="ir.ui.view">
+        <field name="name">th.mkt.project.task.view.kanban</field>
+        <field name="model">th.mkt.project.task</field>
+        <field name="arch" type="xml">
+            <kanban
+                class="oe_background_grey o_kanban_dashboard o_project_kanban o_emphasize_colors"
+                quick_create_view="False"
+            >
+                <field name="name" />
+                <field name="th_mkt_project_id" />
+                <field name="th_start_date" />
+                <field name="th_deadline" />
+                <field name="th_completed_date" />
+                <templates>
+                    <t t-name="kanban-box">
+                        <div
+                            t-attf-class="oe_kanban_content oe_kanban_global_click o_kanban_get_form">
+                            <div class="o_project_kanban_main ">
+                                <div class="o_kanban_card_content mw-100">
+                                    <div class="o_kanban_primary_left">
+                                        <div class="o_primary">
+                                            <span class="o_text_overflow" t-att-title="record.name.value"><t t-esc="record.name.value"/></span>
+                                            <div t-if="record.th_deadline.raw_value or record.th_start_date.raw_value" class="text-muted mt-2">
+                                                <span class="fa fa-clock-o me-2" title="Dates"></span><field name="th_start_date"/>
+                                                <i t-if="record.th_deadline.raw_value and record.th_start_date.raw_value" class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon" title="Arrow"/>
+                                                <field name="th_deadline"/>
+                                            </div>
+                                        </div>                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search view Mkt project task -->
+    <record id="th_mkt_project_task_view_search" model="ir.ui.view">
+        <field name="name">th.mkt.project.task.view.search</field>
+        <field name="model">th.mkt.project.task</field>
+        <field name="arch" type="xml">
+            <search string="Search Mkt project task">
+                <field name="th_mkt_project_task_type_id" />
+                <group expand="0" string="Group By">
+                    <filter name="groupby_task_stage" string="Stage" context="{'group_by': 'th_mkt_project_task_type_id'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Form view mkt project task -->
+    <record id="th_mkt_project_task_view_form" model="ir.ui.view">
+        <field name="name">th.mkt.project.task.view.form</field>
+        <field name="model">th.mkt.project.task</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start_task" type="object" string="Bắt đầu" class="btn-primary" attrs="{'invisible': [('th_start_time','!=',False)]}" />
+                    <field name="th_mkt_project_task_type_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <!-- <label for="name" string="Tên template"/>-->
+                        <h1>
+                            <field name="name"
+                                placeholder="Nhập tên nhiệm vụ (VD: Nhiệm vụ ABC)" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_task_parent_id" />
+                            <field name="th_mkt_project_id" />
+                            <field name="th_mkt_member_ids" invisible="1"/>
+                            <field name="th_leader_ids" readonly="1" widget="many2many_tags"/>
+                            <field name="th_user_ids" widget="many2many_tags" domain="[('id', 'in', th_mkt_member_ids)]"/>
+                            <field name="th_l0_target" options="{'min': 0}" />
+                            <field name="th_l2_target" options="{'min': 0}" />
+                            <field name="th_l5b_new_target" options="{'min': 0}" />
+                            <field name="th_l5b_cum_target" options="{'min': 0}" />
+                            <field name="th_l8_target" options="{'min': 0}" />
+                            <field name="th_origin_id" />
+                        </group>
+                        <group>
+                            <label for="th_start_date" string="Ngày theo kế hoạch"/>
+                            <div name="dates" class="o_row">
+                                <field name="th_start_date" widget="daterange" options='{"related_end_date": "th_deadline"}'/>
+                                <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>
+                                <i class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon" title="Arrow" attrs="{'invisible': [('th_start_date', '=', False), ('th_deadline', '=', False)]}"/>
+                                <field name="th_deadline" widget="daterange" options='{"related_start_date": "th_start_date"}'/>
+                            </div>
+                            <field name="th_start_time" />
+                            <field name="th_completed_date" />
+                            <field name="th_task_cost" options="{'min': 0}" />
+                            <field name="th_l0_target_cost" options="{'min': 0}" />
+                            <field name="th_l2_target_cost" options="{'min': 0}" />
+                            <field name="th_l5b_new_target_cost" options="{'min': 0}" />
+                            <field name="th_l5b_cum_target_cost" options="{'min': 0}" />
+                            <field name="th_l8_target_cost" options="{'min': 0}" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="th_description" string="Mô tả">
+                            <field name="th_description" placeholder="Nhập mô tả nhiệm vụ..." />
+                        </page>
+                        <page name="mkt_target_expense" string="Bảng ghi nhận chi phí chi tiêu">
+                            <field name="th_mkt_target_expense_ids">
+                                <tree editable="bottom" no_open="1">
+                                    <field name="th_expense_date" width="80"/>
+                                    <field name="th_channel_id" width="80"/>
+                                    <field name="th_user_ids" width="120" widget="many2many_tags" domain="[('id', 'in', parent.th_user_ids)]" required="1"/>
+                                    <field name="th_expense_type" width="80"/>
+                                    <field name="th_expense_cost" width="80" options="{'min': 0}"/>
+                                    <field name="th_expense_note" width="120"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="th_mkt_child_tasks" string="Các công việc con">
+                            <field name="th_child_task_ids" context="{'default_th_mkt_project_id': th_mkt_project_id}">
+                                <tree editable="bottom" no_open="1">
+                                    <field name="th_mkt_project_id" invisible="1"/>
+                                    <field name="name" width="80"/>
+                                    <field name="th_description" width="150"/>
+                                    <field name="th_user_ids" width="80" widget="many2many_tags"/>
+                                    <field name="th_origin_id" width="100"/>
+                                    <field name="th_start_date" width="80"/>
+                                    <field name="th_deadline" width="80"/>
+                                    <field name="th_start_time" width="80" widget="date"/>
+                                    <field name="th_completed_date" width="80"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="th_task_channels" string="Kênh triển khai">
+                            <field name="th_task_channel_ids">
+                                <tree editable="bottom" no_open="1">
+                                    <field name="th_channel_id" width="80" />
+                                    <field name="th_l0" width="80" options="{'min': 0}" />
+                                    <field name="th_l2" width="80" options="{'min': 0}" />
+                                    <field name="th_new_l5b" width="80" options="{'min': 0}" />
+                                    <field name="th_cumulative_l5b" width="80" options="{'min': 0}" />
+                                    <field name="th_l8" width="80" options="{'min': 0}" />
+                                    <field name="th_budget_plan" width="100" options="{'min': 0}" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+</odoo>

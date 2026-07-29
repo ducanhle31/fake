@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree view for contracts to be used in salary history menu -->
+    <record id="th_contract_tree_view_salary_history" model="ir.ui.view">
+        <field name="name">hr.contract.tree.salary.history</field>
+        <field name="model">hr.contract</field>
+        <field name="arch" type="xml">
+            <tree create="0" string="Lịch sử lương">
+                <field name="employee_id"/>
+                <field name="job_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view for contracts to be used in salary history menu with salary history tab -->
+    <record id="th_contract_form_view_salary_history" model="ir.ui.view">
+        <field name="name">hr.contract.form.salary.history</field>
+        <field name="model">hr.contract</field>
+        <field name="arch" type="xml">
+            <form create="0" string="Lịch sử lương">
+                <sheet>
+                    <field name="company_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="employee_id" placeholder="Nhân viên" class="oe_inline"
+                                   options='{"no_open": True, "no_create": True}' readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <notebook>
+                        <page string="Lịch sử lương" name="salary_history">
+                            <field name="th_salary_history_ids">
+                                <tree string="Lịch sử lương" edit="0" create="0" delete="0">
+                                    <field name="th_job_id"/>
+                                    <field name="th_department_id"/>
+                                    <field name="th_basic_wage" widget="monetary"/>
+                                    <field name="th_responsibility_allowance" widget="monetary"/>
+                                    <field name="th_social_insurance_salary" widget="monetary"/>
+                                    <field name="th_effective_date"/>
+                                    <field name="th_end_date"/>
+                                    <field name="th_state" widget="badge" decoration-warning="th_state == 'expired'" decoration-success="th_state == 'active'"/>
+                                </tree>
+                                <form string="Lịch sử lương">
+                                    <group>
+                                        <group string="Thông tin chức vụ và phòng ban">
+                                            <field name="th_job_id" readonly="1"/>
+                                            <field name="th_department_id" readonly="1"/>
+                                        </group>
+                                        <group string="Thông tin lương">
+                                            <field name="th_basic_wage" widget="monetary" readonly="1"/>
+                                            <field name="th_responsibility_allowance" widget="monetary" readonly="1"/>
+                                            <field name="th_social_insurance_salary" widget="monetary" readonly="1"/>
+                                        </group>
+                                        <group string="Ngày tháng">
+                                            <field name="th_effective_date"/>
+                                            <field name="th_end_date" attrs="{'invisible': [('th_end_date','=',False)]}"/>
+                                        </group>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action to open contracts with salary history context -->
+    <record id="th_contract_action_salary_history" model="ir.actions.act_window">
+        <field name="name">Lịch sử lương</field>
+        <field name="res_model">hr.contract</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                                    (0, 0, {'view_mode': 'tree', 'view_id': ref('th_contract_tree_view_salary_history')}),
+                                    (0, 0, {'view_mode': 'form', 'view_id': ref('th_contract_form_view_salary_history')})]"/>
+
+    </record>
+
+</odoo>

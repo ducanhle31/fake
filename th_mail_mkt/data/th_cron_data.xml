@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Cron job để gửi mail lên lịch -->
+        <record id="ir_cron_th_send_scheduled_mail" model="ir.cron">
+            <field name="name">TH Mail Marketing: Gửi mail lên lịch</field>
+            <field name="model_id" ref="mass_mailing.model_mailing_mailing"/>
+            <field name="state">code</field>
+            <field name="code">model.th_cron_send_scheduled_mails()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="numbercall">-1</field>
+            <field eval="True" name="active"/>
+        </record>
+    </data>
+</odoo>

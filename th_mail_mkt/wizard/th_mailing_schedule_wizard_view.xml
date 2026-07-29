@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Wizard form view -->
+        <record id="th_mailing_schedule_wizard_view_form" model="ir.ui.view">
+            <field name="name">th.mailing.schedule.wizard.form</field>
+            <field name="model">th.mailing.schedule.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Định giờ gửi mail">
+                    <group>
+                        <field name="th_scheduled_date" widget="datetime"/>
+                    </group>
+                    <footer>
+                        <button name="th_action_schedule" type="object" string="Xác nhận" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action để mở wizard -->
+        <record id="th_mailing_schedule_wizard_action" model="ir.actions.act_window">
+            <field name="name">Định giờ gửi mail</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.mailing.schedule.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

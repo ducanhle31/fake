@@ -1,0 +1,26 @@
+<odoo>
+    <record id="th_check_imp_prm_lead_view_form" model="ir.ui.view">
+        <field name="name">th.check.imp.prm.lead.view.form</field>
+        <field name="model">th.check.imp.prm.lead</field>
+        <field name="arch" type="xml">
+            <form string="Kiểm tra cơ hội trước khi import">
+                <group>
+                    <field name="file" filename="file_name" string="File Excel"/>
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Làm sạch" type="object" name="check_imp_prm" class="btn-primary"/>
+                    <button string="Hủy" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_check_import_prm_lead" model="ir.actions.act_window">
+        <field name="name">Làm sạch dữ liệu import PRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.check.imp.prm.lead</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

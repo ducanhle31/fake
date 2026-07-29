@@ -1,0 +1,55 @@
+<odoo>
+    <record id="view_th_helpdesk_sla_policy_tree" model="ir.ui.view">
+        <field name="name">th.helpdesk.sla.policy.tree</field>
+        <field name="model">th.helpdesk.sla.policy</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="th_hours" widget="float_time"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_th_helpdesk_sla_policy_form" model="ir.ui.view">
+        <field name="name">th.helpdesk.sla.policy.form</field>
+        <field name="model">th.helpdesk.sla.policy</field>
+        <field name="arch" type="xml">
+            <form string="Chính sách SLA">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ví dụ: Chính sách SLA cho phiếu hỗ trợ bên ngoài"/>
+                        </h1>
+                    </div>
+                    <field name="th_description" placeholder="Mô tả chính sách..." nolabel="1"/>
+                    <group>
+                        <group>
+                            <separator colspan="2" string="Tiêu chuẩn" class="mt32"/>
+                            <field name="th_support_area_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_category_ids" widget="many2many_tags" domain="[('th_support_area_id', '=?', th_support_area_id)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_category_characteristic_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_topic_ids" widget="many2many_tags" domain="[('th_category_characteristic_id', '=?', th_category_characteristic_id)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_team_id" options="{'no_create': True, 'no_open': True}"/>
+                            <separator colspan="2" string="Mục tiêu" class="mt32"/>
+                            <label for="th_hours" string="Trong"/>
+                            <div class="o_row">
+                                <field name="th_hours" widget="float_time"/>
+                                <span class="o_field_widget o_readonly_modifier">Giờ làm việc</span>
+                            </div>
+                        </group>
+                    </group>
+                    <field name="th_ticket_type" invisible="1"/>
+                    <field name="th_stage_ids" invisible="1"/>
+                    <field name="th_days" invisible="1"/>
+                    <field name="th_resource_calendar_id" invisible="1"/>
+                    <field name="th_domain" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_helpdesk_sla_policy" model="ir.actions.act_window">
+        <field name="name">Chính sách SLA</field>
+        <field name="res_model">th.helpdesk.sla.policy</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

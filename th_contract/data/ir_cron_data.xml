@@ -1,0 +1,13 @@
+<odoo>
+    <record id="th_ir_cron_remind_manager_expired_contract" model="ir.cron">
+        <field name="name">TH Contract Expired: Reminder</field>
+        <field name="model_id" ref="model_hr_contract"/>
+        <field name="state">code</field>
+        <field name="code">model.th_cron_remind_manager_expired_contract()</field>
+        <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d 00:30:00')"/>
+        <field eval="True" name="active"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+    </record>
+</odoo>

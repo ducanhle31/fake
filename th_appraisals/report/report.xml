@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="paperformat_euro_lowmargin" model="report.paperformat">
+        <field name="name">European A4 low margin</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="th_appraisals_report_action" model="ir.actions.report">
+        <field name="name">PDF</field>
+        <field name="model">hr.appraisal</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">th_appraisals.th_appraisal_pdf_report_template</field>
+        <field name="report_file">th_appraisals.th_appraisal_pdf_report_template</field>
+        <field name="print_report_name">'Bản đánh giá nhân viên - %s' % (object.employee_id.name)</field>
+        <field name="paperformat_id" ref="th_appraisals.paperformat_euro_lowmargin"/>
+        <field name="binding_model_id" ref="model_hr_appraisal"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="th_appraisal_pdf_report_template">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="web.basic_layout">
+                <div class="page">
+                    <p t-field="doc.employee_feedback"/>
+                    <p t-field="doc.manager_feedback"/>
+
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

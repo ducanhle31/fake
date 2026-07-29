@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_th_biometric_attendance_log_tree" model="ir.ui.view">
+        <field name="name">th.biometric.attendance.log.tree</field>
+        <field name="model">th.biometric.attendance.log</field>
+        <field name="arch" type="xml">
+            <tree string="Bảng tạm chấm công" decoration-danger="th_state == 'error'" decoration-success="th_state == 'done'" decoration-muted="th_state == 'skipped'" decoration-info="th_state == 'processing'">
+                <field name="th_device_id"/>
+                <field name="th_area"/>
+                <field name="th_employee_pin"/>
+                <field name="th_attendance_date"/>
+                <field name="th_timestamp_raw"/>
+                <field name="th_timestamp_utc"/>
+                <field name="th_state"/>
+                <field name="th_error_msg" optional="hide"/>
+                <field name="write_date" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_th_biometric_attendance_log_form" model="ir.ui.view">
+        <field name="name">th.biometric.attendance.log.form</field>
+        <field name="model">th.biometric.attendance.log</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết bản ghi tạm">
+                <sheet>
+                    <group>
+                        <group string="Nguồn dữ liệu">
+                            <field name="th_device_id"/>
+                            <field name="th_area"/>
+                        </group>
+                        <group string="Trạng thái">
+                            <field name="th_state"/>
+                            <field name="write_date" string="Cập nhật lần cuối"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Thông tin chấm công">
+                            <field name="th_employee_pin"/>
+                            <field name="th_attendance_date"/>
+                            <field name="th_timestamp_raw"/>
+                            <field name="th_timestamp_utc"/>
+                        </group>
+                    </group>
+                    <group string="Thông tin lỗi" attrs="{'invisible': [('th_error_msg', '=', False)]}">
+                        <field name="th_error_msg" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_th_biometric_attendance_log_search" model="ir.ui.view">
+        <field name="name">th.biometric.attendance.log.search</field>
+        <field name="model">th.biometric.attendance.log</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm bảng tạm chấm công">
+                <field name="th_employee_pin" string="Mã PIN"/>
+                <field name="th_device_id" string="Máy chấm công"/>
+                <field name="th_attendance_date" string="Ngày chấm công"/>
+                <separator/>
+                <filter string="Chờ xử lý" name="filter_pending" domain="[('th_state', '=', 'pending')]"/>
+                <filter string="Đang xử lý" name="filter_processing" domain="[('th_state', '=', 'processing')]"/>
+                <filter string="Đã xử lý" name="filter_done" domain="[('th_state', '=', 'done')]"/>
+                <filter string="Bỏ qua" name="filter_skipped" domain="[('th_state', '=', 'skipped')]"/>
+                <filter string="Lỗi" name="filter_error" domain="[('th_state', '=', 'error')]"/>
+                <separator/>
+                <filter string="Hôm nay" name="filter_today" domain="[('th_attendance_date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Máy chấm công" name="group_device" context="{'group_by': 'th_device_id'}"/>
+                    <filter string="Ngày chấm công" name="group_date" context="{'group_by': 'th_attendance_date'}"/>
+                    <filter string="Trạng thái" name="group_state" context="{'group_by': 'th_state'}"/>
+                    <filter string="Mã PIN" name="group_pin" context="{'group_by': 'th_employee_pin'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action mở danh sách bảng tạm -->
+    <record id="action_th_biometric_attendance_log" model="ir.actions.act_window">
+        <field name="name">Bảng tạm chấm công</field>
+        <field name="res_model">th.biometric.attendance.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_th_biometric_attendance_log_search"/>
+        <field name="context">{'search_default_filter_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có bản ghi nào trong bảng tạm
+            </p>
+            <p>
+                Bảng tạm lưu dữ liệu thô từ máy chấm công trước khi xử lý vào hệ thống.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action Server để xử lý lại các bản ghi được chọn -->
+    <record id="action_th_biometric_attendance_log_reprocess" model="ir.actions.server">
+        <field name="name">Xử lý lại bản ghi tạm</field>
+        <field name="model_id" ref="model_th_biometric_attendance_log"/>
+        <field name="binding_model_id" ref="model_th_biometric_attendance_log"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            if records:
+                records.action_reprocess()
+        </field>
+    </record>
+</odoo>

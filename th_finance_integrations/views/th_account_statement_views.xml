@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit List view acccount statement -->
+    <record id="th_account_statement_tree_view_inherit" model="ir.ui.view">
+        <field name="name">th.account.statement.tree.view.inherit</field>
+        <field name="model">th.account.statement</field>
+        <field name="inherit_id" ref="th_finance.th_account_statement_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_note']" position="after">
+                <field name="th_link_status" />
+                <field name="th_module_id" optional="hide" />
+            </xpath>
+            <xpath expr="//tree" position="inside">
+                <header>
+                    <button name="action_create_receipt_multi"
+                            type="object"
+                            string="Tạo phiếu thu hàng loạt"
+                            class="oe_highlight"
+                            groups="th_finance.th_aum_accountant_group"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Lọc danh sách sao kê chưa liên kết với module nào -->
+    <record id="th_account_statement_search_view" model="ir.ui.view">
+        <field name="name">th.account.statement.search.view</field>
+        <field name="model">th.account.statement</field>
+        <field name="arch" type="xml">
+            <search>
+                <!-- Tìm kiếm theo các trường trên Listview sao kê -->
+                <field name="th_reference_invoice" />
+                <field name="th_payment_date" />
+                <field name="th_account_journal_id" />
+                <field name="th_description" />
+                <field name="th_receipt_number" />
+                <field name="state" />
+                <field name="th_module_id" />
+                <field name="th_state_link_invoice" />
+                <field name="th_account_invoice_ids" />
+                <!-- Lọc trên listview Sao kê -->
+                <filter name="filter_module" string="Chưa đánh dấu Module" domain="[('th_module_id', '=', False)]" />
+                <filter name="filter_not_linked_invoice" string="Chưa liên kết hóa đơn" domain="[('th_account_invoice_ids', '=', False)]" />
+
+            <searchpanel>
+                <field name="th_module_id" icon="fa fa-home" enable_counters="1"/>
+                <field name="th_state_link_invoice" enable_counters="1"/>
+                <field name="th_link_status" enable_counters="1"/>
+                <field name="state" icon="fa fa-rss" enable_counters="1" />
+            </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Inherit Form view acccount statement -->
+    <record id="th_account_statement_form_view_inherit" model="ir.ui.view">
+        <field name="name">th.account.statement.form.view.inherit</field>
+        <field name="model">th.account.statement</field>
+        <field name="inherit_id" ref="th_finance.th_account_statement_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_receipt_number']" position="after">
+                <field name="th_module_id" options="{'no_create':True, 'no_open':True}"
+                       groups="th_finance.th_aum_accountant_group"/>
+                <field name="th_module_id" options="{'no_create':True, 'no_open':True}"
+                       groups="!th_finance.th_aum_accountant_group"
+                       readonly="1"/>
+            </xpath>
+            <xpath expr="//header/field[@name='state']" position="after">
+                <button name="th_action_register_receipt_expenditure_statement"
+                        type="object"
+                        class="oe_highlight"
+                        string="Tạo phiếu thu chi" 
+                        attrs="{'invisible': ['|', ('state', '=', 'receipt_created'), ('th_link_status', 'in', ('paid_invoice_before'))]}"                       
+                        groups="th_finance.th_aum_accountant_group"/>
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- Action mở danh sách sao kê CRM, SRM, APM ở bên Module CRM, SRM, APM -->
+    <record id="th_crm_linked_account_statement_from_crm_action" model="ir.actions.act_window">
+        <field name="name">Sao kê CRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.account.statement</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="target">current</field>
+        <field name="domain">[('th_module_id', '=', 'crm'),
+                                ('th_state_link_invoice', '=', 'success'),
+                                ('state', '!=', 'receipt_created')]</field>
+    </record>
+
+    <record id="th_crm_undefined_account_statement_action" model="ir.actions.act_window">
+        <field name="name">Sao kê chưa xác định</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.account.statement</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="target">current</field>
+        <field name="domain">
+            [
+                '|', 
+                ('th_state_link_invoice', '=', 'undefined'), 
+                '&amp;',
+                '&amp;',
+                ('th_module_id','=', False), 
+                ('th_state_link_invoice', '=', 'failed'), 
+                ('th_link_status', '=','missing_reference')
+            ]
+        </field>
+    </record>
+
+<!--    <record id="th_srm_undefined_account_statement_from_srm_action" model="ir.actions.act_window">-->
+<!--        <field name="name">Sao kê chưa xác định</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">th.account.statement</field>-->
+<!--        <field name="view_mode">tree,form,pivot</field>-->
+<!--        <field name="target">current</field>-->
+<!--        <field name="domain">[('th_module_id.name', '=', 'SRM')], ('th_state_link_invoice', '!=', 'undefined')]</field>-->
+<!--    </record>-->
+
+    <record id="th_srm_linked_account_statement_from_srm_action" model="ir.actions.act_window">
+        <field name="name">Sao kê SRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.account.statement</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="target">current</field>
+        <field name="domain">[('th_module_id', '=', 'srm'),
+                                ('th_state_link_invoice', '=', 'success'),
+                                ('state', '!=', 'receipt_created')]</field>
+    </record>
+
+
+    <record id="th_apm_linked_account_statement_from_apm_action" model="ir.actions.act_window">
+        <field name="name">Sao kê APM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.account.statement</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="target">current</field>
+        <field name="domain">[('th_module_id', '=', 'apm'),
+                                ('th_state_link_invoice', '=', 'success'),
+                                ('state', '!=', 'receipt_created')]</field>
+    </record>
+
+    <!-- Action server chia module cho danh sách sao kê -->
+    <record id="th_account_statement_split_action_server" model="ir.actions.server">
+        <field name="name">Chia sao kê cho Module</field>
+        <field name="model_id" ref="model_th_account_statement"/>
+        <field name="binding_model_id" ref="model_th_account_statement"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = model.action_open_account_statement_split()
+        </field>
+        <field name="groups_id" eval="[(4, ref('th_finance.th_aum_accountant_group'))]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data>
+        <!-- Hành động gọi hàm mở popup thêm phiếu chăm sóc học tập/học phí vào chiến dịch gửi tin ZNS -->
+        <record id="action_server_tuition_ticket_campaign" model="ir.actions.server">
+            <field name="name">Thêm người nhận</field>
+            <field name="model_id" ref="th_zns_interfer_srm.model_th_tuition_ticket" />
+            <field name="binding_model_id" ref="th_zns_interfer_srm.model_th_tuition_ticket" />
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">action = record.action_server_tuition_ticket_campaign()</field>
+        </record>
+
+        <!-- Kế thừa tuition ticket view tree -->
+        <record id="th_tuition_ticket_view_tree_inherit" model="ir.ui.view">
+            <field name="name">th.tuition.ticket.view.tree.inherit</field>
+            <field name="model">th.tuition.ticket</field>
+            <field name="inherit_id" ref="th_srm.th_tuition_ticket_view_tree" />
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_add_tuition_ticket_campaign"
+                        string="Thêm phiếu vào chiến dịch" type="object" class="btn btn-primary"
+                        invisible="not context.get('open_from_zns', False)" />
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

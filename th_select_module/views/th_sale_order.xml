@@ -1,0 +1,262 @@
+<odoo>
+    <record id="th_sale_order_form_inherit" model="ir.ui.view">
+        <field name="name">th_sale_order_form_inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="after">
+                <widget name="web_ribbon" title="Đơn hàng đã hoàn 1 phần"
+                        attrs="{'invisible': [('th_status_refund', '!=', 'ex_money')]}"/>
+                <widget name="web_ribbon" title="Đơn hàng đã hoàn toàn bộ"
+                        attrs="{'invisible': [('th_status_refund','!=', 'all_money')]}"/>
+            </xpath>
+             <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="th_sale_order" invisible="1"/>
+                 <field name="th_customer_code" readonly="1"/>
+                 <field name="th_customer_code_aum" invisible="1"/>
+                <field name="th_total_received_excessive" attrs="{'invisible': [('th_total_received_excessive', '=', 0)]}"/>
+                <field name="th_total_refund_excessive" attrs="{'invisible': [('th_total_refund_excessive', '=', 0)]}"/>
+                 <field name="th_total_received" attrs="{'invisible': [('th_total_received', '=', 0)]}"/>
+                 <field name="th_total_missing" attrs="{'invisible': [('th_total_missing', '=', 0)]}"/>
+                 <field name="th_no_cancel_order" invisible="1"/>
+             </xpath>
+            <xpath expr="//field[@name='partner_invoice_id']" position="before">
+                <field name="th_customer_phone"/>
+                <field name="th_customer_email"/>
+                <field name="th_customer_birthday"/>
+            </xpath>
+            <xpath expr="//button[@name='action_view_invoice']" position="before">
+                <button name="action_view_invoice_new"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-pencil-square-o"
+                        attrs="{'invisible': ['|',('invoice_count', '=', 0),('th_sale_order', '=', False)]}"
+                        string="Hoá đơn">
+                    <field name="invoice_count" widget="statinfo" string="Hóa đơn"/>
+                </button>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm']" position="after">
+                <field name="th_status_refund" invisible="1"/>
+                <button name="action_show_th_create_out_refund_invoice_popup"
+                        string="Hoàn tiền"
+                        type="object"
+                        class="oe_highlight"
+                        attrs="{'invisible': ['|', '|', ('invoice_count', '=', 0), ('th_sale_order', '!=', False), ('th_status_refund', '=', 'all_money')]}"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_confirm'][2]" position="attributes">
+                <attribute name="attrs">{'invisible': ['|',('th_sale_order', '=', 'srm'),('state', 'not in', ['draft'])]}</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_cancel']" position="attributes">
+                <attribute name="attrs">{'invisible': [('th_no_cancel_order', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//group[@name='order_details']//div[hasclass('o_td_label')][2]/label[@for='date_order']" position="attributes">
+                <attribute name="string">Ngày bắt đầu</attribute>
+            </xpath>
+            <xpath expr="//group[@name='sale_total']" position="inside">
+                <field name="amount_total" widget="monetary" readonly="1" style="font-size: 16px; font-weight: bold;"/>
+            </xpath>
+            <xpath expr="//group[@name='sale_total']//field[@name='tax_totals']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//tree//field[@name='tax_id'][1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='order_lines']/field/tree/field[@name='product_packaging_id']" position="after">
+                <field name="th_sale_order" invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='order_lines']/field/tree/field[@name='discount']" position="attributes">
+                <attribute name="string">Chiết khấu</attribute>
+            </xpath>
+            <xpath expr="//group[@name='order_details']//field[@name='date_order']" position="after">
+                <field name="th_reference_invoice"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_sale_order_view_order_tree_inherit" model="ir.ui.view">
+        <field name="name">th_sale_order_form_inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="widget"></attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="th_reference_invoice" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="th_sale_order_view_quotation_tree_inherit" model="ir.ui.view">
+        <field name="name">th_sale_order_form_inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="widget"></attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_order_tree_crm" model="ir.ui.view">
+        <field name="name">sale.order.tree</field>
+        <field name="model">sale.order</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Orders" sample="1"
+                decoration-info="invoice_status == 'to invoice'"
+                decoration-muted="state == 'cancel'">
+                <header>
+<!--                    <button string="Hoàn học phí" type="object"-->
+<!--                            name="th_action_create_refund_invoice" class="btn-primary" invisible="1"/>-->
+                </header>
+                <field name="message_needaction" invisible="1"/>
+                <field name="name" string="Number" readonly="1" decoration-bf="1"/>
+                <field name="th_reference_invoice" optional="show"/>
+                <field name="date_order" string="Order Date" widget="date" optional="show"/>
+                <field name="commitment_date" optional="hide"/>
+                <field name="expected_date" optional="hide"/>
+                <field name="partner_id" readonly="1"/>
+                <field name="user_id" optional="show" />
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="team_id" optional="hide"/>
+                <field name="th_total_received" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show" readonly="1"/>
+                <field name="amount_untaxed" sum="Total Tax Excluded" widget="monetary" optional="hide"/>
+                <field name="amount_tax" sum="Tax Total" widget="monetary" optional="hide"/>
+                <field name="amount_total" sum="Total Tax Included" widget="monetary" decoration-bf="1" optional="show"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="invoice_status"
+                    decoration-success="invoice_status == 'invoiced'"
+                    decoration-info="invoice_status == 'to invoice'"
+                    decoration-warning="invoice_status == 'upselling'"
+                    widget="badge" optional="show"/>
+                <field name="tag_ids" optional="hide" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="state" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_order_tree_no_invoice" model="ir.ui.view">
+        <field name="name">sale.order.no.invoice.tree</field>
+        <field name="model">sale.order</field>
+        <field name="priority">2</field>
+        <field name="arch" type="xml">
+            <tree string="Sales Orders" sample="1"
+                decoration-info="invoice_status == 'to invoice'"
+                decoration-muted="state == 'cancel'">
+                <header>
+                    <button string="Tạo hóa đơn" type="object"
+                            name="th_create_a_invoice" class="btn-primary" invisible="not context.get('no_invoice')"/>
+                </header>
+                <field name="message_needaction" invisible="1"/>
+                <field name="name" string="Tên" readonly="1" decoration-bf="1"/>
+                <field name="th_reference_invoice" optional="show"/>
+                <field name="date_order" string="Ngày đặt hàng" widget="date" optional="show"/>
+                <field name="commitment_date" optional="hide"/>
+                <field name="expected_date" optional="hide"/>
+                <field name="partner_id" readonly="1"/>
+                <field name="th_customer_code" optional="hide" />
+                <field name="th_customer_code_aum" optional="hide" invisible="1"/>
+<!--                ẩn trường nv kinh doanh vì hiện giờ nhân viên kinh doanh ở mỗi 1 module CRM hay SRM đều dùng trường mới related-->
+<!--                <field name="user_id" optional="show" widget="many2one_avatar_user"/>-->
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="team_id" optional="hide"/>
+                <field name="th_total_received" optional="hide"/>
+                <field name="th_total_received_excessive" optional="hide"/>
+                <field name="th_total_missing" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show" readonly="1"/>
+                <field name="amount_untaxed" sum="Total Tax Excluded" widget="monetary" optional="hide"/>
+                <field name="amount_tax" sum="Tax Total" widget="monetary" optional="hide"/>
+                <field name="amount_total" sum="Total Tax Included" widget="monetary" decoration-bf="1" optional="show"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="invoice_status" invisible="1"
+                    decoration-success="invoice_status == 'invoiced'"
+                    decoration-info="invoice_status == 'to invoice'"
+                    decoration-warning="invoice_status == 'upselling'"
+                    widget="badge" optional="hide"/>
+
+                <field name="tag_ids" optional="hide" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="state" invisible="0"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_view_sale_orders_account_search" model="ir.ui.view">
+        <field name="name">th.view.sale.order.search</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id" filter_domain="[('partner_id.phone', '=', self)]" string="Số điện thoại"/>
+<!--                <field name="name" string="Order" filter_domain="['|', '|', ('name', 'ilike', self), ('client_order_ref', 'ilike', self), ('partner_id', 'child_of', self)]" />-->
+                <field name="partner_id" operator="child_of" string="Khách hàng"/>
+                <field name="th_reference_invoice"/>
+                <field name="user_id"/>
+                <field name="th_apm_id"/>
+                <field name="opportunity_id"/>
+                <field name="team_id" string="Đội chăm sóc"/>
+                <filter name="state" string="Trạng thái" context="{'group_by':'state'}"/>
+                <group>
+                    <filter name="apm_order" string="Đơn hàng APM"
+                            domain="[('th_apm_id', '!=', False)]"/>
+                    <filter name="crm_order" string="Đơn hàng CRM"
+                            domain="['|',('th_sale_order', '=', 'crm'),('opportunity_id', '!=', False)]"/>
+<!--                    <filter name="srm_order" string="Đơn hàng SRM"-->
+
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="th_view_sale_orders_account_search_reference_invoice" model="ir.ui.view">
+        <field name="name">th.view.sale.order.search.reference.invoice</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="th_reference_invoice"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_no_invoice_sale_order_apm" model="ir.actions.act_window">
+        <field name="name">Đơn hàng chưa có hóa đơn của APM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="context">{'create':0, 'no_invoice': True}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('invoice_ids', '=', False),('order_line', '!=', False),('th_apm_id', '!=', False)]</field>
+<!--        <field name="search_view_id" ref="th_view_sale_orders_account_search"/>-->
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_select_module.th_order_tree_no_invoice')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            ]"/>
+    </record>
+
+    <record id="th_no_invoice_sale_order_crm" model="ir.actions.act_window">
+        <field name="name">Đơn hàng chưa có hóa đơn của CRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="context">{'create':0, 'no_invoice': True}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('invoice_ids', '=', False),('order_line', '!=', False),('opportunity_id', '!=', False)]</field>
+<!--        <field name="search_view_id" ref="th_view_sale_orders_account_search"/>-->
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_select_module.th_order_tree_no_invoice')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            ]"/>
+    </record>
+
+    <record id="th_no_invoice_sale_order_srm" model="ir.actions.act_window">
+        <field name="name">Đơn hàng chưa có hóa đơn của SRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="context">{'create':0, 'no_invoice': True}</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('invoice_ids', '=', False),('order_line', '!=', False),('tuition_ticket_id', '!=', False)]</field>
+<!--        <field name="search_view_id" ref="th_view_sale_orders_account_search"/>-->
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_select_module.th_order_tree_no_invoice')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('sale.view_order_form')}),
+            ]"/>
+    </record>
+</odoo>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List view acccount statement -->
+    <record id="th_account_statement_tree_view" model="ir.ui.view">
+        <field name="name">th.account.statement.tree.view</field>
+        <field name="model">th.account.statement</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="th_origin_id" optional="show" />
+                <field name="th_reference_invoice" optional="show" />
+                <field name="th_payment_date" optional="show" />
+                <field name="th_account_journal_id" optional="show" />
+                <field name="th_description" optional="show" />
+                <field name="th_amount" optional="show" sum="Tổng tiền" />
+                <field name="th_receipt_number" optional="show" />
+                <field name="state" optional="show" />
+                <field name="th_note" optional="hide" />
+                <field name="th_state_link_invoice" optional="hide" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view acccount statement -->
+    <record id="th_account_statement_form_view" model="ir.ui.view">
+        <field name="name">th.account.statement.form.view</field>
+        <field name="model">th.account.statement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="th_payment_date" groups="th_finance.th_aum_accountant_group"/>
+                            <field name="th_payment_date"
+                                   groups="!th_finance.th_aum_accountant_group"
+                                   readonly="1"/>
+                            <field name="th_account_journal_id"
+                                   groups="th_finance.th_aum_accountant_group"
+                                   options="{'no_create':True, 'no_open':True}"/>
+                            <field name="th_account_journal_id"
+                                   options="{'no_create':True, 'no_open':True}"
+                                   groups="!th_finance.th_aum_accountant_group"
+                                   readonly="1"/>
+                            <field name="th_description" groups="th_finance.th_aum_accountant_group"/>
+                            <field name="th_description"
+                                   groups="!th_finance.th_aum_accountant_group"
+                                   readonly="1"/>
+                            <field name="th_amount" groups="th_finance.th_aum_accountant_group"/>
+                            <field name="th_amount"
+                                   groups="!th_finance.th_aum_accountant_group"
+                                   readonly="1"/>
+                            <field name="create_date" string="Ngày chứng từ" widget="date" />
+                        </group>
+                        <group>
+                            <field name="th_reference_invoice"/>
+                            <field name="th_receipt_number" groups="th_finance.th_aum_accountant_group"/>
+                            <field name="th_receipt_number"
+                                   groups="!th_finance.th_aum_accountant_group"
+                                   readonly="1"/>
+                            <field name="th_state_link_invoice" groups="th_finance.th_aum_accountant_group"/>
+                            <field name="th_state_link_invoice"
+                                   groups="!th_finance.th_aum_accountant_group"
+                                   readonly="1"/>
+                            <field name="th_link_status"
+                                   groups="th_finance.th_aum_accountant_group"
+                                   readonly="1"
+                                   attrs="{'invisible': [('th_state_link_invoice', '!=', 'failed')]}"/>
+                            <field name="th_link_status"
+                                   groups="!th_finance.th_aum_accountant_group"
+                                   readonly="1"
+                                   attrs="{'invisible': [('th_state_link_invoice', '!=', 'failed')]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Hóa đơn">
+                            <field name="th_account_invoice_ids">
+                                <tree>
+                                    <field name="name" />
+                                    <field name="partner_id" />
+                                    <field name="partner_shipping_id" />
+                                    <field name="invoice_date" />
+                                    <field name="th_final_payment_date" />
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Ghi chú">
+                            <field name="th_note" />
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search view sao kê - lọc và nhóm theo đơn vị trưởng -->
+    <record id="th_account_statement_search_view" model="ir.ui.view">
+        <field name="name">th.account.statement.search</field>
+        <field name="model">th.account.statement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="th_origin_id" string="Đơn vị" />
+                <field name="th_reference_invoice" string="Mã tham chiếu" />
+                <field name="th_account_journal_id" string="Sổ nhật ký" />
+                <field name="th_description" string="Nội dung sao kê" />
+                <separator />
+                <!-- Bộ lọc nhanh theo trạng thái -->
+                <filter name="filter_draft" string="Nháp" domain="[('state','=','draft')]" />
+                <filter name="filter_confirmed" string="Đã xác nhận" domain="[('state','=','confirmed')]" />
+                <filter name="filter_receipt_created" string="Đã tạo phiếu thu" domain="[('state','=','receipt_created')]" />
+                <separator />
+                <!-- Group by để tách sao kê theo đơn vị trưởng -->
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_by_origin" string="Đơn vị" context="{'group_by': 'th_origin_id'}" />
+                    <filter name="group_by_journal" string="Sổ nhật ký" context="{'group_by': 'th_account_journal_id'}" />
+                    <filter name="group_by_state" string="Trạng thái" context="{'group_by': 'state'}" />
+                    <filter name="group_by_payment_date" string="Ngày thanh toán" context="{'group_by': 'th_payment_date:month'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Pivot view phân tích tổng tiền theo đơn vị -->
+    <record id="th_account_statement_pivot_view" model="ir.ui.view">
+        <field name="name">th.account.statement.pivot</field>
+        <field name="model">th.account.statement</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích sao kê theo đơn vị">
+                <field name="th_origin_id" type="row" />
+                <field name="th_payment_date" type="col" interval="month" />
+                <field name="th_amount" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="th_account_statement_action" model="ir.actions.act_window">
+        <field name="name">Sao kê</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.account.statement</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="search_view_id" ref="th_account_statement_search_view" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo bản sao kê các hóa đơn!
+            </p>
+        </field>
+    </record>
+
+
+    <!-- Action server đánh dấu hàng loạt trạng thái liên kết hóa đơn là chưa xác định -->
+    <record id="th_undefined_state_link_invoice_action_server" model="ir.actions.server">
+        <field name="name">Trạng thái liên kết hóa đơn chưa xác định</field>
+        <field name="model_id" ref="model_th_account_statement"/>
+        <field name="binding_model_id" ref="model_th_account_statement"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_undefined_state_link_invoice()
+        </field>
+        <field name="groups_id" eval="[(4, ref('th_finance.th_aum_accountant_group'))]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_student_profile_user,access_th_student_profile_user,model_th_student_profile,th_group_user_pms,1,1,1,1
+access_th_student_profile_leader,access_th_student_profile_leader,model_th_student_profile,th_group_leader_pms,1,1,1,1
+access_th_student_profile_admin,access_th_student_profile_admin,model_th_student_profile,th_group_admin_pms,1,1,1,1
+
+
+access_th_profile_handover_session_user,access_th_profile_handover_session_user,model_th_profile_handover_session,th_group_leader_pms,1,1,1,1
+
+
+access_th_profile_batches,access_th_profile_batches,model_th_profile_batches,,1,1,1,1
+access_th_calling_status,access_th_calling_status,model_th_calling_status,,1,1,1,1
+

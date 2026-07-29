@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="th_attendance.AttendanceApproveListView.Buttons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary" owl="1">
+        <xpath expr="//div[hasclass('o_list_buttons')]" position="inside">
+            <button type="button" class="btn btn-primary ms-1" t-on-click="onClickConfirmAttendance">
+                Xác nhận
+            </button>
+            <button t-if="excess_work" type="button" class="btn btn-secondary ms-1" t-on-click="onDeleteSelectedRecords">
+                Xóa
+            </button>
+        </xpath>
+    </t>
+</templates>

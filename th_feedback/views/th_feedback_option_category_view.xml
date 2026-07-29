@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="th_feedback_category_tree_view" model="ir.ui.view">
+        <field name="name">th.feedback.category.tree</field>
+        <field name="model">th.feedback.category</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="th_description"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="th_feedback_category_form_view" model="ir.ui.view">
+        <field name="name">Danh mục Feedback</field>
+        <field name="model">th.feedback.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="th_description"/>
+                    </group>
+                    <notebook>
+                        <page string="Chủ đề">
+                            <field name="th_topic_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="th_description"/>
+                                    <field name="th_team_ids" widget="many2many_tags"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="th_feedback_category_action" model="ir.actions.act_window">
+        <field name="name">Danh mục Feedback</field>
+        <field name="res_model">th.feedback.category</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo danh mục feedback mới
+            </p>
+        </field>
+    </record>
+</odoo> 

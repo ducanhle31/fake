@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Action mở hợp đồng theo nhân viên hiện tại -->
+        <record id="action_open_employee_contracts" model="ir.actions.act_window">
+            <field name="name">Hợp đồng</field>
+            <field name="res_model">hr.contract</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[("employee_id", "=", active_id)]</field>
+            <field name="context">{"default_employee_id": active_id}</field>
+        </record>
+
+        <!-- Smart button trên form Nhân viên -->
+        <record id="hr_employee_view_form_inherit_contract_button" model="ir.ui.view">
+            <field name="name">hr.employee.view.form.inherit.contract.button</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="th_employee.abs_hr_employee_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//widget[@name='web_ribbon']" position="before">
+                <!-- Do ẩn cả button_box bên employee nên phải tạo một button box khác để hiển thị smart button --> 
+                    <div class="o-form-buttonbox oe_button_box position-relative text-end o_full" name="button_box_custom">
+                        <button type="action" name="%(action_open_employee_contracts)d" class="btn oe_stat_button btn-light flex-shrink-0 mb-0 py-0 border-0 border-start border-bottom rounded-0 text-start text-nowrap text-capitalize" icon="fa-file-text-o" context="{'default_employee_id': active_id}">
+                            <field name="th_contract_count" widget="statinfo" string="Hợp đồng"/>
+                        </button>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

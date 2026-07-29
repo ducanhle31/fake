@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="th_mkt_project_stage_view_tree" model="ir.ui.view">
+        <field name="name">th.mkt.project.stage.view.tree</field>
+        <field name="model">th.mkt.project.stage</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" sample="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="th_mkt_project_ids" widget="many2many_tags"/>
+                <field name="fold" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_mkt_project_stage_view_form" model="ir.ui.view">
+        <field name="name">th.project.mkt.stage.view.form</field>
+        <field name="model">th.mkt.project.stage</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="sequence" groups="base.group_no_one"/>
+                        </group>
+                        <group>
+                            <field name="fold"/>
+                            <field name="th_mkt_project_ids" widget="many2many_tags" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_mkt_project_stage_view_kanban" model="ir.ui.view">
+        <field name="name">th.mkt.project.stage.view.kanban</field>
+        <field name="model">th.mkt.project.stage</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" sample="1">
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_record oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+</odoo>

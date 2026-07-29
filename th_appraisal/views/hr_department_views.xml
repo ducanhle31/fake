@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_appraisal_action_from_department" model="ir.actions.act_window">
+        <field name="name">Appraisals to start</field>
+        <field name="res_model">th.appraisal.appraisal</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state', 'in', ['new', 'pending'])]</field>
+    </record>
+
+    <record id="th_appraisal_department_form" model="ir.ui.view">
+        <field name="name">hr.department.view.form.inherit.th_appraisal</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="Appraisal CE Templates" name="th_appraisal_templates">
+                    <field name="th_is_custom_appraisal_templates"/>
+                    <field name="th_employee_feedback_template" attrs="{'invisible': [('th_is_custom_appraisal_templates', '=', False)]}"/>
+                    <field name="th_manager_feedback_template" attrs="{'invisible': [('th_is_custom_appraisal_templates', '=', False)]}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_srm_account_payment_search_view_inherit" model="ir.ui.view">
+        <field name="name">th.srm.account.payment.search.view.inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="th_student_code" string="Mã sinh viên"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

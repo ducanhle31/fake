@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- List view zns template price rule -->
+        <record id="th_zns_template_price_rule_view_tree" model="ir.ui.view">
+            <field name="name">th.zns.template.price.rule.view.tree</field>
+            <field name="model">th.zns.template.price.rule</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="th_category"/>
+                    <field name="th_template_type"/>
+                    <field name="th_button_type"/>
+                    <field name="th_price"/>
+                </tree>
+            </field>
+        </record>
+        <!-- Form view zns template price rule -->
+        <record id="th_zns_template_price_rule_view_form" model="ir.ui.view">
+            <field name="name">th.zns.template.price.rule.view.form</field>
+            <field name="model">th.zns.template.price.rule</field>
+            <field name="arch" type="xml">
+                <form string="ZNS Template Price Rule">
+                    <sheet>
+                        <group>
+                            <field name="th_category"/>
+                            <field name="th_template_type" attrs="{'invisible': [('th_category', '!=', 'template')]}"/>
+                            <field name="th_button_type" attrs="{'invisible': [('th_category', '!=', 'button')]}"/>
+                            <field name="th_price"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="lpm_parameter_01" model="th.packaging.standard">
+            <field name="name">SL đề kiểm tra / 1 môn</field>
+            <field name="th_quantity">2</field>
+            <field name="th_unit">đề / môn</field>
+            <field name="display_name">SL đề kiểm tra / 1 môn = 2 (đề / môn)</field>
+        </record>
+        <record id="lpm_parameter_02" model="th.production.parameters">
+            <field name="name">Thời gian SX 1 ngày của giảng viên</field>
+            <field name="th_time">2</field>
+            <field name="th_unit">giờ / ngày</field>
+            <field name="display_name">Thời gian SX 1 ngày của giảng viên = 2 (giờ / ngày)</field>
+            <field name="is_subject_parameter">True</field>
+        </record>
+    </data>
+</odoo>

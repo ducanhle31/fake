@@ -1,0 +1,10 @@
+<odoo noupdate="1">
+    <record id="seq_th_helpdesk_ticket" model="ir.sequence">
+        <field name="name">Phiếu hỗ trợ</field>
+        <field name="code">th.helpdesk.ticket</field>
+        <field name="prefix">REF</field>
+        <field name="padding">5</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

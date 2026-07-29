@@ -1,0 +1,23 @@
+<odoo>
+    <!-- Inherit Form View to Modify it -->
+    <record id="th_srm_partner_inherit_form" model="ir.ui.view">
+        <field name="name">th_srm_partner_inherit_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button o_res_partner_tip_opp" type="object"
+                    name="th_action_view_srm_lead"
+                    icon="fa-star"
+                    context="{'default_partner_id': active_id}">
+                    <field string="Cơ hội SRM" name="th_lead_srm_count" widget="statinfo"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="readonly_domain" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

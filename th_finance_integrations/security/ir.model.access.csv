@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_account_statement_split,access_th_account_statement_split,model_th_account_statement_split,base.group_user,1,1,1,1
+access_th_receipt_expenditure_export_wizard,access_th_receipt_expenditure_export_wizard,model_th_receipt_expenditure_export_wizard,base.group_user,1,1,1,1
+
+access_th_hand_over_money,access_th_hand_over_money,model_th_hand_over_money,,1,1,1,1
+access_th_revenue_allocation,access_th_revenue_allocation,model_th_revenue_allocation,,1,1,1,1
+
+access_th_accounting_export_wizard,access_th_accounting_export_wizard,model_th_accounting_export_wizard,base.group_user,1,1,1,1
+access_th_revenue_selection_wizard,access_th_revenue_selection_wizard,model_th_revenue_selection_wizard,base.group_user,1,1,1,1
+access_th_revenue_handover_wizard,access_th_revenue_handover_wizard,model_th_revenue_handover_wizard,base.group_user,1,1,1,1

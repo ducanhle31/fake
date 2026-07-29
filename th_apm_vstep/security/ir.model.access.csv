@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_th_apm_vstep_user,th.apm.vstep.user,th_apm.model_th_apm,th_apm.group_apm_user,1,0,0,0
+access_th_apm_vstep_manager,th.apm.vstep.manager,th_apm.model_th_apm,th_apm.group_apm_manager,1,1,1,1
+
+access_th_apm_vstep_campaign_user,th.apm.vstep.campaign.user,th_apm.model_th_apm_campaign,th_apm.group_apm_user,1,0,0,0
+access_th_apm_vstep_campaign_manager,th.apm.vstep.campaign.manager,th_apm.model_th_apm_campaign,th_apm.group_apm_manager,1,1,1,1
+
+access_th_apm_vstep_active_account_user,th.apm.vstep.active.account.user,th_apm.model_th_apm_active_account,th_apm.group_apm_user,1,0,0,0
+access_th_apm_vstep_active_account_manager,th.apm.vstep.active.account.manager,th_apm.model_th_apm_active_account,th_apm.group_apm_manager,1,1,1,1
+access_th_slot_vstep,th_slot_vstep,model_th_slot_vstep,,1,1,1,1
+access_th_vstep_stage,th_vstep_stage,model_th_vstep_stage,,1,1,1,1
+access_th_care_history_vstep,th_care_history_vstep,model_th_care_history_vstep,,1,1,1,1

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="th_production_parameters_tree_view" model="ir.ui.view">
+        <field name="name">th.packaging.standard.tree</field>
+        <field name="model">th.packaging.standard</field>
+        <field name="arch" type="xml">
+            <tree string="Tiêu chuẩn đóng gói" editable="bottom">
+                <field name="name"/>
+                <field name="th_quantity"/>
+                <field name="th_unit"/>
+                <field name="display_name"/>
+                <field name="is_post_parameters"/>
+                <field name="is_item_parameter"/>
+            </tree>
+        </field>
+    </record>
+
+      <record id="th_packaging_standard_action" model="ir.actions.act_window">
+        <field name="name">Tiêu chuẩn đóng gói</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.packaging.standard</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+
+    <record id="th_hourly_cost_parameter_tree_view" model="ir.ui.view">
+        <field name="name">th.hourly.cost.parameter.tree</field>
+        <field name="model">th.hourly.cost.parameter</field>
+        <field name="arch" type="xml">
+            <tree string="Tham số chi phí theo giờ" editable="bottom">
+                <field name="name"/>
+                <field name="th_price"/>
+                <field name="th_unit"/>
+                <field name="th_description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_hourly_cost_parameter_action" model="ir.actions.act_window">
+        <field name="name">Tham số chi phí theo giờ</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.hourly.cost.parameter</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="th_signal_costs_tree_view" model="ir.ui.view">
+        <field name="name">th.signal.costs.tree</field>
+        <field name="model">th.signal.costs</field>
+        <field name="arch" type="xml">
+            <tree string="Tham số chi phí theo tín chỉ" editable="bottom">
+                <field name="name"/>
+                <field name="th_price"/>
+                <field name="th_unit"/>
+                <field name="th_description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_signal_costs_action" model="ir.actions.act_window">
+        <field name="name">Tham số chi phí theo tín chỉ</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.signal.costs</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+
+     <record id="th_productions_parameters_tree_view" model="ir.ui.view">
+        <field name="name">th.production.parameters.tree</field>
+        <field name="model">th.production.parameters</field>
+        <field name="arch" type="xml">
+            <tree string="Tham số sản xuất" editable="bottom">
+                <field name="name"/>
+                <field name="th_time"/>
+                <field name="th_unit"/>
+                <field name="display_name"/>
+                <field name="is_subject_parameter"/>
+            </tree>
+        </field>
+    </record>
+    <record id="th_production_parameters_action" model="ir.actions.act_window">
+        <field name="name">Tham số sản xuất</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.production.parameters</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

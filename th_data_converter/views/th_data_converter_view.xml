@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_data_converter_view_tree" model="ir.ui.view">
+        <field name="name">th.data.converter.tree</field>
+        <field name="model">th.data.converter</field>
+        <field name="arch" type="xml">
+            <tree string="Bộ chuyển đổi dữ liệu" decoration-info="th_state == 'running'" decoration-success="th_state == 'done'" decoration-muted="th_state == 'cancel'">
+                <field name="name"/>
+                <field name="th_last_run_date" string="Lần chạy cuối"/>
+                <field name="th_state" widget="badge" decoration-info="th_state == 'running'" decoration-success="th_state == 'done'" decoration-muted="th_state == 'cancel'" decoration-warning="th_state == 'draft'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_data_converter_view_form" model="ir.ui.view">
+        <field name="name">th.data.converter.form</field>
+        <field name="model">th.data.converter</field>
+        <field name="arch" type="xml">
+            <form string="Bộ chuyển đổi dữ liệu">
+                <header>
+                    <button string="Chạy bộ chuyển đổi" type="object" name="action_run_converter" class="btn-primary" attrs="{'invisible': [('th_state', '=', 'running')]}" confirm="Bạn có chắc chắn muốn chạy tuần tự tất cả các cấu hình mapping trong cụm?"/>
+                    <button string="Hủy tiến trình" type="object" name="action_cancel" class="btn-secondary" attrs="{'invisible': [('th_state', '!=', 'running')]}" confirm="Bạn có chắc chắn muốn hủy tiến trình chạy hiện tại?"/>
+                    <button string="Về Nháp" type="object" name="action_draft" attrs="{'invisible': [('th_state', 'not in', ['done', 'cancel'])]}"/>
+                    <button string="Xuất cấu hình Excel" type="object" name="action_export_excel" class="btn-secondary"/>
+                    <field name="th_state" widget="statusbar" statusbar_visible="draft,running,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Tên bộ chuyển đổi"/>
+                        <h1>
+                            <field name="name" placeholder="Ví dụ: Cụm chuyển đổi Module Student..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_current_line_id" attrs="{'invisible': [('th_state', '!=', 'running')]}"/>
+                        </group>
+                        <group>
+                            <field name="th_last_run_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="converter_lines" string="Chi tiết cấu hình tuần tự">
+                            <field name="converter_line_ids" attrs="{'readonly': [('th_state', '=', 'running')]}">
+                                <tree string="Chi tiết cấu hình" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="mapping_id" string="Cấu hình mapping" options="{'no_create': True, 'no_open': False}" required="1" domain="[('th_state', '=', 'active')]"/>
+                                    <field name="th_source_model_id" string="Model nguồn"/>
+                                    <field name="th_target_model_id" string="Model đích"/>
+                                    <field name="th_state" string="Trạng thái chạy" widget="badge" decoration-info="th_state == 'running'" decoration-success="th_state == 'done'" decoration-warning="th_state == 'draft'" decoration-danger="th_state == 'fail'"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page name="description" string="Mô tả">
+                            <field name="th_description" placeholder="Ghi chú thông tin về cụm chuyển đổi dữ liệu này..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_data_converter_view_search" model="ir.ui.view">
+        <field name="name">th.data.converter.search</field>
+        <field name="model">th.data.converter</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm bộ chuyển đổi">
+                <field name="name"/>
+                <filter name="filter_running" string="Đang chạy" domain="[('th_state', '=', 'running')]"/>
+                <filter name="filter_draft" string="Nháp" domain="[('th_state', '=', 'draft')]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'th_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="th_data_converter_action" model="ir.actions.act_window">
+        <field name="name">Bộ chuyển đổi</field>
+        <field name="res_model">th.data.converter</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="th_data_converter_view_search"/>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                Tạo bộ chuyển đổi dữ liệu mới.
+            </p>
+            <p>
+                Gom nhóm và sắp xếp các cấu hình chuyển đổi (mapping) chạy tuần tự để chuyển đổi dữ liệu theo từng cụm module.
+            </p>
+        </field>
+    </record>
+</odoo>

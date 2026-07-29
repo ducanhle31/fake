@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_loyalty_program_view_form_fixed_price" model="ir.ui.view">
+        <field name="name">th.loyalty.program.view.form.fixed.price</field>
+        <field name="model">loyalty.program</field>
+        <field name="inherit_id" ref="loyalty.loyalty_program_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Giữ blacklist type -->
+            <field name="program_type" position="attributes">
+                <attribute name="options">{'blacklisted_values': ['gift_card', 'ewallet']}</attribute>
+            </field>
+
+            <!-- Ẩn reward khi là Đồng Giá -->
+            <xpath expr="//page[@name='rules_rewards']/group/group[field[@name='reward_ids']]" position="attributes">
+                <attribute name="attrs">{'invisible': [('program_type', '=', 'fixed_price')]}</attribute>
+            </xpath>
+
+            <!-- Thêm note hướng dẫn phía trên rules -->
+            <xpath expr="//field[@name='rule_ids']" position="before">
+                <div class="o_form_label text-muted"
+                     attrs="{'invisible': [('program_type', '!=', 'fixed_price')]}">
+                    Với CTKM Đồng Giá, cấu hình Mã CTKM, Sản phẩm/Danh mục và Giá trị đơn tối thiểu ở phần Quy tắc bên dưới.
+                </div>
+            </xpath>
+
+            <!-- Tạo page riêng cho Đồng Giá -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Cấu hình Đồng Giá"
+                      name="fixed_price_config"
+                      attrs="{'invisible': [('program_type', '!=', 'fixed_price')]}">
+                    <group>
+                        <group>
+                            <field name="th_fixed_price"
+                                   attrs="{'required': [('program_type', '=', 'fixed_price')]}"/>
+                            <field name="th_max_use_per_partner" options="{'type': 'number'}" />
+                        </group>
+                        <group>
+                            <group>
+                                <field name="th_pricelist_id" readonly="1"/>
+                            </group>
+                            <button name="action_create_pricelist_from_program"
+                                    string="TẠO BẢNG GIÁ TỪ CTKM"
+                                    type="object"
+                                    class="fa fa-plus-square oe_highlight"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

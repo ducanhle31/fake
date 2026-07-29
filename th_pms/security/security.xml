@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_module_category_pms" model="ir.module.category">
+        <field name="name">Quản lý Hồ Sơ</field>
+        <field name="sequence">4</field>
+    </record>
+
+    <record id="th_module_category_pms_root" model="ir.module.category">
+        <field name="name">Hồ Sơ</field>
+        <field name="parent_id" ref="th_module_category_pms"/>
+        <field name="sequence">5</field>
+    </record>
+
+    <record id="th_group_user_pms" model="res.groups">
+        <field name="name">Nhân viên</field>
+        <field name="category_id" ref="th_module_category_pms_root"/>
+    </record>
+
+    <record id="th_group_leader_pms" model="res.groups">
+        <field name="name">Trưởng nhóm</field>
+        <field name="implied_ids" eval="[(4, ref('th_group_user_pms'))]"/>
+        <field name="category_id" ref="th_module_category_pms_root"/>
+    </record>
+
+    <record id="th_group_admin_pms" model="res.groups">
+        <field name="name">Người quản trị</field>
+        <field name="implied_ids" eval="[(4, ref('th_group_leader_pms'))]"/>
+        <field name="category_id" ref="th_module_category_pms_root"/>
+    </record>
+
+
+    <record id="th_group_leader_pms_profile_rule" model="ir.rule">
+        <field name="name">th_group_leader_pms_profile_rule</field>
+        <field name="model_id" ref="model_th_student_profile"/>
+        <field name="groups" eval="[(4, ref('th_pms.th_group_leader_pms'))]"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+
+
+</odoo>

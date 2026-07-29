@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_cfs_ownership_unit_inherit_view_tree" model="ir.ui.view">
+            <field name="name">th_cfs_ownership_unit_inherit_view_tree</field>
+            <field name="model">th.ownership.unit</field>
+            <field name="inherit_id" ref="th_setup_parameters.th_ownership_view_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree//field[@name='th_description']" position="before">
+                    <field name="is_cskh" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

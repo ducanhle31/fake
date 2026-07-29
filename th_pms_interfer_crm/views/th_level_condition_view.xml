@@ -1,0 +1,28 @@
+<odoo>
+    <record id="th_level_condition_view_tree_inherit" model="ir.ui.view">
+        <field name="name">th_level_condition_view_tree_inherit</field>
+        <field name="model">th.level.condition</field>
+        <field name="inherit_id" ref="th_crm.th_level_condition_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_admission_decision']" position="before">
+                <field name="th_no_profile"/>
+                <field name="th_missing_profile"/>
+                <field name="th_enough_profile"/>
+                <field name="th_handed_over_profile"/>
+            </xpath>
+<!--            <tree string="" editable="bottom">-->
+<!--&lt;!&ndash;                <field name="name"/>&ndash;&gt;-->
+<!--                <field name="th_type_condition"/>-->
+<!--                <field name="th_no_profile"/>-->
+<!--                <field name="th_missing_profile"/>-->
+<!--                <field name="th_enough_profile"/>-->
+<!--                <field name="th_handed_over_profile"/>-->
+<!--                <field name="th_admission_decision"/>-->
+<!--                <field name="th_enrollment_list"/>-->
+<!--&lt;!&ndash;                <field name="th_eligibility_for_admission"/>&ndash;&gt;-->
+<!--                <field name="th_crm_level" required="1"/>-->
+<!--            </tree>-->
+        </field>
+    </record>
+
+</odoo>

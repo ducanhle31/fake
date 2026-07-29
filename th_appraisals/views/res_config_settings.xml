@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_employee_form_inherit" model="ir.ui.view">
+        <field name="name">res_config_settings_view_employee_form_inherit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_appraisal.res_config_settings_view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='appraisal_employee_feedback_template']" position="attributes">
+                <attribute name="options">{'collaborative': true, 'resizeable': true, 'codeview': true}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='appraisal_manager_feedback_template']" position="attributes">
+                <attribute name="options">{'collaborative': true, 'resizeable': true, 'codeview': true}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

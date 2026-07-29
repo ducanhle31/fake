@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'hr_holidays'), ('name', '=', 'hr_leave_rule_user_read')]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <record id="hr_holidays.hr_leave_rule_user_read" model="ir.rule">
+        <field name="domain_force">['|', '|',
+            ('employee_id.leave_manager_id.user_id', '=', user.id),
+            ('employee_id.parent_id.user_id', '=', user.id),
+            ('employee_id.department_id.manager_id.user_id', '=', user.id)
+        ]</field>
+    </record>
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'hr_holidays'), ('name', '=', 'hr_leave_rule_user_read')]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+
+    <data noupdate="0">
+        <!-- Ghi đè group Time Off Responsible -->
+        <record id="hr_holidays.group_hr_holidays_responsible" model="res.groups">
+            <field name="name">Time Off Responsible</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Ghi đè group Officer -->
+        <record id="hr_holidays.group_hr_holidays_user" model="res.groups">
+            <field name="name">Quản lý</field>
+            <field name="category_id" ref="base.module_category_human_resources_time_off"/>
+            <field name="implied_ids" eval="[(4, ref('hr_holidays.group_hr_holidays_responsible'))]"/>
+        </record>
+
+        <!-- Ghi đè group Administrator -->
+        <record id="hr_holidays.group_hr_holidays_manager" model="res.groups">
+            <field name="name">Quản trị viên nghỉ phép</field>
+            <field name="category_id" ref="base.module_category_human_resources_time_off"/>
+            <field name="implied_ids" eval="[(4, ref('hr_holidays.group_hr_holidays_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+
+        <record id="th_rule_hr_leave_for_responsible" model="ir.rule">
+            <field name="name">Time Off Responsible Rule</field>
+            <field name="model_id" ref="hr_holidays.model_hr_leave"/>
+            <field name="domain_force">['|',
+                ('employee_id.user_id', '=', user.id),
+                ('employee_id', 'child_of', user.employee_id.ids)]
+            </field>
+            <field name="groups" eval="[(4, ref('hr_holidays.group_hr_holidays_responsible'))]"/>
+        </record>
+    </data>
+</odoo>

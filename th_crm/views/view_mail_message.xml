@@ -1,0 +1,16 @@
+<odoo>
+    <record id="th_crm_view_message_tree" model="ir.ui.view">
+        <field name="name">th_crm_view_message_tree</field>
+        <field name="model">mail.message</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="res_id" invisible="1"/>
+                <field name="model" invisible="1"/>
+                <field name="create_uid" string="Người Lognote"/>
+                <field name="record_name" string="Cơ hội"/>
+                <field name="description" string="Mô tả"/>
+                <field name="date" string="Ngày"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

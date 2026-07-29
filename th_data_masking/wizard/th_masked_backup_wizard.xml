@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Masked Backup Wizard Form -->
+    <record id="view_masked_backup_wizard_form" model="ir.ui.view">
+        <field name="name">th.masked.backup.wizard.form</field>
+        <field name="model">th.masked.backup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tạo Sao lưu đã mask">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <p><strong>Cảnh báo:</strong> Quá trình này sẽ tạo cơ sở dữ liệu tạm thời và có thể mất thời gian đáng kể cho cơ sở dữ liệu lớn.</p>
+                        <p>Hệ thống sẽ tạo bản sao tạm thời của cơ sở dữ liệu, áp dụng tất cả quy tắc mask, sau đó tạo tệp sao lưu.</p>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_backup_format"/>
+                            <field name="th_temp_db_name"/>
+                        </group>
+                        <group>
+                            <field name="th_include_all_masking_rules"/>
+                        </group>
+                    </group>
+                    <field name="th_masking_rule_ids" widget="many2many" 
+                           attrs="{'invisible': [('th_include_all_masking_rules', '=', True)]}">
+                        <tree>
+                            <field name="name"/>
+                            <field name="model_id"/>
+                        </tree>
+                    </field>
+                    <footer>
+                        <button name="action_create_masked_backup" string="Tạo Sao lưu" type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Masked Backup Wizard Action -->
+    <record id="action_masked_backup_wizard" model="ir.actions.act_window">
+        <field name="name">Tạo Sao lưu đã mask</field>
+        <field name="res_model">th.masked.backup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

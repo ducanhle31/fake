@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="th_apm_mail_template" model="mail.template">
+            <field name="name">Duyệt chiến dịch</field>
+            <field name="model_id" ref="th_apm.model_th_apm_campaign"/>
+            <field name="email_from">{{ ctx.get('email_from', '') }}</field>
+            <field name="email_to">{{ ctx.get('email_to', '') }}</field>
+            <field name="subject">Duyệt chiến dịch</field>
+            <field name="auto_delete" eval="False"/>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p>Kính gửi,
+                        <t t-out="ctx.get('receive_name')"/>
+                    </p>
+                    <p>Bạn có yêu cầu duyệt chiến dịch. Xử lý thông qua hệ thống ERP hoặc liên kết dưới:
+                    </p>
+                    <p>
+                        <t t-out="ctx.get('url')"/>
+                    </p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

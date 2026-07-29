@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_revenue_selection_wizard" model="ir.ui.view">
+            <field name="name">th.revenue.selection.wizard</field>
+            <field name="model">th.revenue.selection.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Chọn dữ liệu phân bổ">
+                    <sheet>
+                        <div>
+                            <button name="action_select_list_crm_lead" string="Danh sách cơ hội" type="object" class="oe_highlight"/>
+                            <button name="action_select_list_account_move_line" string="Danh sách bút toán" type="object" class="oe_highlight"/>
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

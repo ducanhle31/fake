@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="th_crm_icon" model="mail.activity.type">
+            <field name="name">Cơ hội</field>
+            <field name="icon">/th_crm/static/description/icon.png</field>
+            <field name="res_model">crm.lead</field>
+        </record>
+
+    </data>
+</odoo>

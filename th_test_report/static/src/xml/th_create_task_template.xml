@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates xml:space="preserve">
+<!--    <head>-->
+<!--        &lt;!&ndash; Thêm CDN cho thư viện xlsx &ndash;&gt;-->
+<!--        <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>-->
+<!--    </head>-->
+    <t t-name="th_test_report.CreateTask" owl="1">
+        <!--  Popup nhập token  -->
+        <t t-if="!state.tokenValid">
+            <div class="token-overlay">
+                <div class="token-box p-4 rounded shadow">
+                    <h5>Nhập Access Token OpenProject</h5>
+                    <input class="form-control mt-2" t-model="state.userToken"
+                           placeholder="Nhập Open Project access token của bạn"/>
+                    <button class="btn btn-primary mt-3"
+                            t-on-click="saveToken">Lưu Token</button>
+                </div>
+            </div>
+        </t>
+
+        <div class="p-4 d-flex justify-content-center" t-if="state.tokenValid">
+            <div class="card shadow-sm p-4 w-50">
+                <div class="d-flex justify-content-between mb-3">
+                    <div class="d-flex align-items-center">
+                        <h4>Tạo Task Mới</h4>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <h4>Import excel</h4>
+                        <button class="btn btn-success rounded" t-on-click="downloadFile">
+                            <i class="fa fa-download me-1"/>
+                            File mẫu
+                        </button>
+                        <input type="file" id="fileInput" t-ref="fileInput" accept=".xlsx, .xls" t-on-change="handleFileUpload"
+                               class="form-control-sm"/>
+                    </div>
+                </div>
+
+                <!-- Project -->
+                <div class="mb-3 w-25">
+                    <label class="form-label required-label">Dự án</label>
+                    <select t-model="state.project_id" class="form-select rounded fw-bold">
+                        <option value="">-- Chọn Project --</option>
+                        <t t-foreach="state.projects" t-as="p" t-key="p.id">
+                            <option t-att-value="p.id">
+                                <t t-esc="p.name"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+
+                <!-- Type + Subject -->
+                <div class="row mb-3">
+                    <div class="col-3">
+                        <label class="form-label required-label">Loại</label>
+                        <select t-model="state.type_id" class="form-select rounded fw-bold">
+                            <option value="">-- Chọn Loại --</option>
+                            <t t-foreach="state.types" t-as="t" t-key="t.id">
+                                <option t-att-value="t.id">
+                                    <t t-esc="t.name"/>
+                                </option>
+                            </t>
+                        </select>
+
+                    </div>
+                    <div class="col-9">
+                        <label class="form-label required-label">Tên task</label>
+                        <input type="text"
+                               class="form-control rounded"
+                               t-model="state.subject"
+                               placeholder="Nhập tên task"/>
+                    </div>
+                </div>
+
+                <!-- Status + CustomField102 -->
+                <div class="d-flex mb-3 gap-5 align-items-end">
+                    <div class="w-25">
+                        <label class="form-label required-label">Trạng thái</label>
+                        <select t-model="state.status_id" class="form-select rounded fw-bold">
+                            <option value="">-- Chọn Trạng thái --</option>
+                            <t t-foreach="state.statuses" t-as="s" t-key="s.id">
+                                <option t-att-value="s.id">
+                                    <t t-esc="s.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="form-check pb-1">
+                        <label class="form-check-label fw-bold" for="customField102">
+                            (DEV) Phát sinh
+                        </label>
+                        <input class="form-check-input rounded"
+                               type="checkbox"
+                               id="customField102"
+                               t-model="state.customField102"/>
+                    </div>
+                </div>
+
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label class="form-label">Mô tả</label>
+                    <textarea rows="3"
+                              class="form-control rounded"
+                              t-model="state.description"
+                              placeholder="Nhập mô tả task..."></textarea>
+                </div>
+
+                <!-- Assignee & Responsible -->
+                <div class="d-flex mb-3 justify-content-between">
+                    <div class="w-25">
+                        <label class="form-label">Người được phân công</label>
+                        <select t-model="state.assignee_id" class="form-select rounded fw-bold">
+                            <option value="">-- Người được phân công --</option>
+                            <t t-foreach="state.users" t-as="a" t-key="a.id">
+                                <option t-att-value="a.id">
+                                    <t t-esc="a.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                    <div class="w-25">
+                        <label class="form-label">Trách nhiệm</label>
+                        <select t-model="state.responsible_id" class="form-select rounded fw-bold">
+                            <option value="">-- Trách nhiệm --</option>
+                            <t t-foreach="state.users" t-as="r" t-key="r.id">
+                                <option t-att-value="r.id">
+                                    <t t-esc="r.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- CustomField104 + startDate + endDate -->
+                <div class="row mb-3">
+                    <div class="col-4">
+                        <label class="form-label">Đội, thời gian</label>
+                        <input type="text"
+                               class="form-control rounded"
+                               t-model="state.customField104"
+                               placeholder="DEV01_Y2025_M11_W1"/>
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label">Ngày bắt đầu</label>
+                        <input type="date"
+                               class="form-control rounded"
+                               t-model="state.startDate"/>
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label">Ngày kết thúc</label>
+                        <input type="date"
+                               class="form-control rounded"
+                               t-model="state.dueDate"/>
+                    </div>
+                </div>
+
+                <!-- Nút Tạo -->
+                <div class="text-end mt-4">
+                    <button class="btn btn-primary"
+                            t-on-click="createTask"
+                            t-att-disabled="isCreateDisabled()">
+                        <t t-if="state.loading">Đang tạo...</t>
+                        <t t-else="">Tạo Task</t>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </t>
+</templates>

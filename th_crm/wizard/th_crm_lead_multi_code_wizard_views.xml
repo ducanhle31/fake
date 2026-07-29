@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="th_crm_lead_multi_code_wizard_form_view" model="ir.ui.view">
+        <field name="name">crm.lead.multi.code.wizard.form</field>
+        <field name="model">th.crm.lead.multi.code.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Tìm theo danh sách mã cơ hội/ mã khách hàng">
+                <group>
+                    <field name="th_code_select" />
+                    <field name="th_code_list"
+                           placeholder="Nhập mỗi mã 1 dòng hoặc ngăn cách bằng dấu cách hoặc phẩy&#10;Ví dụ:&#10;C2100012&#10;C2100004&#10;C2099971"/>
+                </group>
+                <footer>
+                    <button name="th_action_search_by_list_code"
+                            string="Tìm kiếm"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Hủy"
+                            special="cancel"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_crm_lead_multi_code_wizard" model="ir.actions.act_window">
+        <field name="name">Tìm DS mã cơ hội/ mã khách hàng</field>
+        <field name="res_model">th.crm.lead.multi.code.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="th_crm_lead_multi_code_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

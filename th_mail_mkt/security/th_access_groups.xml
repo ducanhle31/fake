@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <record id="th_access_th_mail_mkt_user" model="res.groups">
+            <field name="name">Quyền Thư điện tử Marketing / Người dùng</field>
+        </record>
+    </data>
+</odoo>

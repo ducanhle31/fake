@@ -1,0 +1,22 @@
+<odoo>
+    <record id="th_spec_att_view_tree" model="ir.ui.view">
+        <field name="name">th.spec.att.view.tree</field>
+        <field name="model">th.spec.att</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="th_type"/>
+                <field name="th_time_is_late"/>
+                <field name="th_time"/>
+                <field name="th_time_applies"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_spec_att_action" model="ir.actions.act_window">
+        <field name="name">Làm tròn công</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.spec.att</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

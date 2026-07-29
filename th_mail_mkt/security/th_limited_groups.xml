@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Giới hạn: Nhân viên -->
+        <record id="th_limited_th_mail_mkt_employee" model="res.groups">
+            <field name="name">Giới hạn: Thư điện tử Marketing / Nhân viên</field>
+        </record>
+
+        <!--Rule giới hạn nhân viên xem và tạo danh sách mail của nhóm mình -->
+        <record model="ir.rule" id="th_limited_mailing_list_employee">
+            <field name="name">th_limited_mailing_list_employee</field>
+            <field name="model_id" ref="mass_mailing.model_mailing_list"/>
+            <field name="domain_force">['|',
+                ('th_team_id.th_team_leader_id', '=', user.id),
+                ('th_team_id.th_member_ids', 'in', [user.id])
+            ]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_employee'))]"/>
+        </record>
+
+        <!--Rule giới hạn nhân viên xem và tạo mailing của nhóm mình -->
+        <record model="ir.rule" id="th_limited_mailing_mailing_employee">
+            <field name="name">th_limited_mailing_mailing_employee</field>
+            <field name="model_id" ref="mass_mailing.model_mailing_mailing"/>
+            <field name="domain_force">['|',
+                ('th_team_id.th_team_leader_id', '=', user.id),
+                ('th_team_id.th_member_ids', 'in', [user.id])
+            ]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_employee'))]"/>
+        </record>
+
+
+        <record model="ir.rule" id="th_limited_mailing_utm_campaign_employee">
+            <field name="name">th_limited_mailing_utm_campaign_employee</field>
+            <field name="model_id" ref="mass_mailing.model_utm_campaign"/>
+            <field name="domain_force">['|',
+                ('th_mailing_team_id.th_team_leader_id', '=', user.id),
+                ('th_mailing_team_id.th_member_ids', 'in', [user.id])
+            ]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_employee'))]"/>
+        </record>
+
+        <!-- Giới hạn: Trưởng nhóm -->
+        <record id="th_limited_th_mail_mkt_team_manager" model="res.groups">
+            <field name="name">Giới hạn: Thư điện tử Marketing / Trưởng nhóm</field>
+        </record>
+
+        <!-- Rule giới hạn trưởng nhóm chỉ thấy/sửa chiến dịch của nhóm mình -->
+        <!-- <record model="ir.rule" id="th_limited_mailing_mailing_team_manager">
+            <field name="name">th_limited_mailing_mailing_team_manager</field>
+            <field name="model_id" ref="mass_mailing.model_mailing_mailing"/>
+            <field name="domain_force">['|', 
+                ('th_team_id.th_team_leader_id', '=', user.id),
+                ('th_team_id.th_member_ids', 'in', [user.id])
+            ]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_team_manager'))]"/>
+        </record> -->
+
+        <!-- Rule giới hạn trưởng nhóm chỉ thấy/sửa danh sách mail của nhóm mình -->
+        <record model="ir.rule" id="th_limited_mailing_list_team_manager">
+            <field name="name">th_limited_mailing_list_team_manager</field>
+            <field name="model_id" ref="mass_mailing.model_mailing_list"/>
+            <field name="domain_force">['|', 
+                ('th_team_id.th_team_leader_id', '=', user.id),
+                ('th_team_id.th_member_ids', 'in', [user.id])
+            ]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_team_manager'))]"/>
+        </record>
+
+        <!-- Rule giới hạn trưởng nhóm với mailing team - chỉ thấy nhóm của mình -->
+        <record model="ir.rule" id="th_limited_mailing_team_team_manager">
+            <field name="name">th_limited_mailing_team_team_manager</field>
+            <field name="model_id" ref="model_th_mailing_team"/>
+            <field name="domain_force">['|', 
+                ('th_team_leader_id', '=', user.id),
+                ('th_member_ids', 'in', [user.id])
+            ]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="0"/>
+            <field name="perm_unlink" eval="0"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_team_manager'))]"/>
+        </record>
+
+
+        <record id="th_limited_th_mail_mkt_admin" model="res.groups">
+            <field name="name">Giới hạn: Thư điện tử Marketing / Admin</field>
+        </record>
+
+        <!-- Rule admin toàn quyền mailing_team -->
+        <record model="ir.rule" id="th_limited_mailing_team_admin">
+            <field name="name">th_limited_mailing_team_admin</field>
+            <field name="model_id" ref="model_th_mailing_team"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_admin'))]"/>
+        </record>
+
+        <!-- Rule admin toàn quyền mailing_list-->
+        <record model="ir.rule" id="th_limited_mailing_list_admin">
+            <field name="name">th_limited_mailing_list_admin</field>
+            <field name="model_id" ref="mass_mailing.model_mailing_list"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_admin'))]"/>
+        </record>
+
+        <!-- Rule admin toàn quyền mailing_mailing-->
+        <record model="ir.rule" id="th_limited_mailing_mailing_admin">
+            <field name="name">th_limited_mailing_mailing_admin</field>
+            <field name="model_id" ref="mass_mailing.model_mailing_mailing"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_admin'))]"/>
+        </record>
+
+        <!-- Rule admin toàn quyền chiến dịch-->
+        <record model="ir.rule" id="th_limited_mailing_utm_campaign_admin">
+            <field name="name">th_limited_mailing_utm_campaign_admin</field>
+            <field name="model_id" ref="mass_mailing.model_utm_campaign"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="1"/>
+            <field name="perm_write" eval="1"/>
+            <field name="perm_create" eval="1"/>
+            <field name="perm_unlink" eval="1"/>
+            <field name="groups" eval="[(4, ref('th_limited_th_mail_mkt_admin'))]"/>
+        </record>
+
+
+
+    </data>
+</odoo>

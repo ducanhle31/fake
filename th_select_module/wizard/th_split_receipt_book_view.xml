@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_th_split_receipt_book_form" model="ir.ui.view">
+        <field name="name">th.split.receipt.book.form</field>
+        <field name="model">th.split.receipt.book</field>
+        <field name="arch" type="xml">
+            <form string="Tách phiếu" create="false" edit="true">
+                <group>
+                    <field name="th_amount" readonly="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="th_amount_split"/>
+                </group>
+                <group>
+                    <field name="th_account_move_id" options="{'no_open': True, 'no_quick_create': True, 'no_create': True}"/>
+                </group>
+
+
+                <footer>
+                    <button string="Tách phiếu"
+                            type="object"
+                            name="action_split_receipt"
+                            class="btn-primary"/>
+
+                    <button string="Hủy" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_split_receipt_book" model="ir.actions.act_window">
+        <field name="name">Tách phiếu</field>
+        <field name="res_model">th.split.receipt.book</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    </odoo>

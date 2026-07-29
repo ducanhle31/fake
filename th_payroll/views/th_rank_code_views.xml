@@ -1,0 +1,20 @@
+<odoo>
+    <record id="th_rank_code_view_tree" model="ir.ui.view">
+        <field name="name">th_rank_code_view_tree</field>
+        <field name="model">th.rank.code</field>
+        <field name="arch" type="xml">
+            <tree string="" editable="bottom">
+                <field name="name"/>
+                <field name="th_department_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_rank_code_view_act" model="ir.actions.act_window">
+        <field name="name">Mã ngạch</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.rank.code</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+</odoo>

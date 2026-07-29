@@ -1,0 +1,5 @@
+<odoo>
+    <record id="hr_recruitment.action_hr_department" model="ir.actions.act_window">
+        <field name="domain">[('parent_id', '=', False)]</field>
+    </record>
+</odoo>

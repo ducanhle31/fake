@@ -1,0 +1,46 @@
+<odoo>
+    <record id="th_payment_log_view_tree" model="ir.ui.view">
+        <field name="name">th_payment_log_view_tree</field>
+        <field name="model">th.payment.log</field>
+        <field name="arch" type="xml">
+            <tree string="Lịch sử cổng thanh toán" decoration-success="th_status == 'success'"
+                  decoration-danger="th_status == 'failure'" decoration-warning="th_status == 'pending'">
+                <field name="th_payment_gateway"/>
+                <field name="th_reference_id"/>
+                <field name="th_status"/>
+                <field name="create_date" string="Thời gian"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_payment_log_view_form" model="ir.ui.view">
+        <field name="name">th_payment_log_view_form</field>
+        <field name="model">th.payment.log</field>
+        <field name="arch" type="xml">
+            <form string="Lịch sử cổng thanh toán" editable="false">
+                <sheet>
+                    <group>
+                        <field name="th_payment_gateway" readonly="1"/>
+                        <field name="th_reference_id" readonly="1"/>
+                        <field name="th_status" readonly="1"/>
+                        <field name="create_date" readonly="1" string="Thời gian"/>
+                    </group>
+                    <notebook>
+                        <page string="Request Data" name="th_request_data">
+                            <field name="th_request_data" readonly="1"/>
+                        </page>
+                        <page string="Response Data" name="th_response_data">
+                            <field name="th_response_data" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_action_payment_log" model="ir.actions.act_window">
+        <field name="name">Lịch sử cổng thanh toán</field>
+        <field name="res_model">th.payment.log</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,104 @@
+#. module: th_appraisals
+#: model:ir.actions.act_window,name:th_appraisals.hr_appraisal_type_action
+#: model:ir.model,name:th_appraisals.model_hr_appraisal_type
+#: model:ir.ui.menu,name:th_appraisals.hr_appraisal_type_categ
+#: model:ir.model.fields,field_description:th_appraisals.field_hr_appraisal__hr_appraisal_type_id
+#: model:ir.model.fields,field_description:th_appraisals.field_hr_appraisal_run__hr_appraisal_type_id
+msgid "Appraisal Type"
+msgstr "Loại đánh giá"
+
+#. module: th_appraisals
+#: model:ir.model.fields,field_description:th_appraisals.field_hr_appraisal_run__name
+#: model:ir.model.fields,field_description:th_appraisals.field_hr_appraisal_type__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: th_appraisals
+#: model_terms:ir.ui.view,arch_db:th_appraisals.hr_appraisal_type_view_form
+msgid "Appraisal Templates"
+msgstr "Mẫu đánh giá"
+
+#. module: th_appraisals
+#: model_terms:ir.ui.view,arch_db:th_appraisals.hr_appraisal_type_view_form
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: th_appraisals
+#: model_terms:ir.ui.view,arch_db:th_appraisals.hr_appraisal_type_view_form
+msgid "Manager"
+msgstr "Quản lý"
+
+#. module: th_appraisals
+#: model_terms:ir.ui.view,arch_db:th_appraisals.hr_appraisal_type_view_form
+msgid "e.g. Yearly Appraisal"
+msgstr "Đánh giá thử việc, đánh giá tháng"
+
+#. module: th_appraisals
+#: model:ir.model.fields,field_description:th_appraisals.field_hr_appraisal_run__dead_line
+msgid "Deadline"
+msgstr "Hạn chót"
+
+#. module: th_appraisals
+#: code:addons/th_appraisals/models/hr_appraisal_run.py:0
+#: model_terms:ir.ui.view,arch_db:th_appraisals.th_appraisal_run_view_view_form
+#, python-format
+msgid "Appraisals"
+msgstr "Đánh giá"
+
+#. module: th_appraisals
+#: model:ir.model.fields.selection,name:th_appraisals.selection__hr_appraisal_run__state__draft
+msgid "Draft"
+msgstr "Bản thảo"
+
+#. module: th_appraisals
+#: model:ir.model.fields.selection,name:th_appraisals.selection__hr_appraisal_run__state__new
+msgid "New"
+msgstr "Cần xác nhận"
+
+#. module: th_appraisals
+#: model:ir.model.fields.selection,name:th_appraisals.selection__hr_appraisal_run__state__pending
+msgid "Pending"
+msgstr "Đã xác nhận"
+
+#. module: th_appraisals
+#: model:ir.model.fields.selection,name:th_appraisals.selection__hr_appraisal_run__state__done
+#: model_terms:ir.ui.view,arch_db:th_appraisals.th_appraisal_run_view_view_form
+msgid "Done"
+msgstr "Hoàn thành"
+
+#. module: th_appraisals
+#: model:ir.model.fields.selection,name:th_appraisals.selection__hr_appraisal_run__state__cancel
+#: model_terms:ir.ui.view,arch_db:th_appraisals.th_appraisal_run_view_view_form
+msgid "Cancel"
+msgstr "Đã hủy"
+
+#. module: th_appraisals
+#: model:ir.actions.act_window,name:th_appraisals.th_appraisal_run_action
+#: model:ir.ui.menu,name:th_appraisals.th_appraisal_run_menuitem
+msgid "Appraisals Batches"
+msgstr "Đợt đánh giá"
+
+#. module: th_appraisals
+#: model_terms:ir.ui.view,arch_db:th_appraisals.hr_appraisal_type_view_form
+msgid "Employee's Feedback"
+msgstr "Phản hồi của nhân viên"
+
+#. module: th_appraisals
+#: model_terms:ir.ui.view,arch_db:th_appraisals.hr_appraisal_type_view_form
+msgid "Manager's Feedback"
+msgstr "Phản hồi của quản lý"
+
+#. module: th_appraisals
+#: model_terms:ir.ui.view,arch_db:th_appraisals.th_appraisal_run_view_view_form
+msgid "Generate Appraisal"
+msgstr "Tạo phiếu đánh giá"
+
+#. module: th_appraisals
+#: model_terms:ir.ui.view,arch_db:th_appraisals.th_appraisal_run_view_view_form
+msgid "Confirm"
+msgstr "Xác nhận"
+
+#. module: hr_appraisal
+#: model:ir.model.fields,field_description:hr_appraisal.field_hr_appraisal__date_close
+msgid "Appraisal Date"
+msgstr "Hạn chót ngày đánh giá"

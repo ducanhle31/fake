@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    <record id="th_schedule_synchronization_crm" model="ir.cron">-->-->
+<!--        <field name="name">schedule chạy hàm đồng bộ Lead CRM</field>-->
+<!--        <field name="model_id" ref="model_crm_lead" />-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">model.search([]).run_opportunity_sync()</field>-->
+<!--        <field name="nextcall" eval="(DateTime.now().replace(hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')" />-->
+<!--        <field name="interval_number">1</field>-->
+<!--        <field name="interval_type">days</field>-->
+<!--        <field name="numbercall">-1</field>-->
+<!--        <field name="doall" eval="False" />-->
+<!--    </record>-->
+    <record id="th_schedule_change_lead_to_warehouse" model="ir.cron">
+        <field name="name">schedule chuyển cơ hội trên 60 ngày vào kho lưu trữ</field>
+        <field name="model_id" ref="model_crm_lead"/>
+        <field name="state">code</field>
+        <field name="code">model.th_schedule_bring_leads_to_warehouse()</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=18, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall" eval="-1"/>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="False"/>
+    </record>
+
+<!--    <record id="th_sync_data_per_one" model="ir.cron">-->
+<!--        <field name="name">Đồng bộ crm.lead 1 ngày 1 lần</field>-->
+<!--        <field name="model_id" ref="model_crm_lead"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">model.search([]).th_sync_crm_samp(date=0, limit=None, update=True, ids=None, th_ownership_ids=None)</field>-->
+<!--        <field name="nextcall" eval="(DateTime.now().replace(hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>-->
+<!--        <field name="interval_number">1</field>-->
+<!--        <field name="interval_type">days</field>-->
+<!--        <field name="numbercall">-1</field>-->
+<!--        <field name="doall" eval="False"/>-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_sync_create_data_per_one" model="ir.cron">-->
+<!--        <field name="name">Tạo cơ hội mới crm.lead 1 ngày 1 lần</field>-->
+<!--        <field name="model_id" ref="model_crm_lead"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">model.search([]).th_sync_create_crm_samp(date=None, limit=None, ids=None, limit_chunk=1, th_ownership_ids=None)</field>-->
+<!--        <field name="nextcall" eval="(DateTime.now().replace(hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>-->
+<!--        <field name="interval_number">1</field>-->
+<!--        <field name="interval_type">days</field>-->
+<!--        <field name="numbercall">-1</field>-->
+<!--        <field name="doall" eval="False"/>-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_sync_data_per_one" model="ir.cron">-->
+<!--        <field name="name">Đồng bộ res.partner 1 ngày 1 lần</field>-->
+<!--        <field name="model_id" ref="model_crm_lead"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">model.env['res.partner'].sudo().th_sch_partner_aff(date_from=None, date_to=None, limit=None,-->
+<!--            th_ownership_ids=[5,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,37,38])-->
+<!--        </field>-->
+<!--        <field name="nextcall"-->
+<!--               eval="(DateTime.now().replace(hour=15, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>-->
+<!--        <field name="interval_number">1</field>-->
+<!--        <field name="interval_type">days</field>-->
+<!--        <field name="numbercall">-1</field>-->
+<!--        <field name="doall" eval="False"/>-->
+<!--        <field name="active">False</field>-->
+<!--    </record>-->
+
+    <record id="ir_cron_crm_delete_leads" model="ir.cron">
+        <field name="name">[CRM] Xóa cơ hội đã đánh dấu</field>
+        <field name="model_id" ref="th_crm.model_crm_lead"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_delete_marked_leads()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">False</field>
+        <field name="nextcall" eval="(DateTime.now().strftime('%Y-%m-%d 18:00:00'))"/>
+    </record>
+
+    <record id="ir_cron_notify_activity_deadline" model="ir.cron">
+        <field name="name">Nhắc hoạt động sắp đến hạn</field>
+        <field name="model_id" ref="th_crm.model_th_summary_activity"/>
+        <field name="state">code</field>
+        <field name="code">model.th_action_notify_upcoming_activities()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+        <field name="nextcall" eval="(datetime.now().replace(hour=1, minute=15, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+    </record>
+
+  <record id="ir_cron_update_summary_activity_deadline_filter" model="ir.cron">
+    <field name="name">Cập nhật th_deadline_group_filter</field>
+    <field name="model_id" ref="model_th_summary_activity"/>
+    <field name="state">code</field>
+    <field name="code">model._update_deadline_group_filter()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">minutes</field>
+    <field name="numbercall">-1</field>
+    <field name="active">False</field>
+    <field name="nextcall" eval="(datetime.now())"/>
+  </record>
+
+
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="th_account_receivable" model="account.account">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="code">113</field>
+            <field name="name">Tài khoản thu mặc định</field>
+            <field name="reconcile" eval="True"/>
+            <field name="account_type">asset_receivable</field>
+        </record>
+        <record id="th_account_liability_payable" model="account.account">
+            <field name="company_id" ref="base.main_company"/>
+            <field name="code">311</field>
+            <field name="name">Tài khoản chi mặc định</field>
+            <field name="reconcile" eval="True"/>
+            <field name="account_type">liability_payable</field>
+        </record>
+    </data>
+</odoo>

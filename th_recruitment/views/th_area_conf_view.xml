@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="th_area_tree_view" model="ir.ui.view">
+        <field name="name">th.area.tree</field>
+        <field name="model">th.area</field>
+        <field name="arch" type="xml">
+            <tree string="Khu vực">
+                <field name="name"/>
+                <field name="th_area_code"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="th_area_form_view" model="ir.ui.view">
+        <field name="name">th.area.form</field>
+        <field name="model">th.area</field>
+        <field name="arch" type="xml">
+            <form string="Khu vực">
+                <sheet>
+                    <group>
+                        <field name="name" required="1"/>
+                        <field name="th_area_code" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="th_area_action" model="ir.actions.act_window">
+        <field name="name">Khu vực</field>
+        <field name="res_model">th.area</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

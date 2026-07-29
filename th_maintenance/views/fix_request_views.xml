@@ -1,0 +1,97 @@
+<odoo>
+    <!--    FORM VIEW   -->
+    <record id="view_th_fix_request_form" model="ir.ui.view">
+        <field name="name">th.fix.request.form</field>
+        <field name="model">th.fix.request</field>
+        <field name="arch" type="xml">
+            <form string="Yêu Cầu Sửa Chữa">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="new,in_progress,repaired,support,scrap"
+                           options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="th_employee_id"/>
+                            <field name="th_partner_email" readonly="1"/>
+                            <field name="th_partner_phone" readonly="1"/>
+                            <field name="create_date" string="Ngày báo hỏng" readonly="1"/>
+                            <field name="th_estimated_deadline"/>
+                            <field name="th_priority" widget="priority"/>
+                        </group>
+                        <group>
+                            <field name="th_attachment_ids" widget="many2many_binary"/>
+                            <field name="th_user_id"/>
+                            <field name="th_equipment" domain="[('employee_id', '=', th_employee_id)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_allocation_unit"
+                                   attrs="{'readonly': [('state', '!=', 'support')]}"/>
+                            <field name="th_repair_company"
+                                   attrs="{'invisible': [('th_allocation_unit', '!=', 'external')]}"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Chi Tiết Yêu Cầu">
+                            <field name="th_reason"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids" options="{'post_refresh': 'recipients'}"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- TREE VIEW -->
+    <record id="view_th_fix_request_tree" model="ir.ui.view">
+        <field name="name">th.fix.request.tree</field>
+        <field name="model">th.fix.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="th_employee_id"/>
+                <field name="th_priority" widget="priority" readonly="1"/>
+                <field name="th_user_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_th_fix_request" model="ir.actions.act_window">
+        <field name="name">Yêu Cầu Sửa Chữa</field>
+        <field name="res_model">th.fix.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>Quản lý các yêu cầu sửa chữa và theo dõi trạng thái thực hiện.</p>
+        </field>
+    </record>
+
+    <!--  SEARCH VIEW  -->
+    <record id="view_th_fix_request_search" model="ir.ui.view">
+        <field name="name">th.fix.request.search</field>
+        <field name="model">th.fix.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="th_employee_id"/>
+                <field name="th_equipment"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_print_fix_request_report_multi" model="ir.actions.server">
+        <field name="name">Tải Báo Cáo Sửa chữa</field>
+        <field name="model_id" ref="model_th_fix_request"/>
+        <field name="binding_type">action</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = env.ref('th_maintenance.action_report_fix_request').report_action(records)
+        </field>
+    </record>
+
+</odoo>

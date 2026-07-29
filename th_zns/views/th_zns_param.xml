@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<odoo>
+
+    <data>
+
+        <!-- List view zns param -->
+        <record id="th_zns_param_view_tree" model="ir.ui.view">
+            <field name="name">th.zns.param.view.tree</field>
+            <field name="model">th.zns.param</field>
+            <field name="arch" type="xml">
+                <tree editable="bottom">
+                    <field name="name"/>
+                    <field name="th_key"/>
+                    <field name="th_limit"/>
+                </tree>
+            </field>
+        </record>
+
+    </data>
+
+</odoo>

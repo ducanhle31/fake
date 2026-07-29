@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="th_setup_parameters.dialing_panel_patch"/>
+<!--    Ẩn tab Liên hệ trong view VoIP-->
+    <t t-inherit="voip.DialingPanel" t-inherit-mode="extension">
+        <xpath expr="//li[a[@aria-controls='contacts']]" position="attributes">
+            <attribute name="class">d-none</attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='contacts']" position="attributes">
+            <attribute name="class">d-none</attribute>
+        </xpath>
+    </t>
+</templates>

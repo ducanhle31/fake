@@ -1,0 +1,143 @@
+<odoo>
+
+    <record id="action_report_maintenance_request" model="ir.actions.report">
+        <field name="name">Báo cáo bảo trì</field>
+        <field name="model">maintenance.request</field>
+        <field name="report_name">th_maintenance.report_maintenance_request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="model_maintenance_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_maintenance_request">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <style>
+                    * {
+                    font-family: "Arial", sans-serif;
+                    }
+                    .header_text {
+                    font-size: 14px;
+                    letter-spacing: 1px;
+                    line-height: 1.5;
+                    }
+                    .header_text-bold {
+                    font-size: 16px;
+                    font-weight: bold;
+                    }
+                    .divider {
+                    font-size: 16px;
+                    font-weight: bold;
+                    }
+                    .text_bold{
+                    font-weight: bold;
+                    }
+                    .checkbox-group {
+                    display: flex;
+                    align-items: center;
+                    }
+                    .custom-checkbox {
+                    width: 16px;
+                    height: 16px;
+                    margin-right: 4px;
+                    }
+                    .spacing {
+                    margin-top: 15px;
+                    }
+                    .checkbox-group label {
+                    white-space: nowrap;
+                    font-size: 14px;
+                    }
+                </style>
+                <div class="page">
+                    <div class="m-5">QT14-BM04-Biên bản nghiệm thu sửa chữa tài sản, công cụ</div>
+                    <div class="header_text header_text-bold">Công ty Cổ phần Tư vấn Dịch vụ Đào tạo AUM
+                        Việt Nam
+                    </div>
+                    <h2 class="text_bold text-center m-5">BIÊN BẢN NGHIỆM THU</h2>
+                    <div class="container m-5">
+                        <div class="row">
+                            <div class="col-2">
+                                <div class="text_bold">Loại công việc:</div>
+                            </div>
+                            <div class="col-2 checkbox-group">
+                                <label for="repair">Sửa chữa</label>
+                                <input type="checkbox" id="repair" class="custom-checkbox"/>
+                            </div>
+
+                            <div class="col-2 checkbox-group">
+                                <label for="maintenance">Bảo trì</label>
+                                <input type="checkbox" id="maintenance" class="custom-checkbox" checked="checked"/>
+                            </div>
+                            <div class="col-2 checkbox-group">
+                                <label for="warranty">Bảo hành</label>
+                                <input type="checkbox" id="warranty" class="custom-checkbox"/>
+
+                            </div>
+                            <div class="col-2 checkbox-group">
+                                <label for="installation">Lắp đặt</label>
+                                <input type="checkbox" id="installation" class="custom-checkbox"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Stt</th>
+                                <th>Loại máy móc</th>
+                                <th>BP sử dụng</th>
+                                <th>Nội dung công việc</th>
+                                <th>Kết quả</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="o">
+                                <tr>
+                                    <td>
+                                        <span t-esc="o_index + 1"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="o.equipment_id.name"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="o.th_department_equipment"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="o.description"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="o.stage_id.name"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <div class="container m-5">
+                        <div class="row text-center">
+                            <div class="col-4 text_bold">Người BH/sửa chữa/lắp đặt</div>
+                            <div class="col-3 text_bold">Bộ phận bảo trì</div>
+                            <div class="col-5 text_bold">
+                                <div>
+                                    <span class="m-1">
+                                        Ngày
+                                        <t t-esc="time.strftime('%d')"/>
+                                    </span>
+                                    <span class="m-1">
+                                        Tháng
+                                        <t t-esc="time.strftime('%m')"/>
+                                    </span>
+                                    <span class="m-1">
+                                        Năm
+                                        <t t-esc="time.strftime('%Y')"/>
+                                    </span>
+                                </div>
+                                <div class="spacing">Bộ phận sử dụng</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

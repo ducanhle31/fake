@@ -1,0 +1,47 @@
+.th_zoom_avatar {
+  img:hover {
+    transform: scale(15) !important;
+    border-radius: 0 !important;
+    object-fit: contain !important;
+    z-index: 3;
+
+  }
+}
+
+
+.o_calendar_offset {
+  background-color: #bdf1c6 !important;
+  border-radius: 1px;
+}
+
+
+.o_timeoff_calendar {
+  .o_calendar_renderer {
+    height: unset;
+
+    .o_calendar_offset {
+      background-color: #bdf1c6 !important;
+      border-radius: 1px;
+    }
+
+    .o_calendar_widget {
+
+      .o_calendar_offset {
+        background-color: #bdf1c6 !important;
+        border-radius: 1px;
+      }
+
+
+      //  @for $size from 1 through length($o-colors) {
+      //    .hr_stress_day_#{$size - 1}:not(.fc-disabled-day) {
+      //      background: nth($o-colors, $size) !important;
+      //      opacity: 0.4;
+      //    }
+      //  }
+    }
+
+    .fc-bgevent {
+      border-radius: 25px;
+    }
+  }
+}

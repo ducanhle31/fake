@@ -1,0 +1,26 @@
+{
+    'name': 'ABS Contract',
+    'author': "TH Company",
+    'summary': 'ABS Contract',
+    'category': 'AUM Business System/ Contract',
+    'website': 'https://aum.edu.vn/',
+    'license': 'LGPL-3',
+    'depends': [
+        'hr_contract',
+        'th_employee',
+    ],
+    'data': [
+        'data/ir_cron_data.xml',
+        'data/th_contract_type_data.xml',
+        'data/th_template_contract.xml',
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'template/hr_contract_template.xml',
+        'views/res_config_settings_views.xml',
+        'views/th_contract_views.xml',
+        'views/th_employee_contract_button.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}

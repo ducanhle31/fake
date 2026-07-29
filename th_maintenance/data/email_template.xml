@@ -1,0 +1,64 @@
+<odoo>
+    <data>
+        <record id="email_template_order_confirm" model="mail.template">
+            <field name="name">Mail gia hạn</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="email_from">{{ ctx.get('email_from', '') }}</field>
+            <field name="email_to">{{ ctx.get('email_to', '') }}</field>
+            <field name="subject">Mail nhắc nhở gia hạn</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p>Kính gửi,
+                        <t t-out="ctx.get('receiver_name')"/>
+                    </p>
+                    <p>Bạn có đồ cần gia hạn:
+                        <t t-out="ctx.get('name')"/>
+                    </p>
+                    <p>
+                        Ngày hết hạn:
+                        <t t-out="ctx.get('date_end')"/>
+                    </p>
+                    <p>
+                        Nhà cung cấp:
+                        <t t-out="ctx.get('partner_id')"/>
+                    </p>
+                    <p>
+                        Giá vốn:
+                        <t t-out="ctx.get('cost')"/>
+                    </p>
+
+                    <br/>
+                    <br/>
+                </div>
+            </field>
+        </record>
+
+        <record id="email_template_stocktaking" model="mail.template">
+            <field name="name">Mail kiểm kê</field>
+            <field name="model_id" ref="th_maintenance.model_th_stocktaking"/>
+            <field name="email_to">{{ ctx.get('email_to', '') }}</field>
+            <field name="subject">Mail nhắc nhở kiểm kê</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p>Kính gửi</p>
+                    <p>
+                        Nhóm tài sản kiểm kê:
+                        <t t-out="ctx.get('category_equip')"/>
+                    </p>
+                    <p>
+                        Ngày kiểm kê gần nhất:
+                        <t t-out="ctx.get('date')"/>
+                    </p>
+                    <p>
+                        Ngày kiểm kê tiếp theo:
+                        <t t-out="ctx.get('next_date')"/>
+                    </p>
+                    <t t-out="ctx.get('mail')"/>
+
+                    <br/>
+                    <br/>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

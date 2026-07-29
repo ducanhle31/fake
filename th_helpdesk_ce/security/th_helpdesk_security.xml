@@ -1,0 +1,48 @@
+<odoo>
+    <record id="th_helpdesk_module_category" model="ir.module.category">
+        <field name="name">Hỗ trợ AUM</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="th_helpdesk_group_employee" model="res.groups">
+        <field name="name">Người dùng</field>
+        <field name="category_id" ref="th_helpdesk_module_category"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="th_helpdesk_group_team_member" model="res.groups">
+        <field name="name">Thành viên nhóm hỗ trợ</field>
+        <field name="category_id" ref="th_helpdesk_module_category"/>
+        <field name="implied_ids" eval="[(4, ref('th_helpdesk_group_employee'))]"/>
+    </record>
+    <record id="th_helpdesk_group_care_team" model="res.groups">
+        <field name="name">Quản lý nhóm hỗ trợ</field>
+        <field name="category_id" ref="th_helpdesk_module_category"/>
+        <field name="implied_ids" eval="[(4, ref('th_helpdesk_group_team_member'))]"/>
+    </record>
+    <record id="th_helpdesk_group_manager" model="res.groups">
+        <field name="name">Quản trị viên</field>
+        <field name="category_id" ref="th_helpdesk_module_category"/>
+        <field name="implied_ids" eval="[(4, ref('th_helpdesk_group_care_team'))]"/>
+    </record>
+
+    <record id="th_helpdesk_ticket_employee_rule" model="ir.rule">
+        <field name="name">Người dùng chỉ xem phiếu hỗ trợ của mình</field>
+        <field name="model_id" ref="model_th_helpdesk_ticket"/>
+        <field name="domain_force">['|', ('th_user_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('th_helpdesk_group_employee'))]"/>
+    </record>
+    <record id="th_helpdesk_ticket_care_team_rule" model="ir.rule">
+        <field name="name">Quản lý nhóm hỗ trợ chỉ xem phiếu hỗ trợ của nhóm hỗ trợ</field>
+        <field name="model_id" ref="model_th_helpdesk_ticket"/>
+        <field name="domain_force">['|', '|', ('th_team_id.th_member_ids', 'in', [user.id]), ('th_team_id.th_user_id', '=', user.id), ('th_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('th_helpdesk_group_care_team'))]"/>
+    </record>
+    <record id="th_helpdesk_ticket_manager_rule" model="ir.rule">
+        <field name="name">Quản trị viên xem được tất cả phiếu hỗ trợ</field>
+        <field name="model_id" ref="model_th_helpdesk_ticket"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('th_helpdesk_group_manager'))]"/>
+    </record>
+
+</odoo>

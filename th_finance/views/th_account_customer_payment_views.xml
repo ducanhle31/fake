@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!--        Màn hình thu tiền hóa đơn theo khách hàng-->
+        <record id="th_account_customer_payment_tree_view" model="ir.ui.view">
+            <field name="name">th_account_customer_payment_tree_view</field>
+            <field name="model">th.account.payment</field>
+            <field name="arch" type="xml">
+                <tree decoration-info="th_state == 'draft'">
+                    <field name="name" optional="show"/>
+                    <field name="th_payment_date" optional="show"/>
+                    <field name="th_description" optional="show"/>
+                    <field name="th_total_amount_received" sum='Sum' optional="show"/>
+                    <field name="th_partner_id" string="Khách hàng" optional="show"/>
+                    <field name="th_state" widget="badge"
+                           decoration-info="th_state == 'draft'"
+                           decoration-success="th_state == 'posted'" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="th_account_customer_payment_form_view" model="ir.ui.view">
+            <field name="name">th_account_customer_payment_form_view</field>
+            <field name="model">th.account.payment</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_post" type="object" string="Vào sổ"
+                                class="oe_highlight"
+                                attrs="{'invisible': [('th_state', '!=', 'draft')]}"/>
+                        <button name="action_draft" type="object" string="Quay lại"
+                                attrs="{'invisible': [('th_state', '=', 'draft')]}"/>
+                        <field name="th_state" widget="statusbar"
+                               statusbar_visible="draft,posted"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_account_payment"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-pencil-square-o"
+                                    attrs="{'invisible': [('th_payment_count', '=', 0)]}">
+                                <field name="th_payment_count"
+                                       widget="statinfo"
+                                       string="Thanh toán"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="th_payment_method_line_id"
+                                       invisible="1"/>
+                                <field name="th_partner_id"
+                                       required="1"
+                                       domain="[('customer_rank', '!=', 0), ('company_id', 'in', (th_company_id, False))]"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"/>
+                                <field name="th_journal_id"
+                                       required="1"
+                                       domain="['|', ('type', '=', 'cash'), ('type', '=', 'bank'), ('company_id', 'in', (th_company_id, False))]"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"/>
+                                <field name="th_check_is_bank" invisible="1"/>
+                                <field name="th_rec_partner_bank_id"
+                                       domain="[('partner_id', '=', th_company_id)]"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))],
+                                               'invisible': [('th_check_is_bank', '=', False)]}"/>
+                                <field name="th_total_amount_received"
+                                       required="1"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"/>
+                                <field name="th_unreconcile_amount"
+                                       readonly="1"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"/>
+                                <field name="th_payer"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"/>
+                                <field name="th_payment_type" invisible="1"/>
+                                <field name="th_description"
+                                       required="1"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"/>
+                            </group>
+                            <group>
+                                <field name="th_payment_date"
+                                       required="1"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"/>
+                                <field name="th_bill_date"
+                                       required="1"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"/>
+                                <field name="th_currency_id"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       required="1"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"/>
+                                <field name="th_check_company_currency" invisible="1"/>
+                                <field name="th_rate" required="1"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))],
+                                               'invisible': [('th_check_company_currency', '=', True)]}"/>
+                                <field name="th_allocation_type"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}"
+                                       required='1'/>
+                                <field name="th_analytic_account_id"
+                                       attrs="{'readonly': [('th_state', 'not in', ('draft'))]}" invisible="1"/>
+                                <field name="th_company_id" invisible="1"/>
+                                <field name="active" invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Chi tiết" name="th_payment_line_ids">
+                                <field name="th_payment_line_ids"
+                                       attrs="{'readonly': [('th_state', '!=', 'draft')]}">
+                                    <tree editable="bottom">
+                                        <field name="th_account_move_id"
+                                               invisible="1"/>
+                                        <field name="th_allocation_type"
+                                               invisible='1'/>
+                                        <field name="th_company_id"
+                                               invisible="1"/>
+                                        <field name="th_date"
+                                               required="1"
+                                               readonly="1"
+                                               force_save="1"
+                                               optional="show"/>
+                                        <field name="th_name"
+                                               required="1"
+                                               readonly="1"
+                                               force_save="1"
+                                               optional="show"/>
+                                        <field name="th_number_invoice"
+                                               readonly="1"
+                                               force_save="1"
+                                               optional="show"/>
+                                        <field name="th_amount_total" sum='Sum'
+                                               required="1"
+                                               readonly='1'
+                                               force_save="1"
+                                               optional="show"/>
+                                        <field name="th_amount_residual" sum='Sum'
+                                               required="1"
+                                               readonly='1'
+                                               force_save="1"
+                                               optional="show"/>
+                                        <field name="th_is_pay"
+                                               attrs="{'readonly': [('parent.th_state', '!=', 'draft')]}"
+                                               widget="boolean_toggle"
+                                               optional="show"/>
+                                        <field name="th_amount_currency"
+                                               sum='Sum'
+                                               attrs="{'readonly': ['|', ('th_is_pay', '=', False), ('th_allocation_type', '=', 'auto')]}"
+                                               required="1"
+                                               optional="show"/>
+                                        <field name="th_amount" sum='Sum'
+                                               attrs="{'readonly': ['|', ('th_is_pay', '=', False), ('th_allocation_type', '=', 'auto')],
+                                                       'column_invisible': [('parent.th_check_company_currency', '==', True)]}"
+                                               required="1"
+                                               optional="show"/>
+                                        <field name="th_payment_term_id"
+                                               readonly="1"
+                                               force_save="1"
+                                               optional="hide"
+                                               options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="th_date_due"
+                                               readonly="1"
+                                               force_save="1"
+                                               optional="hide"/>
+                                        <field name="th_account_id"
+                                               required="1"
+                                               readonly="1"
+                                               force_save="1"
+                                               optional="show"
+                                               string="TK phải thu"
+                                               options="{'no_create': True, 'no_open': True}"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="th_account_payment_id"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_date"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_name"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_number_invoice"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_allocation_type"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_is_pay"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_account_id"
+                                                       string="TK phải thu"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_company_id"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                            </group>
+                                            <group>
+                                                <field name="th_amount_total"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_amount_residual"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_amount_currency"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_amount"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_payment_term_id"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_date_due"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_account_customer_payment_action" model="ir.actions.act_window">
+            <field name="name">Thu tiền hóa đơn theo khách hàng</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.account.payment</field>
+            <field name="domain">[('th_payment_type', '=', 'customer_payment')]</field>
+            <field name="context">{'default_th_payment_type': 'customer_payment'}</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_ids"
+                   eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('th_account_customer_payment_tree_view')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('th_account_customer_payment_form_view')})
+                ]"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo phiếu thu tiền hóa đơn theo khách hàng đầu tiên của bạn!
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

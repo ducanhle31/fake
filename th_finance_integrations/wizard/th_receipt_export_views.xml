@@ -1,0 +1,30 @@
+<odoo>
+    <!-- Wizard form -->
+    <record id="view_th_receipt_export_wizard_form" model="ir.ui.view">
+        <field name="name">th.receipt.expenditure.export.wizard.form</field>
+        <field name="model">th.receipt.expenditure.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xuất báo cáo sổ thu chi">
+                <group>
+                    <div class="o_form_label" style="white-space: nowrap;">Lưu ý: Vui lòng kiểm tra lại thông tin trước khi xuất báo cáo.</div>
+                </group>
+                <footer>
+                    <button name="action_export" string="Xuất" type="object" class="btn-primary"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Contextual action trên model phiếu thu -->
+    <record id="action_th_receipt_export_wizard" model="ir.actions.act_window">
+        <field name="name">Xuất báo cáo sổ thu chi (Excel)</field>
+        <field name="res_model">th.receipt.expenditure.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_th_receipt_export_wizard_form"/>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="th_finance_integrations.model_th_receipt_expenditure_book"/>
+        <field name="binding_type">action</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

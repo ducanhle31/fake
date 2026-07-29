@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_custom_approval_category_action_new" model="ir.actions.act_window">
+        <field name="name">Bảng thông tin</field>
+        <field name="res_model">th.approval.sector.ce</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="th_approval_sector_ce_kanban_view"/>
+        <field name="search_view_id" ref="th_approval_sector_search_view"/>
+    </record>
+
+    <record id="th_custom_approval_category_search" model="ir.ui.view">
+        <field name="name">th.custom.approval.category.search</field>
+        <field name="model">th.custom.approval.category</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <separator/>
+                <filter name="archived" string="Đã lưu trữ" domain="[('active', '=', False)]"/>
+                <searchpanel>
+                    <field name="th_sector_id" string="Lĩnh vực phê duyệt" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+    
+    <record id="th_custom_approval_category_action" model="ir.actions.act_window">
+        <field name="name">Loại phê duyệt</field>
+        <field name="res_model">th.custom.approval.category</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="th_custom_approval_category_search"/>
+    </record>
+
+    <record id="th_custom_approval_request_action_to_review_category" model="ir.actions.act_window">
+        <field name="name">Phê duyệt cần xem xét</field>
+        <field name="res_model">th.custom.approval.request</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="domain">[('th_approver_ids.th_user_id', '=', uid), ('th_request_status', '=', 'pending'), ('th_category_id', '=', active_id)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Không có phiếu phê duyệt mới cần xem xét
+            </p>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_category_view_tree" model="ir.ui.view">
+        <field name="name">th.custom.approval.category.view.tree</field>
+        <field name="model">th.custom.approval.category</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="th_sequence" widget="handle" />
+                <field name="name"/>
+                <field name="th_sector_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_category_form" model="ir.ui.view">
+        <field name="name">th.custom.approval.category.view.form</field>
+        <field name="model">th.custom.approval.category</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Đã lưu trữ" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
+                    <field name="th_image" widget="image" class="oe_avatar" options='{"preview_image": "th_image", "size": [80, 80]}'/>
+                    <div class="oe_title">
+                        <label for="name" string="Loại phê duyệt"/>
+                        <h1>
+                            <field name="name" placeholder="Ví dụ: Mua sắm"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="th_template" widget="binary" filename="th_template_name"/>
+                        <field name="th_template_name" invisible="1"/>
+                        <field name="th_description"/>
+                        <field name="th_approval_type"/>
+                        <field name="th_automated_sequence"/>
+                        <field name="th_sequence_code" attrs="{
+                            'invisible': [('th_automated_sequence', '=', False)],
+                            'required': [('th_automated_sequence', '=', True)],
+                        }"/>
+                        <field name="th_sector_id"/>
+                        <field name="company_id" options="{'no_create': True}" groups="base.group_multi_company"/>
+                    </group>
+                    <notebook>
+                        <page string="Tùy chọn" name="options">
+                            <group>
+                                <group string="Trường thông tin" name="option_settings">
+                                    <field name="active" invisible="1"/>
+                                    <field name="th_requirer_document" string="Tài liệu" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="th_has_partner" string="Liên hệ" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="th_has_date" string="Ngày" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="th_has_period" string="Giai đoạn" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="th_has_product" string="Sản phẩm" force_save="1"
+                                        widget="radio" options="{'horizontal': true}"/>
+                                    <field name="th_has_quantity" string="Số lượng" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="th_has_amount" string="Số tiền" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="th_has_reference" string="Tham chiếu" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="th_has_payment_method" string="Thanh toán" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="th_has_location" string="Địa điểm" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                                <group string="Người phê duyệt" name="approvers">
+                                    <field name="th_manager_approval"/>
+                                    <separator colspan="2"/>
+                                    <field name="th_approver_ids"/>
+                                    <field name="th_approver_sequence" attrs="{'invisible': [('th_approval_minimum', '=', 0)]}"/>
+                                    <field name="th_approval_minimum"/>
+                                    <field name="th_invalid_minimum" invisible="1"/>
+                                    <div class="text-warning" colspan="2" attrs="{'invisible': [('th_invalid_minimum', '=', False)]}">
+                                        <span class="fa fa-warning" title="Số lượng phê duyệt tối thiểu không hợp lệ"/><field name="th_invalid_minimum_warning" nolabel="1"/>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_category_view_kanban" model="ir.ui.view">
+        <field name="name">th.custom.approval.category.views.kanban</field>
+        <field name="model">th.custom.approval.category</field>
+        <field name="arch" type="xml">
+            <kanban create="false" class="o_modules_kanban">
+                <field name="name"/>
+                <field name="id"/>
+                <field name="th_image"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_module_vignette">
+                            <t t-if="record.id">
+                                <img t-att-src="kanban_image('th.custom.approval.category', 'th_image', record.id.raw_value)" alt="Approvals Types Image"
+                                    class="oe_kanban_avatar float-start me-3" width="64" height="64"/>
+                            </t>
+                            <div class="oe_module_desc">
+                                <h4 class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </h4>
+                                <p class="oe_module_name">
+                                    <field name="th_description"/>
+                                </p>
+                                <div class="oe_module_action" t-if="!selection_mode">
+                                    <button type="object" class="btn btn-primary btn-sm" name="create_request" context="{'category_id':'active_id'}">Yêu cầu Mới</button>
+                                    <button type="action" class="btn btn-sm btn-secondary float-end" name="%(th_custom_approvals.th_custom_approval_request_action_to_review_category)d" groups="th_custom_approvals.group_th_custom_approval_user">Cần duyệt: <field name="th_request_to_validate_count"/></button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

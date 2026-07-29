@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="apm_reason_tree_view" model="ir.ui.view">
+        <field name="name">apm_reason_tree_view</field>
+        <field name="model">th.apm.reason</field>
+        <field name="arch" type="xml">
+            <tree string="Lý do" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="apm_reason_action" model="ir.actions.act_window">
+        <field name="name">Lý do</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.apm.reason</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

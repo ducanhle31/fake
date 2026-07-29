@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="loyalty_card_view_form_inherit_point_history" model="ir.ui.view">
+        <field name="name">loyalty.card.view.form.inherit.point.history</field>
+        <field name="model">loyalty.card</field>
+        <field name="inherit_id" ref="loyalty.loyalty_card_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="before">
+                <header>
+                    <!-- <field name="state" widget="statusbar"
+                        statusbar_visible="new,expired"
+                        attrs="{'invisible':[('program_type','==','next_order_coupons')]}"/> -->
+                    <field name="state" widget="statusbar"
+                        attrs="{'invisible':[('program_type','!=','next_order_coupons')]}"/>
+                </header>
+            </xpath>
+            <xpath expr="//field[@name='order_id']" position="attributes">
+                <attribute name="attrs">{'invisible': [('program_type','=','loyalty')]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='expiration_date']" position="attributes">
+                <attribute name="attrs">{'invisible': [('program_type','=','loyalty')]}</attribute>
+            </xpath>
+            <xpath expr="//sheet/group" position="inside">
+                <field name="program_type" invisible="1"/>
+            </xpath>
+            <xpath expr="//sheet[last()]" position="inside">
+                <notebook>
+                    <page name="point_history" string="Lịch sử điểm theo đơn hàng" attrs="{'invisible':[('program_type','!=','loyalty')]}">
+                        <field name="th_order_point_ids">
+                            <tree no_open="1" decoration-danger="state == 'canceled'" decoration-warning="state == 'expired'" decoration-success="state == 'expired_deducted'">
+                                <field name="th_order_id" />
+                                <!-- <field name="th_partner_id" /> -->
+                                <field name="th_points_earned" />
+                                <field name="th_points_spent" />
+                                <field name="th_points_net" />
+                                <field name="th_balance_after" />
+                                <field name="state" />
+                                <field name="th_date_confirm" />
+                                <!-- <field name="th_date_expire" /> -->
+                                <field name="th_note" />
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="ir_cron_th_loyalty_monthly_points" model="ir.cron">
+        <field name="name">CTKM: Tự động trừ điểm hết hạn mỗi tháng của thẻ khách hàng thân thiết</field>
+        <field name="model_id" ref="loyalty.model_loyalty_card"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_compute_last_month_points()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_finance_integrations_receipt_expenditure_book_search_view" model="ir.ui.view">
+            <field name="name">th_finance_integrations_receipt_expenditure_book_search_view</field>
+            <field name="model">th.receipt.expenditure.book</field>
+            <field name="inherit_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search/searchpanel/field[@name='th_account_journal_id']" position="before">
+                    <field name="th_receipt_location" icon="fa-globe" enable_counters="1" />
+                    <field name="th_pay_method" icon="fa-cc-paypal" enable_counters="1" />
+                </xpath>
+                <xpath expr="//search" position="inside">
+                    <!-- Bộ lọc mặc định: Đã sinh bút toán -->
+                    <filter string="Đã sinh bút toán" name="is_accounting" domain="[('th_is_accounting', '=', True)]"/>
+
+                    <!-- Bộ lọc mặc định: Chưa sinh bút toán -->
+                    <filter string="Chưa sinh bút toán" name="is_not_accounting" domain="[('th_is_accounting', '=', False)]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="th_receipt_expenditure_book_statement_form_view" model="ir.ui.view">
+            <field name="name">th_receipt_expenditure_book_statement_form_view</field>
+            <field name="model">th.receipt.expenditure.book</field>
+            <field name="inherit_id" ref="th_finance.th_receipt_expenditure_book_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='th_account_journal_id']" position="after">
+                    <field name="th_content_statement" readonly="1"/>
+                </xpath>
+                <xpath expr="//form/header" position="inside">
+                    <button name="action_export_excel"
+                            string="Xuất báo cáo"
+                            type="object"
+                            class="btn-primary"
+                            icon="fa-file-excel-o"
+                            attrs="{'invisible': [('id', '=', False)]}"/>
+                    <button name="update_th_description"
+                            string="Cập nhật diễn giải"
+                            type="object"
+                            class="btn-primary"/>
+                </xpath>
+                <xpath expr="//notebook/page/field[@name='th_account_move_line_ids']/tree/field[last()]" position="after">
+                    <field name="th_revenue_allocation_id" optional="hide" />
+                    <field name="th_handover_id" optional="hide" />
+                    <field name="th_crm_lead_id" optional="hide" />
+                    <field name="th_crm_origin_id" optional="hide" />
+                    <field name="th_crm_stage_id" optional="hide" />
+                    <field name="th_crm_major_id" optional="hide" />
+                    <field name="th_crm_acceptance" optional="hide" />
+                    <field name="th_srm_lead_id" optional="hide" />
+                    <field name="th_srm_major_id" optional="hide" />
+                    <field name="th_srm_origin_id" optional="hide" />
+                    <field name="th_srm_student_code" optional="hide" />
+                </xpath>
+            </field>
+        </record>
+
+        <record id="th_receipt_expenditure_register_statement_form" model="ir.ui.view">
+            <field name="name">th_receipt_expenditure_register_statement_form</field>
+            <field name="model">th.receipt.expenditure.book</field>
+            <field name="arch" type="xml">
+                <form string="Tạo phiếu thu chi">
+                    <group>
+                        <group>
+                            <field name="th_account_move_id" domain="[('id','in', context.get('allowed_move_ids', []))]"/>
+                            <field name="th_accounting_date"/>
+                            <field name="th_bill_date"/>
+                            <field name="th_description"/>
+                        </group>
+                        <group>
+                            <field name="th_account_journal_id"/>
+                            <field name="th_amount"/>
+<!--                            <field name="th_reference_invoice"/>-->
+                            <field name="th_module"/>
+                            <field name="th_content_statement"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action server mở popup xuất báo cáo hạch toán -->
+        <record id="th_accounting_report_action_server" model="ir.actions.server">
+            <field name="name">Xuất báo cáo hạch toán</field>
+            <field name="model_id" ref="model_th_receipt_expenditure_book"/>
+            <field name="binding_model_id" ref="model_th_receipt_expenditure_book"/>
+            <field name="binding_view_types">list</field>
+            <field name="state">code</field>
+            <field name="code">
+                if records:
+                    action = records.action_open_popup_accounting_report()
+            </field>
+        </record>
+
+        <!-- Kế thừa treeview sổ thu/chi để thêm nút Cập nhật diễn giải -->
+        <record id="th_receipt_expenditure_book_inherit_tree_view_update_description" model="ir.ui.view">
+            <field name="name">th_receipt_expenditure_book_inherit_tree_view_update_description</field>
+            <field name="model">th.receipt.expenditure.book</field>
+            <field name="inherit_id" ref="th_finance.th_receipt_expenditure_book_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree/header" position="inside">
+                    <button name="update_th_description"
+                            string="Cập nhật diễn giải"
+                            type="object"
+                            class="oe_highlight"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

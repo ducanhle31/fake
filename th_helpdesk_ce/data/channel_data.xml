@@ -1,0 +1,11 @@
+<odoo noupdate="1">
+    <record id="th_helpdesk_channel_email" model="th.helpdesk.channel">
+        <field name="th_name">Email</field>
+    </record>
+    <record id="th_helpdesk_channel_web" model="th.helpdesk.channel">
+        <field name="th_name">Website</field>
+    </record>
+    <record id="th_helpdesk_channel_phone" model="th.helpdesk.channel">
+        <field name="th_name">Phone</field>
+    </record>
+</odoo>

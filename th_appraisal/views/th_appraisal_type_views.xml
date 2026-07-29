@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_appraisal_type_tree" model="ir.ui.view">
+        <field name="name">th.appraisal.type.tree</field>
+        <field name="model">th.appraisal.type</field>
+        <field name="arch" type="xml">
+            <tree string="Mẫu đánh giá">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_appraisal_type_form" model="ir.ui.view">
+        <field name="name">th.appraisal.type.form</field>
+        <field name="model">th.appraisal.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1>
+                        <field name="name" placeholder="e.g. Yearly Appraisal" required="1"/>
+                    </h1>
+                    <notebook>
+                        <page string="Mẫu đánh giá" name="appraisal">
+                            <div class="o_appraisal_both_feedback d-flex flex-column flex-md-row flex-wrap align-items-stretch">
+                                <div class="o_appraisal_feedback col-12 col-md-6">
+                                    <div class="row">
+                                        <div class="o_appraisal_feedback_title col-12 d-flex justify-content-between">
+                                            <h3>Phản hồi của nhân viên</h3>
+                                        </div>
+                                        <div class="col-12 o_appraisal_input position-relative">
+                                            <field name="th_appraisal_employee_feedback_template" options="{'collaborative': true, 'resizeable': true, 'codeview': true}" class="o_appraisal_template" nolabel="1"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_appraisal_feedback o_appraisal_manager_feedback col-12 col-md-6">
+                                    <div class="row">
+                                        <div class="o_appraisal_feedback_title col-12 d-flex justify-content-between">
+                                            <h3>Phản hồi của quản lý</h3>
+                                        </div>
+                                        <div class="col-12 o_appraisal_input position-relative">
+                                            <field name="th_appraisal_manager_feedback_template" options="{'collaborative': true, 'resizeable': true, 'codeview': true}" class="o_appraisal_template" nolabel="1"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_appraisal_type_action" model="ir.actions.act_window">
+        <field name="name">Loại đánh giá</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.appraisal.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

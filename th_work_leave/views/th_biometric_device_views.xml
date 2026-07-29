@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="th_biometric_device_view_tree" model="ir.ui.view">
+        <field name="name">th_biometric_device_view_tree</field>
+        <field name="model">th.biometric.device</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="th_device_ip"/>
+                <field name="th_device_port"/>
+                <field name="th_area"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_biometric_device_view_form" model="ir.ui.view">
+        <field name="name">th_biometric_device_view_form</field>
+        <field name="model">th.biometric.device</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_download_attendance"
+                            string="Tải dữ liệu"
+                            type="object"
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="th_device_ip"/>
+                        <field name="th_device_port"/>
+                        <field name="th_area"/>
+                    </group>
+                    <button name="action_test_connection"
+                            type="object" class="btn btn-secondary">
+                        <i class="fa fa-fw o_button_icon fa-television"/>
+                        Kiểm tra kết nối
+                    </button>
+                    <button name="action_get_device_information"
+                            type="object" class="btn btn-secondary">
+                        <i class="fa fa-fw o_button_icon fa-download"/>
+                        Lấy thông tin thiết bị
+                    </button>
+                    <notebook>
+                        <page string="Thông tin thiết bị">
+                            <group>
+                                <field name="th_device_name" readonly="True"/>
+                                <field name="th_device_firmware" readonly="True"/>
+                                <field name="th_device_serial_number" readonly="True"/>
+                                <field name="th_device_platform" readonly="True"/>
+                                <field name="th_device_mac" readonly="True"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_biometric_device_action" model="ir.actions.act_window">
+        <field name="name">Máy chấm công sinh trắc học</field>
+        <field name="res_model">th.biometric.device</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Cấu hình kết nối máy chấm công!
+            </p>
+        </field>
+    </record>
+</odoo>

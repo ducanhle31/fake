@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_internal_transfer_tree_view" model="ir.ui.view">
+            <field name="name">th_internal_transfer_tree_view</field>
+            <field name="model">th.internal.transfer</field>
+            <field name="arch" type="xml">
+                <tree decoration-info="th_state == 'draft'"
+                      default_order="th_accounting_date desc, id desc">
+                    <field name="name" optional="show"/>
+                    <field name="th_accounting_date" optional="show"/>
+                    <field name="th_document_date" optional="show"/>
+                    <field name="th_description" optional="show"/>
+                    <field name="th_amount_total" optional="show"/>
+                    <field name="th_state" widget="badge"
+                           decoration-info="th_state == 'draft'"
+                           decoration-success="th_state == 'posted'" optional="show"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="th_internal_transfer_form_view" model="ir.ui.view">
+            <field name="name">th_internal_transfer_form_view</field>
+            <field name="model">th.internal.transfer</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_post" type="object" string="Vào sổ"
+                                class="oe_highlight"
+                                attrs="{'invisible': [('th_state', '!=', 'draft')]}"/>
+                        <button name="action_draft" type="object" string="Quay lại"
+                                attrs="{'invisible': [('th_state', '=', 'draft')]}"/>
+                        <field name="th_state" widget="statusbar"
+                               statusbar_visible="draft,posted"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_account_move" type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-pencil-square-o"
+                                    attrs="{'invisible': [('th_move_count', '=', 0)]}">
+                                <field name="th_move_count" widget="statinfo"
+                                       string="Bút toán"/>
+                            </button>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="th_accounting_date"
+                                       attrs="{'readonly': [('th_state', '!=', 'draft')]}"/>
+                                <field name="th_document_date"
+                                       attrs="{'readonly': [('th_state', '!=', 'draft')]}"/>
+                                <field name="th_description"
+                                       attrs="{'readonly': [('th_state', '!=', 'draft')]}"
+                                       required="1"/>
+                            </group>
+                            <group>
+                                <field name="th_currency_id"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       attrs="{'readonly': [('th_state', '!=', 'draft')]}"/>
+                                <field name="th_check_company_currency"
+                                       invisible="1"/>
+                                <field name="th_rate"
+                                       required="1"
+                                       attrs="{'readonly': [('th_state', '!=', 'draft')],
+                                               'invisible': [('th_check_company_currency', '=', True)]}"/>
+                                <field name="th_company_id"
+                                       invisible="1"/>
+                                <field name="active"
+                                       invisible="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Hạch toán">
+                                <field name="th_internal_transfer_detail_ids"
+                                       attrs="{'readonly': [('th_state', '!=', 'draft')]}">
+                                    <tree editable="bottom">
+                                        <field name="th_description"
+                                               optional="show"/>
+                                        <field name="th_journal_id"
+                                               required="1"
+                                               domain="[('company_id', 'in', (th_company_id, False)), '|', ('type', '=', 'cash'), ('type', '=', 'bank')]"
+                                               options="{'no_create': True, 'no_open': True}"
+                                               optional="show"/>
+                                        <field name="th_journal_dest_id"
+                                               required="1"
+                                               domain="[('company_id', 'in', (th_company_id, False)), '|', ('type', '=', 'cash'), ('type', '=', 'bank')]"
+                                               options="{'no_create': True, 'no_open': True}"
+                                               optional="show"/>
+                                        <field name="th_debit_account_id"
+                                               readonly="1"
+                                               force_save="1"
+                                               domain="[('company_id', 'in', (th_company_id, False))]"
+                                               optional="show"/>
+                                        <field name="th_credit_account_id"
+                                               readonly="1"
+                                               force_save="1"
+                                               domain="[('company_id', 'in', (th_company_id, False))]"
+                                               optional="show"/>
+                                        <field name="th_amount_currency"
+                                               optional="show"/>
+                                        <field name="th_amount"
+                                               attrs="{'column_invisible': [('parent.th_check_company_currency', '==', True)]}"/>
+                                        <field name="th_internal_transfer_id"
+                                               invisible="1"/>
+                                        <field name="th_company_id"
+                                               invisible="1"/>
+                                    </tree>
+                                    <form>
+                                        <group>
+                                            <group>
+                                                <field name="th_journal_id"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_credit_account_id"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_amount_currency"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                            </group>
+                                            <group>
+                                                <field name="th_journal_dest_id"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_debit_account_id"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                                <field name="th_amount"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                            </group>
+                                            <group>
+                                                <field name="th_description"
+                                                       options="{'no_create': True, 'no_open': True}"
+                                                       readonly="1"/>
+                                            </group>
+                                        </group>
+                                    </form>
+                                </field>
+                                <group name="note_group" col="6">
+                                    <group class="oe_subtotal_footer oe_right"
+                                           colspan="2" name="sale_total">
+                                        <field name="th_currency_company_id" invisible="1"/>
+                                        <field name="th_amount_total"
+                                               readonly="1"
+                                               widget="monetary"
+                                               class="oe_subtotal_footer_separator"
+                                               options="{'currency_field': 'th_currency_company_id'}"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_internal_transfer_action" model="ir.actions.act_window">
+            <field name="name">Chuyển quỹ nội bộ</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.internal.transfer</field>
+            <field name="view_mode">tree,form,pivot</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tạo phiếu chuyển quỹ nội bộ đầu tiên của bạn!
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Template thư mời phỏng vấn -->
+        <record id="th_email_template_interview_invitation" model="mail.template">
+            <field name="name">Thư mời phỏng vấn</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="subject">THƯ MỜI PHỎNG VẤN CÔNG TY AUM VIỆT NAM</field>
+            <field name="email_from">{{user.email}}</field>
+            <field name="email_to">{{object.email_from}}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-family: 'Times New Roman', Times, serif; font-size: 16px;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <t t-if="ctx.get('th_interview_format') == 'online'">
+                            <h2 style="color: #2E86AB; font-weight: bold;">THƯ MỜI PHỎNG VẤN ONLINE CÔNG TY AUM VIỆT NAM</h2>
+                        </t>
+                        <t t-else="">
+                            <h2 style="color: #2E86AB; font-weight: bold;">THƯ MỜI PHỎNG VẤN CÔNG TY AUM VIỆT NAM</h2>
+                        </t>
+                    </div>
+                    
+                    <p><em>Xin chào bạn <strong style="color: #2E86AB;"><t t-out="ctx.get('partner_name')"/></strong></em></p>
+
+                    <p>AUM Việt Nam là một trong những đơn vị tuyển sinh hệ Đại học từ xa (E-learning) hàng đầu tại Việt Nam. Sứ mệnh của AUM Việt Nam là đem tri thức tới hàng triệu người Việt Nam. Chúng tôi đã đăng hợp tác với nhiều trường Đại học lớn trên cả nước để đem lại một chương trình đại học chất lượng cho người học.</p>
+                    <t t-if="ctx.get('th_interview_format') == 'online'">
+                        <p>AUM Việt Nam gửi mail này mời bạn tham dự buổi phỏng vấn online của AUM Việt Nam</p>
+                    </t>
+                    <t t-else="">
+                        <p>AUM Việt Nam gửi mail này mời bạn tham dự buổi phỏng vấn của AUM Việt Nam</p>
+                    </t>
+                    <p><strong>Thời gian và hình thức phỏng vấn xin gửi bạn như sau:</strong></p>
+                    
+                    <p><strong>Vị trí ứng tuyển: <t t-out="ctx.get('job_name')"/></strong></p>
+                    <p><strong>Thời gian: <t t-out="ctx.get('th_interview_time')"/> ngày <t t-out="ctx.get('th_interview_appointment_date')"/></strong></p>
+
+                    <t t-if="ctx.get('th_interview_format') == 'online'">
+                        <p><strong>Link tham gia Phỏng vấn: <a t-att-href="ctx.get('th_interview_link')" style="color: #2E86AB;">
+                        <t t-out="ctx.get('th_interview_link')"/></a></strong></p>
+                    </t>
+                    <t t-else="">
+                        <p><strong>Địa chỉ: <t t-out="ctx.get('th_interview_address')"/></strong></p>
+                    </t>
+                    
+                    <p>Bạn vui lòng tham gia vào đúng giờ được hẹn và xác nhận việc tham gia phỏng vấn của Công ty chúng tôi trước ngày Phỏng vấn <strong><t t-out="ctx.get('th_email_confirm_time')"/></strong></p>
+                    
+                    <p>Nếu cần hỏi thêm thông tin, vui lòng tham khảo trên cổng thông tin của AUM Việt Nam tại: <a href="https://chieubinh.aum.edu.vn/" style="color: #2E86AB;">https://chieubinh.aum.edu.vn/</a> hoặc liên hệ với <t t-out="ctx.get('th_user_name')"/> - Chuyên viên Hành chính nhân sự, qua số điện thoại: <strong style="color: #2E86AB;"><t t-out="ctx.get('th_user_mobile_phone')"/></strong></p>
+                    
+                    <p><em>Thanks and Best Regards,</em></p>
+                    
+                    <div style="margin-top: 30px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 100px; vertical-align: top;">
+                                    <img src="/th_recruitment/static/img/aum_logo.jpg" alt="AUM Logo" style="width: 80px; height: 80px; border-radius: 50%; margin-right: 20px;" />
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <p style="margin: 0; font-weight: bold; color: #2E86AB;">AUM <span style="color: #FF6B6B;">Việt Nam</span> – <em>Kết nối Tri thức</em></p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 116 Trần Vỹ, Phường Phú Diễn, TP. Hà Nội</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 91 Ký Con, Phường Bến Thành, TP. Hồ Chí Minh</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Email: contact@aum.edu.vn </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </field>
+        </record>
+
+        <record id="th_email_template_second_interview_invitation" model="mail.template">
+            <field name="name">Thư mời phỏng vấn vòng 2</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="subject">THƯ MỜI PHỎNG VẤN VÒNG 2 CÔNG TY AUM VIỆT NAM</field>
+            <field name="email_from">{{user.email}}</field>
+            <field name="email_to">{{object.email_from}}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-family: 'Times New Roman', Times, serif; font-size: 16px;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 style="color: #2E86AB; font-weight: bold;">THƯ MỜI PHỎNG VẤN VÒNG 2 CÔNG TY AUM VIỆT NAM</h2>
+                    </div>
+                    
+                    <p><em>Xin chào bạn <strong style="color: #2E86AB;"><t t-out="ctx.get('partner_name')"/></strong></em></p>
+
+                    <p>AUM Việt Nam là một trong những đơn vị tuyển sinh hệ Đại học từ xa (E-learning) hàng đầu tại Việt Nam. Sứ mệnh của AUM Việt Nam là đem tri thức tới hàng triệu người Việt Nam. Chúng tôi đã đăng hợp tác với nhiều trường Đại học lớn trên cả nước để đem lại một chương trình đại học chất lượng cho người học.</p>
+
+                    <p>AUM Việt Nam gửi mail này mời bạn tham dự buổi phỏng vấn Vòng 2 của AUM Việt Nam</p>
+                    <p><strong>Thời gian và hình thức phỏng vấn xin gửi bạn như sau:</strong></p>
+                    
+                    <p><strong>Vị trí ứng tuyển: <t t-out="ctx.get('job_name')"/></strong></p>
+                    <p><strong>Thời gian: <t t-out="ctx.get('th_interview_time')"/> ngày <t t-out="ctx.get('th_interview_appointment_date')"/></strong></p>
+                    <p><strong>Địa chỉ: <t t-out="ctx.get('th_interview_address')"/></strong></p>
+                    
+                    <p>Bạn vui lòng tham gia vào đúng giờ được hẹn và xác nhận việc tham gia phỏng vấn Vòng 2 của Công ty chúng tôi trước ngày Phỏng vấn <strong><t t-out="ctx.get('th_email_confirm_time')"/></strong></p>
+                    
+                    <p>Nếu cần hỏi thêm thông tin, vui lòng tham khảo trên cổng thông tin của AUM Việt Nam tại: <a href="https://chieubinh.aum.edu.vn/" style="color: #2E86AB;">https://chieubinh.aum.edu.vn/</a> hoặc liên hệ với <t t-out="ctx.get('th_user_name')"/> - Chuyên viên Hành chính nhân sự, qua số điện thoại: <strong style="color: #2E86AB;"><t t-out="ctx.get('th_user_mobile_phone')"/></strong></p>
+                    
+                    <p><em>Thanks and Best Regards,</em></p>
+                    
+                    <div style="margin-top: 30px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 100px; vertical-align: top;">
+                                    <img src="/th_recruitment/static/img/aum_logo.jpg" alt="AUM Logo" style="width: 80px; height: 80px; border-radius: 50%; margin-right: 20px;" />
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <p style="margin: 0; font-weight: bold; color: #2E86AB;">AUM <span style="color: #FF6B6B;">Việt Nam</span> – <em>Kết nối Tri thức</em></p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 116 Trần Vỹ, Phường Phú Diễn, TP. Hà Nội</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 91 Ký Con, Phường Bến Thành, TP. Hồ Chí Minh</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Email: contact@aum.edu.vn </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </field>
+        </record>
+
+        <!-- Template thư mời hội nhập -->
+        <record id="th_email_template_onboarding_invitation" model="mail.template">
+            <field name="name">Thư mời hội nhập</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="subject">THƯ MỜI HỘI NHẬP CÔNG TY AUM VIỆT NAM</field>
+            <field name="email_from">{{user.email }}</field>
+            <field name="email_to">{{ object.email_from }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-family: 'Times New Roman', Times, serif; font-size: 16px;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h2 style="color: #2E86AB; font-weight: bold;">THƯ MỜI HỘI NHẬP CÔNG TY AUM VIỆT NAM</h2>
+                    </div>
+                    
+                    <p><strong>Thân gửi: <t t-out="ctx.get('partner_name')"/></strong></p>
+
+                    <p>Lời đầu tiên AUM Việt Nam xin chúc mừng Bạn đã đạt kết quả phỏng vấn vị trí <strong><t t-out="ctx.get('job_name')"/></strong></p>
+
+                    <p>Chúng tôi mời bạn hội nhập theo lịch Đào tạo của Công ty AUM Việt Nam, như sau:</p>
+
+                    <p>Chức danh: <strong><t t-out="ctx.get('job_name')"/></strong></p>
+                    
+                    <p>Ngày Training hội nhập: Từ <t t-out="ctx.get('th_training_start_time')"/> ngày <t t-out="ctx.get('th_training_start_date')"/> đến <t t-out="ctx.get('th_training_end_time')"/> ngày <t t-out="ctx.get('th_training_end_date')"/></p>
+                    
+                    <p>Địa điểm: <t t-out="ctx.get('th_training_address')"/></p>
+                    
+                    <p>Một số yêu cầu và lưu ý:</p>
+                    
+                    <p><strong>1. Bộ Hồ sơ nhân sự:</strong></p>
+                    <ul style="margin-left: 20px;">
+                        <li>(1) Sơ yếu lý lịch có dấu địa phương</li>
+                        <li>(1) Căn cước công dân (CCCD)</li>
+                        <li>(1) Bằng cấp</li>
+                        <li>(1) Giấy khám sức khỏe</li>
+                    </ul>
+                    
+                    <p><strong>2. Để cập nhật thông tin cá nhân:</strong></p>
+                    <p style="margin-left: 20px;"><a href="https://forms.gle/BAMtEMxwMmzdsq5f8" style="color: #2E86AB;">https://forms.gle/BAMtEMxwMmzdsq5f8</a></p>
+                    
+                    <p><strong>3. Vui lòng xác nhận sự có mặt của bạn tại ngày Hội nhập của công ty đến 17h00 trước ngày <t t-out="ctx.get('th_training_mail_confirmation_time')"/></strong></p>
+                    
+                    <p>Nội dung nào cần hỗ trợ Bạn vui lòng liên hệ trực tiếp đến:</p>
+                    
+                    <p><em>Người tiếp nhận: : <t t-out="ctx.get('th_user_name')"/></em><br/>
+                    <em>
+                        Số ĐT:
+                        <t t-if="ctx.get('th_user_mobile_phone')">
+                            <t t-out="ctx.get('th_user_mobile_phone')"/>
+                        </t>
+
+                        <t t-if="ctx.get('th_user_mobile_phone') and ctx.get('th_user_work_phone')">
+                            /
+                        </t>
+
+                        <t t-if="ctx.get('th_user_work_phone')">
+                            <t t-out="ctx.get('th_user_work_phone')"/>
+                        </t>
+                    </em>
+                    <br/>
+                    <em>Email: <t t-out="ctx.get('th_user_email')"/></em></p>
+                    
+                    <p><strong>Trân trọng!</strong></p>
+                    <p><em>Thanks and Best Regards,</em></p>
+                    
+                    <div style="margin-top: 30px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 100px; vertical-align: top;">
+                                    <img src="/th_recruitment/static/img/aum_logo.jpg" alt="AUM Logo" style="width: 80px; height: 80px; border-radius: 50%; margin-right: 20px;" />
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <p style="margin: 0; font-weight: bold; color: #2E86AB;">AUM Việt Nam – Kết nối Tri thức</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 116 Trần Vỹ, Phường Phú Diễn, TP. Hà Nội</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 91 Ký Con, Phường Bến Thành, TP. Hồ Chí Minh</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Email: contact@aum.edu.vn </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </field>
+        </record>
+
+        <!-- Template thư mời nhận việc -->
+        <record id="th_email_template_job_offer" model="mail.template">
+            <field name="name">Thư mời nhận việc</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="subject">THƯ MỜI LÀM VIỆC CÔNG TY AUM VIỆT NAM</field>
+            <field name="email_from">{{object.company_id.email or user.email}}</field>
+            <field name="email_to">{{object.email_from}}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-family: 'Times New Roman', Times, serif; font-size: 16px;">
+                    <p><strong>Ông/ Bà:</strong> <t t-out="ctx.get('partner_name')"/><br/>
+                    <strong>Điện thoại:</strong> <t t-out="ctx.get('partner_phone')"/><br/>
+                    <strong>Email:</strong> <t t-out="ctx.get('partner_email')"/></p>
+
+                    <div style="text-align: center; margin: 20px 0;">
+                        <h2 style="color: #2E86AB; font-weight: bold;">THƯ MỜI LÀM VIỆC CÔNG TY AUM VIỆT NAM</h2>
+                    </div>
+
+                    <p>Bạn <strong><t t-out="ctx.get('partner_name')"/></strong> thân mến,</p>
+
+                    <p>Rất vui mừng được thay mặt cho Công ty Cổ phần Tư vấn Dịch vụ Đào Tạo AUM Việt Nam (AUM) gửi lời mời làm việc cho bạn. Đề nghị của chúng tôi bao gồm các điều khoản và điều kiện sau:</p>
+
+                    <p><strong>1. Vị trí:</strong> <t t-out="ctx.get('job_name')"/></p>
+                    
+                    <p><strong>2. Ngày bắt đầu:</strong> <t t-out="ctx.get('th_trial_reception_date')"/></p>
+                    
+                    <p><strong>3. Địa điểm làm việc:</strong> <t t-out="ctx.get('th_trial_address')"/></p>
+                    
+                    <p><strong>4. Giờ làm việc:</strong> AUM áp dụng tám (8) giờ làm việc mỗi ngày và bốn mươi bốn (44) giờ làm việc mỗi tuần theo quy định của Bộ luật Lao động Việt Nam. Giờ hành chính thông thường từ 8 giờ sáng đến 12 giờ trưa và từ 1 giờ chiều đến 5 giờ chiều, từ thứ Hai đến thứ Sáu và 8 giờ sáng đến 12 giờ trưa vào thứ Bảy, hoặc lịch trình khác theo yêu cầu của khách hàng và do BGĐ quyết định.</p>
+                    
+                    <p><strong>5. Tổng thu nhập:</strong> Lương cơ bản của bạn sẽ theo chính sách lương của Công ty.</p>
+                    
+                    <p><strong>6. Đánh giá lương:</strong> Cuối tháng 6 và tháng 12 hàng năm, mức lương của bạn sẽ được xem xét điều chỉnh dựa trên đánh giá hiệu quả làm việc của bạn và chính sách tiền lương của công ty.</p>
+                    
+                    <p><strong>7. Thời hạn hợp đồng:</strong> Hai tháng làm việc đầu tiên của bạn bắt đầu từ ngày gia nhập AUM sẽ được coi là Thời gian thử việc. Sau khi hoàn thành thời gian thử việc, bạn sẽ được tiếp nhận chính thức.</p>
+                    
+                    <p><strong>8. Làm việc ngoài giờ:</strong> Bạn chỉ được trả lương làm thêm giờ khi được yêu cầu từ BGĐ và sẽ tuân theo chính sách làm thêm giờ của AUM.</p>
+                    
+                    <p><strong>9. Nghỉ phép:</strong> Bạn được nghỉ 12 ngày phép hàng năm cho 12 tháng làm việc, kể từ ngày bạn trở thành nhân viên chính thức<br/>
+                    Các ngày nghỉ lễ và các ngày đặc biệt khác (đám cưới, đám tang ...) sẽ được nghỉ theo quy định của Bộ luật Lao động Việt Nam.</p>
+                    
+                    <p><strong>10. Bảo mật thông tin:</strong> Trong suốt thời gian làm việc lâu dài tại AUM và sau khi chấm dứt, bạn sẽ không tiết lộ hoặc làm lộ bất kỳ thông tin bí mật nào liên quan đến AUM hoặc khách hàng của AUM mà bạn có thể biết hoặc sở hữu trong quá trình làm việc của bạn.</p>
+                    
+                    <p><strong>11. Sở hữu trí tuệ:</strong> Bạn có trách nhiệm lưu giữ và bảo vệ sự an toàn, bảo mật của các tài sản trí tuệ và thông tin của AUM, mà bạn đã được biết do yêu cầu của công việc và / hoặc bạn đóng góp vào quá trình sản xuất, theo các yêu cầu của Sở hữu trí tuệ, Bản quyền đối với tất cả các sản phẩm, ý tưởng của AUM và giữ bí mật thông tin của AUM, trong suốt thời gian bạn làm việc tại AUM và sau khi chấm dứt hợp đồng.</p>
+                    
+                    <p><strong>12. Xung đột lợi ích:</strong> Trong suốt thời gian làm việc lâu dài tại AUM, trừ khi có sự chấp thuận cụ thể của AUM, bạn sẽ không thực hiện công việc khác để nhận thù lao hoặc công việc mà bạn biết sẽ tạo ra xung đột lợi ích với hoạt động kinh doanh của AUM.</p>
+                    
+                    <p><strong>13. Thông báo nghỉ việc:</strong> Nếu bạn muốn chấm dứt công việc của mình tại AUM, bạn sẽ phải thông báo bằng văn bản trước tối thiểu ba ngày làm việc. Hành động văn minh này cũng sẽ cho phép điều chỉnh lịch trình thời gian làm việc và sẽ được ghi nhận trong hồ sơ tham khảo và quyết định tuyển dụng lại trong tương lai.</p>
+                    
+                    <p><strong>Hồ sơ cá nhân bản cứng bạn thực hiện nộp, cụ thể:</strong></p>
+                    
+                    <p><strong>Form cập nhật thông tin cá nhân:</strong><br/>
+                    <a href="https://forms.gle/WCY87XdBvFscgLpa9" style="color: #2E86AB;">https://forms.gle/WCY87XdBvFscgLpa9</a></p>
+                    
+                    <p><strong>Thời gian cập nhật:</strong> Trước 1 ngày tiếp nhận.<br/>
+                    <strong>Hồ sơ:</strong> nộp ngay tại ngày tiếp nhận.</p>
+                    
+                    <p><strong>Nhân viên thử việc:</strong></p>
+                    <ol>
+                        <li>Sơ yếu lý lịch có dấu địa phương (trong vòng 6 tháng)</li>
+                        <li>Giấy khám sức khoẻ (trong vòng 6 tháng)</li>
+                        <li>Căn cước công dân (Bản công chứng trong vòng 6 tháng)</li>
+                        <li>Bằng cấp (Bản công chứng trong vòng 6 tháng)</li>
+                    </ol>
+                    
+                    <p>Sau cùng, chúng tôi rất vui mừng khi bạn chấp nhận lời đề nghị này, hãy gửi cho chúng tôi xác nhận của bạn đến 18h trước ngày <strong><t t-out="ctx.get('th_trial_mail_confirmation_time')"/></strong></p>
+                    
+                    <p>Một lần nữa, xin cám ơn bạn đã đăng ký ứng tuyển vào Công ty AUM Việt Nam. Chào mừng bạn đến với <strong>AUM VIỆT NAM</strong>- Hành trình khám phá tiềm năng, phát triển sự nghiệp cùng AUM.</p>
+                    
+                    <p><em>Thanks and Best Regards,</em></p>
+                    
+                    <div style="margin-top: 30px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 100px; vertical-align: top;">
+                                    <img src="/th_recruitment/static/img/aum_logo.jpg" alt="AUM Logo" style="width: 80px; height: 80px; border-radius: 50%; margin-right: 20px;" />
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <p style="margin: 0; font-weight: bold; color: #2E86AB;">AUM <span style="color: #FF6B6B;">Việt Nam</span> – <em>Kết nối Tri thức</em></p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 116 Trần Vỹ, Phường Phú Diễn, TP. Hà Nội</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 91 Ký Con, Phường Bến Thành, TP. Hồ Chí Minh</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Email: contact@aum.edu.vn</p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </field>
+        </record>
+        <!-- Template thư thông báo tiếp nhận công việc -->
+        <record id="th_email_template_job_acceptance" model="mail.template">
+            <field name="name">Thư thông báo tiếp nhận công việc</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="subject">THƯ THÔNG BÁO TIẾP NHẬN CÔNG TY AUM VIỆT NAM</field>
+            <field name="email_from">{{object.company_id.email or user.email}}</field>
+            <field name="email_to">{{object.email_from}}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-family: 'Times New Roman', Times, serif; font-size: 16px;">
+                    <div style="text-align: center; margin: 20px 0;">
+                        <h2 style="color: #2E86AB; font-weight: bold;">THƯ THÔNG BÁO TIẾP NHẬN CÔNG TY AUM VIỆT NAM</h2>
+                    </div>
+                    
+                    <p><strong>Thân gửi bạn <t t-out="ctx.get('partner_name')"/></strong></p>
+
+                    <p>Công ty AUM Việt Nam xin chúc mừng bạn đã được tiếp nhận công việc tại Công ty.</p>
+                    
+                    <p><strong>Chức danh:</strong> <t t-out="ctx.get('job_name')"/></p>
+                    <p><strong>Làm việc tại:</strong> <t t-out="ctx.get('th_interview_address')"/></p>
+                    <p><strong>Thời gian nhận việc:</strong> <t t-out="ctx.get('th_trial_reception_date')"/></p>
+                    
+                    <p><strong>Hồ sơ cá nhân bản cứng bạn thực hiện nộp, cụ thể:</strong></p>
+                    <p><strong>Thời gian nộp:</strong> nộp ngay tại ngày tiếp nhận.</p>
+                    
+                    <ol>
+                        <li>Sơ yếu lý lịch có dấu địa phương (trong vòng 6 tháng)</li>
+                        <li>Giấy khám sức khoẻ (trong vòng 6 tháng)</li>
+                        <li>Căn cước công dân (Bản công chứng trong vòng 6 tháng)</li>
+                        <li>Bằng cấp (Bản công chứng trong vòng 6 tháng)</li>
+                    </ol>
+                    
+                    <p><strong>Thời gian thử việc:</strong> 2 tháng</p>
+                    
+                    <p><strong>Thời gian làm việc:</strong><br/>
+                    Thứ 2 đến thứ 6: từ 8h00-17h00 hàng ngày.<br/>
+                    Thứ 7: từ 8h00-12h00.</p>
+                    
+                    <p><strong>Các chế độ hưởng:</strong> Theo Luật Lao động Việt Nam, Nội quy lao động và Quy định của công ty.</p>
+                    
+                    <p>AUM chúng tôi xin gửi bạn thông tin, bạn thực hiện đăng ký hỗ trợ kỹ thuật, theo dõi chấm công, cụ thể:</p>
+                    <ol>
+                        <li><strong>Trang AUM:</strong> <a href="https://sambala.net/" style="color: #2E86AB;">https://sambala.net/</a></li>
+                        <li><strong>Hỗ trợ kỹ thuật (IT/Support):</strong> <a href="https://sambala.net" style="color: #2E86AB;">https://sambala.net</a></li>
+                    </ol>
+                    
+                    <p>Chúc bạn luôn mạnh khoẻ, hạnh phúc, tràn đầy năng lượng trong công việc, gặt hái nhiều thành công và gắn bó lâu dài với AUM Việt Nam.</p>
+                    
+                    <p>Nếu bạn có thắc mắc, có thể liên lạc theo số điện thoại bên dưới để được giải đáp.</p>
+                    
+                    <p>Hy vọng chúng ta sẽ cùng nhau hợp tác lâu bền và tốt đẹp.</p>
+                    
+                    <p><em>Thanks and Best Regards,</em></p>
+                    
+                    <div style="margin-top: 30px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 100px; vertical-align: top;">
+                                    <img src="/th_recruitment/static/img/aum_logo.jpg" alt="AUM Logo" style="width: 80px; height: 80px; border-radius: 50%; margin-right: 20px;" />
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <p style="margin: 0; font-weight: bold; color: #2E86AB;">AUM <span style="color: #FF6B6B;">Việt Nam</span> – <em>Kết nối Tri thức</em></p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 116 Trần Vỹ, Phường Phú Diễn, TP. Hà Nội</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 91 Ký Con, Phường Bến Thành, TP. Hồ Chí Minh</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Email: contact@aum.edu.vn</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Website: aum.edu.vn</p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </field>
+        </record>
+
+        <!-- Template thư trả lời ứng tuyển -->
+        <record id="th_email_template_application_response" model="mail.template">
+            <field name="name">Thư trả lời ứng tuyển</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="subject">THƯ TRẢ LỜI ỨNG TUYỂN CÔNG TY AUM VIỆT NAM</field>
+            <field name="email_from">{{user.email }}</field>
+            <field name="email_to">{{ object.email_from }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-family: 'Times New Roman', Times, serif; font-size: 16px;">
+                    <div style="text-align: center; margin: 20px 0;">
+                        <h2 style="color: #2E86AB; font-weight: bold;">THƯ TRẢ LỜI ỨNG TUYỂN CÔNG TY AUM VIỆT NAM</h2>
+                    </div>
+                    
+                    <p><strong>Xin chào bạn <t t-out="ctx.get('partner_name')"/></strong></p>
+
+                    <p>Cảm ơn bạn đã dành thời gian tham gia phỏng vấn cho vị trí <strong><t t-out="ctx.get('job_name')"/></strong></p>
+                    
+                    <p>Chúng tôi đánh giá cao hồ sơ, sự cố gắng của bạn cũng như những nhiệt tình bạn thể hiện trong buổi phỏng vấn và rất vui vì có cơ hội gặp gỡ bạn, tìm hiểu về kiến thức, kinh nghiệm cũng như kỹ năng của bạn.</p>
+                    
+                    <p><strong>AUM VIỆT NAM</strong> Chúng tôi tin rằng bạn có thể phù hợp với công ty chúng tôi cho những vị trí trong tương lai.</p>
+                    
+                    <p>Chúng tôi sẽ lưu lại hồ sơ của bạn và xin phép liên hệ lại với bạn khi có cơ hội phù hợp.</p>
+                    
+                    <p>Xin chúc bạn mọi điều may mắn trong sự nghiệp!</p>
+                    
+                    <p><em>Thanks and Best Regards,</em></p>
+                    
+                    <div style="margin-top: 30px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 100px; vertical-align: top;">
+                                    <img src="/th_recruitment/static/img/aum_logo.jpg" alt="AUM Logo" style="width: 80px; height: 80px; border-radius: 50%; margin-right: 20px;" />
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <p style="margin: 0; font-weight: bold; color: #2E86AB;">AUM <span style="color: #FF6B6B;">Việt Nam</span> – <em>Kết nối Tri thức</em></p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 116 Trần Vỹ, Phường Phú Diễn, TP. Hà Nội</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 91 Ký Con, Phường Bến Thành, TP. Hồ Chí Minh</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Email: contact@aum.edu.vn</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Website: <a href="https://chieubinh.aum.edu.vn/" style="color: #2E86AB;">https://chieubinh.aum.edu.vn/</a></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </field>
+        </record>
+
+        <!-- Template thư cảm ơn ứng tuyển -->
+        <record id="th_email_template_application_thank_you" model="mail.template">
+            <field name="name">Thư cảm ơn ứng tuyển</field>
+            <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+            <field name="auto_delete" eval="False"/>
+            <field name="subject">THƯ CẢM ƠN ỨNG TUYỂN CÔNG TY AUM VIỆT NAM</field>
+            <field name="email_from">{{user.email }}</field>
+            <field name="email_to">{{ object.email_from }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px; font-family: 'Times New Roman', Times, serif; font-size: 16px;">
+                    <div style="text-align: center; margin: 20px 0;">
+                        <h2 style="color: #2E86AB; font-weight: bold;">THƯ CẢM ƠN ỨNG TUYỂN CÔNG TY AUM VIỆT NAM</h2>
+                    </div>
+                    
+                    <p><strong>Xin chào bạn <t t-out="ctx.get('partner_name')"/>,</strong></p>
+                    
+                    <p><strong>AUM VIỆT NAM</strong> chân thành cảm ơn sự quan tâm của bạn đối với công ty cũng như chức danh công việc mà bạn đã ứng tuyển.</p>
+                    
+                    <p>Chúng tôi đánh giá cao khả năng và kinh nghiệm làm việc trên hồ sơ của bạn. Tuy nhiên, chúng tôi rất lấy làm tiếc về khả năng và kinh nghiệm đó chưa thực sự phù hợp với chức danh mà công ty chúng tôi đang cần tuyển trong thời điểm hiện tại.</p>
+                    
+                    <p><strong>AUM VIỆT NAM</strong> Chúng tôi tin rằng bạn có thể phù hợp với công ty chúng tôi cho những vị trí trong tương lai.</p>
+                    
+                    <p>Chúng tôi sẽ lưu lại hồ sơ của bạn và xin phép liên hệ lại với bạn khi có cơ hội phù hợp.</p>
+                    
+                    <p>Xin chúc bạn mọi điều may mắn trong sự nghiệp!</p>
+                    
+                    <p><em>Thanks and Best Regards,</em></p>
+                    
+                    <div style="margin-top: 30px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 100px; vertical-align: top;">
+                                    <img src="/th_recruitment/static/img/aum_logo.jpg" alt="AUM Logo" style="width: 80px; height: 80px; border-radius: 50%; margin-right: 20px;" />
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <p style="margin: 0; font-weight: bold; color: #2E86AB;">AUM <span style="color: #FF6B6B;">Việt Nam</span> – <em>Kết nối Tri thức</em></p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 116 Trần Vỹ, Phường Phú Diễn, TP. Hà Nội</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Số 91 Ký Con, Phường Bến Thành, TP. Hồ Chí Minh</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Email: contact@aum.edu.vn</p>
+                                    <p style="margin: 2px 0; font-size: 12px;">Website: <a href="https://chieubinh.aum.edu.vn/" style="color: #2E86AB;">https://chieubinh.aum.edu.vn/</a></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,154 @@
+<odoo>
+    <!-- Khai báo thong số khi in   -->
+    <!--    <record id="paperformat_frenchcheck" model="report.paperformat">-->
+    <!--        <field name="name">French Bank Check</field>-->
+    <!--        <field name="default" eval="True"/>-->
+    <!--        <field name="format">custom</field>-->
+    <!--        <field name="page_height">80</field>-->
+    <!--        <field name="page_width">175</field>-->
+    <!--        <field name="orientation">Landscape</field>-->
+    <!--        <field name="margin_top">3</field>-->
+    <!--        <field name="margin_bottom">3</field>-->
+    <!--        <field name="margin_left">3</field>-->
+    <!--        <field name="margin_right">3</field>-->
+    <!--        <field name="header_line" eval="False"/>-->
+    <!--        <field name="header_spacing">3</field>-->
+    <!--        <field name="dpi">80</field>-->
+    <!--    </record>-->
+
+
+    <record id="action_report_fix_request" model="ir.actions.report">
+        <field name="name">Báo cáo sửa chữa</field>
+        <field name="model">th.fix.request</field>
+        <field name="report_name">th_maintenance.report_fix_request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="model_th_fix_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_fix_request">
+        <t t-call="web.html_container">
+            <t t-call="web.basic_layout">
+                <t t-set="doc_name">Báo cáo</t>
+                <style>
+                    * {
+                    font-family: "Arial", sans-serif;
+                    }
+                    .header_text {
+                    font-size: 14px;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                    line-height: 1.5;
+                    }
+                    .header_text-bold {
+                    font-size: 16px;
+                    font-weight: bold;
+                    }
+                    .divider {
+                    font-size: 16px;
+                    font-weight: bold;
+                    }
+                    .text_bold{
+                    font-weight: bold;
+                    }
+                    .checkbox-group {
+                    display: flex;
+                    align-items: center;
+                    }
+                    .custom-checkbox {
+                    width: 16px;
+                    height: 16px;
+                    margin-right: 4px;
+                    }
+                </style>
+                <div class="page">
+                    <div class="m-5">QT15-BM04-Biên bản nghiệm thu sửa chữa tài sản, công cụ</div>
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-6 text-center">
+                                <div class="header_text header_text-bold">CÔNG TY CỔ PHẦN TƯ VẤN DỊCH VỤ</div>
+                                <div class="header_text">ĐÀO TẠO AUM VIỆT NAM</div>
+                                <div class="divider">-----------------</div>
+                            </div>
+
+                            <div class="col-6 text-center">
+                                <div class="header_text header_text-bold">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+                                <div class="header_text">Độc lập - Tự do - Hạnh phúc</div>
+                                <div class="divider">-----------------</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="text_bold text-center m-5">Biên bản nghiệm thu</h2>
+                    <div class="container m-5">
+                        <div class="row">
+                            <div class="col-2">
+                                <div class="text_bold">Loại công việc:</div>
+                            </div>
+                            <div class="col-2 checkbox-group">
+                                <label for="repair">Sửa chữa</label>
+                                <input type="checkbox" id="repair" class="custom-checkbox" checked="checked"/>
+                            </div>
+
+                            <div class="col-2 checkbox-group">
+                                <label for="maintenance">Bảo trì</label>
+                                <input type="checkbox" id="maintenance" class="custom-checkbox"/>
+                            </div>
+                            <div class="col-2 checkbox-group">
+                                <label for="warranty">Bảo hành</label>
+                                <input type="checkbox" id="warranty" class="custom-checkbox"/>
+
+                            </div>
+                            <div class="col-2 checkbox-group">
+                                <label for="installation">Lắp đặt</label>
+                                <input type="checkbox" id="installation" class="custom-checkbox"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Stt</th>
+                                <th>Loại máy móc tài sản</th>
+                                <th>BP sử dụng</th>
+                                <th>Nội dung công việc</th>
+                                <th>Kết quả</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="o">
+                                <tr>
+                                    <td>
+                                        <span t-esc="o_index + 1"/>
+                                    </td>
+                                    <td>
+                                        <t t-if="o.th_equipment">
+                                            <span t-esc="o.th_equipment.name"/>
+                                        </t>
+                                    </td>
+                                    <td>
+                                        <span t-esc="o.th_department_equipment"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="o.th_reason"/>
+                                    </td>
+                                    <td>
+                                        <span t-esc="o.get_state_display()"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                    <div class="container m-5">
+                        <div class="row text-center">
+                            <div class="col-4 text_bold">Người sửa chữa/BH/lắp đặt</div>
+                            <div class="col-4 text_bold">Bộ phận bảo trì</div>
+                            <div class="col-4 text_bold">Bộ phận sử dụng</div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

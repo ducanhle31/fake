@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="ListView.buttons">
+        <t t-jquery="div" t-operation="append">
+            <button t-if="widget.modelName=='th.att.unknown.employee'" type="button" class="btn btn-primary o_button_print_excel_report_attendance" style="margin-left: 5px;">
+                Export to excel
+            </button>
+        </t>
+    </t>
+</templates>

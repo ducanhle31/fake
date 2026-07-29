@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_task_convert_wizard,access_th_task_convert_wizard,model_th_task_convert_wizard,,1,1,1,1
+access_th_date_deadline_project,access_th_date_deadline_project,model_th_date_deadline_project,,1,1,1,1

@@ -1,0 +1,28 @@
+<odoo>
+    <!-- Menu CRM -->
+    <menuitem id="th_crm_lead_th_admission_menu_root" sequence="15" parent="crm.crm_menu_root" name="Đợt bàn giao hồ sơ">
+        <menuitem id="th_crm_lead_th_profile_handover_session_menu" name="Đợt bàn giao hồ sơ" action="th_pms.th_profile_handover_session_action_pms" sequence="5" />
+    </menuitem>
+
+    <menuitem
+        id="th_pms.pms_menu_root"
+        name="Hồ sơ"
+        web_icon="th_pms,static/description/icon.png"
+        action="th_university_view_kanban_action_profile"
+        groups="th_pms.th_group_user_pms,th_crm.th_group_user_crm"/>
+
+    <menuitem id="th_profile_menu_root_all" sequence="2" parent="th_pms.pms_menu_root" name="Quản lý hồ sơ" >
+        <menuitem id="th_profile_kanban_menu" name="Hồ sơ" action="th_university_view_kanban_action_profile"  sequence="3"/>
+        <menuitem id="th_profile_all_menu" name="Tất cả hồ sơ" action="th_pms.th_student_profile_all_view_act_pms" groups="th_pms.th_group_user_pms" sequence="4"/>
+    </menuitem>
+
+    <menuitem id="th_summary_activities_view_menu_pms" name="Hồ sơ thiếu" parent="th_pms.pms_menu_root" action="action_th_summary_activity_pms" sequence="6" groups="th_pms.th_group_user_pms"/>
+    <menuitem id="th_profile_exist_session_menu_pms" name="Đợt hồ sơ tồn hàng tháng" parent="th_pms.pms_menu_root" action="th_profile_exist_session_action" sequence="9" groups="th_pms.th_group_leader_pms"/>
+
+
+    <menuitem id="th_crm_b2b_profile_menu_root_all" sequence="2" name="Quản lý hồ sơ" parent="th_crm_b2b.th_crm_b2b_root">
+                <menuitem id="th_crm_b2b_profile_menu_root" name="Quản lý hồ sơ" action="th_crm_b2b_university_view_kanban_action_profile" sequence="1"/>
+                <menuitem id="th_crm_b2b_profile_all_menu_root" name="Tất cả hồ sơ" action="th_crm_b2b_student_profile_all_view_act" sequence="2"/>
+            </menuitem>
+
+</odoo>

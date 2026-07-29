@@ -1,0 +1,46 @@
+<odoo>
+       <record id="th_learning_materning_component_tree_view" model="ir.ui.view">
+        <field name="name">learning_materning_tree_view</field>
+        <field name="model">th.learning.material.components</field>
+        <field name="arch" type="xml">
+            <tree string="Danh mục Học liệu" >
+                <field name="th_code"/>
+                <field name="name"/>
+                <field name="th_unit"/>
+            </tree>
+        </field>
+    </record>
+    <record id="th_learning_materning_component_form_view" model="ir.ui.view">
+        <field name="name">learning_materning_form_view</field>
+        <field name="model">th.learning.material.components</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="th_code"/>
+                            <field name="name"/>
+                        </group>
+                        <group name='group_right'>
+                            <field name="th_unit"/>
+                            <field name="th_attribute_ids" widget="many2many_tags"/>
+
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="th_learning_material_action" model="ir.actions.act_window">
+        <field name="name">Thành phần học liệu</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.learning.material.components</field>
+        <field name="view_mode">tree,form</field>
+
+    </record>
+</odoo>

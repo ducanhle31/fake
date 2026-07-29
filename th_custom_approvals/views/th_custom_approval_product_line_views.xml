@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_custom_approval_product_line_view_tree_independent" model="ir.ui.view">
+        <field name="name">th.custom.approval.product.line.view.tree</field>
+        <field name="model">th.custom.approval.product.line</field>
+        <!-- This priority should be lower than the regular list view,
+        so studio takes it instead of the regular view,
+        which is embedded in a form view by default -->
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" string="Sản phẩm">
+                <field name="th_approval_request_id"/>
+                <field name="company_id" invisible="1"/>
+                <field name="th_product_id"/>
+                <field name="th_description"/>
+                <field name="th_quantity"/>
+                <field name="th_product_uom_id" groups="uom.group_uom"
+                    options="{'no_create': True, 'no_open': True}"/>
+                <field name="th_product_uom_category_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_product_line_view_tree" model="ir.ui.view">
+        <field name="name">th.custom.approval.product.line.view.tree</field>
+        <field name="model">th.custom.approval.product.line</field>
+        <field name="priority">15</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" string="Sản phẩm">
+                <field name="company_id" invisible="1"/>
+                <field name="th_product_id" attrs="{'required': [('parent.th_has_product', '=', 'required')]}"/>
+                <field name="th_description"/>
+                <field name="th_quantity" attrs="{
+                    'column_invisible': [('parent.th_has_quantity', '=', 'no')],
+                    'required': [('parent.th_has_quantity', '=', 'required'), ('parent.th_request_status', '!=', 'new')],
+                    }"/>
+                <field name="th_product_uom_id" groups="uom.group_uom"
+                    options="{'no_create': True, 'no_open': True}"/>
+                <field name="th_product_uom_category_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_product_line_view_form" model="ir.ui.view">
+        <field name="name">th.custom.approval.product.line.view.form</field>
+        <field name="model">th.custom.approval.product.line</field>
+        <field name="arch" type="xml">
+            <form string="Sản phẩm">
+                <sheet>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <field name="th_product_id"/>
+                        <field name="th_description"/>
+                        <field name="th_quantity"/>
+                        <field name="th_product_uom_id" groups="uom.group_uom"/>
+                        <field name="th_product_uom_category_id" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

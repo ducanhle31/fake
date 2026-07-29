@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <data>
+        <!-- Template cho nhân viên -->
+        <record id="th_template_th_mail_mkt_employee" model="res.groups">
+            <field name="name">Template MKT:Nhân viên</field>
+            <field name="implied_ids" eval="[
+                (4, ref('th_access_th_mail_mkt_user')),
+            ]"/>
+        </record>
+
+        <!-- Template cho trưởng nhóm -->
+        <record id="th_template_th_mail_mkt_team_manager" model="res.groups">
+            <field name="name">Template MKT:Trưởng nhóm</field>
+            <field name="implied_ids" eval="[
+                (4, ref('th_access_th_mail_mkt_user')),
+            ]"/>
+        </record>
+
+        <!-- Template cho admin -->
+        <record id="th_template_th_mail_mkt_admin" model="res.groups">
+            <field name="name">Template MKT:Admin</field>
+            <field name="implied_ids" eval="[
+                (4, ref('th_template_th_mail_mkt_team_manager')),
+            ]"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,3488 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* th_srm
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-22 07:53+0000\n"
+"PO-Revision-Date: 2025-10-22 07:53+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/tuition.py:0
+#, python-format
+msgid "<b>Môn học thay đổi từ:</b> %s → %s"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_university_view_kanban_srm
+msgid "<i class=\"fa fa-ellipsis-v\" role=\"img\" aria-label=\"Manage\" title=\"Manage\"/>"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_team_view_form
+msgid "<i class=\"fa fa-envelope me-1\" role=\"img\" aria-label=\"Email\" title=\"Email\"/>"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_university_view_kanban_srm
+msgid ""
+"<i class=\"fa fa-info-circle\" title=\"Description\" role=\"img\" aria-"
+"label=\"Description\"/>Description"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_ticket_view_form
+msgid ""
+"<i class=\"fa fa-long-arrow-right mx-2 oe_edit_only\" aria-label=\"Arrow icon\" title=\"Arrow\"/>\n"
+"                                <i class=\"fa fa-long-arrow-right mx-2 oe_read_only\" aria-label=\"Arrow icon\" title=\"Arrow\" attrs=\"{'invisible': [('th_care_schedule_date_from', '=', False), ('th_care_schedule_date_to', '=', False)]}\"/>"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_period_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid ""
+"<i class=\"fa fa-long-arrow-right mx-2 oe_edit_only\" aria-label=\"Arrow icon\" title=\"Arrow\"/>\n"
+"                                <i class=\"fa fa-long-arrow-right mx-2 oe_read_only\" aria-label=\"Arrow icon\" title=\"Arrow\" attrs=\"{'invisible': [('th_start_date', '=', False), ('th_end_date', '=', False)]}\"/>"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_ticket_view_form
+msgid ""
+"<i class=\"fa fa-long-arrow-right mx-2 oe_edit_only\" aria-label=\"Arrow icon\" title=\"Arrow\"/>\n"
+"                            <i class=\"fa fa-long-arrow-right mx-2 oe_read_only\" aria-label=\"Arrow icon\" title=\"Arrow\" attrs=\"{'invisible': [('th_care_schedule_date_from', '=', False), ('th_care_schedule_date_to', '=', False)]}\"/>"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "<span class=\"o_stat_text\">Hồ sơ</span>"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_team_view_form
+msgid "<span style=\"display:none\">x</span>"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_needaction
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_needaction
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_needaction
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_needaction
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_needaction
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_needaction
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_needaction
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_exception_decoration
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_exception_decoration
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_exception_decoration
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_exception_decoration
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_exception_decoration
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_exception_decoration
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_exception_decoration
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_state
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_state
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_state
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_state
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_state
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_state
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_state
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_type_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_type_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_type_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_type_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_type_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_type_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_type_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_attachment_count
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_attachment_count
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_attachment_count
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_attachment_count
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_attachment_count
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_attachment_count
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_attachment_count
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__available_journal_ids
+msgid "Available Journal"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_team_view_form
+msgid "Avatar"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_ballot_type_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_ballot_type_view_tree
+msgid "Ballot Type"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_on_learning_vstep__learning_normal
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_on_learning_vstep__learning_normal
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_on_learning_vstep__learning_normal
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_on_learning_vstep__learning_normal
+msgid "Bình thường"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/tuition.py:0
+#, python-format
+msgid "Bạn chưa có sinh viên nào để tạo phiếu, vui lòng Import sinh viên!!!"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.change_semester_wizard_view_form
+msgid ""
+"Bạn có chắc chắn muốn thay đổi kỳ học cho tất cả các sinh viên đã chọn?"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.change_quantity_wizard_view_form
+msgid ""
+"Bạn có chắc chắn muốn thay đổi số lượng cho tất cả các sinh viên đã chọn?"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.change_fee_status_wizard_view_form
+msgid ""
+"Bạn có chắc chắn muốn thay đổi tình trạng học phí cho tất cả các sinh viên "
+"đã chọn?"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.order_form_inherit_srm
+msgid "Bạn có chắc muốn hoàn tiền đơn hàng này"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Bạn có chắc muốn tạo phiếu chăm sóc học phí và đơn hàng???"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_period_view_form
+msgid "Bạn có chắc muốn tạo phiếu chăm sóc học tập???"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_status__defer
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_status__defer
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_status__defer
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_status__defer
+msgid "Bảo Lưu"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_leaning_wizard_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_care_schedule_of_defer_view_tree
+msgid "Care Schedule Of Defer"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_fee_status_particular
+#: model:ir.ui.menu,name:th_srm.srm_menu_fee_status_particular
+msgid "Chi tiết trạng thái học phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.ui.menu,name:th_srm.srm_menu_status_categ
+msgid "Chi tiết tình trạng học tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_status_student_particular
+#: model:ir.ui.menu,name:th_srm.srm_menu_status_student_detail
+msgid "Chi tiết tình trạng sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_status_student_vstep
+#: model:ir.ui.menu,name:th_srm.srm_menu_status_student_vstep
+msgid "Chi tiết tình trạng sinh viên VSTEP"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_srm_assign_leads_view
+#: model:ir.actions.act_window,name:th_srm.action_srm_assign_leads_view_learning_ticket
+#: model:ir.actions.act_window,name:th_srm.action_srm_assign_leads_view_tuition_ticket
+#: model:ir.model,name:th_srm.model_srm_assign_leads
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__th_team_user
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_team_user
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_team_user
+msgid "Chia cơ hội"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_refund_invoice_srm__refund_method
+msgid ""
+"Choose how you want to credit this invoice. You cannot \"modify\" nor "
+"\"cancel\" if the invoice is already reconciled."
+msgstr ""
+
+#. module: th_srm
+#. odoo-javascript
+#: code:addons/th_srm/static/src/xml/srm_student_view.xml:0
+#, python-format
+msgid "Chuyển cơ hội thành sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_tree
+msgid "Chuyển sang tạo phiếu học tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_change_status_student_wizard
+msgid "Chuyển tình trạng sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Chưa có người phụ trách"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_fee_status_wizard__th_fee_status__undone
+#: model:ir.model.fields.selection,name:th_srm.selection__th_fee_status_particular__th_fee_status__undone
+#: model:ir.model.fields.selection,name:th_srm.selection__th_list_student_in_tuition_period__th_fee_status__undone
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_fee_status__undone
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_ticket__th_fee_status__undone
+msgid "Chưa hoàn thành"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_completed_learning_vstep__uncompleted_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_completed_learning_vstep__uncompleted_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_completed_learning_vstep__uncompleted_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_completed_learning_vstep__uncompleted_learning
+msgid "Chưa hoàn thành khóa học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_check_exam_conditions_wizard__th_exam_conditions__ineligible
+#: model:ir.model.fields.selection,name:th_srm.selection__th_study_result__th_exam_conditions__ineligible
+msgid "Chưa đạt"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_srm_log_note_search
+msgid "Chỉ sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__journal_id
+msgid "Chỉ định nhật kí dùng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_refund_invoice_srm__th_refund_method
+msgid "Chọn phương thức cần hoàn tiền"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__city
+msgid "City"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__company_id
+msgid "Company"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__country_id
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Country"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__country_code
+msgid "Country Code"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_import_learning_results_wizard__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_care_schedule_of_defer__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_change_quantity_wizard__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_change_semester_wizard__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_check_interact_wizard__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_exempted_subject__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_fee_status_particular__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_import_study_result__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_internship_conditions__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_student__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status_detail__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_subject__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_subject_registration_status__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period_wizard__create_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_import_learning_results_wizard__create_date
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_care_schedule_of_defer__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_change_quantity_wizard__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_change_semester_wizard__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_check_interact_wizard__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_exempted_subject__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_fee_status_particular__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_import_study_result__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_internship_conditions__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_student__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status_detail__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_subject__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_subject_registration_status__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period_wizard__create_date
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__create_date
+msgid "Created on"
+msgstr "Được tạo vào ngày"
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__currency_id
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__currency_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__currency_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__th_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_individual_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_individual_id
+#: model:ir.model.fields.selection,name:th_srm.selection__srm_assign_leads__th_team_user__individual
+#: model:ir.model.fields.selection,name:th_srm.selection__th_check_all_interact_wizard__th_team_user__individual
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_period__th_team_user__individual
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_period__th_team_user__individual
+msgid "Cá nhân"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_res_partner__th_lead_srm_count
+#: model:ir.model.fields,field_description:th_srm.field_res_partner__th_srm_lead_ids
+#: model:ir.model.fields,field_description:th_srm.field_res_users__th_lead_srm_count
+#: model:ir.model.fields,field_description:th_srm.field_res_users__th_srm_lead_ids
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_partner_inherit_form
+msgid "Cơ hội SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.ui.menu,name:th_srm.srm_menu_config
+msgid "Cấu Hình   "
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_need_paid
+msgid "Cần đóng học phí"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/student.py:0
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_tree
+#, python-format
+msgid "Cập Nhật Kỳ Học"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/tuition.py:0
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_ticket_view_tree
+#, python-format
+msgid "Cập Nhật Số Lượng"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/tuition.py:0
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_ticket_view_tree
+#, python-format
+msgid "Cập Nhật Trạng Thái Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__th_flag
+msgid "Cờ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_student_list
+#: model:ir.actions.act_window,name:th_srm.action_menu_student_list_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_student_ids
+#: model:ir.ui.menu,name:th_srm.srm_menu_student_list
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Danh Sách Sinh Viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_list_student_in_tuition_period
+msgid "Danh Sách Sinh Viên Trong Đợt Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.ui.menu,name:th_srm.srm_menu_all_student_for_manager
+msgid "Danh Sách Toàn Bộ Sinh Viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__th_leader_ids
+msgid "Danh sách quản lý"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_list_student_in_tuition_period_ids
+msgid "Danh sách sinh viên trong đợt học phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_status_category
+msgid "Danh sách trạng thái"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_all_student_for_manager
+msgid "Danh sách tất cả sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_data_getfly
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Data Getfly"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__date_mode
+msgid "Date Mode"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_university_view_kanban_srm
+msgid "Delete"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_import_learning_results_wizard__display_name
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_care_schedule_of_defer__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_change_quantity_wizard__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_change_semester_wizard__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_check_interact_wizard__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_exempted_subject__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_fee_status_particular__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_import_study_result__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_internship_conditions__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_student__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status_detail__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_subject__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_subject_registration_status__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period_wizard__display_name
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__domain_member_ids
+msgid "Domain Member"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_import_srm_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_leaning_wizard_view_form
+msgid "Download as XLSX"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_university_view_kanban_srm
+msgid "Dropdown menu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_ethnicity_id
+msgid "Dân tộc"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_university_view_kanban_srm
+msgid "Edit"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_partner_email
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_partner_email
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_partner_email
+msgid "Email"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_leaning_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Excel file"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_exempted_subject_view_tree
+msgid "Exempted Subject"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_fee_status_particular_view_tree
+msgid "Fee Status Particular"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_import_learning_results_wizard__file_name
+#: model:ir.model.fields,field_description:th_srm.field_th_import_study_result__file_name
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__file_name
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period_wizard__file_name
+msgid "File Name"
+msgstr "Tên file"
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "File mẫu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_follower_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_follower_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_follower_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_follower_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_follower_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_follower_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_follower_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_follower_ids
+msgid "Followers"
+msgstr "Người theo dõi"
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_partner_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_partner_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_partner_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_partner_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_partner_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_partner_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_partner_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Người theo dõi (Đối tác)"
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__activity_type_icon
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__activity_type_icon
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__activity_type_icon
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__activity_type_icon
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__activity_type_icon
+#: model:ir.model.fields,help:th_srm.field_th_student__activity_type_icon
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__activity_type_icon
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status__note
+msgid "Ghi chú"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Ghi nhận liên hệ"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_assign_leads_form
+msgid "Giao cơ hội"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Giá vốn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_gender
+msgid "Giới tính"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_temp_assign_wizard
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_temp_assign_wizard_form
+msgid "Gán người phụ trách tạm thời"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__has_message
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__has_message
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__has_message
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__has_message
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__has_message
+#: model:ir.model.fields,field_description:th_srm.field_th_student__has_message
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__has_message
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_refund_invoice_srm
+msgid "Hoàn học phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_fee_status_wizard__th_fee_status__done
+#: model:ir.model.fields.selection,name:th_srm.selection__th_fee_status_particular__th_fee_status__done
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_period__th_status__complete
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__state__completed
+#: model:ir.model.fields.selection,name:th_srm.selection__th_list_student_in_tuition_period__th_fee_status__done
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_fee_status__done
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_period__th_status__complete
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_ticket__state__completed
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_ticket__th_fee_status__done
+msgid "Hoàn thành"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_completed_learning_vstep__completed_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_completed_learning_vstep__completed_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_completed_learning_vstep__completed_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_completed_learning_vstep__completed_learning
+msgid "Hoàn thành khóa học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_view_popup_refund_th_invoice_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.order_form_inherit_srm
+msgid "Hoàn tiền"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_refund_invoice_srm__th_refund_method__refund_excess_pay
+msgid "Hoàn tiền dư"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_refund_invoice_srm__refund_method__refund
+#: model:ir.model.fields.selection,name:th_srm.selection__th_refund_invoice_srm__th_refund_method__refund_half_pay
+msgid "Hoàn tiền một phần"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_refund_invoice_srm__refund_method__cancel
+#: model:ir.model.fields.selection,name:th_srm.selection__th_refund_invoice_srm__th_refund_method__refund_full_pay
+msgid "Hoàn tiền toàn bộ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_refund_invoice_srm__refund_method__modify
+msgid "Hoàn tiền toàn bộ và hóa đơn nháp mới"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.change_fee_status_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.change_quantity_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.change_semester_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.change_status_student_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_import_srm_view_form
+msgid "Huỷ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__invoice_ids
+msgid "Hóa Đơn"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_account_invoice_filter_inherit_srm
+msgid "Hóa đơn chưa thanh toán SRM"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_account_invoice_filter_inherit_srm
+msgid "Hóa đơn thanh toán 1 phần SRM"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_account_invoice_filter_inherit_srm
+msgid "Hóa đơn thanh toán đủ SRM"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_account_invoice_filter_inherit_srm
+msgid "Hóa đơn thu - đã hoàn SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_graduation_system_id
+msgid "Hệ tốt nghiệp"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Họ và tên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_amount
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_amount
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_amount
+#: model:ir.ui.menu,name:th_srm.srm_menu_tuition_root
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.ui.menu,name:th_srm.srm_menu_learning_root
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Học Tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_semester
+msgid "Học kỳ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_student_profile_id
+msgid "Hồ sơ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_student_profile
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_srm_lead_id
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_srm_lead_id
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_srm_lead_id
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_srm_lead_id
+msgid "Hồ sơ sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Hộ khẩu thường trú"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_assign_leads_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_check_exam_conditions_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_check_interact_view_form_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_popup_refund_th_invoice_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_temp_assign_wizard_form
+msgid "Hủy"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__state__cancel
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_ticket__state__cancel
+msgid "Hủy bỏ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_import_learning_results_wizard__id
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__id
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__id
+#: model:ir.model.fields,field_description:th_srm.field_th_care_schedule_of_defer__id
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard__id
+#: model:ir.model.fields,field_description:th_srm.field_th_change_quantity_wizard__id
+#: model:ir.model.fields,field_description:th_srm.field_th_change_semester_wizard__id
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__id
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard__id
+#: model:ir.model.fields,field_description:th_srm.field_th_check_interact_wizard__id
+#: model:ir.model.fields,field_description:th_srm.field_th_exempted_subject__id
+#: model:ir.model.fields,field_description:th_srm.field_th_fee_status_particular__id
+#: model:ir.model.fields,field_description:th_srm.field_th_import_study_result__id
+#: model:ir.model.fields,field_description:th_srm.field_th_internship_conditions__id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__id
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__id
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__id
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__id
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__id
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status__id
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status_detail__id
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment__id
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__id
+#: model:ir.model.fields,field_description:th_srm.field_th_subject__id
+#: model:ir.model.fields,field_description:th_srm.field_th_subject_registration_status__id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period_wizard__id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__id
+msgid "ID"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_exception_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_exception_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_exception_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_exception_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_exception_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_exception_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_exception_icon
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__activity_exception_icon
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__activity_exception_icon
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__activity_exception_icon
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__activity_exception_icon
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__activity_exception_icon
+#: model:ir.model.fields,help:th_srm.field_th_student__activity_exception_icon
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__activity_exception_icon
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__message_needaction
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__message_needaction
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__message_needaction
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__message_needaction
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__message_needaction
+#: model:ir.model.fields,help:th_srm.field_th_student__message_needaction
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__message_needaction
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__message_has_error
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__message_has_sms_error
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__message_has_error
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__message_has_sms_error
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__message_has_error
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__message_has_sms_error
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__message_has_error
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__message_has_sms_error
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__message_has_error
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__message_has_sms_error
+#: model:ir.model.fields,help:th_srm.field_th_student__message_has_error
+#: model:ir.model.fields,help:th_srm.field_th_student__message_has_sms_error
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__message_has_error
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__message_has_sms_error
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__message_has_error
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_refund_invoice_srm__journal_id
+msgid "If empty, uses the journal of the journal entry to be reversed."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_import_study_result
+#: model_terms:ir.ui.view,arch_db:th_srm.th_leaning_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Import"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Import Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_import_learning_results_wizard
+msgid "Import Kết Quả Học tập "
+msgstr ""
+
+#. module: th_srm
+#. odoo-javascript
+#: code:addons/th_srm/static/src/xml/srm_import_learning_results.xml:0
+#, python-format
+msgid "Import Kết quả học tập"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_leaning_wizard_view_form
+msgid "Import Student List"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/student.py:0
+#, python-format
+msgid "Import Study Result"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Import kết quả học tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_import_leaning_wizard
+msgid "Import kết quả học tập "
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_import_srm_action
+#: model_terms:ir.ui.view,arch_db:th_srm.th_import_srm_view_form
+msgid "Import kết quả học tập sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_tuition_period_wizard
+msgid "Import Đợt Thu Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_university_view_kanban_srm
+msgid "In #{kanban_getcolorname(record.color.raw_value)}"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_internship_conditions_view_tree
+msgid "Internship Conditions"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_is_follower
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_is_follower
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_is_follower
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_is_follower
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_is_follower
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_is_follower
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_is_follower
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__is_outside_working_hours
+msgid "Is Outside Working Hours"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__is_visible_student_status
+msgid "Is Visible Student Status"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_account_move
+msgid "Journal Entry"
+msgstr "Bút toán sổ nhật ký"
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/wizard/th_refund_invoice_srm.py:0
+#, python-format
+msgid "Journal should be the same type as the reversed entry."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_student_warehouse
+#: model:ir.ui.menu,name:th_srm.srm_menu_student_warehouse
+msgid "Kho Tiếp Nhận"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_gender__other
+msgid "Khác"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_srm_class
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_srm_class
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_srm_class
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_srm_class
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_class
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_class
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_class
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_course
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_class
+#: model_terms:ir.ui.view,arch_db:th_srm.sale_order_search_inherit_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Khóa"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.ui.menu,name:th_srm.th_checking_menu
+#: model_terms:ir.ui.view,arch_db:th_srm.th_check_interact_view_form_srm
+msgid "Kiểm tra"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_check_all_interact_wizard__th_team_user
+msgid "Kiểm tra theo"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_check_all_interact_wizard
+#: model:ir.model,name:th_srm.model_th_check_interact_wizard
+msgid "Kiểm tra tương tác của nhân sự"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.ui.menu,name:th_srm.th_check_interact_menu
+msgid "Kiểm tra tương tác của nhân viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_check_interact_action
+msgid "Kiểm tra tương tác của nhân viên SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_check_exam_conditions_action
+#: model:ir.model,name:th_srm.model_th_check_exam_conditions_wizard
+#: model:ir.ui.menu,name:th_srm.th_check_exam_conditions_menu
+msgid "Kiểm tra điều kiện thi của sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_study_result
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_study_result_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_study_result_ids
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_ticket_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Kết Quả Học Tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_status__finish_course
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_status__finish_course
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_status__finish_course
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_status__finish_course
+msgid "Kết Thúc Khóa Học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_status_vstep__completed
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_status_vstep__completed
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_status_vstep__completed
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_status_vstep__completed
+msgid "Kết thúc khóa học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_semester_wizard__th_semester
+msgid "Kỳ Học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_semester
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_semester
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_semester
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_semester
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_semester
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_semester
+#: model_terms:ir.ui.view,arch_db:th_srm.change_semester_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Kỳ học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_semester
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_semester_in_tuition
+msgid "Kỳ/Slot"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__0
+msgid "L0"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__1
+msgid "L1"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__2
+msgid "L2"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__3
+msgid "L3"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__4
+msgid "L4"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__5
+msgid "L5"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__6
+msgid "L6"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__7
+msgid "L7"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__8
+msgid "L8"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_semester__9
+msgid "L9"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_import_learning_results_wizard____last_update
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_care_schedule_of_defer____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_change_quantity_wizard____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_change_semester_wizard____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_check_interact_wizard____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_exempted_subject____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_fee_status_particular____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_import_study_result____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_internship_conditions____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_student____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status_detail____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_subject____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_subject_registration_status____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period_wizard____last_update
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_import_learning_results_wizard__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_care_schedule_of_defer__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_change_quantity_wizard__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_change_semester_wizard__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_check_interact_wizard__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_exempted_subject__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_fee_status_particular__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_import_study_result__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_internship_conditions__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_student__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status_detail__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_subject__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_subject_registration_status__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period_wizard__write_uid
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_import_learning_results_wizard__write_date
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_care_schedule_of_defer__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_change_quantity_wizard__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_change_semester_wizard__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_check_interact_wizard__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_exempted_subject__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_fee_status_particular__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_import_study_result__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_internship_conditions__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_student__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status_detail__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_subject__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_subject_registration_status__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period_wizard__write_date
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_period_view_tree
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_ticket_view_tree
+msgid "Learning Period"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__learning_ticket_count
+#: model:ir.model.fields,field_description:th_srm.field_th_student__learning_ticket_count
+msgid "Learning Ticket Count"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_last_check
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_last_check
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_last_check
+msgid "Liên hệ lần cuối"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_all_message_wizard__th_log_note_id
+msgid "Log Note"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_check_interact_view_form_srm
+msgid "Lognote"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_srm_log_note_tree
+msgid "Lognote SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_ballot_type
+#: model:ir.model,name:th_srm.model_th_ballot_type
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__name
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_ballot_type
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_ballot_type
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_ballot_type
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_ballot_type
+#: model:ir.ui.menu,name:th_srm.srm_menu_ballot_type
+msgid "Loại phiếu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__reason
+msgid "Lý do"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__th_reason_stop_learning
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_reason_stop_learning
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_reason_stop_learning
+msgid "Lý do ngưng học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_next_check
+msgid "Lịch Chăm Sóc"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_care_schedule_date_from
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_care_schedule_date_from
+msgid "Lịch Chăm Sóc Từ Ngày"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_care_schedule_date_to
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_care_schedule_date_to
+msgid "Lịch Chăm Sóc Đến Ngày"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_ticket_view_form
+msgid "Lịch chăm"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_ticket_view_form
+msgid "Lịch chăm sóc"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__th_care_schedule_of_defer
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_care_schedule_of_defer
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_care_schedule_of_defer
+msgid "Lịch chăm sóc bảo lưu/ngừng học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_care_schedule_of_defer
+#: model:ir.model,name:th_srm.model_th_care_schedule_of_defer
+#: model:ir.model.fields,field_description:th_srm.field_th_care_schedule_of_defer__name
+#: model:ir.ui.menu,name:th_srm.srm_menu_care_schedule_of_defer
+msgid "Lịch chăm sóc sau bảo lưu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_all_message_wizard
+msgid "Lịch sử"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_specialization_class
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_specialization_class
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_specialization_class
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_srm_specialization_class
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_specialization_class
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_specialization_class
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_specialization_class
+#: model_terms:ir.ui.view,arch_db:th_srm.sale_order_search_inherit_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Lớp chuyên ngành"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_main_attachment_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_main_attachment_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_main_attachment_id
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_main_attachment_id
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_main_attachment_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_main_attachment_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_main_attachment_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_mail_message
+msgid "Message"
+msgstr "Thông báo"
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_has_error
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_has_error
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_has_error
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_has_error
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_has_error
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_has_error
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_has_error
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__move_ids
+msgid "Move"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__move_type
+msgid "Move Type"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__my_activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__my_activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__my_activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__my_activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__my_activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_student__my_activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__my_activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_customer_code_gf
+msgid "Mã Khách Hàng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_code
+msgid "Mã Sinh Viên (AUM)"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_crm_lead_name_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_opportunity_code_crm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_opportunity_code_crm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_opportunity_code_crm
+msgid "Mã cơ hội"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_account_move_inherit
+msgid "Mã cơ hội CRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_crm_code_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_crm_code_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_crm_code_srm
+msgid "Mã cơ hội CRM(từ SRM)"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_view_invoice_tree_inherit
+msgid "Mã cơ hội SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_invoice_code
+msgid "Mã hóa đơn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_customer_code_aum
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_code
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_customer_code_aum
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_code
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_customer_code_aum
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_code
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_customer_code_aum
+msgid "Mã khách hàng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_subject_code
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_subject_code
+msgid "Mã môn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_subject__subject_code
+msgid "Mã môn học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_student_code
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_account_payment_search_view_inherit
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Mã sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_student_code
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_student_code
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_student_code
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_student_code
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_student_code
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_student_code
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_student_code
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_student_code
+msgid "Mã sinh viên (Trường)"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_identifier_code
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_identifier_code
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_identifier_code
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_identifier_code
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_identifier_code
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_identifier_code
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_identifier_code
+msgid "Mã định danh"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_description
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Mô Tả"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_srm_log_note_search
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_srm_log_note_tree
+msgid "Mô tả"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_all_message_wizard__short_description
+msgid "Mô tả Ngắn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_mail_mail__short_description
+#: model:ir.model.fields,field_description:th_srm.field_mail_message__short_description
+msgid "Mô tả ngắn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_subject_id
+msgid "Môn Học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_subject
+#: model:ir.actions.act_window,name:th_srm.th_subject_view_act
+#: model:ir.model,name:th_srm.model_th_subject
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard__th_subject_id
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_subject_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_subject_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_university_major__th_subject
+#: model:ir.ui.menu,name:th_srm.srm_menu_subject
+msgid "Môn học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_gender__male
+msgid "Nam"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_student_name
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__name
+msgid "Name"
+msgstr "Tên"
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__name_id_sequence
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__name_id_sequence
+msgid "Name Id Sequence"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__new_move_ids
+msgid "New Move"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_calendar_event_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_calendar_event_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_calendar_event_id
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_calendar_event_id
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_calendar_event_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_calendar_event_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_calendar_event_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_date_deadline
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_summary
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_summary
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_summary
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_summary
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_summary
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_summary
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_summary
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_type_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_type_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_type_id
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_type_id
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_type_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_type_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_type_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_on_learning_vstep__learning_risk
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_on_learning_vstep__learning_risk
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_on_learning_vstep__learning_risk
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_on_learning_vstep__learning_risk
+msgid "Nguy cơ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_srm_school
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_srm_school
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_srm_school
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_major_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_major_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_major_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_major_id
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Ngành"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_srm_major
+msgid "Ngành đăng ký"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_ticket_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_ticket_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_srm_log_note_tree
+msgid "Ngày"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_start_date
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_start_date
+msgid "Ngày Bắt Đầu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_end_date
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_end_date
+msgid "Ngày Kết Thúc"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_stop_learning_date
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_stop_learning_date
+msgid "Ngày Ngưng Học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_refund_invoice_srm__date_mode__entry
+msgid "Ngày bút toán"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment__th_start_date
+msgid "Ngày bắt đầu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_start_date
+msgid "Ngày bắt đầu chăm sóc tạm thời"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_period_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Ngày chăm sóc"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_tuition_completion_date_srm
+msgid "Ngày hoàn thành học phí"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_popup_refund_th_invoice_srm
+msgid "Ngày hoàn tiền"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_expiration_date_of_ticket
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_expiration_date_of_ticket
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_expiration_date_of_ticket
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_expiration_date_of_ticket
+msgid "Ngày hết hạn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment__th_end_date
+msgid "Ngày kết thúc"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_end_date
+msgid "Ngày kết thúc chăm sóc tạm thời"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_birthday
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_birthday
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_partner_birthday
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_birthday
+msgid "Ngày sinh"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_popup_refund_th_invoice_srm
+msgid "Ngày đảo"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_status__stop_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_status_vstep__stop_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_status__stop_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_status_vstep__stop_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_status__stop_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_status__stop_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_status_vstep__stop_learning
+msgid "Ngưng Học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_stop_learning_particular__stop_learning_undecided
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_stop_learning_particular__stop_learning_undecided
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_stop_learning_particular__stop_learning_undecided
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Ngưng Học Chưa Có Quyết Định"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_stop_learning_vstep__stop_learning_by_other
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_stop_learning_vstep__stop_learning_by_other
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_stop_learning_vstep__stop_learning_by_other
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_stop_learning_vstep__stop_learning_by_other
+msgid "Ngưng Học Do Các Vấn Đề Hỗ Trợ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_stop_learning_vstep__stop_learning_by_system
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_stop_learning_vstep__stop_learning_by_system
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_stop_learning_vstep__stop_learning_by_system
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_stop_learning_vstep__stop_learning_by_system
+msgid "Ngưng Học Do Hệ Thống, Học Liệu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_stop_learning_vstep__stop_learning_by_student
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_stop_learning_vstep__stop_learning_by_student
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_stop_learning_vstep__stop_learning_by_student
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_stop_learning_vstep__stop_learning_by_student
+msgid "Ngưng Học Do Vấn Đề Học Viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_stop_learning_particular__stop_learning_decided
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_stop_learning_particular__stop_learning_decided
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_stop_learning_particular__stop_learning_decided
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Ngưng Học Đã Có Quyết Định"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_status_vstep__stop_learning
+msgid "Ngưng học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_caregiver
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_caregiver_in_tuition
+msgid "Người Chăm Sóc Phiếu Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_user_id
+msgid "Người Chăm Sóc SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_caregiver_SRM
+msgid "Người Chăm Sóc bên th.student"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_srm_log_note_tree
+msgid "Người Lognote"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_caregiver_in_CRM_id
+msgid "Người Phụ Trách Cơ Hội"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_user_id
+msgid "Người Phụ Trách SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_create_period
+msgid "Người Thực Hiện"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_create_period
+msgid "Người Tạo Đợt"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_responsibly
+msgid "Người chăm sóc"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_srm_log_note_search
+msgid "Người lognote"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Người phụ trách"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_temp_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student_temp_assignment__th_temp_user_id
+msgid "Người phụ trách tạm thời"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_tuition_period_view_search
+msgid "Người tạo đợt"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_period__th_status__draft
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_period__th_status__draft
+msgid "Nháp"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_check_all_interact_wizard__th_srm_user_id
+msgid "Nhân sự"
+msgstr ""
+
+#. module: th_srm
+#: model:res.groups,name:th_srm.group_srm_user
+msgid "Nhân viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_responsibly_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_responsibly_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_responsibly_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.order_form_inherit_srm
+msgid "Nhân viên kinh doanh"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__th_parent_id
+msgid "Nhóm cha"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_group
+msgid "Nhóm khách hàng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_srm_source_group_id
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_srm_source_group_id
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_srm_source_group_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_source_group_id
+msgid "Nhóm nguồn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__user_id
+msgid "Nhóm trưởng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_status_category_view_srm_act
+msgid "Nhóm tình trạng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_needaction_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_needaction_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_needaction_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_needaction_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_needaction_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_needaction_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_needaction_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_has_error_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_has_error_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_has_error_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_has_error_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_has_error_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_has_error_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_has_error_counter
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__message_needaction_counter
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__message_needaction_counter
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__message_needaction_counter
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__message_needaction_counter
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__message_needaction_counter
+#: model:ir.model.fields,help:th_srm.field_th_student__message_needaction_counter
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__message_needaction_counter
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__message_has_error_counter
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__message_has_error_counter
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__message_has_error_counter
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__message_has_error_counter
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__message_has_error_counter
+#: model:ir.model.fields,help:th_srm.field_th_student__message_has_error_counter
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__message_has_error_counter
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_srm_place_of_birth_id
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_srm_place_of_birth_id
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_srm_place_of_birth_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_place_of_birth_id
+msgid "Nơi sinh"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_paid_address
+msgid "Nộp Học Phí Tại"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_gender__female
+msgid "Nữ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__order_id
+msgid "Order"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_account_payment
+msgid "Payments"
+msgstr "Thanh toán"
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.srm_action_tuition_ticket
+#: model:ir.model,name:th_srm.model_th_tuition_ticket
+#: model:ir.ui.menu,name:th_srm.srm_menu_tuition_ticket
+msgid "Phiếu Chăm Sóc Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.srm_action_learning_ticket
+#: model:ir.ui.menu,name:th_srm.srm_menu_learning_ticket
+msgid "Phiếu Chăm Sóc Học Tập"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.order_form_inherit_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Phiếu Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_period_view_form
+msgid "Phiếu Học Tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__tuition_ticket_id
+msgid "Phiếu Thu Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_in_invoice_srm
+#: model:ir.actions.act_window,name:th_srm.th_refund_invoice_srm
+msgid "Phiếu chi SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_learning_ticket
+msgid "Phiếu chăm sóc học tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_tuition_ticket_ids
+msgid "Phiếu học phí"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/tuition.py:0
+#, python-format
+msgid ""
+"Phiếu học phí và đơn hàng đang được hệ thống xử lý, vui lòng chờ và quay lại"
+" kiểm tra sau. Trong thời gian chờ bạn hoàn toàn có thể xử lý các tác vụ "
+"khác"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_learning_ticket_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_learning_ticket_id
+msgid "Phiếu học tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_out_invoice_srm
+msgid "Phiếu thu SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_student_temp_assignment
+msgid "Phân công tạm thời người phụ trách sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__th_refund_method
+msgid "Phương thức hoàn tiền"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__refund_method
+msgid "Phương thức phát sinh giảm"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_ward_id
+msgid "Phường/ Xã"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_ward_permanent_id
+msgid "Phường/ Xã (Hộ khẩu)"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_acceptance
+msgid "Quyết định trúng tuyển"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.module.category,description:th_srm.module_category_srm_management
+#: model:ir.module.category,name:th_srm.module_category_srm_management
+msgid "Quản lý quan hệ sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:res.groups,name:th_srm.group_srm_admin
+msgid "Quản trị viên"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Quận / Huyện"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_district_id
+msgid "Quận/ Huyện"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_district_permanent_id
+msgid "Quận/ Huyện (Hộ khẩu)"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Quốc gia"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_country_id
+msgid "Quốc gia (Hộ khẩu)"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_res_partner__readonly_domain
+#: model:ir.model.fields,field_description:th_srm.field_res_users__readonly_domain
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__readonly_domain
+msgid "Readonly Domain"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_account_payment_register
+msgid "Register Payment"
+msgstr "Ghi nhận thanh toán"
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__residual
+msgid "Residual"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__activity_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__activity_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__activity_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__activity_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__activity_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__activity_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__activity_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__date
+msgid "Reversal date"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/wizard/th_refund_invoice_srm.py:0
+#, python-format
+msgid "Reversal of: %(move_name)s, %(reason)s"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/wizard/th_refund_invoice_srm.py:0
+#, python-format
+msgid "Reversal of: %s"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_popup_refund_th_invoice_srm
+msgid "Reverse Journal Entry"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__message_has_sms_error
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__message_has_sms_error
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__message_has_sms_error
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__message_has_sms_error
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__message_has_sms_error
+#: model:ir.model.fields,field_description:th_srm.field_th_student__message_has_sms_error
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__message_has_sms_error
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_srm_sale_orders_action
+#: model:ir.module.category,name:th_srm.module_category_srm
+#: model:ir.ui.menu,name:th_srm.menu_srm_root
+msgid "SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.server,name:th_srm.th_schedule_check_expiration_date_of_tuition_period_ir_actions_server
+#: model:ir.cron,cron_name:th_srm.th_schedule_check_expiration_date_of_tuition_period
+msgid "SRM:schedule chạy hàm kiểm tra ngày hết hạn của đợt chăm sóc học phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.server,name:th_srm.th_schedule_check_expiration_date_of_learning_period_ir_actions_server
+#: model:ir.cron,cron_name:th_srm.th_schedule_check_expiration_date_of_learning_period
+msgid "SRM:schedule chạy hàm kiểm tra ngày hết hạn của đợt chăm sóc học tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_all_message_wizard__th_student_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_partner_id
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_student_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_partner_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_partner_id
+#: model:ir.ui.menu,name:th_srm.srm_menu_student
+msgid "Sinh Viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_mail_mail__th_student_display_url
+#: model:ir.model.fields,field_description:th_srm.field_mail_message__th_student_display_url
+#: model:ir.model.fields,field_description:th_srm.field_th_all_message_wizard__th_student_display_url
+#: model:ir.model.fields,field_description:th_srm.field_th_student_profile__th_student_id
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_student_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_student_name
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_srm_log_note_tree
+msgid "Sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Sinh viên hoàn học phí"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Sinh viên không hoàn học phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__state_id
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "State"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_status_student_particular_view_tree
+msgid "Status Student Particular"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_status_student_vstep_view_tree
+msgid "Status Student VSTEP"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__activity_state
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__activity_state
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__activity_state
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__activity_state
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__activity_state
+#: model:ir.model.fields,help:th_srm.field_th_student__activity_state
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__activity_state
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__street
+msgid "Street"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Street..."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__street2
+msgid "Street2"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_receiving_warehouse_student_view_tree
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_tree
+#: model_terms:ir.ui.view,arch_db:th_srm.th_view_tree_all_student_for_manager
+msgid "Student Care"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/tuition.py:0
+#: code:addons/th_srm/wizard/import_learning_results_wizard.py:0
+#: code:addons/th_srm/wizard/srm_import_wizard.py:0
+#: code:addons/th_srm/wizard/tuition_period_wizard.py:0
+#, python-format
+msgid "Student List"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_status_view_tree
+msgid "Student Status"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_student
+msgid "Students"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_subject_registration_status_view_tree
+msgid "Subject Registration Status"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_product_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_product_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_product_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_product_id
+msgid "Sản Phẩm"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Sản phẩm"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_admission_num
+msgid "Số QĐ Công Nhận SV"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_quantity_wizard__th_quantity
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_quantity
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_quantity
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_quantity
+msgid "Số lượng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_number_contact
+msgid "Số sinh viên tìm được"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_credit_unit_price
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_credit_unit_price
+msgid "Số tiền của 1 tín chỉ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_refund_invoice_srm__th_refund_money
+msgid "Số tiền hoàn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_total_missing
+msgid "Số tiền thiếu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_total_received
+msgid "Số tiền thừa"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_total_received_excessive
+msgid "Số tiền thực thu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_number_of_credits
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_number_of_credits
+#: model:ir.model.fields,field_description:th_srm.field_th_subject__number_of_credits
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_number_of_credits
+msgid "Số tín chỉ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__sale_order_count
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__sale_order_count
+msgid "Số Đơn Hàng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_domain_fee_status_particular
+msgid "Th Domain Fee Status Particular"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard__th_domain_fee_status_particular_tuition
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_domain_fee_status_particular_tuition
+msgid "Th Domain Fee Status Particular Tuition"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_domain_major
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_domain_major
+msgid "Th Domain Major"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_domain_origin
+msgid "Th Domain Origin"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_domain_person_in_charge
+msgid "Th Domain Person In Charge"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__th_domain_person_in_charge_wizard
+msgid "Th Domain Person In Charge Wizard"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_domain_srm_major
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_domain_srm_major
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_domain_srm_major
+msgid "Th Domain Srm Major"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__th_domain_student_status_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_domain_student_status_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_domain_student_status_particular
+msgid "Th Domain Student Status Particular"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_domain_student_status_vstep
+msgid "Th Domain Student Status Vstep"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_learning_care_ids
+msgid "Th Learning Care"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_list_student_selected
+msgid "Th List Student Selected"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_check_all_interact_wizard__th_member_domain
+msgid "Th Member Domain"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_old_partner_id
+msgid "Th Old Partner"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard__th_study_result_ids
+msgid "Th Study Result"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_tuition_care_ids
+msgid "Th Tuition Care"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_change_semester_wizard
+msgid "Thay Đổi Kỳ Học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_change_fee_status_wizard
+#: model:ir.model,name:th_srm.model_th_change_quantity_wizard
+msgid "Thay Đổi Trạng Thái Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_change_status_student_wizard
+msgid "Thay Đổi Trạng Thái Sinh Viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_refund_invoice_srm__country_code
+msgid ""
+"The ISO country code in two chars. \n"
+"You can use this field for quick search."
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_popup_refund_th_invoice_srm
+msgid "The credit note is auto-validated and reconciled with the invoice."
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_popup_refund_th_invoice_srm
+msgid ""
+"The credit note is auto-validated and reconciled with the invoice.\n"
+"                               The original invoice is duplicated as a new draft."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_fee_status_particular__th_fee_status
+msgid "Thuộc Trạng Thái Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__th_status
+msgid "Thuộc Tình Trạng Sinh Viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__th_status_vstep
+msgid "Thuộc Tính Tình Trạng Sinh Viên Vstep"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__member_ids
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_team_view_form
+msgid "Thành viên"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Thông Tin Liên Hệ"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_period_view_form
+msgid "Thông tin"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Thông tin khác"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__state__receive
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_ticket__state__receive
+msgid "Tiếp nhận"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_status_category_view_form_srm
+msgid "Trang thái chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_srm_major
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_srm_major
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_srm_major
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_origin_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_origin_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_origin_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_origin_id
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Trường"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_university_major
+msgid "Trường - ngành"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_university_view_kanban_action_main_srm
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_srm_school
+msgid "Trường học"
+msgstr ""
+
+#. module: th_srm
+#: model:res.groups,name:th_srm.group_srm_manager
+msgid "Trưởng nhóm"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard__th_fee_status
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_fee_status
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_fee_status
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_fee_status
+#: model_terms:ir.ui.view,arch_db:th_srm.change_fee_status_wizard_view_form
+msgid "Trạng Thái Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_status
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__state
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_status
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__state
+msgid "Trạng thái"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_status_detail
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status_detail__name
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_status_status_detail_id
+msgid "Trạng thái chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_fee_status_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_change_fee_status_wizard__th_fee_status_particular_id
+#: model:ir.model.fields,field_description:th_srm.field_th_fee_status_particular__th_fee_status_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_fee_status_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_fee_status_particular_id
+#: model_terms:ir.ui.view,arch_db:th_srm.change_fee_status_wizard_view_form
+msgid "Trạng thái học phí chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_internship_conditions__name
+msgid "Trạng thái thực tập"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_status_detail_view_tree
+msgid "Tuition Fee"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__tuition_ticket_count
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__tuition_ticket_count
+msgid "Tuition Ticket Count"
+msgstr "Số phiếu học phí"
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__activity_exception_decoration
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__activity_exception_decoration
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__activity_exception_decoration
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__activity_exception_decoration
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__activity_exception_decoration
+#: model:ir.model.fields,help:th_srm.field_th_student__activity_exception_decoration
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__activity_exception_decoration
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__name
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__name
+#: model:ir.model.fields,field_description:th_srm.field_th_student__name
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__name
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_tuition_period_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_ticket_view_form
+msgid "Tên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_subject__name
+msgid "Tên môn học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__name
+msgid "Tên phiếu"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_srm_log_note_search
+msgid "Tìm kiếm Lognote"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_period_view_form
+msgid "Tìm kiếm danh sách sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_student_status_detail
+msgid "Tình Trạng Chi Tiết Học tập"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.change_status_student_wizard_view_form
+msgid "Tình Trạng Chi Tiết Sinh Viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_student_status
+#: model:ir.model,name:th_srm.model_th_student_status
+msgid "Tình Trạng Học Tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_status_detail
+msgid "Tình Trạng Học Tập Chi Tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__th_completed_learning_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_completed_learning_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__th_completed_learning_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_completed_learning_vstep
+msgid "Tình Trạng Kết Thúc Khóa Học Chi Tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__th_stop_learning_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_stop_learning_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_stop_learning_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__th_stop_learning_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__th_stop_learning_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_stop_learning_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_stop_learning_vstep
+msgid "Tình Trạng Ngưng Học Chi Tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__th_status
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_status
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_status
+#: model_terms:ir.ui.view,arch_db:th_srm.change_status_student_wizard_view_form
+msgid "Tình Trạng Sinh Viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__th_status_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_status_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_status_vstep
+msgid "Tình Trạng Sinh Viên Vstep"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_status_detail_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_status_detail_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_status_detail_id
+msgid "Tình Trạng học tập chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__th_on_learning_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_on_learning_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__th_on_learning_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_on_learning_vstep
+msgid "Tình Trạng Đang Học Chi Tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status__name
+msgid "Tình trạng Học Tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_status_status_detail_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_status_status_detail_id
+msgid "Tình trạng chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__th_student_status_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_student_status_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_student_status_particular
+msgid "Tình trạng chi tiết sinh viên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_status_category_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_status_status_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_status_category_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_status_status_id
+#: model:ir.ui.menu,name:th_srm.srm_menu_th_status_category_view_srm_act
+msgid "Tình trạng gọi"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_learning_status_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_learning_status_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status_detail__th_student_status_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_learning_status_id
+#: model:ir.ui.menu,name:th_srm.srm_menu_student_status
+msgid "Tình trạng học tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student_status__th_status_detail_ids
+#: model:ir.ui.menu,name:th_srm.srm_menu_status_detail
+msgid "Tình trạng học tập chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_exempted_subject
+#: model:ir.model,name:th_srm.model_th_exempted_subject
+#: model:ir.model.fields,field_description:th_srm.field_th_exempted_subject__name
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_exempted_sub
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_exempted_sub
+#: model:ir.ui.menu,name:th_srm.srm_menu_exempted_subject
+msgid "Tình trạng miễn môn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_exempted_sub_detail_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_exempted_sub_detail_id
+msgid "Tình trạng miễn môn chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_all_student_view_search_for_manager
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_lead_view_search_vstep
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_warehouse_view_search
+msgid "Tình trạng ngưng học chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_status_student_particular
+#: model:ir.model.fields,field_description:th_srm.field_th_status_student_particular__th_status_student_particular
+msgid "Tình trạng sinh viên chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_status_payment
+msgid "Tình trạng thanh toán"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_subject_registration_status
+#: model:ir.model,name:th_srm.model_th_subject_registration_status
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_subject_registration_status
+#: model:ir.model.fields,field_description:th_srm.field_th_subject_registration_status__name
+#: model:ir.ui.menu,name:th_srm.srm_menu_subject_registration_status
+msgid "Tình trạng đăng ký môn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_religion_id
+msgid "Tôn giáo"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Tạo Phiếu Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_period_view_form
+msgid "Tạo Phiếu Học Phí Thủ Công"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_period_view_form
+msgid "Tạo Phiếu Học Tập"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.actions.act_window,help:th_srm.action_menu_student_warehouse
+msgid "Tạo mới chứng từ"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/tuition.py:0
+#, python-format
+msgid "Tạo phiếu học phí thủ công"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_import_srm_view_form
+msgid "Tải lên"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_import_study_result__file
+msgid "Tải lên tập tin của bạn"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_import_srm_view_form
+msgid "Tệp tin Excel"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_state_id
+msgid "Tỉnh/ TP (Hộ khẩu)"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Tỉnh/ Tp"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_status__graduated
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_status__graduated
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_status__graduated
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_status__graduated
+msgid "Tốt Nghiệp"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_number_of_credits
+msgid "Tổng số tín chỉ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_check_all_interact_wizard__th_keyword
+msgid "Từ khóa"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_list_student_in_tuition_period_id
+msgid "Từng bản ghi trong danh sách sinh viên import ở đợt"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_import_learning_results_wizard__file
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__file
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period_wizard__file
+msgid "Upload File"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_team_view_form
+msgid "VD: Đội 01"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_change_status_student_wizard__is_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__is_vstep
+#: model:ir.model.fields,field_description:th_srm.field_th_student__is_vstep
+msgid "VSTEP"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/learning.py:0
+#, python-format
+msgid "View details students find"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_ballot_type__website_message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__website_message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__website_message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__website_message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_srm_team__website_message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_student__website_message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__website_message_ids
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,help:th_srm.field_th_ballot_type__website_message_ids
+#: model:ir.model.fields,help:th_srm.field_th_learning_period__website_message_ids
+#: model:ir.model.fields,help:th_srm.field_th_learning_ticket__website_message_ids
+#: model:ir.model.fields,help:th_srm.field_th_list_student_in_tuition_period__website_message_ids
+#: model:ir.model.fields,help:th_srm.field_th_srm_team__website_message_ids
+#: model:ir.model.fields,help:th_srm.field_th_student__website_message_ids
+#: model:ir.model.fields,help:th_srm.field_th_tuition_period__website_message_ids
+#: model:ir.model.fields,help:th_srm.field_th_tuition_ticket__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.change_fee_status_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.change_quantity_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.change_semester_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.change_status_student_wizard_view_form
+msgid "Xác Nhận"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.srm_assign_leads_form
+#: model_terms:ir.ui.view,arch_db:th_srm.view_popup_refund_th_invoice_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.view_th_temp_assign_wizard_form
+msgid "Xác nhận"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Xã / Phường"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__state__handle
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_ticket__state__handle
+msgid "Xử lý"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "ZIP"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__zip
+msgid "Zip"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.server,name:th_srm.ir_cron_revert_temp_assignments_ir_actions_server
+#: model:ir.cron,cron_name:th_srm.ir_cron_revert_temp_assignments
+msgid "[SRM] Revert người phụ trách tạm thời khi hết hạn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_origin
+msgid "xuất sứ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_status__on_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_status_vstep__on_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_status__on_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_status_vstep__on_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_status__on_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_status__on_learning
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_status_vstep__on_learning
+msgid "Đang Học"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_is_temp_active
+msgid "Đang giao chăm sóc tạm thời"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_status_vstep__on_learning
+msgid "Đang học"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_learning_period_view_form
+msgid "Điều kiện"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_check_exam_conditions_wizard__th_exam_conditions
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_exam_conditions
+msgid "Điều kiện thi"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_internship_conditions
+#: model:ir.model,name:th_srm.model_th_internship_conditions
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_internship
+#: model:ir.ui.menu,name:th_srm.srm_menu_internship_conditions
+msgid "Điều kiện thực tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_internship_detail_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_internship_detail_id
+msgid "Điều kiện thực tập chi tiết"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_attendance_score
+msgid "Điểm chuyên cần"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_test_score_1
+msgid "Điểm kiểm tra 1"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_study_result__th_test_score_2
+msgid "Điểm kiểm tra 2"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_partner_phone
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_partner_phone
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_partner_phone
+msgid "Điện thoại"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_partner_phone2
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_partner_phone2
+msgid "Điện thoại 2"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_partner_phone2
+msgid "Điện thoại2"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_period__th_status__posted
+msgid "Đã tạo phiếu học phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_period__th_status__created_ticket
+msgid "Đã tạo phiếu học tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_CRM_refund_has_been_created
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Đã tạo đơn rút học phí bên CRM"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/wizard/srm_import_wizard.py:0
+#, python-format
+msgid "Đã xảy ra lỗi khi nhập SRM, vui lòng liên hệ với quản trị viên!"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_change_status_student_wizard__th_status__close_station
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_ticket__th_status__close_station
+#: model:ir.model.fields.selection,name:th_srm.selection__th_status_student_particular__th_status__close_station
+#: model:ir.model.fields.selection,name:th_srm.selection__th_student__th_status__close_station
+msgid "Đóng trạm"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/tuition.py:0
+#, python-format
+msgid "Đơn Hàng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__sale_order_ids
+#: model:ir.ui.menu,name:th_srm.srm_menu_sale_order_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_tuition_ticket_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.view_popup_refund_th_invoice_srm
+msgid "Đơn hàng"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.order_form_inherit_srm
+msgid "Đơn hàng chờ hoàn tiền"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_sale_orders_refund_invoice_srm
+msgid "Đơn hàng cần hoàn tiền"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.sale_order_search_inherit_srm
+msgid "Đơn hàng cần hoàn tiền SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_refund_invoice_srm
+msgid "Đơn hàng cần hoàn tiền srm"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.sale_order_search_inherit_srm
+msgid "Đơn hàng cần thanh toán CRM"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.sale_order_search_inherit_srm
+msgid "Đơn hàng cần thanh toán SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_sale_orders_receive_invoice_srm
+msgid "Đơn hàng thu SRM"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.order_form_inherit_srm
+msgid "Đơn hàng đã hoàn"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.th_sale_orders_refunded_invoice_srm
+msgid "Đơn hàng đã hoàn tiền"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.sale_order_search_inherit_srm
+msgid "Đơn hàng đã hoàn tiền SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_sale_order__th_refunded_invoice_srm
+msgid "Đơn hàng đã hoàn tiền srm"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.order_form_inherit_srm
+msgid "Đơn hàng đã hoàn toàn bộ"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.sale_order_search_inherit_srm
+msgid "Đơn hàng đã thanh toán CRM"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.sale_order_search_inherit_srm
+msgid "Đơn hàng đã thanh toán SRM"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_srm_owner_id
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_srm_owner_id
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_srm_owner_id
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_owner_id
+msgid "Đơn vị sở hữu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_uom
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_uom
+msgid "Đơn vị tính"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_check_exam_conditions_wizard__th_exam_conditions__eligible
+#: model:ir.model.fields.selection,name:th_srm.selection__th_study_result__th_exam_conditions__eligible
+msgid "Đạt"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields.selection,name:th_srm.selection__th_refund_invoice_srm__date_mode__custom
+msgid "Đặc thù"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Địa chỉ"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_street
+msgid "Địa chỉ (Hộ khẩu)"
+msgstr ""
+
+#. module: th_srm
+#: model_terms:ir.ui.view,arch_db:th_srm.th_student_view_form
+msgid "Địa chỉ..."
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__th_srm_graduation_system_id
+#: model:ir.model.fields,field_description:th_srm.field_account_move__th_srm_graduation_system_id
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__th_srm_graduation_system_id
+msgid "Đối tượng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.action_menu_srm_team
+#: model:ir.ui.menu,name:th_srm.srm_menu_team
+msgid "Đội Chăm Sóc"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_srm_team
+#: model:ir.model.fields,field_description:th_srm.field_th_student__srm_team_id
+msgid "Đội chăm sóc"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_team_of_user_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_team_of_user_id
+msgid "Đội của người chăm sóc"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_manager_of_user_ids
+msgid "Đội của người phụ trách"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_team_of_create_period_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_team_of_create_period_id
+msgid "Đội của người tạo phiếu"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_srm_assign_leads__th_team_id
+#: model:ir.model.fields,field_description:th_srm.field_th_check_all_interact_wizard__th_srm_team_id
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_team_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_team_id
+#: model:ir.model.fields.selection,name:th_srm.selection__srm_assign_leads__th_team_user__team
+#: model:ir.model.fields.selection,name:th_srm.selection__th_check_all_interact_wizard__th_team_user__team
+#: model:ir.model.fields.selection,name:th_srm.selection__th_learning_period__th_team_user__team
+#: model:ir.model.fields.selection,name:th_srm.selection__th_tuition_period__th_team_user__team
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_team_view_form
+#: model_terms:ir.ui.view,arch_db:th_srm.th_srm_team_view_tree
+msgid "Đội nhóm"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_period__th_user_team_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_period__th_user_team_id
+msgid "Đội nhóm người thực hiện"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_res_users__th_manager_of_user_ids
+msgid "Đội trưởng"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_manager_of_user_id_learning
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_manager_of_user_id
+msgid "Đội trưởng của người chăm sóc"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_manager_of_create_period_learning
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_manager_of_create_period
+msgid "Đội trưởng của người tạo phiếu"
+msgstr ""
+
+#. module: th_srm
+#. odoo-python
+#: code:addons/th_srm/models/learning.py:0
+#: code:addons/th_srm/wizard/srm_share_opportunities_wizard.py:0
+#, python-format
+msgid ""
+"Đội/Nhóm '%s' chưa có thành viên. Vui lòng thêm thành viên vào nhóm để thực "
+"hiện chức năng này"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.srm_action_tuition_period
+#: model:ir.ui.menu,name:th_srm.srm_menu_tuition_period
+msgid "Đợt Chăm Sóc Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.actions.act_window,name:th_srm.srm_action_learning_period
+#: model:ir.model,name:th_srm.model_th_learning_period
+#: model:ir.ui.menu,name:th_srm.srm_menu_learning_period
+msgid "Đợt Chăm Sóc Học Tập"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_student__th_tuition_period_id
+msgid "Đợt Thu Gần Nhất"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model,name:th_srm.model_th_tuition_period
+#: model:ir.model.fields,field_description:th_srm.field_account_bank_statement_line__tuition_period_id
+#: model:ir.model.fields,field_description:th_srm.field_account_move__tuition_period_id
+#: model:ir.model.fields,field_description:th_srm.field_account_payment__tuition_period_id
+msgid "Đợt Thu Học Phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_list_student_in_tuition_period__th_tuition_period_id
+#: model:ir.model.fields,field_description:th_srm.field_th_tuition_ticket__th_tuition_period_id
+msgid "Đợt học phí"
+msgstr ""
+
+#. module: th_srm
+#: model:ir.model.fields,field_description:th_srm.field_th_learning_ticket__th_learning_period_id
+msgid "Đợt học tập"
+msgstr ""

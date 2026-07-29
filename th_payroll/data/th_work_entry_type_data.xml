@@ -1,0 +1,26 @@
+<odoo>
+    <record id="th_leave_annual" model="hr.work.entry.type">
+        <field name="name">Nghỉ phép</field>
+        <field name="code">LEAVE_ANNUAL_P</field>
+        <field name="is_leave" eval="True"/>
+    </record>
+
+    <record id="th_resource_calendar_leave" model="hr.work.entry.type">
+        <field name="name">Nghỉ lễ tết</field>
+        <field name="code">LEAVE_PH</field>
+        <field name="th_is_resource_calendar_leave" eval="True"/>
+    </record>
+
+    <record id="th_leave_stat" model="hr.work.entry.type">
+        <field name="name">Chế độ</field>
+        <field name="code">LEAVE_STAT_P</field>
+        <field name="is_leave" eval="True"/>
+    </record>
+
+    <record id="th_leave_unpaid" model="hr.work.entry.type">
+        <field name="name">Nghỉ không lương</field>
+        <field name="code">LEAVE_UNPAID</field>
+        <field name="is_leave" eval="True"/>
+    </record>
+
+</odoo>

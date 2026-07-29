@@ -1,0 +1,46 @@
+#. module: th_contact
+#: model_terms:ir.ui.view,arch_db:th_contact.th_th_view_partner_form_inherit_inherit
+msgid "<span class=\"o_form_label o_td_label\" name=\"address_name\">\n"
+"                        <b attrs=\"{'invisible': [('is_company','=', True)]}\">Permanent Address</b>\n"
+"                        <b attrs=\"{'invisible': [('is_company','=', False)]}\">Address</b>\n"
+"                    </span>"
+msgstr "<span class=\"o_form_label o_td_label\" name=\"address_name\">\n"
+"                        <b attrs=\"{'invisible': [('is_company','=', True)]}\">Hộ khẩu thường trú</b>\n"
+"                        <b attrs=\"{'invisible': [('is_company','=', False)]}\">Địa chỉ</b>\n"
+"                    </span>"
+
+
+#. module: th_contact
+#: model_terms:ir.ui.view,arch_db:th_contact.th_view_partner_form_inherit
+msgid "Street..."
+msgstr "Địa chỉ"
+
+#. module: th_contact
+#: model_terms:ir.ui.view,arch_db:th_contact.th_view_partner_form_inherit
+msgid "Street 2..."
+msgstr "Địa chỉ, đường..."
+
+#. module: th_contact
+#: model_terms:ir.ui.view,arch_db:th_contact.th_view_partner_form_inherit
+msgid "City"
+msgstr "Quận/huyện"
+
+#. module: th_contact
+#: model_terms:ir.ui.view,arch_db:th_contact.th_view_partner_form_inherit
+msgid "State"
+msgstr "Tỉnh/TP"
+
+#. module: th_contact
+#: model_terms:ir.ui.view,arch_db:th_contact.th_view_partner_form_inherit
+msgid "ZIP"
+msgstr "Mã bưu điện"
+
+#. module: th_contact
+#: model_terms:ir.ui.view,arch_db:th_contact.th_view_partner_form_inherit
+msgid "Country"
+msgstr "Quốc gia"
+
+#. module: base
+#: model_terms:ir.ui.view,arch_db:base.view_partner_form
+msgid "State"
+msgstr "Tỉnh/TP"

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sale_order_cancel_view_form_inherit" model="ir.ui.view">
+        <field name="name">sale_order_cancel_view_form_inherit</field>
+        <field name="model">sale.order.cancel</field>
+        <field name="inherit_id" ref="sale.sale_order_cancel_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/group/field[@name='order_id']" position="after">
+                <field name="th_crm_lead_id" invisible="1"/>
+                <field name="th_apm_lead_id" invisible="1"/>
+                <field name="th_srm_lead_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//form/footer/button[@name='action_send_mail_and_cancel']" position="attributes">
+                <attribute name="attrs">{'invisible': ['|', '|',
+                    ('th_crm_lead_id', '!=', False),
+                    ('th_apm_lead_id', '!=', False),
+                    ('th_srm_lead_id', '!=', False)]}
+                </attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_maintenance_barcode_mode" name="Barcode Mode"
+                  parent="maintenance.menu_maintenance_title"
+                  sequence="3" action="maintenance_barcode_mode_action"/>
+
+        <menuitem id="specification_type_categ"
+                  name="Thông số kỹ thuật"
+                  action="specification_type_action"
+                  parent="maintenance.menu_maintenance_configuration" sequence="5"/>
+
+        <menuitem id="specification_line"
+                  name="Dòng thông số kỹ thuật"
+                  action="specification_line_action"
+                  parent="maintenance.menu_maintenance_configuration" sequence="5"/>
+
+        <menuitem id="specification_private_type"
+                  name="Thông tin riêng"
+                  action="specification_private_type_action"
+                  parent="maintenance.menu_maintenance_configuration" sequence="6"/>
+
+        <menuitem id="menu_asset_list"
+                  name="Tài sản"
+                  parent="maintenance.menu_maintenance_title"
+                  sequence="-1"/>
+
+<!--        <menuitem id="menu_equipment_form"-->
+<!--                  name="Danh mục tài sản"-->
+<!--                  parent="th_maintenance.menu_asset_list"-->
+<!--                  action="action_owner_equipment_kanban"/>-->
+
+        <menuitem id="menu_approval_request_maintenance"
+                  name="Cấp phát tài sản"
+                  parent="maintenance.menu_maintenance_title"
+                  action="action_asset_allocation"
+                  groups="th_maintenance.group_equipment_leader,maintenance.group_equipment_manager"
+                  sequence="1"/>
+
+        <menuitem id="menu_asset_state"
+                  name="Trạng thái cấp phát tài sản"
+                  action="action_asset_state_views"
+                  parent="maintenance.menu_maintenance_configuration" sequence="7"/>
+
+<!--        <menuitem id="menu_sim_state"-->
+<!--                  name="Trạng thái sim"-->
+<!--                  action="action_sim_state_views"-->
+<!--                  parent="maintenance.menu_maintenance_configuration" sequence="5"/>-->
+
+        <menuitem id="menu_equipment_state"
+                  name="Trạng thái tài sản"
+                  action="action_equipment_state_views"
+                  parent="maintenance.menu_maintenance_configuration" sequence="7"/>
+
+        <menuitem id="menu_asset_allocation_ticket" name="Phiếu cấp phát" parent="maintenance.menu_maintenance_title"
+                  sequence="1" action="action_asset_allocation_ticket"/>
+
+        <menuitem id="menu_th_fix_request" name="Sửa Chữa" parent="maintenance.menu_maintenance_title"
+                  action="action_th_fix_request"/>
+
+        <menuitem id="menu_th_stocktaking" name="Kiểm kê" parent="maintenance.menu_maintenance_title"
+                  action="stocktaking_view_type_action"/>
+
+
+        <record model="ir.ui.menu" id="maintenance.menu_maintenance_stage_configuration">
+            <field name="groups_id" eval="[(4,ref('maintenance.group_equipment_manager'))]"/>
+        </record>
+
+        <record model="ir.ui.menu" id="maintenance.maintenance_menu_config_activity_type">
+            <field name="groups_id" eval="[(4,ref('maintenance.group_equipment_manager'))]"/>
+        </record>
+
+        <record id="maintenance.menu_equipment_form" model="ir.ui.menu">
+            <field name="active" eval="True"/>
+            <field name="groups_id" eval="[(3, ref('base.group_no_one'))]"/>
+            <field name="name">Tất cả tài sản</field>
+            <field name="parent_id" ref="th_maintenance.menu_asset_list"/>
+        </record>
+
+        <record id="maintenance.maintenance_reporting" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
+
+        <record id="th_maintenance.menu_maintenance_barcode_mode" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
+
+        <record id="maintenance.menu_m_dashboard" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
+
+        <record id="maintenance.menu_m_request_calendar" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
+
+        <record id="maintenance.menu_m_request" model="ir.ui.menu">
+            <!--đổi vị trí menu Bảo trì-->
+            <field name="sequence">2</field>
+            <!-- Giới hạn chỉ có quyền mới được vào bảo trì-->
+            <field name="groups_id"
+                   eval="[(6, 0, [ref('th_maintenance.group_equipment_leader'), ref('maintenance.group_equipment_manager')])]"/>
+
+        </record>
+
+        <record id="maintenance.hr_equipment_action" model="ir.actions.act_window">
+            <field name="view_mode">tree,kanban,form</field>
+            <field name="view_id" ref="maintenance.hr_equipment_view_tree"/>
+        </record>
+
+        <record id="maintenance.hr_equipment_request_action" model="ir.actions.act_window">
+            <field name="view_mode">tree,kanban,form,pivot,graph,calendar</field>
+            <field name="view_id" ref="maintenance.hr_equipment_request_view_tree"/>
+        </record>
+
+    </data>
+</odoo>

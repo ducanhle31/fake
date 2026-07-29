@@ -1,0 +1,55 @@
+<odoo>
+    <data noupdate="1">
+        <!-- Trạng thái dự án ngắn hạn -->
+        <record id="th_project_status_short_approved" model="th.project.status">
+            <field name="name">Phê duyệt dự án</field>
+            <field name="th_type_status">short_status</field>
+        </record>
+
+        <record id="th_project_status_short_in_progress" model="th.project.status">
+            <field name="name">Đang triển khai dự án</field>
+            <field name="th_type_status">short_status</field>
+        </record>
+
+        <record id="th_project_status_short_completed" model="th.project.status">
+            <field name="name">Hoàn thành dự án</field>
+            <field name="th_type_status">short_status</field>
+        </record>
+
+        <record id="th_project_status_short_closed" model="th.project.status">
+            <field name="name">Đóng dự án</field>
+            <field name="th_type_status">short_status</field>
+        </record>
+
+        <record id="th_project_status_short_cancelled" model="th.project.status">
+            <field name="name">Tạm dừng/Hủy</field>
+            <field name="th_type_status">short_status</field>
+        </record>
+
+        <!-- Trạng thái dự án dài hạn -->
+        <record id="th_project_status_long_approved" model="th.project.status">
+            <field name="name">Phê duyệt dự án</field>
+            <field name="th_type_status">long_status</field>
+        </record>
+
+        <record id="th_project_status_long_in_progress" model="th.project.status">
+            <field name="name">Đang triển khai dự án</field>
+            <field name="th_type_status">long_status</field>
+        </record>
+
+        <record id="th_project_status_long_completed" model="th.project.status">
+            <field name="name">Hoàn thành dự án</field>
+            <field name="th_type_status">long_status</field>
+        </record>
+
+        <record id="th_project_status_long_closed" model="th.project.status">
+            <field name="name">Đóng dự án</field>
+            <field name="th_type_status">long_status</field>
+        </record>
+
+        <record id="th_project_status_long_cancelled" model="th.project.status">
+            <field name="name">Tạm dừng/Hủy</field>
+            <field name="th_type_status">long_status</field>
+        </record>
+    </data>
+</odoo>

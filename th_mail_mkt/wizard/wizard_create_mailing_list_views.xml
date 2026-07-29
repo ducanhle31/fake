@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_th_wizard_create_mailing_list_form" model="ir.ui.view">
+        <field name="name">th.wizard.create.mailing.list.form</field>
+        <field name="model">th.wizard.create.mailing.list</field>
+        <field name="arch" type="xml">
+            <form string="Tạo danh sách mail">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="th_mailing_team_id"/>
+                            <field name="th_ownership_unit_id"/>
+                        </group>
+                        <group>
+                            <field name="th_source"/>
+                            <field name="th_model_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_model_name" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Bộ lọc">
+                        <field name="mailing_domain"
+                               widget="domain"
+                               options="{'model': 'th_model_name'}"
+                        />
+                    </group>
+
+
+
+                    <footer>
+                        <button string="Tạo danh sách mail"
+                                type="object"
+                                name="action_create_mailing_list"
+                                class="btn-primary"/>
+                        <button string="Hủy" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- action và menuitem giữ nguyên -->
+    <record id="action_th_wizard_create_mailing_list" model="ir.actions.act_window">
+        <field name="name">Tạo Mailing List</field>
+        <field name="res_model">th.wizard.create.mailing.list</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

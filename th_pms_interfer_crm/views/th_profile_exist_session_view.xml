@@ -1,0 +1,66 @@
+<odoo>
+
+    <record id="th_profile_exist_session_tree_view" model="ir.ui.view">
+        <field name="name">th_profile_exist_session_tree_view</field>
+        <field name="model">th.profile.exist.session</field>
+        <field name="arch" type="xml">
+            <tree delete="0">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_profile_exist_session_form_view" model="ir.ui.view">
+        <field name="name">th_profile_exist_session_form_view</field>
+        <field name="model">th.profile.exist.session</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_take_profile" type="object" string="Duyệt hồ sơ" class="btn btn-primary"/>
+                    <button name="action_take_upload_profile" type="object" string="Duyệt hồ sơ tải lên"
+                            class="btn btn-primary"
+                            attrs="{'invisible': [('th_student_profile_count', '!=', 0)]}"/>
+                    <button name="action_download_template" type="object" string="Lấy file mẫu" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_exist_profile" type="object" class="oe_stat_button" icon="fa-star"
+                                attrs="{'invisible': [('th_student_profile_count', '=', 0)]}">
+                            <field name="th_student_profile_count" widget="statinfo" string="Hồ sơ đã bàn giao"/>
+                        </button>
+                        <button name="action_open_selected_exist_profile" type="object" class="oe_stat_button" icon="fa-star"
+                                attrs="{'invisible': ['|',('th_student_selected_profile_count', '=', 0),('th_student_profile_count', '!=', 0)]}">
+                            <field name="th_student_selected_profile_count" widget="statinfo" string="Hồ sơ đã chọn"/>
+                        </button>
+                    </div>
+                    <div>
+                        <h1>
+                            <field name="name" required="1" placeholder="Tên đợt bàn giao..."
+                                   attrs="{'readonly': [('th_student_selected_profile_count', '!=', 0)]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <label for="th_date_from" string="Chọn ngày"/>
+                        <div name="dates" class="o_row">
+                            <field name="th_date_from" widget="daterange" options='{"related_end_date": "th_date_to"}'/>
+                            <i class="fa fa-long-arrow-right mx-2 oe_edit_only" aria-label="Arrow icon" title="Arrow"/>
+                            <i class="fa fa-long-arrow-right mx-2 oe_read_only" aria-label="Arrow icon" title="Arrow" attrs="{'invisible': [('th_date_from', '=', False), ('th_date_to', '=', False)]}"/>
+                            <field name="th_date_to" widget="daterange" options='{"related_start_date": "th_date_from"}'/>
+                        </div>
+                        <field name="th_exist_session_list" filename="th_file_name"
+                               attrs="{'readonly': [('th_student_profile_count', '!=', 0)]}"/>
+                        <field name="th_file_name" invisible="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_profile_exist_session_action" model="ir.actions.act_window">
+        <field name="name">Đợt hồ sơ tồn hàng tháng</field>
+        <field name="res_model">th.profile.exist.session</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

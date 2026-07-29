@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="th_mkt_project_task_type_view_tree" model="ir.ui.view">
+        <field name="name">th.mkt.project.task.type.view.tree</field>
+        <field name="model">th.mkt.project.task.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="th_mkt_project_task_ids" widget="many2many_tags" />
+                <field name="fold" optional="show"/>
+                <field name="th_is_send_email" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_mkt_project_task_type_view_form" model="ir.ui.view">
+        <field name="name">th.mkt.project.task.type.view.form</field>
+        <field name="model">th.mkt.project.task.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="sequence" groups="base.group_no_one"/>
+                            <field name="th_is_send_email" />
+                        </group>
+                        <group>
+                            <field name="fold"/>
+                            <field name="th_mkt_project_task_ids" widget="many2many_tags" options="{'color_field': 'color'}" />
+                            <field name="th_is_manager_only_stage" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_mkt_project_task_type_view_kanban" model="ir.ui.view">
+        <field name="name">th.mkt.project.task.type.view.kanban</field>
+        <field name="model">th.mkt.project.task.type</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" sample="1">
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_record oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <!-- <field name="th_mkt_project_task_ids" /> -->
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+</odoo>

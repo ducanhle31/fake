@@ -1,0 +1,33 @@
+# -*- coding: utf-8 -*-
+{
+    'name': "TH Remove Widget",
+    'author': "ABS",
+    'summary': """TH Remove Widget""",
+    'category': "AUM Business System/ Remove Widget",
+    'website': "https://aum.edu.vn/",
+    'version': "16.0.1",
+    'license': "LGPL-3",
+    'depends': [
+        # 'th_base',
+        # 'calendar',
+        'th_helpdesk_ce',
+        # 'crm',
+        # 'hr',
+        'hr_recruitment',
+        'payment',
+        'project',
+        # 'sms',
+        # 'website_sms',
+        'th_apm',
+        # 'th_crm',
+        'th_crm_b2b',
+        'th_project_itc',
+        # 'th_setup_parameters',
+    ],
+    'data': [
+        'views/th_remove_phone_widget.xml',
+    ],
+    'installable': True,
+    'application': False,
+    'auto_install': False,
+}

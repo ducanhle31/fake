@@ -1,0 +1,20 @@
+<odoo>
+    <record id="view_th_helpdesk_rating_wizard_form" model="ir.ui.view">
+        <field name="name">th.helpdesk.rating.wizard.form</field>
+        <field name="model">th.helpdesk.rating.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bạn có hài lòng với phiếu hỗ trợ này không?">
+                <group>
+                    <field name="th_ticket_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="th_rating_id" invisible="1"/>
+                    <field name="th_rating"/>
+                    <field name="th_comment"/>
+                </group>
+                <footer>
+                    <button name="action_th_rate" type="object" string="Gửi đánh giá" class="btn-primary"/>
+                    <button string="Hủy" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

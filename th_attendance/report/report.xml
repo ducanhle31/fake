@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="th_att_unknown_employee_report_xlsx" model="ir.actions.report">
+        <field name="name">Attendance Unknown Employee</field>
+        <field name="model">report.th_attendance.att_unknown_emp_xlsx</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th_attendance.att_unknown_emp_xlsx</field>
+        <field name="report_file">th_attendance.att_unknown_emp_xlsx</field>
+        <field name="print_report_name">'Unknown Employee List'</field>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

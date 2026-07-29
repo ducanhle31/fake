@@ -1,0 +1,27 @@
+{
+    'name': 'ABS SRM B2B',
+    'author': "AUM Company",
+    'summary': 'ABS SRM B2B',
+    'category': 'AUM Business System/ SRM B2B',
+    'website': 'https://aum.edu.vn/',
+    'version': '16.0.01112024',
+    'license': 'LGPL-3',
+    'depends': ['th_srm', 'form_readonly'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'views/university_view_kanban.xml',
+        'views/student.xml',
+        'views/tuition.xml',
+        'views/learning.xml',
+        'views/srm_sale_order_b2b.xml',
+        'views/srm_account_move_b2b.xml',
+        'views/th_ownership_view.xml',
+        'views/th_receipt_expenditure_book.xml',
+        'views/menu.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}
+# -*- coding: utf-8 -*-

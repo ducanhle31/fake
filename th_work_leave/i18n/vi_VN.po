@@ -1,0 +1,835 @@
+#. module: th_work_leave
+#: model:mail.template,body_html:th_work_leave.th_notifications_missing_checkin_checkout_manager
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Arial; color: black; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"padding: 16px; background-color: white; color: black; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <tr><td valign=\"top\" style=\"font-family:Arial;font-size:13.5px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-family:Arial;font-size:13.5px;\">Please note that your department has following forgotten attendance data during the last <t t-out=\"ctx.get('notify_interval')\"/>-days period.</span><br/><br/>\n"
+"                                    <t t-set=\"count\" t-value=\"1\"/>\n"
+"                                         <t t-foreach=\"ctx.get('employee')\" t-as=\"employee\">\n"
+"                                             <t t-set=\"not_checkin_morning_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkin and l.is_morning_shift)\"/>\n"
+"                                             <t t-set=\"not_checkin_afternoon_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkin and not l.is_morning_shift)\"/>\n"
+"                                             <t t-set=\"not_checkout_morning_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkout and l.is_morning_shift)\"/>\n"
+"                                             <t t-set=\"not_checkout_afternoon_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkout and not l.is_morning_shift)\"/>\n"
+"                                             <span style=\"font-weight: bold;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"count\"/>. <t t-out=\"employee.name\"/></span>\n"
+"                                             <ul style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">\n"
+"                                                 <li t-if=\"not_checkin_morning_date or not_checkout_morning_date\">Morning shift\n"
+"                                                     <ul>\n"
+"                                                         <li t-if=\"not_checkin_morning_date\">Check in:\n"
+"                                                             <t t-set=\"date_len\" t-value=\"len(not_checkin_morning_date)-1\"/>\n"
+"                                                             <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                             <t t-foreach=\"not_checkin_morning_date\" t-as=\"date\">\n"
+"                                                                 <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                             </t>\n"
+"                                                         </li>\n"
+"                                                         <li t-if=\"not_checkout_morning_date\">Check out:\n"
+"                                                             <t t-set=\"date_len\" t-value=\"len(not_checkout_morning_date)-1\"/>\n"
+"                                                             <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                             <t t-foreach=\"not_checkout_morning_date\" t-as=\"date\">\n"
+"                                                                 <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                             </t>\n"
+"                                                         </li>\n"
+"                                                     </ul>\n"
+"\n"
+"                                                 </li>\n"
+"                                                 <li t-if=\"not_checkin_afternoon_date or not_checkout_afternoon_date\">Afternoon shift\n"
+"                                                     <ul>\n"
+"                                                         <li t-if=\"not_checkin_afternoon_date\">Check in:\n"
+"                                                             <t t-set=\"date_len\" t-value=\"len(not_checkin_afternoon_date)-1\"/>\n"
+"                                                             <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                             <t t-foreach=\"not_checkin_afternoon_date\" t-as=\"date\">\n"
+"                                                                 <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                             </t>\n"
+"                                                         </li>\n"
+"                                                         <li t-if=\"not_checkout_afternoon_date\">Check out:\n"
+"                                                             <t t-set=\"date_len\" t-value=\"len(not_checkout_afternoon_date)-1\"/>\n"
+"                                                             <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                             <t t-foreach=\"not_checkout_afternoon_date\" t-as=\"date\">\n"
+"                                                                 <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                             </t>\n"
+"                                                         </li>\n"
+"                                                     </ul>\n"
+"                                                 </li>\n"
+"                                             </ul>\n"
+"                                             <t t-set=\"count\" t-value=\"count + 1\"/>\n"
+"                                         </t>\n"
+"                                    <br/>\n"
+"\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Please do the needful to regularize this status by correcting the above or by getting the respective subordinates to apply the leave (time off) accordingly.</span><br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Thanks,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Human Resource Department</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 0px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">This is a system generated email on behalf of Aum Business System.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Arial; color: black; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"padding: 16px; background-color: white; color: black; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <tr><td valign=\"top\" style=\"font-family:Arial;font-size:13.5px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-family:Arial;font-size:13.5px;\">Xin lưu ý rằng nhân sự thuộc bộ phận của bạn đã thiếu những dữ liệu chấm công sau trong vòng <t t-out=\"ctx.get('notify_interval')\"/> ngày qua.</span><br/><br/>\n"
+"                                    <t t-set=\"count\" t-value=\"1\"/>\n"
+"                                         <t t-foreach=\"ctx.get('employee')\" t-as=\"employee\">\n"
+"                                             <t t-set=\"not_checkin_morning_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkin and l.is_morning_shift)\"/>\n"
+"                                             <t t-set=\"not_checkin_afternoon_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkin and not l.is_morning_shift)\"/>\n"
+"                                             <t t-set=\"not_checkout_morning_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkout and l.is_morning_shift)\"/>\n"
+"                                             <t t-set=\"not_checkout_afternoon_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkout and not l.is_morning_shift)\"/>\n"
+"                                             <span style=\"font-weight: bold;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"count\"/>. <t t-out=\"employee.name\"/></span>\n"
+"                                             <ul style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">\n"
+"                                                 <li t-if=\"not_checkin_morning_date or not_checkout_morning_date\">Ca sáng\n"
+"                                                     <ul>\n"
+"                                                         <li t-if=\"not_checkin_morning_date\">Công vào:\n"
+"                                                             <t t-set=\"date_len\" t-value=\"len(not_checkin_morning_date)-1\"/>\n"
+"                                                             <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                             <t t-foreach=\"not_checkin_morning_date\" t-as=\"date\">\n"
+"                                                                 <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                             </t>\n"
+"                                                         </li>\n"
+"                                                         <li t-if=\"not_checkout_morning_date\">Công ra:\n"
+"                                                             <t t-set=\"date_len\" t-value=\"len(not_checkout_morning_date)-1\"/>\n"
+"                                                             <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                             <t t-foreach=\"not_checkout_morning_date\" t-as=\"date\">\n"
+"                                                                 <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                             </t>\n"
+"                                                         </li>\n"
+"                                                     </ul>\n"
+"\n"
+"                                                 </li>\n"
+"                                                 <li t-if=\"not_checkin_afternoon_date or not_checkout_afternoon_date\">Ca chiều\n"
+"                                                     <ul>\n"
+"                                                         <li t-if=\"not_checkin_afternoon_date\">Công vào:\n"
+"                                                             <t t-set=\"date_len\" t-value=\"len(not_checkin_afternoon_date)-1\"/>\n"
+"                                                             <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                             <t t-foreach=\"not_checkin_afternoon_date\" t-as=\"date\">\n"
+"                                                                 <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                             </t>\n"
+"                                                         </li>\n"
+"                                                         <li t-if=\"not_checkout_afternoon_date\">Công ra:\n"
+"                                                             <t t-set=\"date_len\" t-value=\"len(not_checkout_afternoon_date)-1\"/>\n"
+"                                                             <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                             <t t-foreach=\"not_checkout_afternoon_date\" t-as=\"date\">\n"
+"                                                                 <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                             </t>\n"
+"                                                         </li>\n"
+"                                                     </ul>\n"
+"                                                 </li>\n"
+"                                             </ul>\n"
+"                                             <t t-set=\"count\" t-value=\"count + 1\"/>\n"
+"                                         </t>\n"
+"                                    <br/>\n"
+"\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Vui lòng nhắc cấp dưới của bạn nộp phiếu bù công cho những ngày quên chấm công hoặc bổ sung đơn xin nghỉ tương ứng cho những ngày nghỉ làm.</span><br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Xin cảm ơn,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Bộ phận nhân sự</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 0px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">Đây là thư được gửi từ hệ thống, thay mặt cho bộ phận nhân sự.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+
+#. module: th_work_leave
+#: model:mail.template,body_html:th_work_leave.th_notifications_missing_checkin_checkout_employee
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Arial; color: black; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"padding: 16px; background-color: white; color: black; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13.5px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-family:Arial;font-size:13.5px;\">Please note that you have forgotten following attendance data during the last <t t-out=\"ctx.get('notify_interval')\"/>-days period.</span>\n"
+"                                    <ul style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">\n"
+"                                        <li t-if=\"ctx.get('not_checkin_morning_date') or ctx.get('not_checkout_morning_date')\">\n"
+"                                            Morning shift\n"
+"                                            <ul>\n"
+"                                                <li t-if=\"ctx.get('not_checkin_morning_date')\">Check in:\n"
+"                                                    <t t-set=\"date_len\" t-value=\"len(ctx.get('not_checkin_morning_date'))-1\"/>\n"
+"                                                    <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                    <t t-foreach=\"ctx.get('not_checkin_morning_date')\" t-as=\"date\">\n"
+"                                                        <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                    </t>\n"
+"                                                </li>\n"
+"                                                <li t-if=\"ctx.get('not_checkout_morning_date')\">Check out:\n"
+"                                                    <t t-set=\"date_len\" t-value=\"len(ctx.get('not_checkout_morning_date'))-1\"/>\n"
+"                                                    <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                    <t t-foreach=\"ctx.get('not_checkout_morning_date')\" t-as=\"date\">\n"
+"                                                        <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                    </t>\n"
+"                                                </li>\n"
+"                                            </ul>\n"
+"                                        </li>\n"
+"                                        <li t-if=\"ctx.get('not_checkin_afternoon_date') or ctx.get('not_checkout_afternoon_date')\">\n"
+"                                            Afternoon shift\n"
+"                                            <ul>\n"
+"                                                <li t-if=\"ctx.get('not_checkin_afternoon_date')\">Check in:\n"
+"                                                    <t t-set=\"date_len\" t-value=\"len(ctx.get('not_checkin_afternoon_date'))-1\"/>\n"
+"                                                    <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                    <t t-foreach=\"ctx.get('not_checkin_afternoon_date')\" t-as=\"date\">\n"
+"                                                        <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                    </t>\n"
+"                                                </li>\n"
+"                                                <li t-if=\"ctx.get('not_checkout_afternoon_date')\">Check out:\n"
+"                                                    <t t-set=\"date_len\" t-value=\"len(ctx.get('not_checkout_afternoon_date'))-1\"/>\n"
+"                                                    <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                    <t t-foreach=\"ctx.get('not_checkout_afternoon_date')\" t-as=\"date\">\n"
+"                                                        <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                    </t>\n"
+"                                                </li>\n"
+"                                            </ul>\n"
+"                                        </li>\n"
+"                                    </ul>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Please do the needful to regularize this status by correcting the above or by applying the leave (time off) accordingly.</span><br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Thanks,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Human Resource Department</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 0px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                             <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">This is a system generated email on behalf of Aum Business System.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Arial; color: black; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"padding: 16px; background-color: white; color: black; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13.5px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-family:Arial;font-size:13.5px;\">Xin lưu ý rằng những dữ liệu chấm công sau của bạn đã bị thiếu trên hệ thống trong <t t-out=\"ctx.get('notify_interval')\"/> ngày qua.</span>\n"
+"                                    <ul style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">\n"
+"                                        <li t-if=\"ctx.get('not_checkin_morning_date') or ctx.get('not_checkout_morning_date')\">\n"
+"                                            Ca sáng\n"
+"                                            <ul>\n"
+"                                                <li t-if=\"ctx.get('not_checkin_morning_date')\">Công vào:\n"
+"                                                    <t t-set=\"date_len\" t-value=\"len(ctx.get('not_checkin_morning_date'))-1\"/>\n"
+"                                                    <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                    <t t-foreach=\"ctx.get('not_checkin_morning_date')\" t-as=\"date\">\n"
+"                                                        <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                    </t>\n"
+"                                                </li>\n"
+"                                                <li t-if=\"ctx.get('not_checkout_morning_date')\">Công ra:\n"
+"                                                    <t t-set=\"date_len\" t-value=\"len(ctx.get('not_checkout_morning_date'))-1\"/>\n"
+"                                                    <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                    <t t-foreach=\"ctx.get('not_checkout_morning_date')\" t-as=\"date\">\n"
+"                                                        <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                    </t>\n"
+"                                                </li>\n"
+"                                            </ul>\n"
+"                                        </li>\n"
+"                                        <li t-if=\"ctx.get('not_checkin_afternoon_date') or ctx.get('not_checkout_afternoon_date')\">\n"
+"                                            Ca chiều\n"
+"                                            <ul>\n"
+"                                                <li t-if=\"ctx.get('not_checkin_afternoon_date')\">Công vào:\n"
+"                                                    <t t-set=\"date_len\" t-value=\"len(ctx.get('not_checkin_afternoon_date'))-1\"/>\n"
+"                                                    <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                    <t t-foreach=\"ctx.get('not_checkin_afternoon_date')\" t-as=\"date\">\n"
+"                                                        <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                    </t>\n"
+"                                                </li>\n"
+"                                                <li t-if=\"ctx.get('not_checkout_afternoon_date')\">Công ra:\n"
+"                                                    <t t-set=\"date_len\" t-value=\"len(ctx.get('not_checkout_afternoon_date'))-1\"/>\n"
+"                                                    <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                    <t t-foreach=\"ctx.get('not_checkout_afternoon_date')\" t-as=\"date\">\n"
+"                                                        <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                        <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                    </t>\n"
+"                                                </li>\n"
+"                                            </ul>\n"
+"                                        </li>\n"
+"                                    </ul>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Nếu quên chấm công, xin vui lòng nộp phiếu bù công cho ngày công tương ứng. Nếu đó là ngày bạn nghỉ làm, xin vui lòng bổ sung đơn xin nghỉ.</span><br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Xin cảm ơn,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Bộ phận nhân sự</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 0px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                             <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">Đây là thư được gửi từ hệ thống, thay mặt cho bộ phận nhân sự.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+
+#. module: th_work_leave
+#: model:mail.template,body_html:th_work_leave.th_notifications_missing_checkin_checkout_hr_manager
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Arial;color: black; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"padding: 16px; background-color: white; color: black; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13.5px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Please note that the Company has following forgotten attendance data during the last <t t-out=\"ctx.get('notify_interval')\"/>-days period.</span><br/>\n"
+"                                    <t t-foreach=\"ctx.get('department')\" t-as=\"dept\">\n"
+"                                        <t t-set=\"count\" t-value=\"1\"/>\n"
+"                                        <br/>\n"
+"                                         <span style=\"font-weight:bold;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"dept.name\"/></span><br/>\n"
+"                                        <t t-foreach=\"ctx.get('employee_ids').filtered(lambda l: l.department_id == dept)\" t-as=\"employee\">\n"
+"                                            <div style=\"margin:0px 0px 0px 25px;\">\n"
+"                                                <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"count\"/>. <t t-out=\"employee.name\"/></span>\n"
+"                                                <ul style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">\n"
+"                                                    <t t-set=\"not_checkin_morning_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkin and l.is_morning_shift)\"/>\n"
+"                                                    <t t-set=\"not_checkin_afternoon_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkin and not l.is_morning_shift)\"/>\n"
+"                                                    <t t-set=\"not_checkout_morning_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkout and l.is_morning_shift)\"/>\n"
+"                                                    <t t-set=\"not_checkout_afternoon_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkout and not l.is_morning_shift)\"/>\n"
+"                                                    <li t-if=\"not_checkin_morning_date or not_checkout_morning_date\">Morning shift\n"
+"                                                        <ul>\n"
+"                                                            <li t-if=\"not_checkin_morning_date\">Check in:\n"
+"                                                                <t t-set=\"date_len\" t-value=\"len(not_checkin_morning_date)-1\"/>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                                 <t t-foreach=\"not_checkin_morning_date\" t-as=\"date\">\n"
+"                                                                     <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                                 </t>\n"
+"                                                            </li>\n"
+"                                                            <li t-if=\"not_checkout_morning_date\">Check out:\n"
+"                                                                <t t-set=\"date_len\" t-value=\"len(not_checkout_morning_date)-1\"/>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                                 <t t-foreach=\"not_checkout_morning_date\" t-as=\"date\">\n"
+"                                                                     <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                                 </t>\n"
+"                                                            </li>\n"
+"                                                        </ul>\n"
+"                                                    </li>\n"
+"                                                    <li t-if=\"not_checkin_afternoon_date or not_checkout_afternoon_date\">Afternoon shift\n"
+"                                                        <ul>\n"
+"                                                            <li t-if=\"not_checkin_afternoon_date\">Check in:\n"
+"                                                                <t t-set=\"date_len\" t-value=\"len(not_checkin_afternoon_date)-1\"/>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                                 <t t-foreach=\"not_checkin_afternoon_date\" t-as=\"date\">\n"
+"                                                                     <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                                 </t>\n"
+"                                                            </li>\n"
+"                                                            <li t-if=\"not_checkout_afternoon_date\">Check out:\n"
+"                                                                <t t-set=\"date_len\" t-value=\"len(not_checkout_afternoon_date)-1\"/>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                                 <t t-foreach=\"not_checkout_afternoon_date\" t-as=\"date\">\n"
+"                                                                     <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                                 </t>\n"
+"                                                            </li>\n"
+"                                                        </ul>\n"
+"                                                    </li>\n"
+"                                             </ul>\n"
+"                                            </div>\n"
+"                                            <t t-set=\"count\" t-value=\"count + 1\"/>\n"
+"                                        </t>\n"
+"                                     </t>\n"
+"                                    <br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Please do the needful to regularize this status by correcting the above or by getting the respective subordinates to apply the leave (time off) accordingly.</span><br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Thanks,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Human Resource Department</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 0px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                             <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">This is a system generated email on behalf of Aum Business System.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Arial;color: black; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"padding: 16px; background-color: white; color: black; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"700\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13.5px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Xin lưu ý rằng những nhân sự này trong công ty đã thiếu những dữ liệu chấm công sau trong vòng <t t-out=\"ctx.get('notify_interval')\"/> ngày qua.</span><br/>\n"
+"                                    <t t-foreach=\"ctx.get('department')\" t-as=\"dept\">\n"
+"                                        <t t-set=\"count\" t-value=\"1\"/>\n"
+"                                        <br/>\n"
+"                                         <span style=\"font-weight:bold;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"dept.name\"/></span><br/>\n"
+"                                        <t t-foreach=\"ctx.get('employee_ids').filtered(lambda l: l.department_id == dept)\" t-as=\"employee\">\n"
+"                                            <div style=\"margin:0px 0px 0px 25px;\">\n"
+"                                                <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"count\"/>. <t t-out=\"employee.name\"/></span>\n"
+"                                                <ul style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">\n"
+"                                                    <t t-set=\"not_checkin_morning_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkin and l.is_morning_shift)\"/>\n"
+"                                                    <t t-set=\"not_checkin_afternoon_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkin and not l.is_morning_shift)\"/>\n"
+"                                                    <t t-set=\"not_checkout_morning_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkout and l.is_morning_shift)\"/>\n"
+"                                                    <t t-set=\"not_checkout_afternoon_date\" t-value=\"employee.th_miss_att_line_ids.filtered(lambda l: l.is_miss_checkout and not l.is_morning_shift)\"/>\n"
+"                                                    <li t-if=\"not_checkin_morning_date or not_checkout_morning_date\">Ca sáng\n"
+"                                                        <ul>\n"
+"                                                            <li t-if=\"not_checkin_morning_date\">Công vào:\n"
+"                                                                <t t-set=\"date_len\" t-value=\"len(not_checkin_morning_date)-1\"/>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                                 <t t-foreach=\"not_checkin_morning_date\" t-as=\"date\">\n"
+"                                                                     <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                                 </t>\n"
+"                                                            </li>\n"
+"                                                            <li t-if=\"not_checkout_morning_date\">Công ra:\n"
+"                                                                <t t-set=\"date_len\" t-value=\"len(not_checkout_morning_date)-1\"/>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                                 <t t-foreach=\"not_checkout_morning_date\" t-as=\"date\">\n"
+"                                                                     <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                                 </t>\n"
+"                                                            </li>\n"
+"                                                        </ul>\n"
+"                                                    </li>\n"
+"                                                    <li t-if=\"not_checkin_afternoon_date or not_checkout_afternoon_date\">Ca chiều\n"
+"                                                        <ul>\n"
+"                                                            <li t-if=\"not_checkin_afternoon_date\">Công vào:\n"
+"                                                                <t t-set=\"date_len\" t-value=\"len(not_checkin_afternoon_date)-1\"/>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                                 <t t-foreach=\"not_checkin_afternoon_date\" t-as=\"date\">\n"
+"                                                                     <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                                 </t>\n"
+"                                                            </li>\n"
+"                                                            <li t-if=\"not_checkout_afternoon_date\">Công ra:\n"
+"                                                                <t t-set=\"date_len\" t-value=\"len(not_checkout_afternoon_date)-1\"/>\n"
+"                                                                 <t t-set=\"comma_index\" t-value=\"0\"/>\n"
+"                                                                 <t t-foreach=\"not_checkout_afternoon_date\" t-as=\"date\">\n"
+"                                                                     <span t-if=\"date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><span style=\"background-color:#FF4242;margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/></span><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <span t-if=\"not date.is_colored\" style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\"><t t-out=\"date.miss_date.strftime('%d/%m/%Y')\"/><span t-if=\"comma_index != date_len\">, </span><span t-if=\"comma_index == date_len\">.</span></span>\n"
+"                                                                     <t t-set=\"comma_index\" t-value=\"comma_index + 1\"/>\n"
+"                                                                 </t>\n"
+"                                                            </li>\n"
+"                                                        </ul>\n"
+"                                                    </li>\n"
+"                                             </ul>\n"
+"                                            </div>\n"
+"                                            <t t-set=\"count\" t-value=\"count + 1\"/>\n"
+"                                        </t>\n"
+"                                     </t>\n"
+"                                    <br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Vui lòng nhắc nhân viên nộp phiếu bù công cho những ngày quên chấm công hoặc bổ sung đơn xin nghỉ tương ứng cho những ngày nghỉ làm.</span><br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Xin cảm ơn,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Bộ phận nhân sự</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 0px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                             <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">This is a system generated email on behalf of Aum Business System.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+
+#. module: th_work_leave
+#: model:mail.template,subject:th_work_leave.th_notifications_missing_checkin_checkout_employee
+msgid "Notification of Forgotten Attendance Data"
+msgstr "Thông báo quên chấm công"
+
+#. module: th_work_leave
+#: model:mail.template,subject:th_work_leave.th_notifications_missing_checkin_checkout_hr_manager
+msgid "Notification of Forgotten Attendance Data for the Company"
+msgstr "Thông báo những nhân sự quên chấm công của công ty"
+
+#. module: th_work_leave
+#: model:mail.template,subject:th_work_leave.th_notifications_missing_checkin_checkout_manager
+msgid ""
+"Notification of Forgotten Attendance Data for {{object.department_id.name}}"
+msgstr "Thông báo quên chấm công Bộ phận {{object.department_id.name}}"
+
+#. module: th_work_leave
+#: model:ir.model.fields,field_description:th_work_leave.field_report_th_attendance_attendance_period_report_all__th_year
+#: model:ir.model.fields,field_description:th_work_leave.field_th_attendance_wizard__th_year
+msgid "Year"
+msgstr "Năm"
+
+#. module: th_work_leave
+#: model:ir.model.fields,field_description:th_work_leave.field_th_attendance_wizard__th_month
+msgid "Month"
+msgstr "Tháng"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__1
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__1
+msgid "January"
+msgstr "Tháng 1"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__2
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__2
+msgid "February"
+msgstr "Tháng 2"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__3
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__3
+msgid "March"
+msgstr "Tháng 3"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__4
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__4
+msgid "April"
+msgstr "Tháng 4"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__5
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__5
+msgid "May"
+msgstr "Tháng 5"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__6
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__6
+msgid "June"
+msgstr "Tháng 6"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__7
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__7
+msgid "July"
+msgstr "Tháng 7"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__8
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__8
+msgid "August"
+msgstr "Tháng 8"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__9
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__9
+msgid "September"
+msgstr "Tháng 9"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__10
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__10
+msgid "October"
+msgstr "Tháng 10"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__11
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__11
+msgid "November"
+msgstr "Tháng 11"
+
+#. module: th_work_leave
+#: model:ir.model.fields.selection,name:th_work_leave.selection__report_th_attendance_attendance_period_report_all__th_month__12
+#: model:ir.model.fields.selection,name:th_work_leave.selection__th_attendance_wizard__th_month__12
+msgid "December"
+msgstr "Tháng 12"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_res_config_settings_view_form
+msgid "Forgotten Attendances"
+msgstr "Chấm công đã quên"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_res_config_settings_view_form
+msgid "<span class=\"o_form_label\">Notificatons for Forgotten Attendances</span>"
+msgstr "<span class=\"o_form_label\">Thông báo quên chấm công</span>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_res_config_settings_view_form
+msgid "When employees forget to check-in or check-out, emails will be sent to them and their manager"
+msgstr "Khi nhân viên quên chấm công vào làm hoặc chấm công tan làm, email sẽ được gửi cho họ và người quản lý của họ"
+
+#. module: th_work_leave
+#: model:ir.ui.menu,name:th_work_leave.th_attendance_period_menu
+msgid "Report For Specific Employee"
+msgstr "Xuất dữ liệu chấm công 1 nhân viên"
+
+#. module: th_work_leave
+#: model:ir.ui.menu,name:th_work_leave.th_attendance_period_all_menu
+msgid "Report For All Employee"
+msgstr "Xuất dữ liệu chấm công toàn bộ nhân viên"
+
+#. module: th_work_leave
+#: model:ir.model.fields,field_description:th_work_leave.field_hr_attendance__th_work_numbers
+msgid "Work Day"
+msgstr "Công"
+
+#. module: th_work_leave
+#: model:ir.model.fields,field_description:th_work_leave.field_report_th_attendance_attendance_period_report__employee_id
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: th_work_leave
+#: model:ir.actions.act_window,name:th_work_leave.th_employee_attendance_report_action
+#: model:ir.actions.act_window,name:th_work_leave.th_employee_attendance_report_all_action
+#: model:ir.actions.report,name:th_work_leave.th_employee_attendance_period_report_xlsx
+msgid "Attendance Report"
+msgstr "Xuất báo cáo"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_report_all_view_form
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_report_view_form
+msgid "Period"
+msgstr "Giai đoạn"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_period_report_template
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_report_all_view_form
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_report_view_form
+msgid "from"
+msgstr "Từ ngày"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_period_report_template
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_report_all_view_form
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_report_view_form
+msgid "to"
+msgstr "đến ngày"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_report_all_view_form
+msgid "Export"
+msgstr "Xuất file"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_report_all_view_form
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_employee_attendance_report_view_form
+msgid "Cancel"
+msgstr "Huỷ"
+
+#. module: th_work_leave
+#: model:ir.actions.act_window,name:th_work_leave.th_th_attendance_wizard_action
+#: model:ir.ui.menu,name:th_work_leave.th_hr_attendance_view_check_worked_days_menu
+msgid "Monthly Attendances"
+msgstr "Kiểm tra công"
+
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "<b>Fri</b>"
+msgstr "<b>Thứ 6</b>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "<b>Mon</b>"
+msgstr "<b>Thứ 2</b>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "<b>Sat</b>"
+msgstr "<b>Thứ 7</b>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "<b>Sun</b>"
+msgstr "<b>Chủ nhật</b>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "<b>Thurs</b>"
+msgstr "<b>Thứ 5</b>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "<b>Tues</b>"
+msgstr "<b>Thứ 3</b>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "<b>Wed</b>"
+msgstr "<b>Thứ 4</b>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid ""
+"<i><u>Days of leave:</u>\n"
+"            </i>"
+msgstr "<i><u>Ngày nghỉ phép:</u>\n"
+"            </i>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "<i><u>Note</u></i>"
+msgstr "<i><u>Chú thích</u></i>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid ""
+"<i><u>Total work:</u>\n"
+"            </i>"
+msgstr "<i><u>Tổng số công:</u>\n"
+"            </i>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "<u><i>Details of actual workday data:</i></u>"
+msgstr "<u><i>Chi tiết dữ liệu ngày công thực tế:</i></u>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "Blue: Normal Attendance"
+msgstr "Màu xanh da trời: Công máy"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "Green: External Attendance"
+msgstr "Màu xanh lá: Công online"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "Orange: On leave"
+msgstr "Màu cam: Nghỉ phép"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "Work day"
+msgstr "Ngày công"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "Day"
+msgstr "Ngày"
+
+#. module: th_work_leave
+#: model:ir.model.fields,field_description:th_work_leave.field_hr_leave_type__th_pay_wage
+msgid "Pay Wage"
+msgstr "Được tính lương"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_res_config_settings_view_form
+msgid "Hr manager"
+msgstr "Trưởng phòng quản lý nhân sự"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_res_config_settings_view_form
+msgid "This person will receive notifications about all missing attendances"
+msgstr "Người này sẽ nhận email thông báo về tất cả trường hợp quên chấm công của công ty"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_res_config_settings_view_form
+msgid ""
+"<span class=\"o_form_label\" name=\"project_forecast_msg\">\n"
+"                                    Send notifications email\n"
+"                            </span>"
+msgstr ""
+"<span class=\"o_form_label\" name=\"project_forecast_msg\">\n"
+"                                    Gửi thông báo bằng email\n"
+"                            </span>"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_res_config_settings_view_form
+msgid "Send missing attendance in the last"
+msgstr "Gửi thông báo về quên chấm công trong vòng"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_res_config_settings_view_form
+msgid "<span>days</span>"
+msgstr "<span>ngày</span>"
+
+#. module: th_work_leave
+#: model:ir.model.fields,field_description:th_work_leave.field_hr_leave_type__th_law_leave
+msgid "Law Leave"
+msgstr "Nghỉ chế độ"
+
+#. module: th_work_leave
+#: model_terms:ir.ui.view,arch_db:th_work_leave.th_work_numbers
+msgid "Pink: Public Holiday"
+msgstr "Màu hồng: Nghỉ lễ chung"

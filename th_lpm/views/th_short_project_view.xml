@@ -1,0 +1,118 @@
+<odoo>
+    <record id="th_short_project_view_kanban" model="ir.ui.view">
+        <field name="name">th_short_project_view_kanban</field>
+        <field name="model">th.project.lpm</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="th_catalog_warehouse_Selection" action="action_th_course"
+                    type="object">
+                <field name="name"/>
+                <field name="th_description"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div t-attf-class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_kanban_record_title oe_kanban_details">
+                                        <strong>
+                                            <h4>
+                                                <field name="name"/>
+                                            </h4>
+                                        </strong>
+                                    </div>
+                                    <div t-if="record.th_description">
+                                        <i class="fa fa-info-circle" title="Description" role="img"
+                                           aria-label="Description"></i>Description
+                                        <t t-esc="record.th_description.value"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="th_short_project_view_tree" model="ir.ui.view">
+        <field name="name">th_short_project_view_tree</field>
+        <field name="model">th.project.lpm</field>
+        <field name="arch" type="xml">
+            <tree string="Dự án">
+                <field name="name" readonly="1" optional="show"/>
+                <field name="th_university_id" readonly="1" optional="show" string="Chương trình"/>
+                <field name="th_production_number" optional="show" string="Số lượng khóa học"/>
+                <field name="th_catalog_warehouse_Selection" optional="show" string="Giai đoạn sản xuất"/>
+                <field name="th_costs_incurred" optional="show"/>
+                <field name="th_estimated_cost" optional="show"/>
+            </tree>
+        </field>
+    </record>
+    <record id="th_short_project_view_form" model="ir.ui.view">
+        <field name="name">th_short_project_view_form</field>
+        <field name="model">th.project.lpm</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="th_approve" invisible="1"/>
+                    <field name="th_is_lpm2" invisible="1"/>
+                    <button name="action_th_project_lpm_transfer_lpm2" type="object" string="Cập nhật LPM2" class="btn-primary"
+                            attrs="{'invisible': ['|', ('th_approve', '=', False), ('th_is_lpm2', '=', False)]}"
+                            confirm="Thao tác này không thể hoàn tác. Bạn chắc chắn cập nhật LPM2 không?"/>
+                </header>
+                <sheet>
+                    <field name="readonly_domain" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="th_project_code" required="1"/>
+                            <field name="name"/>
+                            <field name="th_production_number" string="Số lượng khóa học"/>
+                            <field name="th_implementation_unit"/>
+                            <field name="th_lead_domain" invisible="1"/>
+                            <field name="th_members_domain" invisible="1"/>
+                            <field name="th_team_ids" widget="many2many_tags" string="Đội nhóm"
+                                   options="{'no_create': True,'no_edit': True, 'no_open':True}" required="1"/>
+                            <field name="th_lead_the_project" widget="many2many_tags"
+                                   options="{'no_create': True,'no_edit': True, 'no_open':True}" domain="th_lead_domain"
+                                   readonly="1"/>
+                            <field name="th_project_members" widget="many2many_tags"
+                                   options="{'no_create': True,'no_edit': True, 'no_open':True}"
+                                   domain="th_members_domain"/>
+
+                        </group>
+                        <group name='group_right'>
+                            <field name="th_university_id" options="{'no_create': True,'no_edit': True, 'no_open':True}" required="1"
+                                   string="Chương trình"/>
+                            <field name="th_start_date"/>
+                            <field name="th_end_date"/>
+                            <field name="th_catalog_warehouse_Selection" options="{'no_create': True,'no_edit': True, 'no_open':True}" string="Giai đoạn sản xuất"/>
+                            <field name="th_costs_incurred"/>
+                            <field name="th_estimated_cost"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Mô tả">
+                            <field name="th_description"/>
+
+                        </page>
+                        <page string="Phạm vi dự án">
+                            <field name="th_project_scope"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_project_short_action" model="ir.actions.server">
+        <field name="name">Dự án ngắn hạn</field>
+        <field name="model_id" ref="th_lpm.model_th_project_lpm"/>
+        <field name="state">code</field>
+        <field name="code">action = model.th_action_view_project_short_term()</field>
+    </record>
+
+</odoo>

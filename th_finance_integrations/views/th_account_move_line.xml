@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_th_account_move_line_tree_inherit" model="ir.ui.view">
+            <field name="name">th.account.move.line.tree</field>
+            <field name="model">th.account.move.line</field>
+            <field name="inherit_id" ref="th_select_module.view_th_account_move_line_tree"/>
+            <field name="arch" type="xml">
+                <xpath expr="//tree" position="inside">
+                    <header>
+                        <button name="select_account_move_line"
+                                string="Đưa vào phân bổ"
+                                type="object"
+                                class="btn-primary"/>
+                    </header>
+                </xpath>
+                <xpath expr="//field[last()]" position="after">
+                    <field name="th_revenue_allocation_id" optional="hide" />
+                    <field name="th_handover_id" optional="hide" />
+                    <field name="th_crm_lead_id" optional="hide" />
+                    <field name="th_crm_origin_id" optional="hide" />
+                    <field name="th_crm_stage_id" optional="hide" />
+                    <field name="th_crm_major_id" optional="hide" />
+                    <field name="th_crm_acceptance" optional="hide" />
+                    <field name="th_srm_lead_id" optional="hide" />
+                    <field name="th_srm_major_id" optional="hide" />
+                    <field name="th_srm_origin_id" optional="hide" />
+                    <field name="th_srm_student_code" optional="hide" />
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

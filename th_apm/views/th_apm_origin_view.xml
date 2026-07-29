@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="th_apm_origin_inherit_view_form" model="ir.ui.view">
+        <field name="name">th.apm.origin.form</field>
+        <field name="model">th.origin</field>
+        <field name="inherit_id" ref="th_setup_parameters.th_university_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_module_ids']" position="after">
+                <field name="th_is_synchronized"/>
+                <field name="th_use_duplicate_check"/>
+            </xpath>
+            <xpath expr="//field[@name='th_program_management_crm_ids']" position="after">
+                <field name="th_program_management_apm_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

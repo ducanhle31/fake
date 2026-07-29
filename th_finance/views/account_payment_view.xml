@@ -1,0 +1,46 @@
+<odoo>
+    <record id="th_view_account_payment_search_inherit" model="ir.ui.view">
+        <field name="name">th_view_account_payment_search_inherit</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <searchpanel>
+                    <field name="payment_type" icon="fa-bars" enable_counters="1"/>
+                </searchpanel>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account.action_account_payments" model="ir.actions.act_window">
+        <field name="domain">[('journal_id.journal_group_ids.th_user_ids', 'in', uid)]</field>
+    </record>
+
+    <record id="account.action_account_payments_payable" model="ir.actions.act_window">
+        <field name="domain">[('journal_id.journal_group_ids.th_user_ids', 'in', uid)]</field>
+    </record>
+
+    <record id="th_export_inbound_account_payment_action" model="ir.actions.report">
+        <field name="name">Xuất phiếu thu</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">th_finance.th_export_inbound_account_payment_template</field>
+        <field name="report_file">th_finance.th_export_inbound_account_payment_template</field>
+        <field name="print_report_name">'Phiếu thu - %s' % (object.name).replace('/', '')</field>
+        <field name="binding_model_id" ref="model_account_payment"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <record id="th_export_outbound_account_payment_action" model="ir.actions.report">
+        <field name="name">Xuất phiếu chi</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">th_finance.th_export_outbound_account_payment_template</field>
+        <field name="report_file">th_finance.th_export_outbound_account_payment_template</field>
+        <field name="print_report_name">'Phiếu chi - %s' % (object.name).replace('/', '')</field>
+        <field name="binding_model_id" ref="model_account_payment"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+</odoo>

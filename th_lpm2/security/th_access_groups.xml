@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Quyền truy cập cơ bản LPM2 -->
+        <record id="th_access_th_lpm2_employee" model="res.groups">
+            <field name="name">Quyền LPM2 / Nhân viên</field>
+        </record>
+
+    </data>
+</odoo>

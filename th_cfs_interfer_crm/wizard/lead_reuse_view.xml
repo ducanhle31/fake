@@ -1,0 +1,14 @@
+<odoo>
+    <!-- Kế thừa formview CSKH-->
+    <record id="th_crm_lead_reuse_view_form_inherit" model="ir.ui.view">
+        <field name="name">th_crm_lead_reuse_view_form_inherit</field>
+        <field name="model">crm.lead.reuse</field>
+        <field name="inherit_id" ref="th_crm.th_lead_reuse_view_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//footer" position="inside">
+                 <button name="th_create_and_divide_lead" type="object" string="Xác nhận" class="btn-primary"
+                                attrs="{'invisible': [('th_create_from_ccs','=',False)] }" data-hotkey="q"/>
+            </xpath>
+        </field>
+    </record>
+            </odoo>

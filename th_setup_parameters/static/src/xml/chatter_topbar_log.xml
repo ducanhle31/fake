@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ChatterTopbar" t-inherit="mail.ChatterTopbar" t-inherit-mode="extension" owl="1">
+        <xpath expr="//div[hasclass('o_ChatterTopbar_rightSection')]/child::*" position="before">                
+        <button     t-if="chatterTopbar.isCurrentModelInInvisibleList"
+                    t-att-data-oe-model="chatterTopbar.thread?.model"  
+                    class="o_ChatterTopbar_button o_ChatterTopbar_buttonAddAttachments btn btn-light btn-primary"
+                    type="button" t-on-click="chatterTopbar.chatter.onClickShowMessageSystem" title="Lịch sử hệ thống">
+                <img style="width: 1.2rem;" src="/th_setup_parameters/static/src/icon/vertical_expand_icon.svg"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

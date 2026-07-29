@@ -1,0 +1,41 @@
+<odoo>
+    <record id="th_new_address_view_tree" model="ir.ui.view">
+        <field name="name">th_new_address_view_tree</field>
+        <field name="model">th.new.address</field>
+        <field name="arch" type="xml">
+            <tree string="" editable="bottom">
+                <field name="th_old_ward_code"/>
+                <field name="th_old_ward_id"/>
+                <field name="th_old_district_code"/>
+                <field name="th_old_district_id"/>
+                <field name="th_old_province_id"/>
+                <field name="th_new_ward_code"/>
+                <field name="th_new_ward_id"/>
+                <field name="th_new_province_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_new_address_view_act" model="ir.actions.act_window">
+        <field name="name">Bảng chuyển đổi địa chỉ mới</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.new.address</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="th_new_address_search_view" model="ir.ui.view">
+        <field name="name">th.new.address.search</field>
+        <field name="model">th.new.address</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm địa chỉ">
+                <field name="th_old_ward_id"/>
+                <field name="th_old_district_id"/>
+                <field name="th_old_province_id"/>
+                <field name="th_new_ward_id"/>
+                <field name="th_new_province_id"/>
+            </search>
+        </field>
+    </record>
+    <menuitem id="th_new_address_view_act_menu" name="Bảng chuyển đổi địa chỉ mới" parent="contacts.res_partner_menu_config" action="th_new_address_view_act" sequence="99"/>
+    
+</odoo>

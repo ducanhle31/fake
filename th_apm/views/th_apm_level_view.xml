@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="apm_level_tree_view" model="ir.ui.view">
+        <field name="name">apm.level.tree</field>
+        <field name="model">th.apm.level</field>
+        <field name="arch" type="xml">
+            <tree string="Mối quan hệ" editable="bottom">
+                <field name="th_sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="th_first_status"/>
+                <field name="th_last_status"/>
+                <field name="th_vstep_status"/>
+                <field name="is_after_sale"/>
+                <field name="th_status_after_sales_care" invisible="1"/>
+                <field name="th_can_create_order" />
+                <field name="th_description"/>
+                <field name="th_origin_ids"  widget="many2many_tags" domain="[('th_module_ids.name', '=', 'APM')]"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="apm_level_action" model="ir.actions.act_window">
+        <field name="name">Mối quan hệ</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.apm.level</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

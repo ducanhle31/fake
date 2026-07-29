@@ -1,0 +1,22 @@
+<odoo>
+    <record id="th_new_wardname_view_tree" model="ir.ui.view">
+        <field name="name">th_new_wardname_view_tree</field>
+        <field name="model">th.new.wardname</field>
+        <field name="arch" type="xml">
+            <tree string="" editable="bottom">
+                <field name="name"/>
+                <field name="th_code"/>
+                <field name="th_new_province_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_new_wardname_view_act" model="ir.actions.act_window">
+        <field name="name">Xã/Phường mới</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.new.wardname</field>
+        <field name="view_mode">tree</field>
+    </record>
+    <menuitem id="th_new_wardname_view_act_menu" name="Xã/Phường mới" parent="contacts.res_partner_menu_config" action="th_new_wardname_view_act" sequence="99"/>
+    
+</odoo>

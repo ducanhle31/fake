@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="th_feedback_transfer_form_view" model="ir.ui.view">
+        <field name="name">th.feedback.transfer.form</field>
+        <field name="model">th.feedback.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu chuyển giao">
+                <sheet>
+                    <group>
+                        <field name="th_user_auto_assign_ids" invisible="1"/>
+                        <field name="th_user_transfer_id" invisible="1"/>
+                        <field name="th_transfer_date" />
+                        <field name="th_reason" />
+                        <field name="th_category_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="th_topic_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="th_team_id" options="{'no_open': True, 'no_create': True}"/>
+                        <field name="th_assign_id" options="{'no_open': True, 'no_create': True}"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="Xác nhận" type="object" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_feedback_error,th_feedback.th_feedback_error,th_feedback.model_th_feedback_error,base.group_user,1,1,1,1
+access_th_feedback_error_detail,th_feedback.th_feedback_error_detail,th_feedback.model_th_feedback_error_detail,base.group_user,1,1,1,1
+access_th_feedback_category,th_feedback.th_feedback_category,th_feedback.model_th_feedback_category,base.group_user,1,1,1,1
+access_th_feedback_topic,th_feedback.th_feedback_topic,th_feedback.model_th_feedback_topic,base.group_user,1,1,1,1
+access_th_feedback_partner,th_feedback.th_feedback_partner,th_feedback.model_th_feedback_partner,base.group_user,1,1,1,1
+access_th_feedback_stage,th_feedback.th_feedback_stage,th_feedback.model_th_feedback_stage,base.group_user,1,1,1,1
+access_th_feedback_team,th_feedback.th_feedback_team,th_feedback.model_th_feedback_team,base.group_user,1,1,1,1
+access_th_feedback_position,th_feedback.th_feedback_position,th_feedback.model_th_feedback_position,base.group_user,1,1,1,1
+access_th_feedback_ticket,th_feedback.th_feedback_ticket,th_feedback.model_th_feedback_ticket,base.group_user,1,1,1,1
+access_th_feedback_transfer,th_feedback.th_feedback_transfer,th_feedback.model_th_feedback_transfer,base.group_user,1,1,1,1
+access_th_sla_policy,th_feedback.th_sla_policy,th_feedback.model_th_sla_policy,base.group_user,1,1,1,1

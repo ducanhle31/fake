@@ -1,0 +1,93 @@
+<odoo>
+    <record id="th_status_category_view_form_crm" model="ir.ui.view">
+        <field name="name">th_status_category_view_form_crm</field>
+        <field name="model">th.status.category</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="th_type" invisible="1"/>
+                        <field name="th_crm_level_ids" widget="many2many_tags" string="Mối quan hệ"/>
+                        <field name="th_description"/>
+                    </group>
+                    <notebook>
+                        <page string="Trang thái chi tiết">
+                            <field name="th_status_detail_ids" context="{'default_th_type': 'crm'}">
+                                    <tree editable="bottom">
+                                        <field name="sequence"  widget="handle"/>
+                                        <field name="name"/>
+                                        <field name="th_description"/>
+                                        <field name="th_domain_level" invisible="1"/>
+                                        <field name="th_type" invisible="1"/>
+                                        <field name="move_into_warehouse" />
+                                        <field name="th_is_new_stage_lead" />
+                                        <field name="th_can_be_lead" />
+                                        <field name="th_crm_level_ids" string="Mối quan hệ" widget="many2many_tags"/>
+                                    </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<!--    <record id="th_status_detail_view_form_ccs" model="ir.ui.view">-->
+<!--        <field name="name">th_status_detail_view_form_ccs</field>-->
+<!--        <field name="model">th.status.detail</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form string="">-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <field name="name"/>-->
+<!--                        <field name="th_type" invisible="1"/>-->
+<!--                        <field name="th_crm_level_ids" widget="many2many_tags" string="Mối quan hệ"/>-->
+<!--                        <field name="th_description"/>-->
+<!--                    </group>-->
+<!--                    <notebook>-->
+<!--                        <page string="Trang thái chi tiết">-->
+<!--                            <field name="th_status_detail_ids" context="{'default_th_type': 'crm'}">-->
+<!--                                    <tree editable="bottom">-->
+<!--                                        <field name="sequence"  widget="handle"/>-->
+<!--                                        <field name="name"/>-->
+<!--                                        <field name="th_description"/>-->
+<!--                                        <field name="th_domain_level" invisible="1"/>-->
+<!--                                        <field name="th_type" invisible="1"/>-->
+<!--                                        <field name="move_into_warehouse" />-->
+<!--                                        <field name="th_crm_level_ids" string="Mối quan hệ" widget="many2many_tags"/>-->
+<!--                                    </tree>-->
+<!--                            </field>-->
+<!--                        </page>-->
+<!--                    </notebook>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <record id="th_status_category_view_crm_act" model="ir.actions.act_window">
+        <field name="name">Nhóm tình trạng cơ hội</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.status.category</field>
+        <field name="domain">[('th_type','=','crm')]</field>
+        <field name="context">{'default_th_type': 'crm'}</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_setup_parameters.th_call_status_category_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_status_category_view_form_crm')})]"/>
+
+    </record>
+    <record id="th_status_detail_view_ssc_act" model="ir.actions.act_window">
+        <field name="name">Nhóm tình trạng CSKH</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.status.detail</field>
+        <field name="domain">[('th_type','=','ccs')]</field>
+        <field name="context">{'default_th_type': 'ccs'}</field>
+        <field name="view_mode">tree</field>
+<!--        <field name="view_ids" eval="[(5, 0, 0),-->
+<!--            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_setup_parameters.th_call_status_category_view_tree')}),-->
+<!--            (0, 0, {'view_mode': 'form', 'view_id': ref('th_status_category_view_form_crm')})]"/>-->
+
+    </record>
+
+</odoo>

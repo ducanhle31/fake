@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit the mass mailing form view to add custom fields -->
+        <record model="ir.ui.view" id="th_mailing_mailing_view_form_custom">
+            <field name="name">mailing.mailing.form.custom</field>
+            <field name="inherit_id" ref="mass_mailing.mailing_mailing_view_form_full_width"/>
+            <field name="model">mailing.mailing</field>
+            <field name="arch" type="xml">
+                <!-- Ẩn button Schedule gốc -->
+                <xpath expr="//button[@name='action_schedule']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//div[@class='o_mails_scheduled']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+
+                <!-- Thêm button Schedule custom -->
+                <xpath expr="//button[@name='action_launch']" position="after">
+                    <button name="th_action_schedule" type="object" class="btn-secondary" string="Định giờ gửi"
+                        attrs="{'invisible': [('state', 'in', ('in_queue',  'sending', 'done'))]}" data-hotkey="x"/>
+                </xpath>
+                <xpath expr="//field[@name='contact_list_ids']" position="after">
+                    <field name="th_is_scheduled" invisible="1"/>
+                    <field name="th_scheduled_date" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//field[@name='mail_server_id']" position="after">
+                    <field name="th_ownership_unit_id" readonly="1" options='{"no_open": True}'/>
+                </xpath>
+
+                <xpath expr="//field[@name='mail_server_id']" position="attributes">
+                    <attribute name="attrs">{'readonly': True}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='mailing_model_id']" position="attributes">
+                    <attribute name="attrs">{'readonly': True}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='contact_list_ids']" position="before">
+                    <field name="th_contact_list_domain" invisible="1"/>
+                </xpath>
+                <xpath expr="//field[@name='contact_list_ids']" position="attributes">
+                    <attribute name="domain">th_contact_list_domain</attribute>
+                </xpath>
+                <xpath expr="//field[@name='user_id']" position="after">
+                    <field name="th_team_id" readonly="1" options='{"no_open": True}'/>
+                </xpath>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="th_mailing_mailing_view_tree_custom">
+            <field name="name">mailing.mailing.tree.custom</field>
+            <field name="inherit_id" ref="mass_mailing.view_mail_mass_mailing_tree"/>
+            <field name="model">mailing.mailing</field>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='subject']" position="after">
+                    <field name="mail_server_id"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

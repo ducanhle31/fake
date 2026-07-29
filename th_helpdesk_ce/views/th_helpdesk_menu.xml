@@ -1,0 +1,5 @@
+<odoo>
+    <menuitem id="th_helpdesk_menu_root" name="Hỗ trợ" sequence="40" groups="th_helpdesk_ce.th_helpdesk_group_employee" web_icon="th_helpdesk_ce,static/description/icon.png"/>
+    <menuitem id="th_helpdesk_menu_reporting" name="Báo cáo" parent="th_helpdesk_menu_root" sequence="10" groups="th_helpdesk_ce.th_helpdesk_group_care_team"/>
+    <menuitem id="th_helpdesk_menu_config" name="Cấu hình" parent="th_helpdesk_menu_root" sequence="30" groups="th_helpdesk_ce.th_helpdesk_group_manager"/>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="th_module_category_th_lpm2" model="ir.module.category">
+            <field name="parent_id" ref="th_lpm.module_category_lpm_management"/>
+            <field name="name">LPM2</field>
+            <field name="sequence">31</field>
+        </record>
+
+        <!--  Vai trò: Nhân viên LPM2  -->
+        <record id="th_role_th_lpm2_employee" model="res.groups">
+            <field name="name">Nhân viên</field>
+            <field name="category_id" ref="th_module_category_th_lpm2"/>
+            <field name="implied_ids" eval="[
+                (4, ref('th_template_lpm2_employee')),
+                (4, ref('th_limited_lpm2_employee'))
+            ]"/>
+        </record>
+
+        <!--  Vai trò: Quản lý nhóm LPM2  -->
+        <record id="th_role_lpm2_team_manager" model="res.groups">
+            <field name="name">Quản lý nhóm</field>
+            <field name="category_id" ref="th_module_category_th_lpm2"/>
+            <field name="implied_ids" eval="[
+                (4, ref('th_template_lpm2_team_manager')),
+                (4, ref('th_limited_lpm2_team_manager')),
+                (4, ref('th_role_th_lpm2_employee'))
+            ]"/>
+        </record>
+
+        <!--  Vai trò: Quản lý trung tâm LPM2  -->
+        <record id="th_role_lpm2_center_manager" model="res.groups">
+            <field name="name">Quản lý trung tâm</field>
+            <field name="category_id" ref="th_module_category_th_lpm2"/>
+            <field name="implied_ids" eval="[
+                (4, ref('th_template_lpm2_center_manager')),
+                (4, ref('th_limited_lpm2_center_manager')),
+                (4, ref('th_role_lpm2_team_manager'))
+            ]"/>
+        </record>
+
+        <!--  Vai trò: Admin LPM2  -->
+        <record id="th_role_lpm2_admin" model="res.groups">
+            <field name="name">Admin</field>
+            <field name="category_id" ref="th_module_category_th_lpm2"/>
+            <field name="implied_ids" eval="[
+                (4, ref('th_template_lpm2_admin')),
+                (4, ref('th_role_lpm2_center_manager')),
+            ]"/>
+        </record>
+
+    </data>
+</odoo>

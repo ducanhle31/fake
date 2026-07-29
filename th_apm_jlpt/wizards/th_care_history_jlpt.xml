@@ -1,0 +1,35 @@
+<odoo>
+    <record id="th_care_history_jlpt_view_tree" model="ir.ui.view">
+        <field name="name">th_care_history_jlpt_view_tree</field>
+        <field name="model">th.care.history.jlpt</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name"/>
+                <field name="th_apm_lead_old_id" optional="hide"/>
+                <field name="th_apm_lead_new_id" optional="hide"/>
+                <field name="preview" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_care_history_jlpt_view_form" model="ir.ui.view">
+        <field name="name">th_care_history_jlpt_view_form</field>
+        <field name="model">th.care.history.jlpt</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="user_id" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                    <notebook>
+                        <page name="history" string="Lịch sử chăm sóc">
+                            <field name="preview"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

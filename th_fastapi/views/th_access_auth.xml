@@ -1,0 +1,45 @@
+<odoo>
+    <record id="th_access_auth_tree" model="ir.ui.view">
+        <field name="name">th.access.auth</field>
+        <field name="model">th.access.auth</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name"/>
+                <field name="th_is_access"/>
+                <field name="th_client_id"/>
+                <field name="th_client_secret"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_access_auth_form" model="ir.ui.view">
+        <field name="name">th_save_id_sync_form</field>
+        <field name="model">th.access.auth</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="th_is_access"/>
+                        <field name="th_client_id"/>
+                        <field name="th_client_secret"/>
+                        <field name="th_grant_type"/>
+                        <field name="th_expires_in"/>
+                        <field name="th_expires_at" readonly="1"/>
+                        <field name="th_token" widget="CopyClipboardChar" password="True" readonly="True"/>
+                        <field name="th_token_type" readonly="True"/>
+                        <field name="th_fastapi_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_access_auth_view_action" model="ir.actions.act_window">
+        <field name="name">Chấp thuận truy cập oauth 2.0</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.access.auth</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': 1, 'edit': 1, 'delete': 0}</field>
+    </record>
+</odoo>

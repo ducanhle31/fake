@@ -1,0 +1,14 @@
+<odoo>
+    <record id="hr_payroll.menu_report_payroll" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+    <record id="hr_payroll.menu_hr_work_entry_report" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+    <record id="hr_payroll.menu_hr_payroll_attachment_salary_report" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+    <record id="hr_work_entry_contract_enterprise.menu_hr_payroll_work_entries_root" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+</odoo>

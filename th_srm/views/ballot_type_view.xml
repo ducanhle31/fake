@@ -1,0 +1,51 @@
+<odoo>
+    <record id="th_ballot_type_view_tree" model="ir.ui.view">
+        <field name="name">th.ballot.type.view.tree</field>
+        <field name="model">th.ballot.type</field>
+        <field name="arch" type="xml">
+            <tree string="Ballot Type">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_ballot_type_view_form" model="ir.ui.view">
+        <field name="name">th.ballot.type.view.form</field>
+        <field name="model">th.ballot.type</field>
+        <field name="arch" type="xml">
+            <form string="Ballot Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="th_ballot_status_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<!--    view cho Trạng thái phiếu học tập-->
+    <record id="th_ballot_status_view_tree" model="ir.ui.view">
+        <field name="name">th.ballot.status.view.tree</field>
+        <field name="model">th.ballot.status</field>
+        <field name="arch" type="xml">
+            <tree string="Ballot Status">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_ballot_status_view_form" model="ir.ui.view">
+        <field name="name">th.ballot.status.view.form</field>
+        <field name="model">th.ballot.status</field>
+        <field name="arch" type="xml">
+            <form string="Ballot Status">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

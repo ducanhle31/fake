@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="equipment_print_badge" model="ir.actions.report">
+        <field name="name">Barcode</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">th_maintenance.print_equipment_badge</field>
+        <field name="report_file">th_maintenance.print_equipment_badge</field>
+        <field name="binding_model_id" eval="False"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Equipment - %s' % (object.name)</field>
+    </record>
+
+    <template id="print_equipment_badge">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-foreach="docs" t-as="equipment">
+                    <div class="col-md-6">
+                        <table align="center;" style="width:243pt; height:153pt; border: 1pt solid black; border-collapse:separate; border-radius:8pt; margin:5pt">
+                            <td style="width:100%" valign="center">
+                                <table style="width:310pt; height:170pt;">
+                                    <tr><td><div style="font-size:18pt; margin-bottom:0pt;margin-top:0pt;" align="center"><t t-esc="equipment.name"/></div></td></tr>
+                                    <tr><td>
+                                        <div align="center" t-if="equipment.th_barcode" t-field="equipment.th_barcode" t-options="{'widget': 'barcode', 'width': 400, 'height': 80, 'img_style': 'max-height:75pt;max-width:100%;', 'img_align': 'center'}"/>
+                                        <div align="center" t-if="equipment.th_barcode" t-field="equipment.th_barcode" style="font-size:15pt;margin-top:1pt;"/>
+                                    </td></tr>
+                                </table>
+                            </td>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

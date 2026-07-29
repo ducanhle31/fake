@@ -1,0 +1,79 @@
+<odoo>
+      <record id="th_course_tree_view" model="ir.ui.view">
+        <field name="name">th_course_tree_view</field>
+        <field name="model">th.product.manufacturing</field>
+        <field name="arch" type="xml">
+            <tree string="sản phẩm sản xuất" >
+                <field name="th_project_template_id" string="Tên khóa học"/>
+                <field name="th_units_used_id" string="Chương trình"/>
+                <field name="th_c1"/>
+                <field name="th_c2"/>
+                <field name="th_c3"/>
+                <field name="th_production_standard_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_course_form_view" model="ir.ui.view">
+        <field name="name">th_course_form_view</field>
+        <field name="model">th.product.manufacturing</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="readonly_domain" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="th_default_code" string="Mã khóa học"/>
+                            <field name="th_project_template_id" required="1" options="{'no_create': True,'no_edit': True, 'no_open':True}" string="Tên khóa học"/>
+                            <field name="th_code_old"/>
+                            <field name="th_units_used_id" options="{'no_create': True,'no_edit': True, 'no_open':True}" string="Chương trình" readonly="1" force_save="1"/>
+                            <field name="th_lecturer_id" options="{'no_create': True,'no_edit': True, 'no_open':True}"/>
+                            <field name="th_project_lpm_id" options="{'no_create': True,'no_edit': True, 'no_open':True}" readonly="1" force_save="1"/>
+                        </group>
+                        <group name='group_right'>
+                            <field name="th_c1" />
+                            <field name="th_c2"/>
+                            <field name="th_c3"/>
+                            <field name="th_production_standard_id" domain="th_production_standard_domain" options="{'no_create': True,'no_edit': True, 'no_open':True}"/>
+                            <field name="th_production_standard_domain" invisible="1"/>
+                            <field name="th_production_plan"/>
+                            <field name="th_publishing"/>
+                            <field name="th_exploit"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+
+        </field>
+    </record>
+     <record id="action_over_lpm_view_search_project" model="ir.ui.view">
+        <field name="name">action_over_view_search_project</field>
+        <field name="model">th.product.manufacturing</field>
+        <field name="arch" type="xml">
+            <search string="State">
+                <group expand="0" string="Group By">
+                    <filter string="Trường" name="th_units_used_id" context="{'group_by': 'th_units_used_id'}"/>
+                    <filter string="Dự án" name="th_project_lpm_id" context="{'group_by': 'th_project_lpm_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="th_course_action" model="ir.actions.act_window">
+        <field name="name">Khóa học sản xuất</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.product.manufacturing</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                                    (0, 0, {'view_mode': 'tree', 'view_id': ref('th_course_tree_view')}),
+                                    (0, 0, {'view_mode': 'form', 'view_id': ref('th_course_form_view')})]"/>
+        <field name="context">{'default_th_project_lpm_id': active_id}</field>
+        <field name="domain">[('th_project_lpm_id', '=', active_id)]</field>
+    </record>
+
+</odoo>

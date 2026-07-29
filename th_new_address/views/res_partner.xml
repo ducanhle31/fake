@@ -1,0 +1,74 @@
+<odoo>
+    <record id="th_view_partner_form_inherit_new_address" model="ir.ui.view">
+        <field name="name">th.view.partner.form.inherit.new.address</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="th_setup_parameters.th_view_partner_form_inherit"/>
+        <field name="priority" eval="100"/>
+        <field name="arch" type="xml">
+
+            <!-- Chọn loại địa chỉ -->
+            <xpath expr="//group[@name='th_current_address_group']/span[@name='th_current_address_name']" position="before">
+                <field name="th_type_address" string="Địa chỉ" widget="radio" options="{'horizontal': true}"/>
+            </xpath>
+
+            <!-- Ẩn địa chỉ hiện tại cũ khi chọn địa chỉ mới -->
+            <xpath expr="//div[@name='th_current_address_old']" position="attributes">
+                <attribute name="attrs">{'invisible': [('th_type_address', '=', 'new_add')]}</attribute>
+            </xpath>
+
+            <!-- Địa chỉ mới -->
+            <xpath expr="//div[@name='th_current_address_old']" position="after">
+                <div class="o_address_format"
+                     name="th_current_address_new"
+                     attrs="{'invisible': [('th_type_address', '!=', 'new_add')]}">
+                    <field name="th_new_wardname_id"
+                           placeholder="Xã / Phường (Mới)"
+                           class="o_address_street"
+                           options="{'no_edit': True, 'no_create': True, 'no_open': True}"
+                           attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+
+                    <field name="th_new_province_id"
+                           placeholder="Tỉnh (Mới)"
+                           class="o_address_street"
+                           options="{'no_edit': True, 'no_create': True, 'no_open': True}"
+                           attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+
+                    <field name="country_id"
+                           placeholder="Quốc gia"
+                           options="{'no_open': True, 'no_create': True}"
+                           attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+                </div>
+            </xpath>
+
+            <!-- Ẩn địa chỉ thường trú cũ khi chọn địa chỉ mới -->
+            <xpath expr="//div[@name='th_permanent_address_old']" position="attributes">
+                <attribute name="attrs">{'invisible': [('th_type_address', '=', 'new_add')]}</attribute>
+            </xpath>
+
+            <!-- Địa chỉ thường trú mới -->
+            <xpath expr="//div[@name='th_permanent_address_old']" position="after">
+                <div class="o_address_format"
+                     name="th_permanent_address_new"
+                     attrs="{'invisible': [('th_type_address', '!=', 'new_add')]}">
+                    <field name="th_permanent_new_wardname_id"
+                           placeholder="Xã / Phường (Mới)"
+                           class="o_address_street"
+                           options="{'no_edit': True, 'no_create': True, 'no_open': True}"
+                           attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+
+                    <field name="th_permanent_new_province_id"
+                           placeholder="Tỉnh (Mới)"
+                           class="o_address_street"
+                           options="{'no_edit': True, 'no_create': True, 'no_open': True}"
+                           attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+
+                    <field name="th_permanent_country_id"
+                           placeholder="Quốc gia"
+                           class="o_address_country"
+                           options="{'no_open': True, 'no_create': True}"
+                           attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

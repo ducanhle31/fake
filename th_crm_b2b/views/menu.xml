@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="th_crm_b2b_root" name="CRM-B2B" sequence="10" web_icon="th_crm_b2b,static/description/icon.png" groups="th_crm_b2b_partner_group,base.group_system">
+            <menuitem id="th_crm_b2b_lead_main" name="Cơ hội" sequence="1">
+                <menuitem id="th_crm_b2b_lead_university_menu" name="Trường học" action="th_crm_b2b_lead_university_view_kanban_main" sequence="2"/>
+                <menuitem id="th_crm_b2b_lead_menu" name="Tất cả cơ hội" action="th_crm_b2b_lead_act" sequence="3"/>
+                <menuitem id="th_crm_b2b_duplicate_lead_menu" name="Cơ hội đang trùng" action="th_crm_b2b_duplicate_lead_act" sequence="6"/>
+            </menuitem>
+<!--            <menuitem id="th_crm_b2b_profile_menu_root_all" sequence="2" name="Quản lý hồ sơ">-->
+<!--                <menuitem id="th_crm_b2b_profile_menu_root" name="Quản lý hồ sơ" action="th_crm_b2b_university_view_kanban_action_profile" sequence="1"/>-->
+<!--                <menuitem id="th_crm_b2b_profile_all_menu_root" name="Tất cả hồ sơ" action="th_crm_b2b_student_profile_all_view_act" sequence="2"/>-->
+<!--            </menuitem>-->
+<!--            <menuitem id="th_crm_b2b_ccs_lead_menu_root1" name="Chăm sóc khách hàng" action="th_crm_b2b_ccs_lead_action" sequence="3"/>-->
+
+            <menuitem id="th_crm_b2b_lead_archives_main" name="Kho lưu trữ" sequence="4">
+                <menuitem id="th_crm_b2b_lead_archives_menu" name="Trường học" action="th_crm_b2b_lead_archives_action" sequence="6"/>
+                <menuitem id="th_crm_b2b_lead_all_archives_menu" name="Kho tổng" action="th_crm_b2b_lead_all_archives_action" sequence="8"/>
+            </menuitem>
+        </menuitem>
+    </data>
+</odoo>

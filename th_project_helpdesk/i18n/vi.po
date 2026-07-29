@@ -1,0 +1,12 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* th_project_helpdesk
+#
+
+#. module: project_helpdesk
+#: code:addons/project_helpdesk/models/helpdesk.py:0
+#: model:ir.actions.server,name:project_helpdesk.action_ticket_convert_to_task
+#: model_terms:ir.ui.view,arch_db:project_helpdesk.helpdesk_ticket_convert_to_task_wizard_view_form
+#, python-format
+msgid "Convert to Task"
+msgstr "Chuyển thành nhiệm vụ"

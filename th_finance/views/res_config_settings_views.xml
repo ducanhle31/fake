@@ -1,0 +1,25 @@
+<odoo>
+    <record id="th_res_config_settings_view_form_finance" model="ir.ui.view">
+        <field name="name">th_res_config_settings_view_form_finance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='fiscal_localization_setting_container']" position="after">
+                <h2>Nhận Email</h2>
+                <div class="row mt16 o_settings_container"
+                     name="default_th_accountant_receives_email_setting_container">
+                    <div class="o_setting_right_pane">
+                        <label for="th_accountant_receives_email_ids"/>
+                        <div class="text-muted">
+                            Những kế toán viên nhận email thông báo từ hệ thống
+                        </div>
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <field name="th_accountant_receives_email_ids" widget="many2many_tags"
+                               options="{'color_field': 'color', 'no_create_edit': True, 'no_create': True}"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

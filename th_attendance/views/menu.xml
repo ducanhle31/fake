@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="th_fingerprint_machine_menuitem" name="Fingerprint Machine" parent="hr_attendance.menu_hr_attendance_root" groups="hr_attendance.group_hr_attendance_manager" sequence="20">
+            <menuitem id="th_import_attendance_menuitem" name="Import Attendance Data" action="th_import_attendance_action" sequence="0"/>
+            <menuitem id="th_att_unknown_employee_menuitem" name="Attendance Unknown Employee" action="th_att_unknown_employee_action" sequence="10"/>
+        </menuitem>
+
+        <menuitem id="th_attendance_menuitem" name="Attendances" parent="hr_attendance.menu_hr_attendance_root" sequence="0">
+            <menuitem id="hr_attendance.menu_hr_attendance_view_attendances" name="Normal Attendances" sequence="0" groups="hr_attendance.group_hr_attendance" action="hr_attendance.hr_attendance_action"/>
+            <menuitem id="menu_hr_attendance_view_attendances_online" name="External Attendances" sequence="10" groups="hr_attendance.group_hr_attendance" action="th_hr_attendance_online_view_action"/>
+        </menuitem>
+        <menuitem
+            id="th_attendance_request_menu"
+            name="Attendance Correction Request"
+            action="th_attendance_request_action"
+            parent="hr_attendance.menu_hr_attendance_root"
+            sequence="11"/>
+
+        <menuitem id="menu_th_late_early_request"
+                  name="Phiếu đi muộn/về sớm"
+                  parent="hr_attendance.menu_hr_attendance_root"
+                  action="action_th_late_early_request"
+                  sequence="11"/>
+        <record model="ir.ui.menu" id="hr_attendance.menu_hr_attendance_kiosk_no_user_mode">
+            <field name="active" eval="False"/>
+        </record>
+        <record model="ir.ui.menu" id="hr_attendance.menu_hr_attendance_attendances_overview">
+            <field name="active" eval="False"/>
+        </record>
+        <record model="ir.ui.menu" id="hr_attendance.menu_hr_attendance_my_attendances">
+            <field name="sequence" eval="12"/>
+            <field name="name">External Attendance</field>
+        </record>
+
+        <record id="hr_attendance.menu_hr_attendance_report" model="ir.ui.menu">
+            <field name="active">False</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="th_crm.CrmOpportunityListView" t-inherit="web.ListView" t-inherit-mode="primary" owl="1">
+        <xpath expr="//t[@t-set-slot='control-panel-bottom-left']//t[last()]" position="before">
+            <button t-if="isSalesManager" type="button" class="btn btn-primary" id="L0" t-on-click="onClickSettingDomainLead">
+                Thu hồi về kho
+            </button>
+            <button t-if="!hideMultiCodeButton" type="button" class="btn btn-primary" t-on-click="onClickOpenMultiCodeWizard">
+                <i class="fa fa-search me-1"/>
+                Tìm theo danh sách
+            </button>
+        </xpath>
+    </t>
+    <t t-name="th_crm.CrmOpportunityListReuseView" t-inherit="web.ListView" t-inherit-mode="primary" owl="1">
+        <xpath expr="//t[@t-set-slot='control-panel-bottom-left']//t[last()]" position="before">
+            <button t-if="isAdminCRM" type="button" class="btn btn-primary o_list_button_create_admin" t-on-click="onClickCreateLead">
+                Mới
+            </button>
+            <button t-if="isSalesManager" type="button" class="btn btn-primary o_list_button_save" t-on-click="onClickReuseOpportunity">
+                <span t-if="view_ccs">Chia cơ hội</span>
+                <span t-else="">Tái sử dụng</span>
+            </button>
+            <button t-if="!hideMultiCodeButton" type="button" class="btn btn-primary" t-on-click="onClickOpenMultiCodeWizard">
+                <i class="fa fa-search me-1"/>
+                Tìm theo danh sách
+            </button>
+        </xpath>
+    </t>
+</templates>

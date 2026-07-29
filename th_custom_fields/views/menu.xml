@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="custom_fields_root" name="Custom fields" web_icon="th_custom_fields,static/description/icon.png" groups="base.group_no_one"/>
+    <menuitem id="custom_filter_fields_menu" name="Custom filter fields" parent="custom_fields_root" action="custom_filter_fields_action" sequence="1"/>
+    <menuitem id="custom_group_by_fields_menu" name="Custom groupBy fields" parent="custom_fields_root" action="custom_group_by_fields_action" sequence="1"/>
+</odoo>

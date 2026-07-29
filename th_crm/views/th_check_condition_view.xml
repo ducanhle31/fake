@@ -1,0 +1,29 @@
+<odoo>
+    <record id="th_check_condition_view_tree" model="ir.ui.view">
+        <field name="name">th_check_condition_view_tree</field>
+        <field name="model">th.check.condition</field>
+        <field name="arch" type="xml">
+            <tree string="" editable="bottom">
+                <field name="name"/>
+                <field name="th_date_from"/>
+                <field name="th_date_to"/>
+                <field name="th_crm_level_id" required="1"/>
+                <field name="th_status_detail_id" required="1" domain="[('th_crm_level_ids', 'in', th_crm_level_id)]"/>
+                <!--<field name="th_crm_level_ids" required="1" widget="many2many_tags"/>-->
+<!--                <field name="th_domain_status_detail" invisible="1"/>-->
+                <field name="th_result" required="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_check_condition_view_act" model="ir.actions.act_window">
+        <field name="name">Điều kiện kiểm tra trùng</field>
+        <field name="res_model">th.check.condition</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Chưa có dữ liệu
+                </p>
+            </field>
+    </record>
+</odoo>

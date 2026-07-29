@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_hr_applicant_view_tree_inherit" model="ir.ui.view">
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.crm_case_tree_view_job"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="attributes">
+                <attribute name="string">Level xử lý</attribute>
+            </xpath>
+            <xpath expr="//field[@name='medium_id']" position="after">
+                <field name="th_recruitment_campaign_id" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='priority']" position="replace">
+                <field name="th_priority"/>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="create_uid" optional="hide"/>
+                <field name="th_create_id" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="create_date" optional="hide"/>
+                <field name="department_id" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="th_area_id" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='partner_name']" position="after">
+                <field name="th_date_of_birth" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='source_id']" position="replace">
+                <field name="th_channel_id"/>
+            </xpath>
+            <xpath expr="//field[@name='application_status']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='categ_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='refuse_reason_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_mobile']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='medium_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='salary_expected']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='salary_proposed']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='availability']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='stage_id']" position="after">
+                <field name="th_sent_mail" />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Thêm trường đợt chiêu binh -->
+    <record id="th_hr_applicant_view_form_inherit" model="ir.ui.view">
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='interviewer_ids']" position="attributes">
+                <attribute name="domain">th_interviewer_domain</attribute>
+                <attribute name="attrs">{'invisible': [('job_id', '=', False)]}</attribute>
+            </xpath>
+
+            <!-- Thêm button box để hiển thị thống kê email -->
+            <xpath expr="//div[@class='oe_button_box']" position="inside">
+                <button name="th_action_view_sent_mails"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-paper-plane">
+                    <field name="th_mail_sent_count" widget="statinfo" string="Đã gửi"/>
+                </button>
+                <button name="th_action_view_delivered_mails"
+                    type="object"
+                    class="oe_stat_button">
+                    <field name="th_mail_delivered_ratio" widget="percentpie" string="Đã nhận"/>
+                </button>
+                <button name="th_action_view_failed_mails"
+                    type="object"
+                    class="oe_stat_button"
+                    attrs="{'invisible': [('th_mail_failed_count', '=', 0)]}">
+                    <field name="th_mail_failed_ratio" widget="percentpie" string="Lỗi"/>
+                </button>
+            </xpath>
+
+            <!-- Thêm required cho các trường bắt buộc gửi mail -->
+            <xpath expr="//field[@name='email_from']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_phone']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='job_id']" position="attributes">
+                <attribute name="required">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='medium_id']" position="after">
+                <field name="th_recruitment_campaign_id" options="{'no_create': True, 'no_edit': True, 'no_open': True}"/>
+                <field name="create_uid" readonly="1" string="Người nhập" invisible="1"/>
+                <field name="th_create_id" string="Người tạo" readonly="1" options="{'no_create': True, 'no_edit': True, 'no_open': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='email_cc']" position="after">
+                <field name="th_date_of_birth"/>
+                <field name="th_interviewer_domain" invisible="1"/>
+                <!-- Các trường ẩn cho computed fields -->
+                <field name="th_mail_sent_count" invisible="1"/>
+                <field name="th_mail_delivered_count" invisible="1"/>
+                <field name="th_mail_opened_count" invisible="1"/>
+                <field name="th_mail_failed_count" invisible="1"/>
+                <field name="th_mail_delivered_ratio" invisible="1"/>
+                <field name="th_mail_opened_ratio" invisible="1"/>
+                <field name="th_mail_failed_ratio" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='linkedin_profile']" position="after">
+                 <field name="create_date" readonly="1" string="Ngày nhập"/>
+            </xpath>
+            <xpath expr="//field[@name='source_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='source_id']" position="after">
+                <field name="th_channel_id" options="{'no_create': True, 'no_edit': True, 'no_open': True}"/>
+            </xpath>
+            <xpath expr="//div[@class='oe_title pe-0']" position="replace">
+            </xpath>
+            <xpath expr="//field[@name='email_from']" position="before">
+                <field name="partner_name" required="1"/>
+            </xpath>
+            <xpath expr="//field[@name='priority']" position="before">
+                <field name="th_priority"/>
+            </xpath>
+            <xpath expr="//field[@name='priority']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='linkedin_profile']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='medium_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='type_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_mobile']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='categ_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='company_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='extract_remote_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='email_cc']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group[@name='recruitment_contract']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='linkedin_profile']" position="after">
+                <field name="th_cv_filename" invisible="1"/>
+                <field name="th_cv_attachment" filename="th_cv_filename"/>
+            </xpath>
+            <xpath expr="//field[@name='th_recruitment_campaign_id']" position="after">
+                <field name="th_area_id" options="{'no_create': True, 'no_edit': True, 'no_open': True}"/>
+            </xpath>
+            <xpath expr="//group//field[@name='company_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//group//field[@name='department_id']" position="attributes">
+                <attribute name="string">Trung tâm ứng tuyển</attribute>
+                <attribute name="options">{'no_create': True, 'no_edit': True, 'no_open': True}</attribute>
+                <attribute name="domain">[('parent_id', '=', False)]</attribute>
+            </xpath>
+            <xpath expr="//page" position="after">
+                <page string="Xử lý mục phỏng vấn">
+                    <group>
+                        <field name="th_interview_call_date"/>
+                        <field name="th_cv_status"/>
+                        <field name="th_letter_status"/>
+                    </group>
+                </page>
+                <page string="Mục phỏng vấn">
+                    <group>
+                        <group>
+                            <field name="th_interview_appointment_date"/>
+                            <field name="th_interview_time" widget="float_time"/>
+                            <field name="th_interview_area"/>
+                            <field name="th_email_confirmation_time"/>
+                        </group>
+                        <group>
+                            <field name="th_interview_format"/>
+                            <field name="th_interview_link" attrs="{'invisible': [('th_interview_format', '!=', 'online')], 'required': [('th_interview_format', '=', 'online')]}"/>
+                            <field name="th_interview_status"/>
+                            <field name="th_interview_results"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Mục training, hội nhập">
+                    <group>
+                        <group>
+                            <field name="th_training_start_date"/>
+                            <field name="th_training_end_date"/>
+                            <!-- <field name="th_training_time" widget="float_time"/> -->
+                            <field name="th_training_start_time" widget="float_time"/>
+                            <field name="th_training_end_time" widget="float_time"/>
+
+                            <field name="th_training_area"/>
+                            <field name="th_training_email_confirmation_time"/>
+                        </group>
+                        <group>
+                            <field name="th_training_format"/>
+                            <field name="th_training_letter_status"/>
+                            <field name="th_training_status"/>
+                            <field name="th_training_results"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Mục tiếp nhận thử việc">
+                    <group>
+                        <group>
+                            <field name="th_trial_reception_date"/>
+                            <field name="th_trial_email_confirmation_time"/>
+                        </group>
+                        <group>
+                            <field name="th_trial_address"/>
+                            <field name="th_trial_letter_status"/>
+                            <field name="th_trial_status"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search view -->
+    <record id="th_hr_applicant_view_search_inherit" model="ir.ui.view">
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_search_bis"/>
+        <field name="arch" type="xml">
+            <!-- Thêm các trường tìm kiếm -->
+            <xpath expr="//field[@name='email_from']" position="after">
+                <field name="th_recruitment_campaign_id" string="Đợt chiêu binh"/>
+                <field name="partner_phone" string="Số điện thoại"/>
+                <field name="th_channel_id" string="Nguồn ứng tuyển"/>
+            </xpath>
+            <!-- xpath field -->
+            <xpath expr="//field[@name='job_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='department_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='stage_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='categ_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='attachment_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- xpath filter -->
+            <xpath expr="//filter[@name='my_applications']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='reserve']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='done']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='blocked']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='filter_create']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='filter_date_last_stage_update']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='message_needaction']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- xpath group -->
+            <xpath expr="//filter[@name='responsible']" position="attributes">
+                <attribute name="string">Người tuyển dụng</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='stage']" position="attributes">
+                <attribute name="string">Level xử lý</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='job']" position="attributes">
+                <attribute name="string">Vị trí ứng tuyển</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='degree']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_categ_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <!-- Bộ lọc: Trạng thái phỏng vấn -->
+            <separator/>
+            <group string="Tình trạng phỏng vấn">
+                <filter name="filter_interview_status_appointment"
+                        string="Hẹn PV"
+                        domain="[('th_interview_status', '=', 'appointment')]"/>
+                <filter name="filter_interview_status_participate"
+                        string="Tham gia"
+                        domain="[('th_interview_status', '=', 'participate')]"/>
+                <filter name="filter_interview_status_not_participate"
+                        string="Không tham gia"
+                        domain="[('th_interview_status', '=', 'not_participate')]"/>
+                <filter name="filter_interview_status_refused"
+                        string="Từ chối"
+                        domain="[('th_interview_status', '=', 'refused')]"/>
+                <filter name="filter_interview_status_reschedule"
+                        string="Chuyển lịch PV"
+                        domain="[('th_interview_status', '=', 'reschedule')]"/>
+            </group>
+
+            <!-- Bộ lọc: Trạng thái training -->
+            <separator/>
+            <group string="Tình trạng training">
+                <filter name="filter_training_status_participate"
+                        string="Tham gia TN"
+                        domain="[('th_training_status', '=', 'participate')]"/>
+                <filter name="filter_training_status_not_participate"
+                        string="Không tham gia TN"
+                        domain="[('th_training_status', '=', 'not_participate')]"/>
+                <filter name="filter_training_status_refused"
+                        string="Từ chối TN"
+                        domain="[('th_training_status', '=', 'refused')]"/>
+            </group>
+
+            <!-- Bộ lọc: Trạng thái thử việc -->
+            <separator/>
+            <group string="Tình trạng thử việc">
+                <filter name="filter_trial_status_accepted"
+                        string="Tiếp nhận thử việc"
+                        domain="[('th_trial_status', '=', 'accepted')]"/>
+                <filter name="filter_trial_status_not_accepted"
+                        string="Không tiếp nhận thử việc"
+                        domain="[('th_trial_status', '=', 'not_accepted')]"/>
+                <filter name="filter_trial_status_stopped"
+                        string="Dừng thử việc"
+                        domain="[('th_trial_status', '=', 'stopped')]"/>
+            </group>
+                <searchpanel>
+                    <field name="create_uid" string="Người tạo" icon="fa-user"  enable_counters="1"/>
+                    <field name="job_id" string="Vị trí ứng tuyển" icon="fa-briefcase" enable_counters="1"/>
+                    <field name="department_id" string="Trung tâm ứng tuyển" icon="fa-building" enable_counters="1"/>
+                    <field name="th_area_id" string="Khu vực ứng tuyển" icon="fa-map-marker" enable_counters="1"/>
+                    <field name="stage_id" string="Level xử lý" icon="fa-tasks" enable_counters="1"/>
+                    <field name="th_sent_mail" string="Trạng thái gửi mail" icon="fa-envelope" enable_counters="1"/>
+                </searchpanel>
+            </xpath>
+        </field>
+    </record>
+</odoo>

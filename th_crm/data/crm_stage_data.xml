@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <function model="crm.stage" name="action_active_stage"/>
+
+    <record model="crm.stage" id="th_stage_lead1">
+        <field name="name">L0</field>
+        <field name="th_type">crm</field>
+        <field name="sequence">1</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead2">
+        <field name="name">L1</field>
+        <field name="th_type">crm</field>
+        <field name="sequence">2</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead3">
+        <field name="name">L2</field>
+        <field name="th_type">crm</field>
+        <field name="sequence">3</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead4">
+        <field name="name">L3</field>
+        <field name="th_type">crm</field>
+        <field name="sequence">4</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead5">
+        <field name="name">L4</field>
+        <field name="th_type">crm</field>
+        <field name="sequence">5</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead6">
+        <field name="name">L5A1</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">6</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead7">
+        <field name="name">L5A2</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">7</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead8">
+        <field name="name">L5B1</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">8</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead9">
+        <field name="name">L5B2</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">9</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead10">
+        <field name="name">L5B3</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">10</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead11">
+        <field name="name">L5B4</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">11</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead12">
+        <field name="name">L5B5</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">12</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead13">
+        <field name="name">L5B6</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">13</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead14">
+        <field name="name">L5B7</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">14</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead15">
+        <field name="name">L5B8</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">15</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead16">
+        <field name="name">L5B9</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">16</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead17">
+        <field name="name">L6A1</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">17</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead18">
+        <field name="name">L6A2</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">18</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead19">
+        <field name="name">L6A3</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">19</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead20">
+        <field name="name">L7A1</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">20</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead21">
+        <field name="name">L7A2</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">21</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead22">
+        <field name="name">L7A3</field>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="sequence">22</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead23">
+        <field name="name">L8</field>
+        <field name="fold" eval="False"/>
+        <field name="th_type">crm</field>
+        <field name="th_auto">True</field>
+        <field name="is_won">True</field>
+        <field name="sequence">25</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead24">
+        <field name="name">C0</field>
+        <field name="th_type">ccs</field>
+        <field name="sequence">27</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead25">
+        <field name="name">C1</field>
+        <field name="th_type">ccs</field>
+        <field name="sequence">28</field>
+    </record>
+    <record model="crm.stage" id="th_stage_lead26">
+        <field name="name">C2</field>
+        <field name="fold" eval="False"/>
+        <field name="is_won">True</field>
+        <field name="sequence">29</field>
+    </record>
+</odoo>

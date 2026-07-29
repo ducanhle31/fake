@@ -1,0 +1,139 @@
+<odoo>
+    <record id="res_partner_group_view_tree" model="ir.ui.view">
+        <field name="name">res.partner.group.view.tree</field>
+        <field name="model">res.partner.group</field>
+        <field name="arch" type="xml">
+            <tree>
+                <header>
+                    <button name="th_action_mark_customer_code" type="object" string="Đánh dấu" class="oe_highlight"/>
+                    <button name="action_delete_aff_code" type="object" string="Xoá mã tiếp thị liên kết" class="oe_highlight"/>
+                </header>
+                <field name="name"/>
+                <field name="th_is_difference"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="res_partner_group_view_form" model="ir.ui.view">
+        <field name="name">res.partner.group.view.form</field>
+        <field name="model">res.partner.group</field>
+        <field name="arch" type="xml">
+            <form edit="0" create="0">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button name="find_duplicate" type="object" string="Find Duplicates" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="merge_contact" type="object" string="Merge" class="oe_highlight" attrs="{'invisible': ['|', ('state', '!=', 'confirm'), ('merge_partner_ids', '=', [])]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_merge_partner" string="Merge Partner" type="object" class="oe_stat_button" icon="fa-list">
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="rule_id"/>
+                            <field name="main_partner_id"/>
+                            <field name="merge_partner_ids" widget="many2many_tags"/>
+                        </group>
+                        <group></group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_find_duplicate_list" model="ir.actions.server">
+        <field name="name">Find Duplicates</field>
+        <field name="model_id" ref="merge_dup_contact.model_res_partner_group"/>
+        <field name="binding_model_id" ref="merge_dup_contact.model_res_partner_group"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_find_duplicate()</field>
+    </record>
+
+    <record id="action_merge_contact_list" model="ir.actions.server">
+        <field name="name">Merge</field>
+        <field name="model_id" ref="merge_dup_contact.model_res_partner_group"/>
+        <field name="binding_model_id" ref="merge_dup_contact.model_res_partner_group"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_merge_contact()</field>
+    </record>
+
+    <record id="res_partner_rule_view_tree" model="ir.ui.view">
+        <field name="name">res.partner.rule.view.tree</field>
+        <field name="model">res.partner.rule</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="res_partner_rule_view_form" model="ir.ui.view">
+        <field name="name">res.partner.rule.view.form</field>
+        <field name="model">res.partner.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button name="create_partner_group_list_phone" type="object" string="By Phone" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="create_partner_group_list_email" type="object" string="By Email" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="create_partner_group_list_ccode" type="object" string="By Customer Code" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="create_partner_group_list_aff_code" type="object" string="By AFF Code" class="oe_highlight" attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_contact_group_list" type="object" class="oe_stat_button" icon="fa-list">
+                            <field name="group_count" string="Contact Groups" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="module" attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                            <field name="group_ids" widget="many2many_tags" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="th_is_one_module" attrs="{'invisible': [('th_is_crm_srm', '=', True)]}"/>
+                            <field name="th_is_crm_srm" attrs="{'invisible': [('th_is_one_module', '=', True)]}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="merge_dup_contact_action_rule" model="ir.actions.act_window">
+        <field name="name">Rule</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.partner.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="merge_dup_contact_action_group" model="ir.actions.act_window">
+        <field name="name">Group</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.partner.group</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'create': False}</field>
+    </record>
+    
+    <menuitem id="merge_dup_contact_menu_root" name="Merge Duplicated Contacts" sequence="30" web_icon="merge_dup_contact,static/description/icon.png" groups="base.group_no_one">
+        <menuitem id="merge_dup_contact_menu_rule" name="Rule" action="merge_dup_contact_action_rule" sequence="10"/>
+        <menuitem id="merge_dup_contact_menu_group" name="Group" action="merge_dup_contact_action_group" sequence="20"/>
+    </menuitem>
+</odoo>
+
+

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="stocktaking_view_tree" model="ir.ui.view">
+            <field name="name">Stocktaking View Tree</field>
+            <field name="model">th.stocktaking</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="th_category_id"/>
+                    <field name="th_stocktaking_date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="stocktaking_view_form" model="ir.ui.view">
+            <field name="name">Stocktaking View Form</field>
+            <field name="model">th.stocktaking</field>
+            <field name="arch" type="xml">
+                <form string="Kiểm kê">
+                    <header>
+                        <button name="action_compute_assets" string="Kiểm kê tài sản" type="object" class="oe_highlight"/>
+                        <button name="action_export_report" string="Xuất báo cáo" type="object" class="oe_highlight"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="th_category_id"/>
+                                <field name="th_stocktaking_date"/>
+                                <field name="th_next_stocktaking_date"/>
+                            </group>
+                            <group>
+                                <field name="th_total_equipment_stocktaking" readonly="1"/>
+                                <field name="th_equipment_liquidation" readonly="1"/>
+                                <field name="th_equipment_damaged" readonly="1"/>
+                                <field name="th_equipment_remaining" readonly="1"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Danh sách tài sản cần kiểm kê" name="equipment_stocktaking_list">
+                                <field name="th_equipment_in_stocktaking_ids" widget="section_and_note_one2many" mode="tree" >
+                                    <tree create="0" editable="bottom" no_open="1">
+                                        <field name="th_equipment" readonly="1" optional="show" options="{'no_open': True}"/>
+                                        <field name="th_assign_date" readonly="1" optional="show"/>
+                                        <field name="th_purchase_date" readonly="1" optional="show"/>
+                                        <field name="th_cost" readonly="1" optional="show"/>
+                                        <field name="th_employee_id" readonly="1" optional="show" options="{'no_open': True}"/>
+                                        <field name="th_equipment_states" readonly="1" optional="show"/>
+                                        <field name="th_department_id" readonly="1" optional="show" options="{'no_open': True}"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+
+        <record id="stocktaking_view_type_action" model="ir.actions.act_window">
+            <field name="name">Kiểm kê</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.stocktaking</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>

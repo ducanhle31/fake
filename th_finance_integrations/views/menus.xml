@@ -1,0 +1,48 @@
+<odoo>
+
+    <!-- Menu sao kê ở bên CRM, SRM, APM -->
+    <menuitem id="th_crm_account_statement_from_crm_menu_root"
+        name="Sao kê CRM"
+        parent="crm.crm_menu_root"
+        groups="th_crm.th_group_user_crm"
+        sequence="6" >
+        <menuitem id="th_crm_undefined_account_statement_from_crm_menu"
+                  name="Sao kê chưa xác định"
+                  action="th_crm_undefined_account_statement_action"/>
+        <menuitem id="th_crm_linked_account_statement_from_crm_menu"
+                  name="Sao kê CRM"
+                  action="th_crm_linked_account_statement_from_crm_action"/>
+    </menuitem>
+
+
+    <menuitem id="th_srm_account_statement_from_srm_menu"
+        name="Sao kê SRM"
+        parent="th_srm.menu_srm_root"
+        groups="th_srm.group_srm_user"
+        sequence="6" >
+        <menuitem id="th_srm_undefined_account_statement_from_srm_menu"
+                  name="Sao kê chưa xác định"
+                  action="th_crm_undefined_account_statement_action"/>
+        <menuitem id="th_srm_linked_account_statement_from_srm_menu"
+                  name="Sao kê SRM"
+                  action="th_srm_linked_account_statement_from_srm_action"/>
+    </menuitem>
+
+    <menuitem id="th_apm_account_statement_from_apm_menu"
+        name="Sao kê APM"
+        parent="th_apm.th_menu_apm_root"
+        groups="base.group_no_one"
+        sequence="6" >
+        <menuitem id="th_apm_undefined_account_statement_from_apm_menu"
+                  name="Sao kê chưa xác định"
+                  action="th_crm_undefined_account_statement_action"/>
+        <menuitem id="th_apm_linked_account_statement_from_apm_menu"
+                  name="Sao kê APM"
+                  action="th_apm_linked_account_statement_from_apm_action"/>
+    </menuitem>
+        <menuitem id="th_account_demo_menu" sequence="4" parent="account.menu_finance" name="Phân bổ">
+        <menuitem id="th_action_th_account_move_line" name="Bút toán Doanh thu" action="th_select_module.action_th_account_move_line" sequence="0"/>
+        <menuitem id="th_hand_over_money_action" name="Đợt bàn giao" action="action_th_hand_over_money" sequence="1"/>
+        <menuitem id="th_revenue_allocation_action" name="Đợt phân bổ" action="action_th_revenue_allocation" sequence="2"/>
+    </menuitem>
+</odoo>

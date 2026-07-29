@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sample_import_student_status" model="ir.actions.report">
+        <field name="name">Sample immport</field>
+        <field name="model">report.th_apm.sample_import_student_status</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th_apm.sample_import_student_status</field>
+        <field name="report_file">th_apm.sample_import_student_status</field>
+        <field name="print_report_name">'Sample Import'</field>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

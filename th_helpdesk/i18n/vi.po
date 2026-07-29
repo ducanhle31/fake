@@ -1,0 +1,1069 @@
+#. module: th_helpdesk
+#: code:addons/helpdesk/models/helpdesk_ticket.py:0
+#: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket__partner_phone
+#, python-format
+msgid "Customer Phone"
+msgstr "SĐT khách hàng"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_ticket_view_form
+msgid "Corrective Actions"
+msgstr "Những sửa đổi"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_ticket_view_form
+msgid "Further suggestion"
+msgstr "Phương án"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_transfer
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_ticket_view_form
+msgid "Transfer"
+msgstr "Chuyển giao"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_ticket_view_form
+msgid "Reason for Escalation"
+msgstr "Lý do đẩy lên cấp trên"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_provider_units__th_description
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_topic__th_description
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_helpdesk_category__th_description
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__th_description
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_ticket_view_form
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__x_rating_ids
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_ticket_view_form
+msgid "Ticket rating"
+msgstr "Đánh giá"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_ticket_view_form
+msgid "Add a rating"
+msgstr " Thêm đánh giá"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.aum_helpdesk_ticket_view_tree
+msgid "Name"
+msgstr "Tên"
+
+#. module: th_helpdesk
+#: code:addons/aum_helpdesk/models/helpdesk_ticket.py:0
+#: code:addons/aum_helpdesk/models/x_helpdesk_rating.py:0
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__x_ticket_rating
+#: model:ir.model.fields,field_description:th_helpdesk.field_x_helpdesk_rating__x_rating
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket_report_analysis__x_ticket_rating
+#, python-format
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.aum_helpdesk_ticket_report_analysis_view_search
+msgid "Satisfied rating"
+msgstr "Mức độ hài lòng"
+
+#. module: th_helpdesk
+#: code:addons/aum_helpdesk/models/helpdesk_ticket.py:0
+#, python-format
+msgid "Are you satisfied with this support?"
+msgstr "Bạn có hài lòng với phiếu hỗ trợ này không?"
+
+#. module: th_helpdesk
+#: code:addons/aum_helpdesk/models/helpdesk_ticket.py:0
+#, python-format
+msgid "Rating helpdesk ticket"
+msgstr "Phiếu đánh giá"
+
+#. module: th_helpdesk
+#: code:addons/aum_helpdesk/models/x_helpdesk_rating.py:0
+#: model:ir.model.fields,field_description:th_helpdesk.field_x_helpdesk_rating__x_comment
+#, python-format
+msgid "Comment"
+msgstr "Bình luận"
+
+#. module: th_helpdesk
+#: code:addons/aum_helpdesk/models/x_helpdesk_rating.py:0
+#: model:ir.model.fields,field_description:th_helpdesk.field_x_helpdesk_rating__x_helpdesk_ticket_id
+#, python-format
+msgid "Helpdesk ticket"
+msgstr "Phiếu hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_stage__x_is_done_stage
+msgid "Is Done stage"
+msgstr "Giai đoạn hoàn thành công việc"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_stage__x_is_new_stage
+msgid "Is New stage"
+msgstr "Giai đoạn mới"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket__x_ticket_rating__1
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__x_helpdesk_rating__x_rating__1
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket_report_analysis__x_ticket_rating__1
+msgid "Excellent"
+msgstr "Xuất sắc"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket__x_ticket_rating__2
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__x_helpdesk_rating__x_rating__2
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket_report_analysis__x_ticket_rating__2
+msgid "Very good"
+msgstr "Rất tốt"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket__x_ticket_rating__3
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__x_helpdesk_rating__x_rating__3
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket_report_analysis__x_ticket_rating__3
+msgid "Good"
+msgstr "Khá tốt"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket__x_ticket_rating__4
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__x_helpdesk_rating__x_rating__4
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket_report_analysis__x_ticket_rating__4
+msgid "Satisfactory"
+msgstr "Tạm hài lòng"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket__x_ticket_rating__5
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__x_helpdesk_rating__x_rating__5
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket_report_analysis__x_ticket_rating__5
+msgid "Not Satisfied"
+msgstr "Không hài lòng"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_ticket_view_form
+msgid "Description of the ticket..."
+msgstr "Miêu tả của phiếu hỗ trợ..."
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.aum_helpdesk_ticket_view_form
+msgid "Issue..."
+msgstr "Vấn đề bạn gặp phải..."
+
+#. module: th_helpdesk
+#: model:ir.actions.act_window,name:th_helpdesk.aum_helpdesk_ticket_view_tree_action
+msgid "Helpdesk Tickets"
+msgstr "Phiếu hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.ui.menu,name:helpdesk.helpdesk_ticket_menu_main
+msgid "Tickets"
+msgstr "Phiếu"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_helpdesk_category__name
+msgid "Category name"
+msgstr "Tên danh mục"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_helpdesk_category__th_help_topic
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_help_topic
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__th_help_topic
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_help_topic
+msgid "Help Topics"
+msgstr "Chủ đề"
+
+#. module: th_helpdesk
+#: code:addons/aum_helpdesk/models/help_category.py:0
+#, python-format
+msgid "Help Categories"
+msgstr "Danh mục trợ giúp"
+
+#. module: th_helpdesk
+#: code:addons/aum_helpdesk/models/help_category.py:0
+#, python-format
+msgid "Help Topics"
+msgstr "Chủ đề trợ giúp"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_topic__name
+msgid "Topic name"
+msgstr "Tên chủ đề"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_topic__th_help_category
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_help_category
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__th_help_category
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_help_category
+msgid "Help Category"
+msgstr "Danh mục hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_topic__th_helpdesk_team
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__team_id
+#: model:ir.model.fields,field_description:th_helpdesk.field_x_helpdesk_rating__th_team_id
+msgid "Helpdesk Team"
+msgstr "Nhóm hỗ trợ"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_category_view_form
+msgid "Name..."
+msgstr "Tên danh mục..."
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_category_view_form
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_category_view_form
+msgid "Help Topic"
+msgstr "Chủ đề"
+
+#. module: th_helpdesk
+#: model:ir.actions.act_window,name:th_helpdesk.th_helpdesk_category_act
+msgid "Helpdesk Category"
+msgstr "Danh mục hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.ui.menu,name:th_helpdesk.th_helpdesk_category_menu
+msgid "Help Category"
+msgstr "Danh mục hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.actions.act_window,name:th_helpdesk.th_x_sla_deadline_view_act
+msgid "SLA Policies"
+msgstr "Chính sách SLA"
+
+#. module: th_helpdesk
+#: model:ir.ui.menu,name:th_helpdesk.th_x_sla_deadline_menu
+msgid "SLA Policies"
+msgstr "Chính sách SLA"
+
+#. module: th_helpdesk
+#: model:ir.actions.act_window,name:th_helpdesk.aum_x_helpdesk_rating_view_act
+msgid "Satisfaction Analysis"
+msgstr "Phân tích đánh giá"
+
+#. module: th_helpdesk
+#: model:ir.ui.menu,name:th_helpdesk.aum_x_helpdesk_rating_view_menu
+msgid "Satisfaction Analysis"
+msgstr "Phân tích đánh giá"
+
+#. module: th_helpdesk
+#: model:ir.ui.menu,name:helpdesk.helpdesk_team_menu
+msgid "Helpdesk Team"
+msgstr "Nhóm hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_stage__th_ticket_stage__new
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesl_ticket__th_ticket_stage__new
+msgid "New"
+msgstr "Mới"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_stage__th_ticket_stage__in_progress
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesl_ticket__th_ticket_stage__in_progress
+msgid "In Progress"
+msgstr "Đang thực hiện"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_stage__th_ticket_stage__solved
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesl_ticket__th_ticket_stage__solved
+msgid "Solved"
+msgstr "Đã giải quyết"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_stage__th_ticket_stage__test
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesl_ticket__th_ticket_stage__test
+msgid "Test"
+msgstr "Nghiệm thu"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_stage__th_ticket_stage__close
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesl_ticket__th_ticket_stage__close
+msgid "Close"
+msgstr "Đã đóng"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_stage__th_ticket_stage
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_ticket_stage
+msgid "Ticket Stage"
+msgstr "Giai đoạn phiếu"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_deadline_user
+msgid "Customer deadline"
+msgstr "Deadline đề xuất"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_deadline_assignees
+msgid "Assignee deadline"
+msgstr "Deadline dự kiến"
+
+#. module: helpdesk
+#: model:ir.model.fields,field_description:helpdesk.field_helpdesk_stage__team_ids
+msgid "Helpdesk Teams"
+msgstr "Các nhóm hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_type_ticket
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_team__th_type_ticket
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__th_type_ticket
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_type_ticket
+msgid "Help Ticket Type"
+msgstr "Loại phiếu hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket__th_type_ticket__external
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_team__th_type_ticket__external
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__th_sla_deadline__th_type_ticket__external
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__th_transferred__th_type_ticket__external
+msgid "External Help Ticket"
+msgstr "Phiếu hỗ trợ bên ngoài"
+
+#. module: th_helpdesk
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_team__th_type_ticket__internal
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__helpdesk_ticket__th_type_ticket__internal
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__th_sla_deadline__th_type_ticket__internal
+#: model:ir.model.fields.selection,name:th_helpdesk.selection__th_transferred__th_type_ticket__internal
+msgid "Internal Help Ticket"
+msgstr "Phiếu hỗ trợ nội bộ"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_user_id
+#: model:ir.model.fields,field_description:th_helpdesk.field_x_helpdesk_rating__th_user_id
+msgid "Assigned to"
+msgstr "Phân công cho"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_sla_deadline
+msgid "SLA Deadline"
+msgstr "Thời hạn SLA"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_in_progress_hours
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket_report_analysis__th_in_progress_hours
+msgid "Execution time (hours)"
+msgstr "Thời gian thực hiện (giờ)"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_x_sla_deadline_view_form
+msgid "In"
+msgstr "Trong"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_x_sla_deadline_view_form
+msgid "e.g. Close urgent tickets within 36 hours"
+msgstr "ví dụ. Đóng Phiếu gấp trong vòng 36 giờ"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_x_sla_deadline_view_form
+msgid "Description of the policy..."
+msgstr "Mô tả chính sách"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_x_sla_deadline_view_form
+msgid "Criteria"
+msgstr "Tiêu chuẩn"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_x_sla_deadline_view_form
+msgid "Target"
+msgstr "Mục tiêu"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_x_sla_deadline_view_form
+msgid "<span class=\"o_field_widget o_readonly_modifier\">Working Hours</span>"
+msgstr "<span class=\"o_field_widget o_readonly_modifier\">Giờ làm việc</span>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.helpdesk_team_view_form
+msgid "Assignment"
+msgstr "Phân công"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.helpdesk_team_view_form
+msgid "Add team members..."
+msgstr "Thêm thành viên trong nhóm ..."
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_team__th_administrator
+msgid "Administrator"
+msgstr "Quản trị viên"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_tickets_view_search
+msgid "My Created Tickets"
+msgstr "Phiếu do tôi tạo"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_tickets_view_search
+msgid "My Assigned Tickets"
+msgstr "Phiếu phân công cho tôi"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_tickets_view_search
+msgid "Unassigned"
+msgstr "Chưa giao"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_tickets_view_search
+msgid "Rated Tickets"
+msgstr "Phiếu được đánh giá"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_ticket_view_form
+msgid "Add a transfer"
+msgstr "Chuyển giao phiếu"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.aum_helpdesk_ticket_view_form
+msgid "Test"
+msgstr "Nghiệm thu"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.aum_helpdesk_ticket_view_form
+msgid "User deadline is expected deadline of ticket creator"
+msgstr "Thời hạn mong muốn của người tạo phiếu"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.aum_helpdesk_ticket_view_form
+msgid "Assignee deadline is given by ticket assignee"
+msgstr "Người được phân công sẽ đưa ra thời hạn cuối cùng"
+
+#. module: th_helpdesk
+#: code:addons/aum_helpdesk/models/helpdesk_ticket.py:0
+#, python-format
+msgid "Transfer reason"
+msgstr "Lý do chuyển giao"
+
+#. module: th_helpdesk
+#: code:addons/aum_helpdesk/models/helpdesk_ticket.py:0
+#, python-format
+msgid "Tickets have expired SLA"
+msgstr "Phiếu đã hết hạn SLA"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_transferor_user
+msgid "Transferor"
+msgstr "Người chuyển giao"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_transfer_to_id
+msgid "Transfer to"
+msgstr "Chuyển tới"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_transfer_date
+msgid "Transfer Date"
+msgstr "Ngày chuyển giao"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_reason
+msgid "Reason"
+msgstr "Lý do"
+
+#. module: th_helpdesk
+#: model:ir.model,name:th_helpdesk.model_helpdesk_ticket
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_ticket_id
+msgid "Helpdesk Ticket"
+msgstr "Phiếu hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__th_team_id
+msgid "Transfer to team"
+msgstr "Chuyển sang đội"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_x_transferred_view_form
+msgid "Save"
+msgstr "Lưu"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_x_transferred_view_form
+msgid "Cancel"
+msgstr "HỦY BỎ"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.aum_x_helpdesk_rating_view_form
+msgid "Save"
+msgstr "Lưu"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.aum_x_helpdesk_rating_view_form
+msgid "Cancel"
+msgstr "HỦY BỎ"
+
+#. module: th_helpdesk
+#: model:ir.actions.report,name:th_helpdesk.th_helpdesk_ticket_report
+msgid "Report for Helpdesk Ticket"
+msgstr "Báo cáo cho phiếu hỗ trợ"
+
+#. module: th_helpdesk
+#: model:ir.actions.report,print_report_name:th_helpdesk.th_helpdesk_ticket_report
+msgid "'Report for Helpdesk Ticket - %s' % (object.name)"
+msgstr "'Báo cáo cho phiếu hỗ trợ - %s' % (object.name)"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>Customer:</b>"
+msgstr "<b>Khách hàng:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>Customer Email:</b>"
+msgstr "<b>Email khách hàng:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>Customer Phone:</b>"
+msgstr "<b>SĐT khách hàng:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>Created by:</b>"
+msgstr "<b>Được tạo bởi:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>Help Ticket Type:</b>"
+msgstr "<b>Loại phiếu hỗ trợ:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "Internal Help Ticket"
+msgstr "Phiếu hỗ trợ nội bộ"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "External Help Ticket"
+msgstr "Phiếu hỗ trợ bên ngoài"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>Help Topic:</b>"
+msgstr "<b>Chủ đề hỗ trợ:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>Help Category:</b>"
+msgstr "<b>Danh mục hỗ trợ:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>Helpdesk Team:</b>"
+msgstr "<b>Nhóm hỗ trợ:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>Assigned to:</b>"
+msgstr "<b>Phân công cho:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "<b>SLA Deadline:</b>"
+msgstr "<b>Thời hạn SLA:</b>"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "Description:"
+msgstr "Mô tả:"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "Corrective Actions:"
+msgstr "Những sửa đổi:"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_report_helpdesk_ticket_document
+msgid "Further suggestion:"
+msgstr "Phương án:"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__name
+msgid "name"
+msgstr "Tên"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__th_hour
+msgid "In"
+msgstr "Trong"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_attachment_ids
+msgid "Attachment"
+msgstr "Tệp đính kèm"
+
+#. module: th_helpdesk
+#: model:ir.actions.act_window,name:th_helpdesk.helpdesk_category_dashboard_action_main
+msgid "Helpdesk Overview"
+msgstr "Danh mục hỗ trợ"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.helpdesk_category_view_kanban
+msgid "Unassigned Tickets"
+msgstr "Phiếu chưa phân công"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.helpdesk_category_view_kanban
+msgid "Tickets"
+msgstr "Phiếu"
+
+#. module: th_helpdesk
+#: model:ir.actions.act_window,name:th_helpdesk.th_help_provider_unit_view_act
+#: model:ir.ui.menu,name:th_helpdesk.th_help_provider_unit_menu
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_help_provider_id
+msgid "Help Provider Units"
+msgstr "Phòng ban chức năng"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_help_provider_unit_view_form
+msgid "Description..."
+msgstr "Thêm mô tả..."
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_provider_units__name
+msgid "Title"
+msgstr "Tiêu đề"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_help_provider_unit_view_form
+msgid "Name..."
+msgstr "Tên..."
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_provider_units__th_helpdesk_team
+msgid "Helpdesk Team"
+msgstr "Nhóm trợ giúp"
+
+#. module: helpdesk
+#. openerp-web
+#: code:addons/helpdesk/static/src/xml/helpdesk_team_templates.xml:0
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_search_analysis
+#, python-format
+msgid "Closed Tickets"
+msgstr "Phiếu đã đóng"
+
+#. module: helpdesk
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_sla_report_analysis_view_search
+msgid "My Ticket"
+msgstr "Phiếu của tôi"
+
+#. module: helpdesk
+#. openerp-web
+#: code:addons/helpdesk/static/src/xml/helpdesk_team_templates.xml:0
+#: model:ir.ui.menu,name:helpdesk.helpdesk_ticket_menu_my
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_report_analysis_view_search
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_search_analysis
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_search_analysis_closed
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_tickets_view_search
+#, python-format
+msgid "My Tickets"
+msgstr "Phiếu của tôi"
+
+#. module: helpdesk_timesheet
+#: model_terms:ir.ui.view,arch_db:helpdesk_timesheet.helpdesk_sla_report_analysis_view_search_timesheet
+#: model_terms:ir.ui.view,arch_db:helpdesk_timesheet.helpdesk_ticket_report_analysis_view_search_timesheet
+#: model_terms:ir.ui.view,arch_db:helpdesk_timesheet.helpdesk_ticket_view_search_inherit_helpdesk_timesheet
+msgid "My Team's Tickets"
+msgstr "Phiếu của đội"
+
+#. module: helpdesk
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_sla_report_analysis_view_search
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_report_analysis_view_search
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_tickets_view_search
+msgid "Rated Tickets"
+msgstr "Phiếu được đánh giá"
+
+#. module: helpdesk
+#. openerp-web
+#: code:addons/helpdesk/static/src/xml/helpdesk_team_templates.xml:0
+#, python-format
+msgid "Tickets Closed Today"
+msgstr "Phiếu đã đóng hôm nay"
+
+#. module: helpdesk
+#: model:ir.actions.act_window,name:helpdesk.helpdesk_ticket_action_dashboard
+#: model:ir.actions.act_window,name:helpdesk.helpdesk_ticket_analysis_action
+#: model:ir.model,name:helpdesk.model_helpdesk_ticket_report_analysis
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_pivot_analysis
+msgid "Ticket Analysis"
+msgstr "Phân tích Phiếu"
+
+#. module: helpdesk
+#: model:ir.ui.menu,name:helpdesk.helpdesk_ticket_report_menu
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_report_analysis_view_search
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_cohort
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_graph_analysis
+msgid "Tickets Analysis"
+msgstr "Phân tích Phiếu"
+
+#. module: helpdesk
+#. openerp-web
+#: code:addons/helpdesk/static/src/xml/helpdesk_team_templates.xml:0
+#, python-format
+msgid "My Open Tickets"
+msgstr "Các Phiếu đang mở của tôi"
+
+
+
+#. module: helpdesk
+#. openerp-web
+#: code:addons/helpdesk/models/helpdesk.py:0
+#: code:addons/helpdesk/static/src/xml/helpdesk_team_templates.xml:0
+#: model:ir.actions.act_window,name:helpdesk.action_upcoming_sla_fail_all_tickets
+#: model:ir.actions.act_window,name:helpdesk.helpdesk_my_ticket_action_no_create
+#: model:ir.actions.act_window,name:helpdesk.helpdesk_ticket_action_main_my
+#: model:ir.actions.act_window,name:helpdesk.helpdesk_ticket_action_main_tree
+#: model:ir.actions.act_window,name:helpdesk.helpdesk_ticket_action_sla
+#: model:ir.actions.act_window,name:helpdesk.helpdesk_ticket_action_team
+#: model:ir.actions.act_window,name:helpdesk.helpdesk_ticket_action_unassigned
+#: model:ir.model.fields,field_description:helpdesk.field_helpdesk_team__ticket_ids
+#: model:ir.model.fields,field_description:helpdesk.field_res_partner__ticket_count
+#: model:ir.model.fields,field_description:helpdesk.field_res_users__ticket_count
+#  #: model:ir.ui.menu,name:helpdesk.helpdesk_ticket_menu_main
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_sla_view_form
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_stage_view_form
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_form
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_team_view_kanban
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_form
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_tickets_view_tree
+#: model_terms:ir.ui.view,arch_db:helpdesk.portal_helpdesk_ticket
+#: model_terms:ir.ui.view,arch_db:helpdesk.portal_my_home_helpdesk_ticket
+#: model_terms:ir.ui.view,arch_db:helpdesk.portal_my_home_menu_helpdesk
+#, python-format
+msgid "Tickets"
+msgstr "Phiếu"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.helpdesk_tickets_view_search_inherit
+#, python-format
+msgid "Unassigned"
+msgstr "Chưa được giao"
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.th_helpdesk_category_view_form
+msgid "Description..."
+msgstr "Thêm mô tả..."
+
+#. module: th_helpdesk
+#: model_terms:ir.ui.view,arch_db:th_helpdesk.helpdesk_category_view_kanban
+msgid "Settings"
+msgstr "Cài đặt"
+
+
+#. module: helpdesk
+#: model_terms:ir.actions.act_window,help:helpdesk.action_upcoming_sla_fail_all_tickets
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_sla
+msgid "You completed all your tickets on time."
+msgstr "Bạn đã hoàn thành tất cả các phiếu của mình đúng hạn."
+
+#. module: helpdesk
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_sla_report_analysis_action
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_7days_analysis
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_7dayssuccess
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_close_analysis
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_dashboard
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_success
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_ticket_action_team_performance
+#: model_terms:ir.actions.act_window,help:helpdesk.rating_rating_action_helpdesk
+msgid "Create tickets to get statistics."
+msgstr "Tạo phiếu để lấy thống kê."
+
+#. module: helpdesk
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_my_ticket_action_no_create
+msgid "No tickets found"
+msgstr "Không tìm thấy phiếu"
+
+#. module: mail
+#. openerp-web
+#: code:addons/mail/static/src/components/composer_text_input/composer_text_input.js:0
+#, python-format
+msgid "Log an internal note..."
+msgstr "Viết ghi chú"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_provider_units__create_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_topic__create_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_helpdesk_category__create_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__create_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__create_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_x_helpdesk_rating__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_provider_units__create_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_topic__create_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_helpdesk_category__create_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__create_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__create_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_x_helpdesk_rating__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_provider_units__write_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_topic__write_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_helpdesk_category__write_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__write_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__write_uid
+#: model:ir.model.fields,field_description:th_helpdesk.field_x_helpdesk_rating__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_provider_units__write_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_help_topic__write_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_helpdesk_category__write_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_sla_deadline__write_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_transferred__write_date
+#: model:ir.model.fields,field_description:th_helpdesk.field_x_helpdesk_rating__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: helpdesk
+#: model:mail.template,body_html:helpdesk.new_ticket_request_email_template
+msgid ""
+"<div>\n"
+"    Dear <t t-out=\"object.sudo().partner_id.name or 'Madam/Sir'\">Madam/Sir</t>,<br><br>\n"
+"    Your request\n"
+"    <t t-if=\"object.get_portal_url()\">\n"
+"        <a t-attf-href=\"/my/ticket/{{ object.id }}/{{ object.access_token }}\" t-out=\"object.name or ''\"/></a>\n"
+"    </t>\n"
+"    has been received and is being reviewed by our <t t-out=\"object.team_id.name or ''\">Table legs are unbalanced</t> team.\n"
+"    The reference of your ticket is <t t-out=\"object.id or ''\">15</t>.<br>\n"
+"\n"
+"    <div style=\"text-align: center; padding: 16px 0px 16px 0px;\">\n"
+"        <a style=\"background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;\" t-att-href=\"object.get_portal_url()\">View the ticket</a><br>\n"
+"    </div>\n"
+"\n"
+"    To add additional comments, reply to this email.<br><br>\n"
+"\n"
+"    Thank you,<br><br>\n"
+"    <t t-out=\"object.team_id.name or 'Helpdesk'\">Helpdesk</t> Team.\n"
+"</div>\n"
+"        "
+msgstr ""
+"<div>\n"
+"    Kính gửi <t t-out=\"object.sudo().partner_id.name or 'Madam/Sir'\">quý khách hàng</t>,<br/><br/>\n"
+"    Yêu cầu của quý khách\n"
+"    <t t-if=\"object.get_portal_url()\">\n"
+"        <a t-attf-href=\"/my/ticket/{{ object.id }}/{{ object.access_token }}\" t-out=\"object.name or ''\"/>\n"
+"    </t>\n"
+"    đã được nhận và đang được kiểm tra bởi đội xử lý <t t-out=\"object.team_id.name or ''\">Chân bàn không cân bằng</t>.\n"
+"    Mã tham chiếu của quý khách là <t t-out=\"object.id or ''\">15</t>.<br/>\n"
+"\n"
+"    <div style=\"text-align: center; padding: 16px 0px 16px 0px;\">\n"
+"        <a style=\"background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size:13px;\" t-att-href=\"object.get_portal_url()\">Xem phiếu</a><br/>\n"
+"    </div>\n"
+"\n"
+"    Để thêm bình luận, hãy trả lời thư đó.<br/><br/>\n"
+"\n"
+"    Trân trọng,<br/><br/>\n"
+"    <t t-out=\"object.team_id.name or 'Helpdesk'\">Đội hỗ trợ </t>.\n"
+"</div>\n"
+"        "
+
+#. module: helpdesk
+#: model_terms:ir.actions.act_window,help:helpdesk.helpdesk_my_ticket_action_no_create
+msgid ""
+"To get things done, use activities and statuses on tickets.<br>\n"
+"                Chat in real-time or by email to collaborate efficiently."
+msgstr ""
+"Để hoàn thành công việc, sử dụng hoạt động và trạng thái cho phiếu.<br>\n"
+"                Chat trực tiếp hoặc qua email để hợp tác hiệu quả hơn."
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket_report_analysis__th_sla_deadline
+#  #: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_sla_deadline
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_sla_deadline_ids
+msgid "SLA Deadline"
+msgstr "Thời hạn SLA"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_escalate_ids
+msgid "Escalate"
+msgstr "Đẩy lên cao"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_transferred_ids
+msgid "Transferred"
+msgstr "Đã chuyển nhượng"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_in_progress_date
+msgid "Start date of the process"
+msgstr "Ngày bắt đầu"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__x_is_closed_ticket
+msgid "Is Closed ticket"
+msgstr "Đã đóng phiếu"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__x_is_done_ticket
+msgid "Is Done ticket"
+msgstr "Đã hoàn tất phiếu"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__x_is_new_ticket
+msgid "Is New ticket"
+msgstr "phiếu mới"
+
+#. module: helpdesk_timesheet
+#: model:ir.model.fields,field_description:helpdesk_timesheet.field_helpdesk_ticket__user_timer_id
+msgid "User Timer"
+msgstr "Người dùng hẹn giờ"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__th_solved_date
+msgid "Solved date"
+msgstr "Ngày giải quyết"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__x_actions
+msgid "Action"
+msgstr "Hoạt động"
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_helpdesk_ticket__x_suggestion
+msgid "Suggestion"
+msgstr "Gợi ý"
+
+#. module: helpdesk
+#: model:mail.message.subtype,name:helpdesk.mt_team_ticket_new
+#: model:mail.message.subtype,name:helpdesk.mt_ticket_new
+msgid "Ticket Created"
+msgstr "Phiếu đã tạo"
+
+#. module: helpdesk
+#: model:mail.message.subtype,description:helpdesk.mt_ticket_new
+msgid "Ticket created"
+msgstr "Phiếu đã tạo"
+
+#. module: helpdesk
+#: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla_report_analysis__ticket_id
+#: model:ir.model.fields,field_description:helpdesk.field_helpdesk_sla_status__ticket_id
+#: model:ir.model.fields,field_description:helpdesk.field_helpdesk_ticket_report_analysis__ticket_id
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_sla_report_analysis_view_search
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_ticket_view_activity
+#: model_terms:ir.ui.view,arch_db:helpdesk.helpdesk_tickets_view_search
+#: model_terms:ir.ui.view,arch_db:helpdesk.rating_rating_view_form_inherit_helpdesk
+#: model_terms:ir.ui.view,arch_db:helpdesk.rating_rating_view_search_inherit_helpdesk
+#: model_terms:ir.ui.view,arch_db:helpdesk.rating_rating_view_tree_inherit_helpdesk
+msgid "Ticket"
+msgstr "Phiếu"
+
+#. module: th_helpdesk
+#: model_terms:ir.actions.act_window,help:th_helpdesk.helpdesk_category_dashboard_action_main
+msgid "No teams found"
+msgstr "Không tìm thấy đội nào"
+
+#. module: th_helpdesk
+#: model_terms:ir.actions.act_window,help:th_helpdesk.helpdesk_category_dashboard_action_main
+msgid ""
+"Teams regroup tickets for people sharing the same expertise or from the same"
+" area."
+msgstr ""
+"Các đội tập hợp phiếu cho những người có cùng chuyên môn hoặc từ cùng"
+" bộ phận."
+
+#. module: th_helpdesk
+#: model:ir.model.fields,field_description:th_helpdesk.field_th_helpdesk_category__color
+msgid "Color Index"
+msgstr "Chỉ số màu"
+
+#. module: web
+#. openerp-web
+#: code:addons/web/static/src/legacy/js/fields/basic_fields.js:0
+#, python-format
+msgid "%s days ago"
+msgstr "%s ngày trước"
+
+#. module: web
+#. openerp-web
+#: code:addons/web/static/src/legacy/js/fields/basic_fields.js:0
+#, python-format
+msgid "In %s days"
+msgstr "Trong %s ngày"
+
+#. module: web
+#. openerp-web
+#: code:addons/web/static/src/legacy/xml/report.xml:0
+#, python-format
+msgid "Printing options"
+msgstr "Tùy chọn in"
+
+#. module: web
+#. openerp-web
+#: code:addons/web/static/src/legacy/xml/base.xml:0
+#: code:addons/web/static/src/legacy/xml/base.xml:0
+#, python-format
+msgid "Additional actions"
+msgstr "Các hành động bổ sung"
+
+#. module: web
+#. openerp-web
+#: code:addons/web/static/src/legacy/xml/base.xml:0
+#: code:addons/web/static/src/legacy/xml/base.xml:0
+#: code:addons/web/static/src/legacy/xml/kanban.xml:0
+#, python-format
+msgid "Create record"
+msgstr "Tạo mới bản ghi"
+
+#. module: web
+#. openerp-web
+#: code:addons/web/static/src/legacy/xml/base.xml:0
+#, python-format
+msgid "Edit record"
+msgstr "Chỉnh sửa bản ghi"
+
+#. module: mail
+#. openerp-web
+#: code:addons/mail/static/src/components/chatter_topbar/chatter_topbar.xml:0
+#, python-format
+msgid "Log a note"
+msgstr "Tạo ghi chú"
+
+#. module: mail
+#. openerp-web
+#: code:addons/mail/static/src/components/composer/composer.xml:0
+#: code:addons/mail/static/src/components/composer/composer.xml:0
+#, python-format
+msgid "Full composer"
+msgstr "Phóng to"
+
+#. module: helpdesk
+#: model:mail.template,name:helpdesk.rating_ticket_request_email_template
+msgid "Ticket: Rating Request (requires rating enabled on team)"
+msgstr "Phiếu: Yêu cầu đánh giá (yêu cầu bật đánh giá cho đội)"
+
+#. module: helpdesk
+#: model:mail.template,name:helpdesk.new_ticket_request_email_template
+msgid "Ticket: Reception Acknowledgment"
+msgstr "Phiếu: Xác nhận đã nhận được phiếu"
+
+#. module: helpdesk
+#: model:mail.template,name:helpdesk.solved_ticket_request_email_template
+msgid "Ticket: Solved"
+msgstr "Phiếu: Đã giải quyết"
+
+#. module: th_helpdesk
+#: model:res.groups,name:helpdesk.group_helpdesk_user
+msgid "Helpdesk Support Unit Member"
+msgstr "Thành viên nhóm hỗ trợ"
+
+#. module: th_helpdesk
+#: model:res.groups,name:th_helpdesk.group_helpdesk_care_manager
+msgid "Helpdesk care manager"
+msgstr "Quản lý nhóm hỗ trợ"
+
+#. module: th_helpdesk
+#: model:res.groups,name:th_helpdesk.group_helpdesk_agent
+msgid "Helpdesk Agent"
+msgstr "Người tạo phiếu hộ"
+
+#. module: th_helpdesk
+#: model:res.groups,name:th_helpdesk.group_helpdesk_normal_user
+msgid "Employee"
+msgstr "Người dùng"
+
+#. module: helpdesk
+#: model:ir.ui.menu,name:helpdesk.helpdesk_ticket_menu_all
+msgid "All Tickets"
+msgstr "Phiếu"

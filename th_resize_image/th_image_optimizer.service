@@ -1,0 +1,50 @@
+# ================================
+# File: th_image_optimizer.service
+# Mô tả:
+#   Chạy script Python tối ưu ảnh theo dạng one-shot.
+#
+# Các giá trị cần chỉnh:
+#   1. WorkingDirectory=
+#      -> thư mục chứa project của bạn trên server Linux
+#
+#   2. ExecStart=
+#      -> đường dẫn tuyệt đối tới python3
+#      -> đường dẫn tuyệt đối tới file th_image_optimizer.py
+#
+#   3. User= / Group=
+#      -> user/group dùng để chạy service
+#
+# Ví dụ:
+#   Nếu project nằm ở /opt/resize-image
+#   và python ở /usr/bin/python3
+#   thì giữ nguyên như ví dụ mẫu bên dưới.
+# ================================
+
+[Unit]
+Description=TH Image Optimizer Service
+Wants=network.target
+After=network.target
+
+[Service]
+Type=oneshot
+
+# User/group chạy service
+User=www-data
+Group=www-data
+
+# Thư mục project trên server Linux
+WorkingDirectory=/opt/resize-image
+
+# Lệnh chạy script
+ExecStart=/usr/bin/python3 /opt/resize-image/th_image_optimizer.py
+
+# Nếu script cần biến môi trường, có thể mở comment và chỉnh lại:
+# Environment="PYTHONUNBUFFERED=1"
+# Environment="ODOO_ENV=production"
+
+# Log sẽ đi vào journalctl
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

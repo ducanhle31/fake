@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="module_category_zns_management" model="ir.module.category">
+            <field name="name">Quản lý ZNS</field>
+            <field name="description">Quản lý ZNS</field>
+            <field name="sequence">23</field>
+        </record>
+        <record id="module_category_zns" model="ir.module.category">
+            <field name="parent_id" ref="module_category_zns_management"/>
+            <field name="name">ZNS</field>
+            <field name="sequence">1</field>
+        </record>
+
+        <record id="group_zns_user" model="res.groups">
+            <field name="name">Nhân viên</field>
+            <field name="category_id" ref="module_category_zns"/>
+        </record>
+        <record id="group_zns_manager" model="res.groups">
+            <field name="name">Trưởng nhóm</field>
+            <field name="category_id" ref="module_category_zns"/>
+            <field name="implied_ids" eval="[(4, ref('group_zns_user'))]"/>
+        </record>
+        <record id="group_zns_admin" model="res.groups">
+            <field name="name">Quản trị viên</field>
+            <field name="category_id" ref="module_category_zns"/>
+            <field name="implied_ids" eval="[(4, ref('group_zns_manager'))]"/>
+        </record>
+
+<!--        Phân quyền mẫu tin-->
+        <record id="zns_th_zns_template_rule_user" model="ir.rule">
+            <field name="name">zns_th_zns_template_rule_user</field>
+            <field name="model_id" ref="model_th_zns_template"/>
+            <field name="groups" eval="[(4, ref('group_zns_user'))]"/>
+            <field name="domain_force">
+                ['|','|','|',
+                ('create_uid', '=', user.id),
+                ('th_team_id.th_member_ids', 'in', user.ids),
+                ('th_usage_type', '=', 'public'),
+                '&amp;', ('th_usage_type', '=', 'private'), ('th_team_id.th_leader_id', '=', user.id)
+                ]
+            </field>
+        </record>
+
+        <record id="zns_th_zns_template_rule_admin" model="ir.rule">
+            <field name="name">zns_th_zns_template_rule_admin</field>
+            <field name="model_id" ref="model_th_zns_template"/>
+            <field name="groups" eval="[(6, 0, [ref('group_zns_admin')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+<!--        Phân quyền chiến dịch-->
+        <record id="zns_th_zns_campaign_rule_user" model="ir.rule">
+            <field name="name">zns_th_zns_campaign_rule_user</field>
+            <field name="model_id" ref="model_th_zns_campaign"/>
+            <field name="groups" eval="[(4, ref('group_zns_user'))]"/>
+            <field name="domain_force">['|',('create_uid', '=', user.id),('th_team_id.th_member_ids', 'in', user.ids)]</field>
+        </record>
+
+        <record id="zns_th_zns_campaign_rule_manager" model="ir.rule">
+            <field name="name">zns_th_zns_campaign_rule_manager</field>
+            <field name="model_id" ref="model_th_zns_campaign"/>
+            <field name="groups" eval="[(4, ref('group_zns_manager'))]"/>
+            <field name="domain_force">['|',
+                ('th_team_id.th_leader_id', '=', user.id),
+                ('th_team_id.th_member_ids', 'in', [user.id])]
+            </field>
+        </record>
+
+        <record id="zns_th_zns_campaign_rule_admin" model="ir.rule">
+            <field name="name">zns_th_zns_campaign_rule_admin</field>
+            <field name="model_id" ref="model_th_zns_campaign"/>
+            <field name="groups" eval="[(6, 0, [ref('group_zns_admin')])]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+    </data>
+</odoo>

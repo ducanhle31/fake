@@ -1,0 +1,29 @@
+<odoo>
+    <record id="th_student_view_form_inherit" model="ir.ui.view">
+        <field name="name">th.student.view.form.inherit</field>
+        <field name="model">th.student</field>
+        <field name="inherit_id" ref="th_srm.th_student_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_semester']" position="after">
+                <button name="action_tuition_withdrawal_CRM" string="Rút học phí đã nộp"
+                        type="object" class="oe_highlight" title="Rút học phí đã nộp"
+                        attrs="{'invisible': ['|',('th_semester', '!=', False),('th_CRM_refund_has_been_created', '=', True)]}"/>
+            </xpath>
+            <xpath expr="//field[@name='th_caregiver_in_CRM_id']" position="after">
+                <field name="th_admissions_station_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_student_view_tree_inherit" model="ir.ui.view">
+        <field name="name">th.student.view.tree.inherit</field>
+        <field name="model">th.student</field>
+        <field name="inherit_id" ref="th_srm.th_student_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='th_group']" position="after">
+                <field name="th_admissions_station_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

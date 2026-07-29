@@ -1,0 +1,30 @@
+<odoo>
+    <menuitem id="menu_lpm_root" name="LPM1" web_icon="th_lpm,static/description/icon.png"  groups="th_lpm.group_lpm_user">
+         <menuitem id="th_project_management_menu" name="Quản lý dự án"   groups="th_lpm.group_lpm_user" sequence="3">
+             <menuitem id="th_production_short_plan_menu" name="Dự án ngắn hạn" action="action_th_approve_project_short"  groups="th_lpm.group_lpm_user" sequence="3"/>
+             <menuitem id="th_production_long_plan_menu" name="Dự án dài hạn" action="action_th_approve_project_long"  groups="th_lpm.group_lpm_user" sequence="4"/>
+             <menuitem id="th_short_term_project_menu" name="Kế hoạch ngắn hạn" action="th_project_short_action"  groups="th_lpm.group_lpm_user" sequence="5"/>
+             <menuitem id="th_long_term_project_menu" name="Kế hoạch dài hạn" action="th_project_long_action"  groups="th_lpm.group_lpm_user" sequence="6"/>
+         </menuitem>
+
+         <menuitem id="th_production_standard_menu" name="Tiêu chuẩn sản xuất" action="th_production_standard_action" groups="th_lpm.group_lpm_user" sequence="5"/>
+        <menuitem id="th_approve_menu" name="Phê duyệt" sequence="4" groups="th_lpm.group_lpm_user">
+              <menuitem id="th_product_approve_menu" name="Phê duyệt sản phẩm" action="action_approve_product" sequence="1"  groups="th_lpm.group_lpm_leader"/>
+              <menuitem id="th_project_approve_menu" name="Phê duyệt dự án" action="th_approve_project_action"  sequence="2"/>
+        </menuitem>
+        <menuitem id="th_packaging_standard_menu" name="Tiêu chuẩn đóng gói" action="th_packaging_standard_action"  groups="th_lpm.group_lpm_user" sequence="6"/>
+        <menuitem id="th_report_menu" name="Báo cáo" action="th_action_export_project_excel"  groups="th_lpm.group_lpm_user" sequence="7"/>
+        <menuitem id="lpm_menu_config" name="Cấu Hình" sequence="70" groups="th_lpm.group_lpm_administrator" >
+            <menuitem id="th_catalog_warehouse_config_menu" name="Danh mục Học liệu" action="th_catalog_warehouse_tree_action" sequence="1"/>
+            <menuitem id="th_learning_material_menu" name="Thành phần học liệu" action="th_learning_material_action" sequence="2"/>
+            <menuitem id="th_attribute_menu" name="Thuộc tính thành phần" action="th_attribute_action" sequence="3"/>
+            <menuitem id="th_value_attribute_menu" name="Giá trị thuộc tính" action="th_value_attribute_action" sequence="4"/>
+            <menuitem id="th_production_parameters_menu" name="Tham số sản xuất" action="th_production_parameters_action" sequence="5"/>
+            <menuitem id="th_hourly_cost_parameter_menu" name="Tham số chi phí theo giờ" action="th_hourly_cost_parameter_action" sequence="7"/>
+            <menuitem id="th_signal_costs_menu" name="Tham số chi phí theo tín chỉ" action="th_signal_costs_action" sequence="8"/>
+            <menuitem id="th_team_menu" name="Đội nhóm" action="th_team_action" sequence="9"/>
+<!--            <menuitem id="th_object_type_menu" name="Phân loại môn" sequence="10" action="action_th_object_type"/>-->
+        </menuitem>
+    </menuitem>
+</odoo>
+

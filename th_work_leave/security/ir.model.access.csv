@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_miss_att_line,access_th_miss_att_line,model_th_miss_att_line,,1,1,1,1
+access_attendance_period_report,access_attendance_period_report,model_report_th_attendance_attendance_period_report,,1,1,1,1
+access_attendance_period_report_all,access_attendance_period_report_all,model_report_th_attendance_attendance_period_report_all,,1,1,1,1
+access_th_late_in_attendance,access_th_late_in_attendance,model_report_th_attendance_th_late_in_attendance,,1,1,1,1
+access_th_attendance_wizard,access_th_attendance_wizard,model_th_attendance_wizard,,1,1,1,1
+access_th_attendance_download_wizard,access_th_attendance_download_wizard,model_th_attendance_download_wizard,,1,1,1,1
+access_th_spec_att,access_th_spec_att,model_th_spec_att,,1,1,1,1
+access_th_biometric_device,access.th.biometric.device,model_th_biometric_device,base.group_user,1,1,1,1
+access_th_biometric_attendance_log,access.th.biometric.attendance.log,model_th_biometric_attendance_log,base.group_user,1,1,1,1

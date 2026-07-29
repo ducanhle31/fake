@@ -1,0 +1,254 @@
+<odoo>
+    <record id="action_menu_status_detail" model="ir.actions.act_window">
+        <field name="name">Tình Trạng Học Tập Chi Tiết</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student.status.detail</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="action_menu_subject" model="ir.actions.act_window">
+        <field name="name">Môn học</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.subject</field>
+        <field name="view_mode">tree</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_subject_view_tree')}),
+            ]"/>
+    </record>
+
+    <record id="action_menu_ballot_type" model="ir.actions.act_window">
+        <field name="name">Loại phiếu</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.ballot.type</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+
+    <record id="action_menu_ballot_status" model="ir.actions.act_window">
+        <field name="name">Trạng thái phiếu học tập</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.ballot.status</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+
+    <record id="action_menu_student_status" model="ir.actions.act_window">
+        <field name="name">Tình Trạng Học Tập</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student.status</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="action_menu_internship_conditions" model="ir.actions.act_window">
+        <field name="name">Điều kiện thực tập</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.internship.conditions</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="action_menu_exempted_subject" model="ir.actions.act_window">
+        <field name="name">Tình trạng miễn môn</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.exempted.subject</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="action_menu_status_student_particular" model="ir.actions.act_window">
+        <field name="name">Chi tiết tình trạng sinh viên</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.status.student.particular</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="th_status_student_particular_view_tree"/>
+    </record>
+
+    <record id="action_menu_status_student_vstep" model="ir.actions.act_window">
+        <field name="name">Chi tiết tình trạng sinh viên VSTEP</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.status.student.particular</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="th_status_student_vstep_view_tree"/>
+    </record>
+
+    <record id="action_menu_fee_status_particular" model="ir.actions.act_window">
+        <field name="name">Chi tiết trạng thái học phí</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.fee.status.particular</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="action_menu_care_schedule_of_defer" model="ir.actions.act_window">
+        <field name="name">Lịch chăm sóc sau bảo lưu</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.care.schedule.of.defer</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="action_menu_subject_registration_status" model="ir.actions.act_window">
+        <field name="name">Tình trạng đăng ký môn</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.subject.registration.status</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+<!--    <record id="action_menu_learning_status" model="ir.actions.act_window">-->
+<!--        <field name="name">Trạng Thái Học Tập</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">th.learning.status</field>-->
+<!--        <field name="view_mode">tree</field>-->
+<!--    </record>-->
+
+    <record id="action_menu_student_list" model="ir.actions.act_window">
+        <field name="name">Danh Sách Sinh Viên</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="search_view_id" ref="srm_lead_view_search" />
+        <field name="domain">[('th_semester', '>=', 0), ('th_origin_id', '=', active_id)]</field>
+        <field name="context">{
+                'default_th_origin_id': active_id,
+        }</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_student_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_student_view_form')}),
+            ]"/>
+    </record>
+
+    <record id="action_menu_student_list_vstep" model="ir.actions.act_window">
+        <field name="name">Danh Sách Sinh Viên</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="search_view_id" ref="srm_lead_view_search_vstep" />
+        <field name="domain">[('th_semester', '>=', 0), ('th_origin_id', '=', active_id)]</field>
+        <field name="context">{
+                'default_th_origin_id': active_id,
+        }</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_student_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_student_view_form')}),
+            ]"/>
+    </record>
+
+    <record id="action_menu_student_warehouse" model="ir.actions.act_window">
+        <field name="name">Kho Tiếp Nhận</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="search_view_id" ref="srm_warehouse_view_search" />
+        <field name="domain">[('th_semester', '=', False)]</field>
+         <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_receiving_warehouse_student_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_student_view_form')}),
+            ]"/>
+    </record>
+
+    <record id="action_menu_all_student_for_manager" model="ir.actions.act_window">
+        <field name="name">Danh sách tất cả sinh viên</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="search_view_id" ref="srm_all_student_view_search_for_manager" />
+        <field name="domain">[('th_semester', '!=', False)]</field>
+         <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_view_tree_all_student_for_manager')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_student_view_form')}),
+            ]"/>
+    </record>
+
+    <record id="action_menu_srm_team" model="ir.actions.act_window">
+        <field name="name">Đội Chăm Sóc</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.srm.team</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+
+    <record id="srm_action_tuition_period" model="ir.actions.act_window">
+        <field name="name">Đợt Chăm Sóc Học Phí</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="search_view_id" ref="srm_tuition_period_view_search" />
+        <field name="res_model">th.tuition.period</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+
+    <record id="srm_action_tuition_ticket" model="ir.actions.act_window">
+        <field name="name">Phiếu Chăm Sóc Học Phí</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="search_view_id" ref="srm_tuition_ticket_view_search" />
+        <field name="res_model">th.tuition.ticket</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+
+<!--    <record id="action_menu_th_university" model="ir.actions.act_window">-->
+<!--        <field name="name">Theo Trường</field>-->
+<!--        <field name="type">ir.actions.act_window</field>-->
+<!--        <field name="res_model">th.university</field>-->
+<!--        <field name="view_mode">kanban</field>-->
+<!--    </record>-->
+
+    <record id="srm_action_learning_period" model="ir.actions.act_window">
+        <field name="name">Đợt Chăm Sóc Học Tập</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.learning.period</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+
+    <record id="srm_action_learning_ticket" model="ir.actions.act_window">
+        <field name="name">Phiếu Chăm Sóc Học Tập</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.learning.ticket</field>
+        <field name="search_view_id" ref="srm_learning_ticket_view_search" />
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+
+    <record id="th_srm_sale_orders_action" model="ir.actions.act_window">
+        <field name="name">SRM</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.order</field>
+        <field name="context">{'create':0, 'sale_order_srm' : True,'refund_order_srm': True}</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="domain">[('th_sale_order','=', 'srm')]</field>
+    </record>
+
+    <menuitem id="menu_srm_root" name="SRM" web_icon="th_srm,static/description/srm_icon.png" groups="th_srm.group_srm_user">
+        <menuitem id="srm_menu_student" name="Sinh Viên" sequence="1">
+<!--            <menuitem id="srm_th_university_menu" name="Theo Trường" action="action_menu_th_university" sequence="1"/>-->
+            <menuitem id="srm_menu_student_list" name="Danh Sách Sinh Viên" action="th_university_view_kanban_action_main_srm" sequence="10"/>
+            <menuitem id="srm_menu_student_warehouse" name="Kho Tiếp Nhận" action="action_menu_student_warehouse" sequence="20"/>
+            <menuitem id="srm_menu_all_student_for_manager" name="Danh Sách Toàn Bộ Sinh Viên"
+                      action="action_menu_all_student_for_manager" sequence="30" groups="th_srm.group_srm_manager"/>
+            <menuitem id="srm_menu_sale_order_srm" name="Đơn hàng" action="th_srm_sale_orders_action" sequence="40"/>
+        </menuitem>
+        <menuitem id="srm_menu_tuition_root" name="Học Phí" sequence="30">
+            <menuitem id="srm_menu_tuition_period" name="Đợt Chăm Sóc Học Phí" action="srm_action_tuition_period" sequence="10" groups="th_srm.group_srm_manager"/>
+            <menuitem id="srm_menu_tuition_ticket" name="Phiếu Chăm Sóc Học Phí" action="srm_action_tuition_ticket" sequence="20"/>
+        </menuitem>
+        <menuitem id="srm_menu_learning_root" name="Học Tập" sequence="40">
+            <menuitem id="srm_menu_learning_period" name="Đợt Chăm Sóc Học Tập" action="srm_action_learning_period" sequence="10" groups="th_srm.group_srm_manager"/>
+            <menuitem id="srm_menu_learning_ticket" name="Phiếu Chăm Sóc Học Tập" action="srm_action_learning_ticket" sequence="20"/>
+        </menuitem>
+        <menuitem id="th_checking_menu" name="Kiểm tra" sequence="60">
+            <menuitem id="th_check_interact_menu" name="Kiểm tra tương tác của nhân viên" sequence="0" action="th_check_interact_action"/>
+            <menuitem id="th_check_exam_conditions_menu" name="Kiểm tra điều kiện thi của sinh viên" action="th_check_exam_conditions_action" sequence="1"/>
+        </menuitem>
+        <menuitem id="srm_menu_config" name="Cấu Hình   " sequence="70" groups="th_srm.group_srm_admin">
+            <menuitem id="srm_menu_student_status" name="Tình trạng học tập" action="action_menu_student_status" sequence="2"/>
+            <menuitem id="srm_menu_status_detail" name="Tình trạng học tập chi tiết" action="action_menu_status_detail" sequence="4"/>
+            <menuitem id="srm_menu_team" name="Đội Chăm Sóc" action="action_menu_srm_team" sequence="5"/>
+            <menuitem id="srm_menu_subject" name="Môn học" action="action_menu_subject" sequence="6"/>
+            <menuitem id="srm_menu_learning" name="Học tập" sequence="8">
+                <menuitem id="srm_menu_ballot_type" name="Loại phiếu" action="action_menu_ballot_type"/>
+                <menuitem id="srm_menu_ballot_status" name="Trạng thái phiếu học tập" action="action_menu_ballot_status"/>
+            </menuitem>
+            <menuitem id="srm_menu_status_categ" name="Chi tiết tình trạng học tập" action="th_setup_parameters.th_status_detail_view_act" sequence="9"/>
+            <menuitem id="srm_menu_internship_conditions" name="Điều kiện thực tập" action="action_menu_internship_conditions" sequence="10"/>
+            <menuitem id="srm_menu_exempted_subject" name="Tình trạng miễn môn" action="action_menu_exempted_subject" sequence="11"/>
+            <menuitem id="srm_menu_status_student_detail" name="Chi tiết tình trạng sinh viên" action="action_menu_status_student_particular" sequence="12"/>
+            <menuitem id="srm_menu_status_student_vstep" name="Chi tiết tình trạng sinh viên VSTEP" action="action_menu_status_student_vstep" sequence="20"/>
+            <menuitem id="srm_menu_fee_status_particular" name="Chi tiết trạng thái học phí" action="action_menu_fee_status_particular" sequence="13"/>
+            <menuitem id="srm_menu_care_schedule_of_defer" name="Lịch chăm sóc sau bảo lưu" action="action_menu_care_schedule_of_defer" sequence="14"/>
+            <menuitem id="srm_menu_subject_registration_status" name="Tình trạng đăng ký môn" action="action_menu_subject_registration_status" sequence="15"/>
+            <menuitem id="srm_menu_th_status_category_view_srm_act" name="Tình trạng gọi" action="th_status_category_view_srm_act" sequence="16"/>
+        </menuitem>
+    </menuitem>
+    <record id="th_srm.srm_menu_config" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('th_srm.group_srm_admin')])]"/>
+    </record>
+</odoo>

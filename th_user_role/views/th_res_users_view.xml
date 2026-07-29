@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Kế thừa và chỉnh sửa view_users_form -->
+        <record id="view_user_form_inherit" model="ir.ui.view">
+            <field name="name">res.users.form.inherit</field>
+            <field name="model">res.users</field>
+            <field name="inherit_id" ref="base.view_users_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//group[field[@name='partner_id']]" position="after">
+                    <group>
+                        <field name="th_group_user_role_id" options="{'no_edit': True, 'no_create': True, 'no_open': True}"/>
+                    </group>
+                </xpath>
+                <xpath expr="//header" position="inside">
+                    <button name="action_remove_all_groups" confirm="Bạn có chắc muốn reset quyền cho người dùng này?" groups="base.group_system" class="oe_stat_button" string="Reset quyền" icon="fa-refresh" type="object">
+                </button>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

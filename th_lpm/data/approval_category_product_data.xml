@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_custom_approval_product_category_data" model="th.custom.approval.category">
+            <field name="name">Phê duyệt sản phẩm</field>
+<!--            <field name="image" type="base64" file="approvals/static/src/img/shopping-cart-solid.svg"/>-->
+            <field name="th_sequence">70</field>
+            <field name="th_has_date">no</field>
+            <field name="th_has_period">no</field>
+            <field name="th_has_product">no</field>
+            <field name="th_has_quantity">required</field>
+            <field name="th_has_amount">optional</field>
+            <field name="th_has_reference">no</field>
+            <field name="th_has_partner">no</field>
+            <field name="th_has_payment_method">no</field>
+            <field name="th_has_location">no</field>
+            <field name="th_requirer_document">optional</field>
+            <field name="th_approval_minimum">1</field>
+        </record>
+    </data>
+</odoo>

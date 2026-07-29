@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_vcb_va_config_view_tree" model="ir.ui.view">
+        <field name="name">th.vcb.va.config.view.tree</field>
+        <field name="model">th.vcb.va.config</field>
+        <field name="arch" type="xml">
+            <tree string="Cấu hình mã VA VCB" editable="bottom">
+                <field name="th_origin_id" options="{'no_create': True, 'no_open': True}"/>
+                <field name="th_va_code"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_vcb_va_config_view_form" model="ir.ui.view">
+        <field name="name">th.vcb.va.config.view.form</field>
+        <field name="model">th.vcb.va.config</field>
+        <field name="arch" type="xml">
+            <form string="Cấu hình mã VA VCB">
+                <sheet>
+                    <group>
+                        <field name="th_origin_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="th_va_code"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_vcb_va_config_action" model="ir.actions.act_window">
+        <field name="name">Cấu hình mã VA VCB</field>
+        <field name="res_model">th.vcb.va.config</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo cấu hình mã VA Vietcombank theo từng trường.
+            </p>
+        </field>
+    </record>
+
+    <record id="th_view_account_config_settings_inherit_vcb_va" model="ir.ui.view">
+        <field name="name">account.config.settings.inherit.vcb.va</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="th_payment_integration.th_view_account_config_settings_inherit_payment_gateway"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='th_payment_gateway_setting_container']" position="inside">
+                <div class="col-12 col-lg-6 o_setting_box" id="th_vcb_va_prefix_setting_box" name="th_vcb_va_prefix_setting_box">
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane">
+                        <label for="th_vcb_va_prefix"/>
+                        <div class="text-muted">
+                            Tiền tố MID/VA number Vietcombank, ví dụ IEDU.
+                        </div>
+                        <div class="content-group">
+                            <field name="th_vcb_va_prefix"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 o_setting_box" id="th_vcb_va_config_setting_box" name="th_vcb_va_config_setting_box">
+                    <div class="o_setting_left_pane"/>
+                    <div class="o_setting_right_pane">
+                        <span class="o_form_label">Cấu hình mã VA VCB theo trường</span>
+                        <div class="text-muted">
+                            Mapping mã A01, A02... với từng trường trong th.origin.
+                        </div>
+                        <div class="content-group">
+                            <div class="d-flex mt4 align-items-center">
+                                <button name="%(th_vcb_va_config_action)d" icon="fa-arrow-right" type="action" string="Mã VA VCB" class="btn-link p-1"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

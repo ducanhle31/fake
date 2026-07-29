@@ -1,0 +1,40 @@
+<odoo>
+    <record id="th_help_provider_unit_view_tree" model="ir.ui.view">
+        <field name="name">th_help_provider_unit_view_tree</field>
+        <field name="model">th.help.provider.units</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name"/>
+                <field name="th_description"/>
+                <field name="th_helpdesk_team"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_help_provider_unit_view_form" model="ir.ui.view">
+        <field name="name">th_help_provider_unit_view_form</field>
+        <field name="model">th.help.provider.units</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <div>
+                        <field name="name" placeholder="Name..." required="1"/>
+                    </div>
+                    <group>
+                        <field name="th_description" placeholder="Description..."/>
+                        <field name="th_helpdesk_team" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_help_provider_unit_view_act" model="ir.actions.act_window">
+        <field name="name">Help Provider Units</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.help.provider.units</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+<!--    <menuitem id="th_help_provider_unit_menu" name="Help Provider Units" parent="helpdesk.helpdesk_menu_config" action="th_help_provider_unit_view_act" sequence="99"/>-->
+</odoo>

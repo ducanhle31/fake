@@ -1,0 +1,14 @@
+<odoo>
+    <menuitem id="th_helpdesk_menu_overview" name="Tổng quan" parent="th_helpdesk_menu_root" sequence="1" action="th_support_area_kanban_action" groups="th_helpdesk_ce.th_helpdesk_group_employee"/>
+    <menuitem id="th_helpdesk_menu_tickets" name="Phiếu" parent="th_helpdesk_menu_root" action="action_th_helpdesk_ticket" sequence="5"/>
+
+    <menuitem id="th_helpdesk_menu_team" name="Nhóm hỗ trợ" parent="th_helpdesk_menu_config" action="action_th_helpdesk_team" sequence="7"/>
+
+    <menuitem id="th_helpdesk_menu_report_ticket" name="Phân tích phiếu" parent="th_helpdesk_menu_reporting" groups="th_helpdesk_ce.th_helpdesk_group_care_team" action="action_th_helpdesk_ticket_report" sequence="1"/>
+    <menuitem id="th_helpdesk_menu_report_rating" name="Đánh giá" parent="th_helpdesk_menu_reporting" groups="th_helpdesk_ce.th_helpdesk_group_care_team" action="action_th_helpdesk_rating" sequence="2"/>
+
+    <menuitem id="th_helpdesk_menu_config_sla" name="Chính sách SLA" parent="th_helpdesk_menu_config" action="action_th_helpdesk_sla_policy" sequence="4"/>
+    <menuitem id="th_helpdesk_menu_config_category" name="Danh mục hỗ trợ" parent="th_helpdesk_menu_config" action="action_th_helpdesk_category" sequence="2"/>
+    <menuitem id="th_helpdesk_menu_config_stage" name="Giai đoạn" parent="th_helpdesk_menu_config" action="action_th_helpdesk_stage" sequence="1"/>
+    <menuitem id="th_helpdesk_menu_config_topic" name="Chủ đề hỗ trợ" parent="th_helpdesk_menu_config" action="action_th_helpdesk_topic" sequence="5"/>
+</odoo>

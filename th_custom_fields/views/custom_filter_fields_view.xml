@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="custom_filter_fields_view_tree" model="ir.ui.view">
+        <field name="name">custom.filter.fields.tree</field>
+        <field name="model">custom.filter.fields</field>
+        <field name="arch" type="xml">
+            <tree string="Custom filter fields">
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="is_apply"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="custom_filter_fields_view_form" model="ir.ui.view">
+        <field name="name">custom.filter.fields.form</field>
+        <field name="model">custom.filter.fields</field>
+        <field name="arch" type="xml">
+            <form string="Custom filter field">
+                <sheet>
+                    <label for="name"/>
+                    <h1>
+                        <field name="name"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="model_id"/>
+                        </group>
+                        <group>
+                            <field name="is_apply" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="fields" string="Fields to show in filter">
+                            <field name="field_ids">
+                                <tree no_open="1" create="0">
+                                    <field name="field_description"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="custom_filter_fields_action" model="ir.actions.act_window">
+        <field name="name">Custom filter fields</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">custom.filter.fields</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

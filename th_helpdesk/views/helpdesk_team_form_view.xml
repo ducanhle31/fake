@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="helpdesk_team_view_form" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.inherit.estate</field>
+        <field name="model">helpdesk.team</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_team_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='member_ids']" position="attributes">
+                <attribute name="widget">many2many_tags</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='description']" position="after">
+                <group><field name="th_administrator" required="1" style="width:50%"/></group>
+            </xpath>
+            <xpath expr="//div[@id='productivity']//div[hasclass('col-lg-6')][2]//div[1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@id='productivity']//div[hasclass('col-lg-6')][1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!--            <xpath expr="//div[@id='productivity']" position="inside">-->
+            <!--                <div class="col-lg-6">-->
+            <!--                    <div class="o_setting_box">-->
+            <!--                    <div class="o_setting_right_pane">-->
+            <!--                        <label for="th_type_ticket"/>-->
+            <!--                        <div>-->
+            <!--                            <field name="th_type_ticket" class="mt16 o_light_label" widget="radio" required="1"/>-->
+            <!--                        </div>-->
+            <!--                    </div>-->
+            <!--                </div>-->
+            <!--                </div>-->
+            <!--            </xpath>-->
+            <xpath expr="//form/sheet/h2[2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/div[@id='channels']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/div[@id='website_form_channel']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/h2[3]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/div[6]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@id='sla']//div[2]//div[2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@id='rating']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/h2[5]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@id='self-Service']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//form/sheet/h2[6]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@id='after-sales']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_view_team_rating']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_view_sla_policy']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <menuitem id="helpdesk.helpdesk_team_menu"
+              name="Helpdesk Team"
+              parent="helpdesk.helpdesk_menu_config"
+              sequence="102"/>
+</odoo>

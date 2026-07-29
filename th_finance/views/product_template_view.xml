@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="account.product_product_action_sellable" model="ir.actions.act_window">
+            <field name="domain">[('is_product_finance','=','True'),('sale_ok','=','True')]</field>
+            <field name="context">{'search_default_filter_to_sell': 1,'default_is_product_finance': True}</field>
+    </record>
+    <record id="account.product_product_action_purchasable" model="ir.actions.act_window">
+            <field name="domain">[('is_product_finance','=','True'),('purchase_ok','=','True')]</field>
+            <field name="context">{'search_default_filter_to_purchase': 1,'default_is_product_finance': True}</field>
+    </record>
+</odoo>

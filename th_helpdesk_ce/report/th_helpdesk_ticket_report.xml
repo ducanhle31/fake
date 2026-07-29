@@ -1,0 +1,11 @@
+<odoo>
+    <record id="action_report_th_helpdesk_ticket" model="ir.actions.report">
+        <field name="name">Helpdesk Ticket</field>
+        <field name="model">th.helpdesk.ticket</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">th_helpdesk_ce.report_th_helpdesk_ticket</field>
+        <field name="report_file">th_helpdesk_ce.report_th_helpdesk_ticket</field>
+        <field name="binding_model_id" ref="model_th_helpdesk_ticket"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

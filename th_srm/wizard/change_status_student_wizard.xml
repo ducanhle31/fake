@@ -1,0 +1,35 @@
+<odoo>
+    <record id="change_status_student_wizard_view_form" model="ir.ui.view">
+        <field name="name">change_status_student_wizard_view_form</field>
+        <field name="model">th.change.status.student.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="is_vstep"/>
+                    <field name="th_status" string="Tình Trạng Sinh Viên" attrs="{'invisible': [('is_vstep', '!=', False)]}"/>
+                    <field name="th_status_vstep" attrs="{'invisible': [('is_vstep', '=', False)]}"/>
+                    <field name="th_on_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'on_learning')]}"/>
+                    <field name="th_stop_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'stop_learning')]}"/>
+                    <field name="th_completed_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'completed')]}"/>
+                    <field name="th_student_status_particular" string="Tình Trạng Chi Tiết Sinh Viên" domain="th_domain_student_status_particular"/>
+                    <field name="th_domain_student_status_particular" invisible="1"/>
+                    <field name="th_care_schedule_of_defer" attrs="{'invisible': [('th_status', 'not in', ['defer','stop_learning'])]}"/>
+                    <field name="th_reason_stop_learning" attrs="{'invisible': [('th_status', '!=', 'stop_learning')]}"/>
+                </group>
+                <footer>
+                    <button string="Xác Nhận" type="object" name="action_change_status_student" class="btn-primary"/>
+                    <button string="Huỷ" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_change_status_student_wizard" model="ir.actions.act_window">
+        <field name="name">Chuyển tình trạng sinh viên</field>
+        <field name="res_model">th.change.status.student.wizard</field>
+        <field name="binding_model_id" ref="model_th_student"/>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+<!--        <field name="view_id" ref="change_status_student_wizard_view_form"/>-->
+    </record>
+</odoo>

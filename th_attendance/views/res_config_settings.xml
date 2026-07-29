@@ -1,0 +1,50 @@
+<odoo>
+    <record id="th_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">th.res.config.settings.view.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='pincode_setting_container']" position="replace">
+
+                    <div class="row mt16 o_settings_container" name="pincode_setting_container_1">
+                        <div class="col-12 col-lg-6 o_setting_box" title="Set PIN codes in the employee detail form (in HR Settings tab).">
+                            <div class="o_setting_left_pane">
+                                <field name="group_attendance_use_pin"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Employee PIN and show menu External attendance</span>
+                                <div class="text-muted">
+                                    Use PIN codes to check in/out in External attendance
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </xpath>
+
+            <xpath expr="//div[@name='overtime_settings']" position="after">
+                <h2>Attendance Type</h2>
+                <div class="row mt16 o_settings_container" name="attendance_type_setting_container">
+                    <div class="col-xs-12 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <label for="th_normal_att"/>
+                            <field name="th_normal_att" placeholder='Ex: WORK100'/>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-6 o_setting_box">
+                        <div class="o_setting_right_pane">
+                            <label for="th_kiosk_att"/>
+                            <field name="th_kiosk_att" placeholder='Ex: WFH'/>
+                        </div>
+                    </div>
+                    <div class="col-xs-12 col-md-6 o_setting_box" groups="base.group_no_one">
+                        <div class="o_setting_right_pane">
+                            <label for="th_validation_type"/>
+                            <field  class="ml-3" name="th_validation_type"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

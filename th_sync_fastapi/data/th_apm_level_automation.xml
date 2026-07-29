@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <record id="th_odoo_trigger_apm_level_update" model="base.automation">
+        <field name="name">Base Automation: Create or Write Apm Level</field>
+        <field name="model_id" ref="model_th_apm_level"/>
+        <field name="state">code</field>
+        <field name="code">
+if not env.context.get('th_sync'):
+    record.th_trigger_apm_level(record, 'create_or_update')
+        </field>
+        <field name="trigger_field_ids" eval="[(6, 0, [
+            ref('th_apm.field_th_apm_level__name'),
+            ref('th_apm.field_th_apm_level__th_description'),
+            ref('th_apm.field_th_apm_level__th_last_status'),
+            ref('th_apm.field_th_apm_level__th_first_status'),
+            ref('th_apm.field_th_apm_level__th_status_after_sales_care'),
+            ref('th_apm.field_th_apm_level__is_after_sale'),
+        ])]" />
+        <field name="trigger">on_create_or_write</field>
+        <field name="active">1</field>
+    </record>
+
+    <record id="th_odoo_trigger_apm_level_delete" model="base.automation">
+        <field name="name">Base Automation: Delete Apm Level</field>
+        <field name="model_id" ref="model_th_apm_level"/>
+        <field name="state">code</field>
+        <field name="code">
+if not env.context.get('th_sync'):
+    record.th_trigger_apm_level(record, 'delete')
+        </field>
+        <field name="trigger">on_unlink</field>
+        <field name="active">1</field>
+    </record>
+</odoo>

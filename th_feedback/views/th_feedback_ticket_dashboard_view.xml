@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_feedback_ticket_dashboard_view" model="ir.ui.view">
+        <field name="name">th.feedback.ticket.dashboard.view</field>
+        <field name="model">th.feedback.category</field>
+        <field name="arch" type="xml">
+            <kanban class="oe_background_grey o_kanban_dashboard o_helpdesk_kanban" group_create="0" create="0">
+                <field name="name"/>
+                <field name="color"/>
+                <field name="th_description"/>
+                <field name="th_unassigned_tickets"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="#{!selection_mode ? kanban_color(record.color.raw_value) : ''} oe_kanban_global_click">
+                            <span class="oe_kanban_color_help" t-attf-title="In #{kanban_getcolorname(record.color.raw_value)}" role="img" t-attf-aria-label="In #{kanban_getcolorname(record.color.raw_value)}"/>
+                            <div t-attf-class="o_kanban_card_header">
+                                <div class="o_kanban_card_header_title">
+                                    <div class="o_primary">
+                                        <field name="name"/>
+                                    </div>
+                                    <small t-if="record.th_description">
+                                        <i class="fa fa-info-circle" title="Description" role="img" aria-label="Description"/>&amp;nbsp;
+                                        <t t-esc="record.th_description.value"/>
+                                    </small>
+                                </div>
+                                <div class="o_kanban_manage_button_section" t-if="!selection_mode" groups="th_helpdesk_ce.th_helpdesk_group_manager">
+                                    <a class="o_kanban_manage_toggle_button" href="#">
+                                        <i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="container o_kanban_card_content" t-if="!selection_mode">
+                                <div class="row">
+                                    <div class="col-6 o_kanban_primary_left">
+                                        <button class="btn btn-primary" name="th_action_create_ticket" type="object">TẠO PHIẾU</button>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-6 o_kanban_primary_left">
+                                        <a class="o_helpdesk_ticket_btn" name="th_action_view_ticket_feedback" groups="th_feedback.group_feedback_handler" type="object" role="button">Danh sách phiếu</a>
+                                    </div>
+
+                                    <div class="col-6 o_kanban_primary_right">
+                                        <div class="mb4">
+                                            <a name="th_action_view_unassigned_ticket_feedback" type="object" groups="th_feedback.group_feedback_category_manager" >
+                                                <t t-esc="record.th_unassigned_tickets.raw_value"/> phiếu chưa phân loại
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="container o_kanban_card_manage_pane dropdown-menu" role="menu">
+                                <div t-if="widget.editable" class="o_kanban_card_manage_settings row">
+                                    <div role="menuitem" aria-haspopup="true" class="col-8">
+                                        <ul class="oe_kanban_colorpicker" data-field="color" role="menu"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+        
+    <!-- Update the action to use our custom views -->
+    <record id="th_feedback_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Danh mục feedback</field>
+        <field name="res_model">th.feedback.category</field>
+        <field name="view_mode">kanban</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+
+    </odoo>

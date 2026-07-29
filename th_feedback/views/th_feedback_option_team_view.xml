@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_feedback_team_form_view" model="ir.ui.view">
+        <field name="name">th.feedback.team.form</field>
+        <field name="model">th.feedback.team</field>
+        <field name="arch" type="xml">
+            <form string="Đội" class="oe_form_configuration o_base_settings">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-ticket">
+                            <field name="th_ticket_count" widget="statinfo" string="Phiếu"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1 id="name">
+                            <field name="name" placeholder="vd. Chăm sóc khách hàng"/>
+                        </h1>
+                    </div>
+                    <field name="description" placeholder="Mô tả nhóm của bạn cho đồng nghiệp và khách hàng..."/>
+                    <group>
+                        <field name="th_is_customer_group"/>
+                        <field name="th_admin_id"/>
+                        <field name="th_company_id"/>
+                    </group>
+                    <h2>Phân công &amp; Hiển thị</h2>
+                    <div class="o_setting_box">
+                        <div class="o_setting_left_pane">
+                            <field name="th_auto_assign"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="th_auto_assign"/>
+                            <div class="text-muted">
+                                Tự động gán phiếu cho người phù hợp, và đảm bảo tất cả phiếu đều được xử lý
+                            </div>
+                            <div attrs="{'invisible': [('th_auto_assign', '=', False)]}" class="mt16">
+                                <field name="th_assign_method" class="o_light_label" widget="radio"/>
+                                <div>
+                                    <field name="th_user_auto_assign_ids" widget="many2many_tags" class="mt16"
+                                           placeholder="Thêm thành viên đội..." options="{'no_quick_create': True}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_feedback_team_list_view" model="ir.ui.view">
+        <field name="name">th.feedback.team.list</field>
+        <field name="model">th.feedback.team</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_feedback_team_action" model="ir.actions.act_window">
+        <field name="name">Đội</field>
+        <field name="res_model">th.feedback.team</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

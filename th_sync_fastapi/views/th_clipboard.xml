@@ -1,0 +1,71 @@
+<odoo>
+    <record id="th_clipboard_view_tree" model="ir.ui.view">
+        <field name="name">Bảng tạm</field>
+        <field name="model">th.clipboard</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name"/>
+                <field name="th_internal_id" optional="show"/>
+                <field name="th_model_name" optional="show"/>
+                <field name="th_module_id" optional="show"/>
+                <field name="th_system" optional="show"/>
+                <field name="th_method" optional="show"/>
+                <field name="th_status" optional="show" widget="badge" decoration-info="th_status == 'waiting'" decoration-danger="th_status == 'error'" decoration-success="th_status == 'success'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_clipboard_view_form" model="ir.ui.view">
+        <field name="name">Bảng tạm</field>
+        <field name="model">th.clipboard</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <header>
+                    <button name="action_call_api_sync" string="Run api" type="object" class="btn-primary" data-hotkey="v"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                        <field name="name"/>
+                        <field name="th_internal_id"/>
+                        <field name="th_model_name"/>
+                        <field name="create_date"/>
+                        <field name="create_uid"/>
+                    </group>
+                    <group>
+                        <field name="th_url"/>
+                        <field name="th_system"/>
+                        <field name="th_type_sync"/>
+                        <field name="th_method"/>
+                        <field name="th_status"/>
+                    </group>
+                    </group>
+                    <notebook>
+                        <page string="Dữ liệu đồng bộ">
+                            <field name="th_method"/>
+                            <group>
+                                <field name="th_data_str"/>
+                                <field name="th_data_send_str"/>
+                            </group>
+                        </page>
+                        <page string="Request">
+                            <field name="th_request_time"/>
+                        </page>
+                        <page string="Response">
+                            <field name="th_response_time"/>
+                            <field name="th_response_data" widget="textarea"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_clipboard_view_action" model="ir.actions.act_window">
+        <field name="name">Bảng tạm</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.clipboard</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'create': 0, 'edit': 0, 'delete': 1}</field>
+    </record>
+</odoo>

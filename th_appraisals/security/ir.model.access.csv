@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_appraisal_type,access_hr_appraisal_type,model_hr_appraisal_type,,1,1,1,1
+access_hr_appraisal_run,access_hr_appraisal_run,model_hr_appraisal_run,,1,1,1,1

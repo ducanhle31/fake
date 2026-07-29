@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="apm_need_tree_view" model="ir.ui.view">
+        <field name="name">apm_need_tree_view</field>
+        <field name="model">th.apm.need</field>
+        <field name="arch" type="xml">
+            <tree string="Nhu cầu" editable="bottom">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="apm_need_action" model="ir.actions.act_window">
+        <field name="name">Nhu cầu</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.apm.need</field>
+        <field name="view_mode">tree</field>
+    </record>
+</odoo>

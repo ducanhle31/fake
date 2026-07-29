@@ -1,0 +1,708 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Định dạng giấy A4 cho hợp đồng -->
+    <record id="paperformat_contract_a4" model="report.paperformat">
+        <field name="name">Hợp đồng A4</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">30</field>
+        <field name="margin_left">20</field>
+        <field name="margin_right">20</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- Template chính cho Hợp đồng thử việc -->
+    <template id="report_probationary_contract_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Times New Roman', Times, serif; font-size: 13pt;">
+                        <!-- Header -->
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-5 text-center">
+                                <strong>CÔNG TY CP TƯ VẤN DỊCH VỤ ĐÀO TẠO AUM VIỆT NAM</strong><br/>
+                                <span><strong>Số: <t t-esc="o.th_contract_number or '............'"/></strong></span>
+                            </div>
+                            <div class="col-7 text-center">
+                                <strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br/>
+                                <strong style="text-decoration: underline;">Độc lập – Tự do – Hạnh phúc</strong><br/>
+                                <br/>
+                                <span style="font-style: italic;">Hà Nội, ngày <strong><t t-esc="o.th_contract_sign_date and o.th_contract_sign_date.day or '..'"/></strong> tháng <strong><t t-esc="o.th_contract_sign_date and o.th_contract_sign_date.month or '..'"/></strong> năm <strong><t t-esc="o.th_contract_sign_date and o.th_contract_sign_date.year or '....'"/></strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Tiêu đề -->
+                        <div class="text-center" style="margin: 30px 0;">
+                            <h3 style="font-weight: bold; font-size: 16pt;">HỢP ĐỒNG THỬ VIỆC</h3>
+                            <p style="font-size: 11pt; font-style: italic;">
+                                (Ban hành theo Thông tư số 21/2003/TT- BLĐTBXH ngày 22/9/2003<br/>
+                                của Bộ Lao động- Thương binh và Xã hội)
+                            </p>
+                        </div>
+
+                        <!-- Thông tin hai bên -->
+                        <table class="table table-borderless" style="width: 100%; border: none; ">
+                            <tr style="border: none;">
+                                <td style="width: 70%; border: none; padding: 2px 0;"><strong>Chúng tôi một bên là Ông/Bà:</strong> Nguyễn Thị Nguyệt Khánh</td>
+                                <td style="width: 30%; border: none; padding: 2px 0;"><strong>Quốc tịch:</strong> Việt Nam</td>
+                            </tr>
+                        </table>
+                        
+                        <table class="table table-borderless" style="width: 100%; border: none;">
+                            <tr style="border: none;">
+                                <td style="width: 30%; border: none; padding: 2px 0; vertical-align: top;"><strong>Chức vụ:</strong></td>
+                                <td style="width: 70%; border: none; padding: 2px 0;">Phó Giám đốc</td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Đại diện cho:</strong></td>
+                                <td style="border: none; padding: 2px 0;">Công ty Cổ phần Tư vấn Dịch vụ Đào tạo AUM Việt Nam</td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Địa chỉ:</strong></td>
+                                <td style="border: none; padding: 2px 0;">Số 26, ngách 12 ngõ 470 đường Nguyễn Trãi, Phường Thanh Xuân Trung, Quận Thanh Xuân, Thành phố Hà Nội, Việt Nam</td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Điện thoại:</strong></td>
+                                <td style="border: none; padding: 2px 0;">(04)-6295-2724</td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-borderless" style="width: 100%; border: none; ">
+                            <tr style="border: none;">
+                                <td style="width: 70%; border: none; padding: 2px 0;"><strong>Và một bên là Ông/Bà:</strong> <t t-esc="o.employee_id.name or '..............'"/></td>
+                                <td style="width: 30%; border: none; padding: 2px 0;"><strong>Quốc tịch:</strong> Việt Nam</td>
+                            </tr>
+                        </table>
+
+                        <table class="table table-borderless" style="width: 100%; border: none; ">
+                            <tr style="border: none;">
+                                <td style="width: 30%; border: none; padding: 2px 0; vertical-align: top;"><strong>Sinh ngày:</strong></td>
+                                <td style="width: 70%; border: none; padding: 2px 0;"><t t-esc="o.th_birthday and o.th_birthday.strftime('%d/%m/%Y') or '..............'"/> <span style="margin-left: 40px;"><strong>Tại:</strong> <strong><t t-esc="o.th_place_of_birth or '..............'"/></strong></span></td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Địa chỉ thường trú:</strong></td>
+                                <td style="border: none; padding: 2px 0;"><t t-esc="o.th_permanent_residence or '..............'"/></td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Số CMTND:</strong></td>
+                                <td style="border: none; padding: 2px 0;"><t t-esc="o.th_identification_id or '..............'"/> <strong>Cấp ngày:</strong> <t t-esc="o.th_issued_date and o.th_issued_date.strftime('%d/%m/%Y') or '..............'"/> <strong>Tại:</strong> <t t-esc="o.th_place_of_issued or '..............'"/></td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Số sổ lao động (nếu có):</strong></td>
+                                <td style="border: none; padding: 2px 0;"><t t-esc="o.th_labor_number or '..............'"/> <strong>Cấp ngày:</strong> ...../....../..... <strong>Tại:</strong> ..............</td>
+                            </tr>
+                        </table>
+
+                        <p style="text-align: justify; margin: 20px 0;">
+                            Thỏa thuận ký kết hợp đồng thử việc và cam kết làm đúng những điều khoản sau đây:
+                        </p>
+
+                        <!-- Điều 1: Thời hạn và công việc hợp đồng -->
+                        <div style="margin-bottom: 15px;">
+                            <p><u><strong>Điều 1: Thời hạn và công việc hợp đồng</strong></u></p>
+                            <table class="table table-borderless" style="width: 100%; border: none;">
+                                <tr style="border: none;">
+                                    <td style="width: 30%; border: none; padding: 2px 0; vertical-align: top;"><strong>Loại hợp đồng:</strong></td>
+                                    <td style="width: 70%; border: none; padding: 2px 0;"><t t-esc="o.contract_type_id.name or '..............'"/></td>
+                                </tr>
+                                <tr style="border: none;">
+                                    <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Thời gian:</strong></td>
+                                    <td style="border: none; padding: 2px 0;">Từ <t t-esc="o.date_start and o.date_start.strftime('%d/%m/%Y') or '..............'"/> đến <t t-esc="o.date_end and o.date_end.strftime('%d/%m/%Y') or '..............'"/></td>
+                                </tr>
+                                <tr style="border: none;">
+                                    <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Địa điểm làm việc:</strong></td>
+                                    <td style="border: none; padding: 2px 0;"><t t-esc="o.th_work_location_id.name or '..............'"/></td>
+                                </tr>
+                                <tr style="border: none;">
+                                    <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Chức danh chuyên môn:</strong></td>
+                                    <td style="border: none; padding: 2px 0;"><t t-esc="o.th_job_id.name or '..............'"/></td>
+                                </tr>
+                                <tr style="border: none;">
+                                    <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Công việc phải làm:</strong></td>
+                                    <td style="border: none; padding: 2px 0;"><t t-esc="o.th_work_description or ''"/></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- Điều 2: Chế độ làm việc -->
+                        <div style="margin-bottom: 15px;">
+                            <p><u><strong>Điều 2: Chế độ làm việc</strong></u></p>
+                            <p style="margin-left: 10px;"><strong>- Thời gian làm việc:</strong> 44 tiếng/1 tuần.</p>
+                            <p style="margin-left: 10px;"><strong>- Được cấp phát những dụng cụ làm việc gồm:</strong> Các trang thiết bị cần thiết phục vụ cho công việc được phân công.</p>
+                            <p style="margin-left: 10px;"><strong>- Đào tạo trong thời gian thử việc:</strong></p>
+                            <p style="margin-left: 30px;">✓ Nội dung đào tạo: Theo quy định, quy chế Công ty theo từng chức danh công việc</p>
+                            <p style="margin-left: 30px;">✓ Chi phí đào tạo: Tương đương mức tổng thu nhập của nhân viên thử việc theo văn bản này.</p>
+                        </div>
+
+                        <!-- Điều 3: Nghĩa vụ và quyền lợi của người lao động -->
+                        <div style="margin-bottom: 15px;">
+                            <p><u><strong>Điều 3: Nghĩa vụ và quyền lợi của người lao động</strong></u></p>
+                            <p><strong>1. Quyền lợi:</strong></p>
+                            <p style="margin-left: 10px;"><strong>- Phương tiện đi lại, làm việc:</strong> Cá nhân tự túc.</p>
+                            <p style="margin-left: 10px;"><strong>- Mức lương chính hoặc tiền công:</strong> <strong><t t-esc="'{:,.0f}'.format(o.th_probation_wage or 0) if o.th_probation_wage else '..............'"/> VNĐ</strong>.</p>
+                            <p style="margin-left: 10px;"><strong>- Hình thức trả lương:</strong> Theo thời gian làm việc.</p>
+                            <p style="margin-left: 10px;"><strong>- Phụ cấp gồm:</strong> Theo quy định của Công ty.</p>
+                            <p style="margin-left: 10px;"><strong>- Thời gian được nhận lương:</strong> Trước ngày 15 hàng tháng.</p>
+                            <p style="margin-left: 10px;"><strong>- Những thỏa thuận khác:</strong> Theo quy định của Công ty.</p>
+                            <p><strong>2. Nghĩa vụ:</strong></p>
+                            <p style="margin-left: 10px;">- Hoàn thành những công việc đã cam kết trong hợp đồng lao động thử việc.</p>
+                            <p style="margin-left: 10px;">- Chấp hành lệnh điều hành sản xuất - kinh doanh, nội quy kỷ luật lao động, an toàn lao động.</p>
+                            <p style="margin-left: 10px;">- Trong thời gian thử việc, nếu người lao động tự ý chấm dứt, dừng thử việc trước 2 tuần thì mức bồi hoàn chi phí đào tạo tương ứng mức tổng thu nhập được nhận những ngày thử việc tại Công ty.</p>
+                            <p style="margin-left: 10px;">- Bồi thường vi phạm và vật chất: Theo quy định của Công ty.</p>
+                        </div>
+
+                        <!-- Điều 4: Nghĩa vụ và quyền hạn của người sử dụng lao động -->
+                        <div style="margin-bottom: 15px;">
+                            <p><u><strong>Điều 4: Nghĩa vụ và quyền hạn của người sử dụng lao động</strong></u></p>
+                            <p><strong>1. Nghĩa vụ:</strong></p>
+                            <p style="margin-left: 10px;">- Bảo đảm việc làm và thực hiện đầy đủ những điều đã cam kết trong hợp đồng thử việc.</p>
+                            <p style="margin-left: 10px;">- Thanh toán đầy đủ, đúng thời hạn các chế độ và quyền lợi cho người lao động theo hợp đồng thử việc, thỏa ước lao động tập thể (nếu có).</p>
+                            <p><strong>2. Quyền hạn:</strong></p>
+                            <p style="margin-left: 10px;">- Điều hành người lao động hoàn thành công việc theo hợp đồng (bố trí, điều chuyển, tạm ngừng việc…)</p>
+                            <p style="margin-left: 10px;">- Tạm hoãn, chấm dứt hợp đồng thử việc, kỷ luật người lao động theo quy định của pháp luật, thỏa ước lao động tập thể (nếu có) và nội quy lao động của doanh nghiệp.</p>
+                        </div>
+
+                        <!-- Điều 5: Điều khoản thi hành -->
+                        <div style="margin-bottom: 30px;">
+                            <p><u><strong>Điều 5: Điều khoản thi hành</strong></u></p>
+                            <p style="margin-left: 10px;">- Những vấn đề về lao động không ghi trong hợp đồng này thì áp dụng qui định của thỏa ước tập thể, trường hợp chưa có thỏa ước tập thể thì áp dụng quy định của pháp luật lao động.</p>
+                            <p style="margin-left: 10px;">- Hợp đồng thử việc được làm thành 02 (hai) bản có giá trị như nhau, mỗi bên giữ 01 (một) bản và có hiệu lực từ <strong><t t-esc="o.date_start and o.date_start.strftime('%d/%m/%Y') or '..............'"/></strong>. Khi hai bên ký kết phụ lục hợp đồng thử việc thì nội dung của phụ lục hợp đồng thử việc cũng có giá trị như các nội dung của bản hợp đồng thử việc này.</p>
+                            <p style="margin-left: 10px;">- Hợp đồng này làm tại Công ty Cổ phần Tư vấn Dịch vụ Đào tạo AUM Việt Nam. <strong><t t-esc="o.date_start and o.date_start.strftime('%d/%m/%Y') or '..............'"/></strong></p>
+                        </div>
+
+                        <!-- Chữ ký -->
+                        <table class="table table-borderless" style="width: 100%; margin-top: 50px; border: none;">
+                            <tr style="border: none;">
+                                <td style="width: 50%; text-align: center; border: none; vertical-align: top;">
+                                    <p><strong>NGƯỜI LAO ĐỘNG</strong><br/>
+                                    <span style="font-style: italic;">(Ký, ghi rõ họ tên)</span></p>
+                                    <p style="margin-top: 80px;"><strong><t t-esc="o.employee_id.name or '..............'"/></strong></p>
+                                </td>
+                                <td style="width: 50%; text-align: center; border: none; vertical-align: top;">
+                                    <p><strong>NGƯỜI SỬ DỤNG LAO ĐỘNG</strong><br/>
+                                    <span style="font-style: italic;">(Ký tên, đóng dấu)</span></p>
+                                    <p style="margin-top: 80px;"><strong>Nguyễn Thị Nguyệt Khánh</strong></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Template cho Hợp đồng lao động chính thức -->
+    <template id="report_labor_contract_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Times New Roman', Times, serif; font-size: 13pt;">
+                        <!-- Header -->
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-5 text-center">
+                                <strong>CÔNG TY CP TƯ VẤN DỊCH VỤ ĐÀO TẠO AUM VIỆT NAM</strong><br/>
+                                <span><strong>Số: <t t-esc="o.th_contract_number or '............'"/>/HĐLĐ</strong></span>
+                            </div>
+                            <div class="col-7 text-center">
+                                <strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br/>
+                                <span style="text-decoration: underline;">Độc lập – Tự do – Hạnh phúc</span>
+                            </div>
+                        </div>
+
+                        <!-- Tiêu đề và căn cứ -->
+                        <div class="text-center" style="margin: 20px 0;">
+                            <h3 style="font-weight: bold; font-size: 16pt; margin-bottom: 8px;">HỢP ĐỒNG LAO ĐỘNG</h3>
+                            <p style="font-size: 11pt; font-style: italic; margin-bottom: 0;">(Căn cứ Bộ luật Lao động số 45/2019/QH14;</p>
+                            <p style="font-size: 11pt; font-style: italic; margin-top: 0;">Căn cứ Luật Bảo hiểm xã hội số 58/2014/QH13;)</p>
+                        </div>
+
+                        <p style="text-align: justify; margin: 10px 0 15px 0;">
+                            Hôm nay, ngày <t t-esc="o.th_contract_sign_date and o.th_contract_sign_date.day or '...'"/> tháng <t t-esc="o.th_contract_sign_date and o.th_contract_sign_date.month or '...'"/> năm <t t-esc="o.th_contract_sign_date and o.th_contract_sign_date.year or '....'"/>, tại Công ty Cổ Phần Tư vấn Dịch vụ Đào tạo AUM Việt Nam, chúng tôi gồm:
+                        </p>
+
+                        <!-- Bên A -->
+                        <p style="margin-bottom: 2px;"><u><strong>Bên A (Người sử dụng lao động):</strong></u> Công ty Cổ phần Tư vấn Dịch vụ Đào tạo AUM Việt Nam</p>
+                        <table class="table table-borderless" style="width: 100%; border: none; margin-bottom: 5px;">
+                            <tr style="border: none;">
+                                <td style="width: 22%; border: none; padding: 2px 0;"><strong>Người đại diện:</strong></td>
+                                <td style="width: 38%; border: none; padding: 2px 0;">Nguyễn Thị Nguyệt Khánh</td>
+                                <td style="width: 15%; border: none; padding: 2px 0;"><strong>Quốc tịch:</strong></td>
+                                <td style="width: 25%; border: none; padding: 2px 0;">Việt Nam</td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0;"><strong>Chức vụ:</strong></td>
+                                <td style="border: none; padding: 2px 0;">Phó Giám đốc</td>
+                                <td style="border: none; padding: 2px 0;"><strong>Mã số thuế:</strong></td>
+                                <td style="border: none; padding: 2px 0;">0106259355</td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Địa chỉ:</strong></td>
+                                <td colspan="3" style="border: none; padding: 2px 0;">Số 26, ngách 12, ngõ 470 đường Nguyễn Trãi, P. Thanh Xuân, TP.Hà Nội</td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0;"><strong>Điện thoại:</strong></td>
+                                <td colspan="3" style="border: none; padding: 2px 0;">024 62 95 27 24</td>
+                            </tr>
+                        </table>
+
+                        <!-- Bên B -->
+                        <p style="margin-bottom: 2px;"><u><strong>Bên B (Người lao động):</strong></u> Ông/Bà: <t t-esc="o.employee_id.name or ''"/></p>
+                        <table class="table table-borderless" style="width: 100%; border: none; margin-bottom: 10px;">
+                            <tr style="border: none;">
+                                <td style="width: 20%; border: none; padding: 2px 0;"><strong>Sinh ngày:</strong></td>
+                                <td style="width: 30%; border: none; padding: 2px 0;"><t t-esc="o.th_birthday and o.th_birthday.strftime('%d/%m/%Y') or ''"/></td>
+                                <td style="width: 10%; border: none; padding: 2px 0;"><strong>Tại:</strong></td>
+                                <td style="width: 40%; border: none; padding: 2px 0;"><t t-esc="o.th_place_of_birth or ''"/></td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0;"><strong>Quốc tịch:</strong></td>
+                                <td style="border: none; padding: 2px 0;">Việt Nam</td>
+                            </tr>
+                                <td style="border: none; padding: 2px 0;"><strong>Nghề nghiệp:</strong></td>
+                                <td style="border: none; padding: 2px 0;"><t t-esc="o.th_job_title or ''"/></td>
+                            <tr>
+
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0; vertical-align: top;"><strong>Địa chỉ thường trú:</strong></td>
+                                <td colspan="3" style="border: none; padding: 2px 0;"><t t-esc="o.th_permanent_residence or ''"/></td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0;"><strong>Số CCCD:</strong></td>
+                                <td style="border: none; padding: 2px 0;"><t t-esc="o.th_identification_id or ''"/></td>
+                                <td style="width: 15%; border: none; padding: 2px 0;"><strong>Cấp ngày:</strong></td>
+                                <td style="border: none; padding: 2px 0;"><t t-esc="o.th_issued_date and o.th_issued_date.strftime('%d/%m/%Y') or ''"/></td>
+                            </tr>
+                            <tr style="border: none;">
+                                <td style="border: none; padding: 2px 0;"><strong>Tại:</strong></td>
+                                <td style="border: none; padding: 2px 0;"><t t-esc="o.th_place_of_issued or ''"/></td>
+                            </tr>
+                            <tr>
+                                <td style="border: none; padding: 2px 0;"><strong>Mã số thuế cá nhân:</strong></td>
+                                <td style="border: none; padding: 2px 0;"><t t-esc="o.employee_id.th_tax_no or ''"/></td>
+                            </tr>
+                        </table>
+
+                        <p style="text-align: justify; margin: 15px 0;">
+                            Cùng thỏa thuận ký kết Hợp đồng lao động, từ nay về sau gọi là "HĐLĐ" và cam kết làm đúng những điều khoản sau đây:
+                        </p>
+
+                        <!-- Điều 1 -->
+                        <div style="margin-bottom: 12px;">
+                            <p><u><strong>Điều 1: Điều khoản chung</strong></u></p>
+                            <p>1.1. Loại hợp đồng: <t t-esc="o.contract_type_id.name or '..............'"/></p>
+                            <p>1.2. Thời gian: Từ <t t-esc="o.date_start and o.date_start.strftime('%d/%m/%Y') or '..............'"/> đến <t t-esc="o.date_end and o.date_end.strftime('%d/%m/%Y') or '..............'"/></p>
+                            <p>1.3. Địa điểm làm việc: <t t-esc="o.th_work_location_id.name or '..............'"/></p>
+                            <p>1.4. Bộ phận công tác tại Phòng: <t t-esc="o.th_work_location_id.name or '..............'"/> <t t-esc="o.department_id and o.department_id.name or ''"/></p>
+                            <p>1.5. Chức danh chuyên môn: <t t-esc="o.th_job_id.name or '..............'"/></p>
+                            <p>1.6. Công việc cần làm: Theo sự phân công của Ban Giám đốc</p>
+                            <p style="margin-left: 20px;">a) Thực hiện công việc theo đúng chức danh chuyên môn của mình dưới sự quản lý, điều hành của Ban Giám đốc và các cá nhân được bổ nhiệm hoặc ủy quyền phụ trách.</p>
+                            <p style="margin-left: 20px;">b) Phối hợp cùng với các bộ phận, phòng ban khác để phát huy tối đa hiệu quả công việc.</p>
+                            <p style="margin-left: 20px;">c) Hoàn thành các công việc khác tùy thuộc theo yêu cầu kinh doanh của Bên A và theo quyết định của Ban Giám đốc và các cá nhân được bổ nhiệm hoặc ủy quyền phụ trách.</p>
+                        </div>
+
+                        <!-- Điều 2 -->
+                        <div style="margin-bottom: 12px;">
+                            <p><u><strong>Điều 2: Chế độ làm việc</strong></u></p>
+                            <p>2.1. Thời gian làm việc: 8 giờ/ngày.</p>
+                            <p>2.2. Từ ngày thứ 2 đến sáng ngày thứ 7:</p>
+                            <p style="margin-left: 20px;">a) Buổi sáng: 08h00 đến 12h00;</p>
+                            <p style="margin-left: 20px;">b) Buổi chiều: 13h00 đến 17h00.</p>
+                            <p>2.3. Thời gian làm việc tăng ca: theo tính chất công việc của Bên A và đảm bảo theo đúng quy định của pháp luật hiện hành về việc làm thêm giờ.</p>
+                            <p>2.4. Bên A sẽ cấp phát các công cụ, thiết bị để phục vụ cho quá trình làm việc.</p>
+                            <p>2.5. Điều kiện an toàn và vệ sinh lao động tại nơi làm việc theo quy định của pháp luật hiện hành.</p>
+                        </div>
+
+                        <!-- Điều 3 -->
+                        <div style="margin-bottom: 12px;">
+                            <p><u><strong>Điều 3: Lương, các khoản bổ sung khác</strong></u></p>
+                            <p>3.1. Mức lương cơ bản: <strong><t t-esc="'{:,.0f}'.format(o.wage or 0) if o.wage else '..............'"/> VNĐ</strong></p>
+                            <p>3.2. Phụ cấp gồm: Theo quy định của Bên A.</p>
+                            <p>3.3. Tiền thưởng: Theo kết quả kinh doanh của Bên A.</p>
+                            <p>3.4. Hình thức trả lương: Theo thời gian làm việc.</p>
+                            <p>3.5. Được trả lương vào ngày: Trước ngày 15 hàng tháng.</p>
+                            <p>3.6. Chế độ nâng lương: Theo quy định hiện hành của Nhà nước và Bên A.</p>
+                            <p>3.7. Thuế thu nhập cá nhân (nếu có): do người lao động đóng. Bên A sẽ tạm khấu trừ trước khi chi trả cho người lao động theo quy định.</p>
+                        </div>
+
+                        <!-- Điều 4 -->
+                        <div style="margin-bottom: 12px;">
+                            <p><u><strong>Điều 4: Nghĩa vụ và quyền hạn của Bên A</strong></u></p>
+                            <p>4.1. Nghĩa vụ:</p>
+                            <p style="margin-left: 20px;">a) Bảo đảm việc làm và thực hiện đầy đủ những điều đã cam kết trong HĐLĐ.</p>
+                            <p style="margin-left: 20px;">b) Thanh toán đầy đủ, đúng thời hạn các chế độ và quyền lợi cho Bên B theo HĐLĐ, thỏa ước lao động tập thể (nếu có).</p>
+                            <p style="margin-left: 20px;">c) Đào tạo, bồi dưỡng: Bên A đào tạo, bồi dưỡng, huấn luyện cho Bên B tại nơi làm việc hoặc được gửi đi đào tạo theo quy định và yêu cầu công việc của Bên A.</p>
+                            <p style="margin-left: 20px;">d) Người lao động chủ động và tự túc về phương tiện đi lại, làm việc, trừ các trường hợp đặc biệt đi công tác theo lịch trình của Bên A.</p>
+                            <p>4.2. Quyền hạn:</p>
+                            <p style="margin-left: 20px;">a) Điều hành Bên B hoàn thành công việc theo hợp đồng, bao gồm nhưng không giới hạn: bố trí, điều chuyển và tạm ngừng công việc.</p>
+                            <p style="margin-left: 20px;">b) Tạm hoãn, chấm dứt HĐLĐ, kỷ luật Bên B theo quy định của pháp luật, thỏa ước lao động tập thể (nếu có) và nội quy lao động của Bên A.</p>
+                            <p style="margin-left: 20px;">c) Có quyền đòi bồi thường, khiếu nại với cơ quan liên đới để bảo vệ quyền lợi của mình nếu Bên B vi phạm pháp luật hay các điều khoản của HĐLĐ.</p>
+                        </div>
+
+                        <!-- Điều 5 -->
+                        <div style="margin-bottom: 12px;">
+                            <p><u><strong>Điều 5: Nghĩa vụ và quyền lợi của Bên B</strong></u></p>
+                            <p>5.1. Quyền lợi:</p>
+                            <p style="margin-left: 20px;">a) Được trang bị bảo hộ lao động gồm: Theo yêu cầu công việc.</p>
+                            <p style="margin-left: 20px;">b) Chế độ nghỉ ngơi (nghỉ hàng tuần, phép năm, lễ tết): Theo quy định hiện hành của Nhà nước và quy định của Bên A.</p>
+                            <p style="margin-left: 20px;">c) Bảo hiểm xã hội, bảo hiểm y tế và bảo hiểm thất nghiệp: Theo quy định hiện hành của Nhà nước.</p>
+                            <p style="margin-left: 20px;">d) Chế độ đào tạo: Theo Quy chế quản lý các hoạt động đào tạo của Bên A.</p>
+                            <p style="margin-left: 20px;">e) Khen thưởng: được khuyến khích bằng vật chất và tinh thần khi có thành tích trong công tác theo quy định của Bên A.</p>
+                            <p style="margin-left: 20px;">f) Chế độ nâng lương: Theo quy định của Nhà nước và quy chế tiền lương của Bên A.</p>
+                            <p style="margin-left: 20px;">g) Những thỏa thuận khác: Theo quy định của Bên A.</p>
+                            <p>5.2. Nghĩa vụ:</p>
+                            <p style="margin-left: 20px;">a) Thực hiện công việc với sự tận tâm, tận lực, đảm bảo hoàn thành công việc với hiệu quả cao nhất theo sự phân công, điều hành của Ban Giám đốc Bên A và các cá nhân được Ban Giám đốc bổ nhiệm hoặc ủy quyền phụ trách.</p>
+                            <p style="margin-left: 20px;">b) Hoàn thành công việc được giao và sẵn sàng chấp nhận mọi sự điều động khi có yêu cầu.</p>
+                            <p style="margin-left: 20px;">c) Nắm rõ và chấp hành nghiêm túc kỷ luật lao động, an toàn lao động, vệ sinh lao động, PCCC, văn hóa công ty, nội quy lao động và các chủ trương, chính sách của Bên A.</p>
+                            <p style="margin-left: 20px;">d) Bồi thường vi phạm và vật chất theo quy chế, nội quy của Bên A và pháp luật Nhà nước quy định.</p>
+                            <p style="margin-left: 20px;">e) Thực hiện đúng cam kết trong HĐLĐ và các thỏa thuận bằng văn bản khác với Bên A.</p>
+                            <p style="margin-left: 20px;">f) Cam kết bảo mật toàn bộ tài liệu, thông tin mật và thông tin nội bộ được tiếp cận trong quá trình thực hiện công việc tại Bên A; đồng thời không tự ý sao chép, tiết lộ, cung cấp, chuyển giao, mua bán hoặc sử dụng các tài liệu/thông tin này cho bất kỳ bên thứ ba nào, dưới bất kỳ hình thức và vì bất kỳ mục đích nào, nếu không có sự chấp thuận bằng văn bản của Bên A.</p>
+                        </div>
+
+                        <!-- Điều 6 -->
+                        <div style="margin-bottom: 30px;">
+                            <p><u><strong>Điều 6: Điều khoản thi hành</strong></u></p>
+                            <p>6.1. Hợp đồng có hiệu lực kể từ <t t-esc="o.date_start and o.date_start.strftime('%d/%m/%Y') or '..............'"/></p>
+                            <p>6.2. Những vấn đề về lao động không ghi trong hợp đồng này thì áp dụng qui định của thỏa ước tập thể, trường hợp chưa có thỏa ước tập thể thì áp dụng quy định của pháp luật lao động.</p>
+                            <p>6.3. Khi hai bên ký kết phụ lục hợp đồng lao động thì nội dung của phụ lục hợp đồng lao động cũng có giá trị như các nội dung của bản hợp đồng lao động này.</p>
+                            <p>6.4. Hợp đồng lao động được làm thành 02 (hai) bản có giá trị như nhau, Bên A giữ 01 (một) bản, Bên B giữ 01 (một) bản.</p>
+                        </div>
+
+                        <!-- Chữ ký -->
+                        <table class="table table-borderless" style="width: 100%; margin-top: 50px; border: none;">
+                            <tr style="border: none;">
+                                <td style="width: 50%; text-align: center; border: none; vertical-align: top;">
+                                    <p><strong>NGƯỜI LAO ĐỘNG</strong><br/>
+                                    <span style="font-style: italic;">(Ký, ghi rõ họ tên)</span></p>
+                                    <p style="margin-top: 80px;"><strong><t t-esc="o.employee_id.name or '..............'"/></strong></p>
+                                </td>
+                                <td style="width: 50%; text-align: center; border: none; vertical-align: top;">
+                                    <p><strong>NGƯỜI SỬ DỤNG LAO ĐỘNG</strong><br/>
+                                    <span style="font-style: italic;">(Ký tên, đóng dấu)</span></p>
+                                    <p style="margin-top: 80px;"><strong>Nguyễn Thị Nguyệt Khánh</strong></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Template cho Hợp đồng thực tập -->
+    <template id="report_internship_contract_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Times New Roman', Times, serif; font-size: 10.5pt; line-height: 1.25;">
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-5 text-center">
+                                <strong>CÔNG TY CP TƯ VẤN DỊCH VỤ ĐÀO TẠO AUM VIỆT NAM</strong><br/>
+                            </div>
+                            <div class="col-6 text-center">
+                                <strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br/>
+                                <strong style="text-decoration: underline;">Độc lập – Tự do – Hạnh phúc</strong>
+                            </div>
+                        </div>
+
+
+                        <div class="text-center" style="margin: 6px 0 10px 0;">
+                            <h3 style="font-weight: bold; font-size: 15pt; margin: 0;">THỎA THUẬN THỰC TẬP</h3>
+                            <div style="font-weight: bold; margin-top: 2px;"><strong>Số: <t t-esc="o.th_contract_number or '..........'"/> /TTTT-AUM</strong></div>
+                            <!-- <div style="font-style: italic; margin-top: 3px;">(Ban hành theo Thông tư số 21/2003/TT- BLĐTBXH ngày 22/9/2003<br/>của Bộ Lao động- Thương binh và Xã hội)</div> -->
+                        </div>
+
+                        <div style="margin-bottom: 6px; font-style: italic;">
+                            - Căn cứ vào Bộ luật dân sự số 91/2015/QH13 được Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam khóa XIII, kỳ họp thứ 10 thông qua ngày 24 tháng 11 năm 2015<br/>
+                            - Căn cứ vào nhu cầu tiếp nhận thực tập sinh của Công ty và nhu cầu học tập, trải nghiệm thực tế của Người thực tập,<br/>
+                            - Căn cứ vào khả năng và sự thỏa thuận của hai bên.
+                        </div>
+
+                        <div style="margin-bottom: 8px;">
+                            Hà Nội, ngày <t t-esc="o.th_contract_sign_date and o.th_contract_sign_date.day or '...'"/> tháng <t t-esc="o.th_contract_sign_date and o.th_contract_sign_date.month or '...'"/> năm <t t-esc="o.th_contract_sign_date and o.th_contract_sign_date.year or '....'"/> tại Công ty Cổ phần Tư vấn Dịch vụ Đào tạo AUM Việt Nam, chúng tôi gồm:
+                        </div>
+
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
+                            <tr>
+                                <td style="width: 28%; border: 1px dotted #333; padding: 3px 6px; font-weight: bold;">Bên A</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px; font-weight: bold;">Công ty Cổ phần Tư vấn Dịch vụ Đào tạo AUM Việt Nam</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Địa chỉ</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Số 26, ngách 12, ngõ 470 đường Nguyễn Trãi, P. Thanh Xuân, TP.Hà Nội</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Số điện thoại</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">024.37757420</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Mã số thuế</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">0106259355</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Người đại diện</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Bà Nguyễn Thị Nguyệt Khánh</td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Chức vụ</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Phó Giám đốc</td>
+                            </tr>
+                        </table>
+
+                        <div style="font-style: italic; margin-bottom: 3px;">Sau đây gọi tắt là «Bên A»</div>
+
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5pt;">
+                            <tr>
+                                <td style="width: 28%; border: 1px dotted #333; padding: 3px 6px; font-weight: bold;">Bên B</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px; font-weight: bold;">Ông (Bà): <t t-esc="o.employee_id.name or 'Họ_tên'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Địa chỉ</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;"><t t-esc="o.th_permanent_residence or ''"/></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">CCCD số</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;"><t t-esc="o.th_identification_id or 'CMTND'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;">Trường/ Đơn vị đào tạo (nếu có)</td>
+                                <td style="border: 1px dotted #333; padding: 3px 6px;"><t t-esc="o.employee_id.th_qualifications[:1].th_institution.name or ''"/></td>
+                            </tr>
+                        </table>
+
+                        <div style="font-style: italic; margin-bottom: 6px;">Sau đây gọi tắt là «Bên B»</div>
+
+                        <div style="margin-bottom: 8px; text-align: justify;">
+                            Sau khi hai bên thống nhất ký kết thỏa thuận thực tập (gọi tắt là Thỏa thuận) với những điều khoản như sau:
+                        </div>
+
+                        <div style="margin-bottom: 6px;">
+                            <div style="font-weight: bold; "><strong>Điều 1: Đối tượng của Thỏa thuận</strong></div>
+                            <div style="text-align: justify; margin-top: 3px;">
+                                Bên A đồng ý cho Bên B tham gia thực tập tại địa điểm của Bên A, nhằm mục đích giúp cho Bên B có thêm kinh nghiệm chuyên môn, sự hiểu biết và thành thạo các kỹ năng làm việc để Bên B ứng dụng, hiểu quả vào công việc của mình trong tương lai.
+                            </div>
+                            <div>Thời gian và chế độ thực tập được quy định tại Điều 2 và Điều 3 của Thỏa thuận này.</div>
+                        </div>
+
+                        <div style="margin-bottom: 6px;">
+                            <div style="font-weight: bold; "><strong>Điều 2: Thời gian, tiến độ và các công cụ hỗ trợ trong quá trình thực tập</strong></div>
+                            <div>2.1. Bên B tham gia thực tập theo kế hoạch và nội dung thực tập của quản lý trực tiếp tại Bên A.</div>
+                            <div>2.2. Bên A tạo điều kiện cho Bên B thực tập kể từ ngày đến ngày <t t-esc="o.date_end and o.date_end.strftime('%d/%m/%Y') or '..............'"/>.</div>
+                            <div>2.3. Các công cụ hỗ trợ: Bên A trang bị chỗ ngồi, cung cấp công cụ dụng cụ cần thiết trong thời gian thực tập cho Bên B.</div>
+                        </div>
+
+                        <div style="margin-bottom: 6px;">
+                            <div style="font-weight: bold; "><strong>Điều 3: Trợ cấp, phương thức thanh toán, thời hạn thanh toán trợ cấp</strong></div>
+                            <div>3.1. Trợ cấp:</div>
+                            <div style="margin-left: 14px;">a. Bên A hỗ trợ cho Bên B một phần chi phí sinh hoạt trong thời gian thực tập, bao gồm chi phí đi lại, điện thoại, ăn trưa theo chính sách hỗ trợ thực tập sinh của Bên A.</div>
+                            <div style="margin-left: 14px;">b. Ngoài khoản hỗ trợ tại mục a. Bên B tự chịu trách nhiệm về các chi phí cho cá nhân.</div>
+                            <div>3.2. Phương thức hỗ trợ trợ cấp: Bằng chuyển khoản.</div>
+                            <div>3.3. Thời hạn hỗ trợ trợ cấp:</div>
+                            <div style="margin-left: 14px;">a. Bên A thanh toán trợ cấp thực tập cho Bên B trước ngày 20 hàng tháng.</div>
+                            <div style="margin-left: 14px;">b. Bên A khấu trừ tại nguồn 10% thuế thu nhập cá nhân của Bên B theo quy định của pháp luật trước khi trả trợ cấp cho Bên B, trừ trường hợp Bên B đủ điều kiện căn kết theo mẫu Mẫu cam kết 08/CK-TNCN-Bản cam kết) thu nhập sau khi trừ bản thân và người phụ thuộc chưa đến mức phải nộp thuế thu nhập cá nhân. Bên B phải chịu hoàn toàn trách nhiệm với việc đã cam kết.</div>
+                        </div>
+
+                        <div style="margin-bottom: 6px;">
+                            <div style="font-weight: bold; "><strong>Điều 4: Quyền và nghĩa vụ của Bên A</strong></div>
+                            <div>4.1 Bên A Hướng dẫn tạo điều kiện để Bên B thực tập đúng nội dung đã thỏa thuận.</div>
+                            <div>4.2 Tổ chức cán bộ hướng dẫn, theo dõi và đánh giá kết quả thực tập của Bên B.</div>
+                            <div>4.3 Tạo điều kiện thuận lợi cho Bên B được tham gia học tập, tìm hiểu môi trường làm việc thực tế và tiếp cận quy trình chuyên môn tại Bên A trong thời gian thực tập.</div>
+                            <div>4.4 Xác nhận thời gian và quá trình thực tập của Bên B sau khi kết thúc thực tập tại Bên A theo Thỏa thuận này.</div>
+                        </div>
+
+                        <div style="margin-bottom: 6px;">
+                            <div style="font-weight: bold; "><strong>Điều 5: Quyền và nghĩa vụ của Bên B</strong></div>
+                            <div>5.1 Tuân thủ kế hoạch thực tập, quy định nội bộ và sự hướng dẫn của Bên A. Hoàn thành nội dung thực tập, đào tạo của Bên A.</div>
+                            <div>5.2 Chủ động học tập, rèn luyện kỹ năng, báo cáo kết quả thực tập theo yêu cầu. Tham gia các khóa đào tạo nội bộ của Bên A phục vụ quá trình thực tập của Bên B, khi có yêu cầu.</div>
+                            <div>5.3 Được quyền đề xuất thời gian thực tập linh hoạt, điều chỉnh phù hợp với kế hoạch học tại trường của Bên B đang theo học và chương trình đào tạo, hướng dẫn của Bên A.</div>
+                            <div>5.4 Được quyền ứng tuyển vào làm việc cho Bên A sau khi hoàn thành nội dung thực tập tại Bên A, hoàn thành chương trình đào tạo và tốt nghiệp tại trường Bên B đang theo học.</div>
+                        </div>
+
+                        <div style="margin-bottom: 6px;">
+                            <div style="font-weight: bold; "><strong>Điều 6: Cam kết chung</strong></div>
+                            <div>6.1 Bên B cam kết bảo mật mọi thông tin, dữ liệu, tài liệu của Bên A mà mình tiếp cận trong thời gian thực tập và sau khi kết thúc thực tập.</div>
+                            <div>6.2 Bên B không được sao chép, tiết lộ hoặc sử dụng các thông tin nêu trên cho bất kỳ mục đích nào khác khi chưa được sự chấp thuận bằng văn bản của Bên A.</div>
+                            <div>6.3 Bên B tự chịu trách nhiệm tham gia bảo hiểm y tế, bảo hiểm tai nạn cá nhân và các loại bảo hiểm khác theo quy định của Pháp luật.</div>
+                            <div>6.4 Bên B cam kết bồi hoàn những hư hỏng, thất thoát vật dụng, trang thiết bị trong thời gian thực tập tại Bên A.</div>
+                        </div>
+
+                        <div style="margin-bottom: 8px;">
+                            <div style="font-weight: bold; "><strong>Điều 7: Điều khoản thi hành</strong></div>
+                            <div>7.1 Thỏa thuận này có hiệu lực kể từ ngày ký đến hết thời gian thực tập quy định tại Điều 2 Hợp đồng này.</div>
+                            <div>7.2 Thỏa thuận được tự động thanh lý khi hết thời hạn, trừ trường hợp hai bên có thỏa thuận khác bằng văn bản.</div>
+                            <div>7.3 Thỏa thuận này được lập thành (02) hai bản có giá trị pháp lý ngang nhau. Mỗi bên giữ (01) một bản gốc.</div>
+                        </div>
+
+                        <table class="table table-borderless" style="width: 100%; margin-top: 18px; border: none;">
+                            <tr style="border: none;">
+                                <td style="width: 50%; text-align: center; border: none; vertical-align: top;">
+                                    <p style="font-weight: bold; margin-bottom: 0;"><strong>ĐẠI DIỆN BÊN A</strong></p>
+                                    <p style="font-style: italic;">(Ký, đóng dấu và ghi rõ họ tên)</p>
+                                    <p style="margin-top: 42px;"><strong>Nguyễn Thị Nguyệt Khánh</strong></p>
+                                </td>
+                                <td style="width: 50%; text-align: center; border: none; vertical-align: top;">
+                                    <p style="font-weight: bold; margin-bottom: 0;"><strong>ĐẠI DIỆN BÊN B</strong></p>
+                                    <p style="font-style: italic;">(Ký và ghi rõ họ tên)</p>
+                                    <p style="margin-top: 42px;"><strong><t t-esc="o.employee_id.name or 'Họ_tên'"/></strong></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    
+
+    <!-- Template cho Quyết định thanh lý hợp đồng -->
+    <template id="report_termination_contract_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: 'Times New Roman', Times, serif; font-size: 13pt;">
+                        <!-- Header -->
+                        <div class="row" style="margin-bottom: 20px;">
+                            <div class="col-5 text-center">
+                                <strong>CÔNG TY CỔ PHẦN TƯ VẤN DỊCH VỤ ĐÀO TẠO AUM VIỆT NAM</strong><br/>
+                                <div style="text-align: center; margin-top: 10px;">------------------</div>
+                                <span>Số: <t t-esc="o.th_contract_number or '............'"/>/HĐLĐ-BBTL</span>
+                            </div>
+                            <div class="col-7 text-center">
+                                <strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br/>
+                                <span style="text-decoration: underline;">Độc lập - Tự do - Hạnh phúc</span><br/><br/>
+                                <span>Hà Nội, ngày <t t-esc="o.th_decision_date and o.th_decision_date.day or '...'"/> 
+                                tháng <t t-esc="o.th_decision_date and o.th_decision_date.month or '...'"/> 
+                                năm <t t-esc="o.th_decision_date and o.th_decision_date.year or '....'"/></span>
+                            </div>
+                        </div>
+
+                        <!-- Tiêu đề -->
+                        <div class="text-center" style="margin: 40px 0;">
+                            <h3 style="font-weight: bold; font-size: 16pt;">QUYẾT ĐỊNH</h3>
+                            <h4 style="font-weight: bold; font-size: 14pt;">THANH LÝ HỢP ĐỒNG LAO ĐỘNG</h4>
+                        </div>
+
+                        <!-- Căn cứ -->
+                        <div style="margin-bottom: 20px;">
+                            <p>- Căn cứ Bộ luật lao động, các văn bản hướng dẫn sử dụng lao động do Nhà nước ban hành và Quy chế lao động tiền lương của công ty;</p>
+                            <p>- Căn cứ vào Hợp đồng Lao động số <t t-esc="o.th_contract_code or '........................'"/>, 
+                            đã ký với ông/bà <t t-esc="o.employee_id.name or '..........................................'"/> 
+                            ngày <t t-esc="o.date_start and o.date_start.day or '...'"/> 
+                            tháng <t t-esc="o.date_start and o.date_start.month or '...'"/> 
+                            năm <t t-esc="o.date_start and o.date_start.year or '....'"/>.</p>
+                            <p>- Căn cứ Đơn xin thôi việc của ông/bà <t t-esc="o.employee_id.name or '..........................................'"/>, 
+                            ký ngày <t t-esc="o.th_termination_date and o.th_termination_date.day or '...'"/> 
+                            tháng <t t-esc="o.th_termination_date and o.th_termination_date.month or '...'"/> 
+                            năm <t t-esc="o.th_termination_date and o.th_termination_date.year or '....'"/>;</p>
+                        </div>
+
+                        <!-- Quyết định -->
+                        <div class="text-center" style="margin: 30px 0;">
+                            <p style="font-weight: bold; font-size: 14pt;">GIÁM ĐỐC<br/>
+                            CÔNG TY TƯ VẤN DỊCH VỤ ĐÀO TẠO AUM VIỆT NAM<br/>
+                            QUYẾT ĐỊNH</p>
+                        </div>
+
+                        <!-- Nội dung quyết định -->
+                        <div style="margin-bottom: 20px;">
+                            <p><strong>Điều 1.</strong> Chấm dứt Hợp đồng Lao động với <t t-esc="o.employee_id.name or '..........................................'"/></p>
+                            <p style="margin-left: 20px;">- Chức danh: <t t-esc="o.th_job_id.name or '.........................'"/></p>
+                            <p style="margin-left: 20px;">- Kể từ ngày: ngày <t t-esc="o.th_termination_date and o.th_termination_date.day or '...'"/> 
+                            tháng <t t-esc="o.th_termination_date and o.th_termination_date.month or '...'"/> 
+                            năm <t t-esc="o.th_termination_date and o.th_termination_date.year or '....'"/></p>
+                            
+                            <p><strong>Điều 2.</strong> Ông/Bà <t t-esc="o.employee_id.name or '..........................................'"/> 
+                            có trách nhiệm bàn giao toàn bộ trang thiết bị và dụng cụ làm việc đã được Công ty cấp trong thời gian làm việc (nếu có) 
+                            và thanh quyết toán các khoản công nợ với các phòng ban chức năng liên quan.</p>
+                            
+                            <p><strong>Điều 3.</strong> Quyết định có hiệu lực kể từ ngày <t t-esc="o.th_termination_date and o.th_termination_date.day or '...'"/> 
+                            tháng <t t-esc="o.th_termination_date and o.th_termination_date.month or '...'"/> 
+                            năm <t t-esc="o.th_termination_date and o.th_termination_date.year or '....'"/>, 
+                            Phòng Nhân sự, Phòng Kế toán, bộ phận Trung tâm tuyển sinh, các phòng ban chức năng có liên quan và 
+                            Ông/Bà <t t-esc="o.employee_id.name or '..........................................'"/> chịu trách nhiệm thi hành quyết định này.</p>
+                        </div>
+
+                        <!-- Chữ ký -->
+                        <table class="table table-borderless" style="width: 100%; margin-top: 60px; border: none;">
+                            <tr style="border: none;">
+                                <td style="width: 50%; text-align: left; border: none; vertical-align: top;">
+                                    <p><strong>Nơi nhận:</strong></p>
+                                    <p>- Ban Giám đốc (để báo cáo)<br/>
+                                    - Như Điều 3 (để thực hiện)<br/>
+                                    - Lưu văn phòng</p>
+                                </td>
+                                <td style="width: 50%; text-align: center; border: none; vertical-align: top;">
+                                    <p style="font-weight: bold;">PHÓ GIÁM ĐỐC</p>
+                                    <p style="margin-top: 80px;"><strong>Nguyễn Thị Nguyệt Khánh</strong></p>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Template chính xuất nhiều hợp đồng - Tự động nhận dạng loại và chọn template phù hợp -->
+    <template id="report_contract_multi_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="probation_type" t-value="request.env.ref('th_contract.th_contract_type_probation', raise_if_not_found=False)"/>
+                <t t-set="internship_type" t-value="request.env.ref('th_contract.th_contract_type_internship', raise_if_not_found=False)"/>
+                <t t-set="termination_type" t-value="request.env.ref('th_contract.th_contract_type_termination', raise_if_not_found=False)"/>
+                <t t-set="first_type" t-value="request.env.ref('th_contract.th_contract_type_first', raise_if_not_found=False)"/>
+                <t t-set="second_type" t-value="request.env.ref('th_contract.th_contract_type_second', raise_if_not_found=False)"/>
+                <t t-set="third_type" t-value="request.env.ref('th_contract.th_contract_type_third', raise_if_not_found=False)"/>
+                
+                <!-- Kiểm tra loại hợp đồng và gọi template tương ứng -->
+                <t t-if="termination_type and o.contract_type_id == termination_type">
+                    <!-- Quyết định chấm dứt hợp đồng -->
+                    <t t-call="th_contract.report_termination_contract_document">
+                        <t t-set="docs" t-value="o"/>
+                    </t>
+                </t>
+                <t t-elif="probation_type and o.contract_type_id == probation_type">
+                    <!-- Hợp đồng thử việc -->
+                    <t t-call="th_contract.report_probationary_contract_document">
+                        <t t-set="docs" t-value="o"/>
+                    </t>
+                </t>
+                <t t-elif="internship_type and o.contract_type_id == internship_type">
+                    <!-- Hợp đồng thực tập -->
+                    <t t-call="th_contract.report_internship_contract_document">
+                        <t t-set="docs" t-value="o"/>
+                    </t>
+                </t>
+                <t t-elif="(first_type and o.contract_type_id == first_type) or (second_type and o.contract_type_id == second_type) or (third_type and o.contract_type_id == third_type)">
+                    <!-- Hợp đồng lao động chính thức (lần 1, lần 2, lần 3) -->
+                    <t t-call="th_contract.report_labor_contract_document">
+                        <t t-set="docs" t-value="o"/>
+                    </t>
+                </t>
+                
+                <!-- Ngắt trang nếu không phải hợp đồng cuối cùng -->
+                <p t-if="o_index &lt; o_size - 1" style="page-break-after: always;"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Đăng ký report xuất nhiều hợp đồng -->
+    <record id="action_report_contract_multi" model="ir.actions.report">
+        <field name="name">Xuất hợp đồng</field>
+        <field name="model">hr.contract</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">th_contract.report_contract_multi_document</field>
+        <field name="report_file">th_contract.report_contract_multi_document</field>
+        <field name="binding_model_id" ref="hr_contract.model_hr_contract"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="th_contract.paperformat_contract_a4"/>
+    </record>
+
+</odoo>

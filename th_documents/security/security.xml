@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+<!--        <record id="documents.access_documents_attachment_base_group_user" model="ir.model.access">-->
+<!--            <field name="name">Custom Access Document User2</field>-->
+<!--            <field name="model_id" ref="documents.model_documents_document"/> &lt;!&ndash; Model document &ndash;&gt;-->
+<!--            <field name="group_id" ref="base.group_user"/> &lt;!&ndash; Nhóm group_documents_user &ndash;&gt;-->
+<!--            <field name="perm_read" eval="False"/>  &lt;!&ndash; Quyền đọc &ndash;&gt;-->
+<!--            <field name="perm_write" eval="True"/> &lt;!&ndash; Không có quyền ghi &ndash;&gt;-->
+<!--            <field name="perm_create" eval="False"/> &lt;!&ndash; Không có quyền tạo &ndash;&gt;-->
+<!--            <field name="perm_unlink" eval="False"/> &lt;!&ndash; Không có quyền xóa &ndash;&gt;-->
+<!--        </record>-->
+    </data>
+</odoo>

@@ -1,0 +1,17 @@
+table {
+    width: 100%;
+}
+
+.border-hide {
+    border-top: hidden !important;
+    border-bottom: hidden !important;
+    padding: 2px
+}
+
+.border-top-hide {
+    border-top: hidden !important;
+}
+
+.border-bottom-hide {
+    border-bottom: hidden !important;
+}

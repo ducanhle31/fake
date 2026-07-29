@@ -1,0 +1,195 @@
+<odoo>
+    <record id="th_module_category_cskh_root" model="ir.module.category">
+        <field name="name">Chăm sóc khách hàng</field>
+        <field name="parent_id" ref="th_crm.th_module_category_crm"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <!--  Role  -->
+    <record id="th_cskh_collaborator" model="res.groups">
+        <field name="name">Cộng tác viên CSKH</field>
+        <field name="category_id" ref="th_module_category_cskh_root"/>
+    </record>
+    <record id="th_cskh_employee" model="res.groups">
+        <field name="name">Nhân viên CSKH</field>
+        <field name="category_id" ref="th_module_category_cskh_root"/>
+        <field name="implied_ids" eval="[(4, ref('th_cskh_collaborator'))]"/>
+    </record>
+    <record id="th_cskh_leader" model="res.groups">
+        <field name="name">Trưởng nhóm CSKH</field>
+        <field name="category_id" ref="th_module_category_cskh_root"/>
+        <field name="implied_ids" eval="[(4, ref('th_cskh_employee'))]"/>
+    </record>
+    <record id="th_cskh_admin" model="res.groups">
+        <field name="name">Quản trị viên CSKH</field>
+        <field name="category_id" ref="th_module_category_cskh_root"/>
+        <field name="implied_ids" eval="[(4, ref('th_cskh_leader'))]"/>
+    </record>
+
+    <!--  Rule CTV -->
+    <!--
+        - Thêm domain_force th_storage để lọc theo kho lưu trữ CRM
+        - Rule nhóm "CTV CSKH": Xem/sửa các cơ hội ngoài kho CRM nếu:
+            + là người phụ trách
+    -->
+    <record id="th_crm_lead_rule_cskh_own" model="ir.rule">
+        <field name="name">CTV CSKH: Chỉ xem/sửa cơ hội mình phụ trách và không ở trong kho CRM</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_collaborator'))]"/>
+        <field name="domain_force">[('th_storage', '!=', True), ('user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+    <!--
+        - Thêm domain_force th_storage để lọc theo kho lưu trữ CRM
+        - Rule nhóm "CTV CSKH": Chỉ xem các cơ hội trong kho CRM nếu:
+            + là người phụ trách
+    -->
+    <record id="th_crm_lead_rule_cskh_own_archive" model="ir.rule">
+        <field name="name">CTV CSKH: Chỉ xem cơ hội trong kho CRM mình phụ trách</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_collaborator'))]"/>
+        <field name="domain_force">[('th_storage', '=', True), ('user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+    <record id="th_ccs_lead_rule_cskh_own" model="ir.rule">
+        <field name="name">CTV CSKH: Chỉ xem/sửa phiếu mình phụ trách</field>
+        <field name="model_id" ref="model_ccs_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_collaborator'))]"/>
+        <field name="domain_force">['|', ('th_user_id', '=', user.id), ('th_lead_id.user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <!--    Rule nhân viên -->
+    <!--
+        - Thêm domain_force th_storage để lọc theo kho lưu trữ CRM
+        - Rule nhóm "Nhân viên CSKH": Xem/sửa các cơ hội ngoài kho CRM nếu:
+            + là người quản lý cộng tác viên
+    -->
+    <record id="th_crm_lead_rule_cskh_employee" model="ir.rule">
+        <field name="name">Nhân viên CSKH: Xem/sửa cơ hội của CTV mình quản lý và không ở trong kho CRM</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_employee'))]"/>
+        <field name="domain_force">
+            [('th_storage', '!=', True), ('user_id', 'in', user.cskh_collaborator_ids.ids + [user.id])]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+    <!--
+        - Thêm domain_force th_storage để lọc theo kho lưu trữ CRM
+        - Rule nhóm "Nhân viên CSKH": Chỉ xem các cơ hội trong kho CRM nếu:
+            + là người quản lý cộng tác viên
+    -->
+    <record id="th_crm_lead_rule_cskh_employee_archive" model="ir.rule">
+        <field name="name">Nhân viên CSKH: Xem cơ hội trong kho CRM của CTV mình quản lý</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_employee'))]"/>
+        <field name="domain_force">
+            [('th_storage', '=', True), ('user_id', 'in', user.cskh_collaborator_ids.ids + [user.id])]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+    <record id="th_ccs_lead_rule_cskh_employee" model="ir.rule">
+        <field name="name">CSKH: Xem/Sửa phiếu của CTV mình quản lý</field>
+        <field name="model_id" ref="model_ccs_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_employee'))]"/>
+        <field name="domain_force">
+            ['|',
+                ('create_uid', 'in', (user.cskh_collaborator_ids.ids or []) + [user.id]),
+                ('th_user_id', 'in', (user.cskh_collaborator_ids.ids or []) + [user.id])
+            ]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+    <record id="th_ccs_lead_rule_cskh_employee_create" model="ir.rule">
+        <field name="name">Nhân viên CSKH: Được tạo cơ hội</field>
+        <field name="model_id" ref="model_ccs_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_employee'))]"/>
+        <field name="domain_force">[]</field>
+        <field name="perm_read" eval="0"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <!--    Rule Trưởng nhóm -->
+    <!--
+        - Thêm domain_force th_storage để lọc theo kho lưu trữ CRM
+        - Rule nhóm "Leader CSKH": Xem/sửa các cơ hội ngoài kho CRM nếu:
+            + là thành viên nhóm chăm sóc khách hàng
+    -->
+    <record id="th_crm_lead_rule_cskh_team_leader" model="ir.rule">
+        <field name="name">Trưởng nhóm CSKH: Xem/sửa mọi cơ hội dưới quyền và không ở trong kho CRM</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_leader'))]"/>
+        <field name="domain_force">
+            [('th_storage', '!=', True), ('user_id', 'in', user.cskh_team_member_ids.ids + [user.id])]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+    <!--
+        - Thêm domain_force th_storage để lọc theo kho lưu trữ CRM
+        - Rule nhóm "Leader CSKH": Chỉ xem các cơ hội trong kho CRM nếu:
+            + là thành viên nhóm chăm sóc khách hàng
+    -->
+    <record id="th_crm_lead_rule_cskh_team_leader_archive" model="ir.rule">
+        <field name="name">Trưởng nhóm CSKH: Xem mọi cơ hội dưới quyền trong kho CRM</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_leader'))]"/>
+        <field name="domain_force">
+            [('th_storage', '=', True), ('user_id', 'in', user.cskh_team_member_ids.ids + [user.id])]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="th_ccs_lead_rule_cskh_team_leader" model="ir.rule">
+        <field name="name">Trưởng nhóm CSKH: Xem/Sửa mọi phiếu trong team</field>
+        <field name="model_id" ref="model_ccs_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_leader'))]"/>
+        <field name="domain_force">
+            ['|',
+                ('th_lead_id.user_id', '=', user.id),
+                ('th_lead_id.user_id', 'in', (user.cskh_team_member_ids.ids or []) + [user.id])
+            ]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+
+    <!--    Rule Admin -->
+    <record id="th_ccs_lead_rule_cskh_admin" model="ir.rule">
+        <field name="name">Admin CSKH: Toàn quyền mọi phiếu</field>
+        <field name="model_id" ref="model_ccs_lead"/>
+        <field name="groups" eval="[(4, ref('th_cskh_admin'))]"/>
+        <field name="domain_force">[]</field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="1"/>
+    </record>
+</odoo>

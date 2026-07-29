@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Project Stages -->
+    <record id="project_project_stage_0" model="th.project.project.stage">
+        <field name="sequence">10</field>
+        <field name="name">L0 - Tiếp nhận và lên kế hoạch</field>
+    </record>
+
+    <record id="project_project_stage_1" model="th.project.project.stage">
+        <field name="sequence">15</field>
+        <field name="name">L1 - Phát triển</field>
+    </record>
+
+    <record id="project_project_stage_2" model="th.project.project.stage">
+        <field name="sequence">20</field>
+        <field name="name">L2 - UAT</field>
+<!--        <field name="fold" eval="True"/>-->
+    </record>
+
+    <record id="project_project_stage_3" model="th.project.project.stage">
+        <field name="sequence">25</field>
+        <field name="name">L3 - Go live</field>
+<!--        <field name="fold" eval="True"/>-->
+    </record>
+    <!-- Giai đoạn nhiệm vụ ITC -->
+    <record id="th_project_project_task_type_0" model="th.project.task.type">
+        <field name="sequence">1</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="name">L0-Đặt hàng</field>
+    </record>
+
+    <record id="th_project_project_task_type_1" model="th.project.task.type">
+        <field name="sequence">2</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="name">L1-Tiếp nhận yêu cầu</field>
+    </record>
+
+    <record id="th_project_project_task_type_2" model="th.project.task.type">
+        <field name="sequence">3</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="name">L2-Cần thực hiện</field>
+    </record>
+
+    <record id="th_project_project_task_type_3" model="th.project.task.type">
+        <field name="sequence">4</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="name">L3A-Lập trình</field>
+    </record>
+    <record id="th_project_task_type_complete_stage" model="th.project.task.type">
+        <field name="sequence">5</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="name">L3B-Hoàn thành</field>
+    </record>
+    <record id="th_project_project_task_type_5" model="th.project.task.type">
+        <field name="sequence">6</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="name">L4-Test nội bộ</field>
+    </record>
+<!--    <record id="th_project_project_task_type_6" model="th.project.task.type">-->
+<!--        <field name="sequence">7</field>-->
+<!--        <field name="is_itc_stage" eval="True"/>-->
+<!--        <field name="th_project_ids" eval="False"/>-->
+<!--        <field name="name">L4B-Cần sửa lỗi</field>-->
+<!--    </record>-->
+<!--    <record id="th_project_project_task_type_7" model="th.project.task.type">-->
+<!--        <field name="sequence">8</field>-->
+<!--        <field name="is_itc_stage" eval="True"/>-->
+<!--        <field name="th_project_ids" eval="False"/>-->
+<!--        <field name="name">L4C-Yêu cầu test lại</field>-->
+<!--    </record>-->
+    <record id="th_project_project_task_type_8" model="th.project.task.type">
+        <field name="sequence">9</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="name">L5-Đóng gói</field>
+    </record>
+    <record id="th_project_project_task_type_9" model="th.project.task.type">
+        <field name="sequence">10</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="name">L6-Nghiệm thu</field>
+    </record>
+    <record id="th_project_project_task_type_10" model="th.project.task.type">
+        <field name="sequence">11</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="fold" eval="True"/>
+        <field name="name">L7-Xuất bản</field>
+    </record>
+        <record id="th_project_project_task_type_11" model="th.project.task.type">
+        <field name="sequence">11</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="fold" eval="False"/>
+        <field name="name">Yêu cầu bị từ chối</field>
+    </record>
+    <record id="th_project_project_task_type_12" model="th.project.task.type">
+        <field name="sequence">11</field>
+        <field name="is_itc_stage" eval="True"/>
+        <field name="th_project_ids" eval="False"/>
+        <field name="fold" eval="True"/>
+        <field name="name">Đóng</field>
+    </record>
+
+    <!-- Giai đoạn nhiệm vụ công việc khác -->
+    <record id="th_project_project_other_task_0" model="th.project.task.type">
+        <field name="sequence">1</field>
+        <field name="is_other_tasks_stage" eval="True"/>
+        <field name="name">L0-Tiếp nhận</field>
+    </record>
+    <record id="th_project_project_other_task_1" model="th.project.task.type">
+        <field name="sequence">2</field>
+        <field name="is_other_tasks_stage" eval="True"/>
+        <field name="name">L1-Đang thực hiện</field>
+    </record>
+    <record id="th_project_project_other_task_2" model="th.project.task.type">
+        <field name="sequence">3</field>
+        <field name="is_other_tasks_stage" eval="True"/>
+        <field name="name">L2-Hoàn thành</field>
+    </record>
+
+</odoo>

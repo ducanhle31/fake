@@ -1,0 +1,137 @@
+#. module: sale_stock
+#: model:ir.model.fields,field_description:sale_stock.field_sale_order__delivery_status
+msgid "Delivery Status"
+msgstr "Tình trạng giao hàng"
+
+#. module: sale
+#. odoo-python
+#: code:addons/sale/models/sale_order.py:0
+#: model:ir.model.fields.selection,name:sale.selection__sale_order__state__draft
+#: model_terms:ir.ui.view,arch_db:sale.view_quotation_tree
+#, python-format
+msgid "Quotation"
+msgstr "Nháp"
+
+#. module: th_apm
+#: model:ir.actions.act_window,name:th_apm.th_product_template_action_apm
+msgid "Products"
+msgstr "Sản phẩm"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/relational_utils.js:0
+#: code:addons/web/static/src/views/fields/relational_utils.js:0
+#, python-format
+msgid "Create %s"
+msgstr "Tạo %s"
+
+#. module: web
+#. odoo-javascript
+#: code:addons/web/static/src/views/fields/relational_utils.js:0
+#: code:addons/web/static/src/views/fields/relational_utils.js:0
+#, python-format
+msgid "Open: %s"
+msgstr "Mở: %s"
+
+#. module: loyalty
+#. odoo-python
+#: code:addons/loyalty/models/loyalty_reward.py:0
+#, python-format
+msgid "%g%% on "
+msgstr "%g%% trên "
+
+#. module: loyalty
+#: model:loyalty.reward,description:loyalty.10_percent_coupon_reward
+#: model:loyalty.reward,description:loyalty.10_percent_with_code_reward
+msgid "10% on your order"
+msgstr "10% trên đơn hàng"
+
+#. module: pos_loyalty
+#: model:loyalty.reward,description:pos_loyalty.15_pc_on_next_order_reward
+msgid "15% on your order"
+msgstr "15% trên đơn hàng"
+
+#. module: loyalty
+#. odoo-python
+#: code:addons/loyalty/models/loyalty_program.py:0
+#, python-format
+msgid "Get a code to receive 10% discount on specific products"
+msgstr "Nhận mã để được giảm giá 10% cho các sản phẩm cụ thể"
+
+#. module: loyalty
+#. odoo-python
+#: code:addons/loyalty/models/loyalty_reward.py:0
+#: code:addons/loyalty/models/loyalty_reward.py:0
+#, python-format
+msgid "specific products"
+msgstr "sản phẩm cụ thể"
+
+#. module: loyalty
+#: model_terms:ir.ui.view,arch_db:loyalty.loyalty_rule_view_kanban
+msgid "(tax excluded)"
+msgstr "(thuế không bao gồm)"
+
+#. module: loyalty
+#: model_terms:ir.ui.view,arch_db:loyalty.loyalty_rule_view_form
+msgid "<span>tax</span>"
+msgstr "<span>thuế</span>"
+
+#. module: th_sync_data
+#: model:ir.model.fields,field_description:loyalty.field_loyalty_reward__discount_product_category_id
+msgid "Discounted Prod. Categories"
+msgstr "Phân loại"
+
+#. module: th_sync_data
+#: model:ir.model.fields,field_description:loyalty.field_loyalty_reward__discount_product_tag_id
+msgid "Discounted Prod. Tag"
+msgstr "Thẻ sản phẩm"
+
+#. module: loyalty
+#. odoo-python
+#: code:addons/loyalty/models/loyalty_rule.py:0
+#: code:addons/loyalty/models/loyalty_rule.py:0
+#, python-format
+msgid "per %s spent"
+msgstr "mỗi %s chi tiêu"
+
+#. module: loyalty
+#. odoo-python
+#: code:addons/loyalty/models/loyalty_reward.py:0
+#: code:addons/loyalty/models/loyalty_reward.py:0
+#, python-format
+msgid "%s per order"
+msgstr "%s mỗi đơn hàng"
+
+#. module: loyalty
+#. odoo-python
+#: code:addons/loyalty/models/loyalty_reward.py:0
+#: code:addons/loyalty/models/loyalty_reward.py:0
+#, python-format
+msgid "%s per order on "
+msgstr "%s mỗi đơn hàng trên"
+
+#. module: loyalty
+#. odoo-python
+#: code:addons/loyalty/models/loyalty_rule.py:0
+#: code:addons/loyalty/models/loyalty_rule.py:0
+#, python-format
+msgid "per order"
+msgstr "mỗi đơn hàng"
+
+#. module: loyalty
+#. odoo-python
+#: code:addons/loyalty/models/loyalty_rule.py:0
+#: code:addons/loyalty/models/loyalty_rule.py:0
+#, python-format
+msgid "per unit paid"
+msgstr "mỗi đơn vị được trả"
+
+#. module: product
+#: model:ir.model.fields,field_description:product.field_product_template__detailed_type
+msgid "Product Type"
+msgstr "Loại sản phẩm"
+
+#. module: th_apm
+#: model:ir.model.fields,field_description:th_apm.field_th_apm__create_date
+msgid "Create Date"
+msgstr "Ngày tạo"

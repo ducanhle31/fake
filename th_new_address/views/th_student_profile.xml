@@ -1,0 +1,38 @@
+<odoo>
+    <!-- PRM Lead -->
+    <record id="th_student_profile_view_form_inherit_add_new_street" model="ir.ui.view">
+        <field name="name">th.student.profile.form.inherit.add.new.street</field>
+        <field name="model">th.student.profile</field>
+        <field name="inherit_id" ref="th_setup_parameters.th_student_profile_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Thay thế khối Hộ khẩu thường trú -->
+            <xpath expr="//label[@for='th_street_permanent']" position="attributes">
+                <attribute name="for">th_permanent_new_house_number</attribute>
+            </xpath>
+            <xpath expr="//div[field[@name='th_street_permanent']]" position="replace">
+                <div class="o_address_format">
+                    <field name="th_permanent_country_id" invisible="1" />
+                    <field name="th_permanent_new_street" placeholder="Hộ khẩu thường trú" />
+                    <field name="th_permanent_new_house_number" placeholder="Số nhà" />
+                    <field name="th_permanent_new_wardname_id" options="{'no_open': True, 'no_create': True}" placeholder="Xã / Phường " />
+                    <field name="th_permanent_new_province_id" options="{'no_open': True, 'no_create': True}" placeholder="Tỉnh" />
+                </div>
+            </xpath>
+
+            <!-- Thay thế khối Địa chỉ hiện tại -->
+            <xpath expr="//label[@for='th_street']" position="attributes">
+                <attribute name="for">th_new_house_number</attribute>
+            </xpath>
+            <xpath expr="//div[field[@name='th_street']]" position="replace">
+                <div class="o_address_format">
+                    <field name="th_country_id" invisible="1" />
+                    <field name="th_new_street" placeholder="Địa chỉ" />
+                    <field name="th_new_house_number" placeholder="Số nhà" />
+                    <field name="th_new_ward_id" options="{'no_open': True, 'no_create': True}" placeholder="Xã / Phường" />
+                    <field name="th_new_state_id" options="{'no_open': True, 'no_create': True}" placeholder="Tỉnh" />
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

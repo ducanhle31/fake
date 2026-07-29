@@ -1,0 +1,111 @@
+<odoo>
+    <template id="portal_my_home_th_helpdesk" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">Helpdesk Tickets</t>
+                <t t-set="url" t-value="'/my/th-tickets'"/>
+                <t t-set="placeholder_count" t-value="'th_ticket_count'"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="portal_my_th_tickets" name="My TH Tickets">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Phiếu hỗ trợ</t>
+            </t>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th>Tiêu đề</th>
+                        <th>Giai đoạn</th>
+                        <th>Ngày tạo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="tickets" t-as="ticket">
+                        <td><a t-att-href="'/my/th-ticket/%s' % ticket.id"><span t-field="ticket.th_number"/></a></td>
+                        <td><span t-field="ticket.th_name"/></td>
+                        <td><span t-field="ticket.th_stage_id"/></td>
+                        <td><span t-field="ticket.create_date"/></td>
+                    </tr>
+                </tbody>
+            </table>
+        </t>
+    </template>
+
+    <template id="portal_my_th_ticket" name="TH Ticket Detail">
+        <t t-call="portal.portal_layout">
+            <h2><span t-field="ticket.th_number"/> - <span t-field="ticket.th_name"/></h2>
+            <p><strong>Giai đoạn:</strong> <span t-field="ticket.th_stage_id"/></p>
+            <p><strong>Người xử lý:</strong> <span t-field="ticket.th_user_id"/></p>
+            <div><span t-field="ticket.th_description"/></div>
+            <form t-if="ticket.th_stage_id.th_close_from_portal and not ticket.th_stage_closed" t-att-action="'/my/th-ticket/%s/close' % ticket.id" method="post">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <button type="submit" class="btn btn-primary">Đóng ticket</button>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_new_th_ticket" name="New TH Ticket">
+        <t t-call="portal.portal_layout">
+            <h2>Tạo mới phiếu hỗ trợ</h2>
+            <form action="/new/th-ticket" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="mb-3">
+                    <label>Tiêu đề</label>
+                    <input name="th_name" class="form-control" required="required"/>
+                </div>
+                <div class="mb-3">
+                    <label>Danh mục</label>
+                    <select name="th_category_id" class="form-control">
+                        <option value=""/>
+                        <option t-foreach="categories" t-as="category" t-att-value="category.id">
+                            <t t-esc="category.th_name"/>
+                        </option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Chủ đề</label>
+                    <select name="th_topic_id" class="form-control">
+                        <option value=""/>
+                        <option t-foreach="topics" t-as="topic" t-att-value="topic.id">
+                        <t t-esc="topic.th_name"/>
+                        </option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>Mô tả</label>
+                    <textarea name="th_description" class="form-control" rows="6"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label>Tệp đính kèm</label>
+                    <input type="file" name="attachments" multiple="multiple" class="form-control"/>
+                </div>
+                <div class="mb-3">
+                    <label>Độ ưu tiên</label>
+                    <select name="th_priority_id" class="form-control">
+                        <option value=""/>
+                        <option t-foreach="priorities" t-as="priority" t-att-value="priority.id">
+                            <t t-esc="priority.th_name"/>
+                        </option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Gửi</button>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_submitted_th_ticket" name="Submitted TH Ticket">
+        <t t-call="portal.portal_layout">
+            <h2>Đã tạo phiếu hỗ trợ</h2>
+            <p t-if="ticket">Mã phiếu: 
+                <a t-att-href="'/my/th-ticket/%s' % ticket.id">
+                    <span t-field="ticket.th_number"/>
+                </a>
+            </p>
+        </t>
+    </template>
+</odoo>

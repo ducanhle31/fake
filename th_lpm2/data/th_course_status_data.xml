@@ -1,0 +1,16 @@
+<odoo>
+    <data noupdate="1">
+        <record id="th_course_status_draft_long" model="th.course.status">
+            <field name="name">Nháp</field>
+            <field name="th_type_status">long_status</field>
+            <field name="th_description">Trạng thái mặc định cho học phần</field>
+        </record>
+
+        <!-- Trạng thái Nháp cho loại ngắn hạn -->
+        <record id="th_course_status_draft_short" model="th.course.status">
+            <field name="name">Nháp</field>
+            <field name="th_type_status">short_status</field>
+            <field name="th_description">Trạng thái mặc định cho khóa học</field>
+        </record>
+    </data>
+</odoo>

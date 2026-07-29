@@ -1,0 +1,30 @@
+<odoo>
+    <record id="th_sales_team_crm_tag_view_tree" model="ir.ui.view">
+        <field name="name">th_sales_team_crm_tag_view_tree</field>
+        <field name="model">crm.tag</field>
+        <field name="inherit_id" ref="sales_team.sales_team_crm_tag_view_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//tree" position="attributes">
+                <attribute name="editable"></attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Inherit Form View to Modify it -->
+    <record id="th_sales_team_crm_tag_view_form" model="ir.ui.view">
+        <field name="name">th_sales_team_crm_tag_view_form</field>
+        <field name="model">crm.tag</field>
+        <field name="inherit_id" ref="sales_team.sales_team_crm_tag_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//group" position="inside">
+                <label for="th_lead_ids"/>
+                <field name="th_lead_ids" widget="many2many_tags" style="width:100%"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

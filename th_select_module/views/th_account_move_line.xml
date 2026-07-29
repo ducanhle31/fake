@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <odoo>
+        <!-- Tree View for th.account.move.line -->
+        <record id="view_th_account_move_line_tree" model="ir.ui.view">
+            <field name="name">th.account.move.line.tree</field>
+            <field name="model">th.account.move.line</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="th_move_id"/>
+<!--                    <field name="th_account_id"/>-->
+                    <field name="th_partner_id"/>
+                    <field name="th_product_id"/>
+                    <field name="th_debit"/>
+                    <field name="th_account_debit_id"/>
+                    <field name="th_credit"/>
+                    <field name="th_account_credit_id"/>
+                    <field name="currency_id"/>
+                    <field name="th_name"/>
+                    <field name="th_amount_total"/>
+
+                    <field name="th_accounting_date"/>
+                    <field name="th_receipt_expenditure_book_id" optional="hide" />
+                    <field name="th_tax_line_id" optional="hide" />
+                    <field name="th_analytic_account_id" optional="hide" />
+                    <field name="th_revenue_school" optional="hide" />
+                    <field name="th_revenue_aum" optional="hide" />
+                    <field name="is_outstanding" optional="hide" />
+                    <field name="th_account_journal_id" optional="hide" />
+                    <field name="th_receipt_location" optional="hide" />
+                    <field name="th_module" optional="hide" />
+                    <field name="th_invoice_birthday" optional="hide" />
+                </tree>
+            </field>
+        </record>
+    </odoo>
+
+
+
+    <record id="action_th_account_move_line" model="ir.actions.act_window">
+        <field name="name">Bút toán doanh thu theo sản phẩm</field>
+        <field name="res_model">th.account.move.line</field>
+        <field name="domain">[('th_credit','!=',0)]</field>
+        <field name="view_mode">tree,pivot</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p>Hiển thị danh sách doanh thu theo từng sản phẩm.</p>
+        </field>
+    </record>
+
+</odoo>

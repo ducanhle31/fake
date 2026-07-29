@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_appraisal_note_tree" model="ir.ui.view">
+        <field name="name">th.appraisal.note.tree</field>
+        <field name="model">th.appraisal.note</field>
+        <field name="arch" type="xml">
+            <tree string="Evaluation Scale" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name" required="1"/>
+                <field name="th_company_id" groups="base.group_multi_company"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_appraisal_note_form" model="ir.ui.view">
+        <field name="name">th.appraisal.note.form</field>
+        <field name="model">th.appraisal.note</field>
+        <field name="arch" type="xml">
+            <form string="Evaluation Scale">
+                <sheet>
+                    <group>
+                        <field name="name" required="1"/>
+                        <field name="sequence"/>
+                        <field name="th_company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_appraisal_note_action" model="ir.actions.act_window">
+        <field name="name">Xếp hạng đánh giá</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.appraisal.note</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

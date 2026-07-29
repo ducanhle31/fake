@@ -1,0 +1,62 @@
+<odoo>
+    <record id="th_late_in_attendance_action_report_xlsx" model="ir.actions.report">
+        <field name="name">Báo cáo đi muộn</field>
+        <field name="model">report.th_attendance.th_late_in_attendance</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th_attendance.th_late_in_attendance</field>
+        <field name="report_file">th_attendance.th_late_in_attendance</field>
+        <field name="print_report_name">"Báo cáo đi muộn"</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="th_late_in_attendance_view_form" model="ir.ui.view">
+        <field name="name">th_late_in_attendance_view_form</field>
+        <field name="model">report.th_attendance.th_late_in_attendance</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <label for="th_date_from"/>
+                        <div class="o_row">
+                            <field name="th_date_from"/>
+                            <label for="th_date_to"/>
+                            <field name="th_date_to"/>
+                        </div>
+                        <field name="th_report_type" invisible="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_generate_excel_report" string="Xuất" type="object" class="btn btn-primary"/>
+                    <button string="Hủy" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_late_in_attendance_action" model="ir.actions.act_window">
+        <field name="name">Báo cáo đi muộn nhân viên</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">report.th_attendance.th_late_in_attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_th_report_type': 'staff'}</field>
+    </record>
+
+    <record id="th_late_in_attendance_manager_action" model="ir.actions.act_window">
+        <field name="name">Báo cáo đi muộn quản lý</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">report.th_attendance.th_late_in_attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_th_report_type': 'manager'}</field>
+    </record>
+
+    <record id="th_late_in_attendance_maternity_action" model="ir.actions.act_window">
+        <field name="name">Báo cáo đi muộn thai sản</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">report.th_attendance.th_late_in_attendance</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_th_report_type': 'maternity'}</field>
+    </record>
+</odoo>

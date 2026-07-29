@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id = "th_feedback_option_position_tree_view" model = "ir.ui.view">
+        <field name = "name">th.feedback.option.position.tree</field>
+        <field name = "model">th.feedback.position</field>
+        <field name = "arch" type = "xml">
+            <tree editable = "bottom">
+                <field name="name"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_feedback_position_action" model="ir.actions.act_window">
+        <field name="name">Cấu hình vị trí thành phần</field>
+        <field name="res_model">th.feedback.position</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+
+</odoo>

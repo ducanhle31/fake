@@ -1,0 +1,50 @@
+<odoo>
+    <record id="th_payment_gateway_view_tree" model="ir.ui.view">
+        <field name="name">th_payment_gateway_view_tree</field>
+        <field name="model">th.payment.gateway</field>
+        <field name="arch" type="xml">
+            <tree string="Tài khoản cổng thanh toán">
+                <field name="name"/>
+                <field name="th_payment_gateway_url"/>
+                <field name="th_payment_gateway_region"/>
+                <field name="th_payment_gateway_service"/>
+                <field name="th_payment_gateway_timeout"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_payment_gateway_view_form" model="ir.ui.view">
+        <field name="name">th_payment_gateway_view_form</field>
+        <field name="model">th.payment.gateway</field>
+        <field name="arch" type="xml">
+            <form string="Tài khoản cổng thanh toán">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="th_payment_gateway"/>
+                            <field name="th_secret_id"/>
+                            <field name="th_secret_key" password="True"/>
+                            <field name="th_payment_gateway_verify_account" attrs="{'invisible':[('th_payment_gateway', '!=', 'onepay')]}"/>
+                            <field name="th_payment_gateway_verify_password" attrs="{'invisible':[('th_payment_gateway', '!=', 'onepay')]}" password="True"/>
+                        </group>
+                        <group>
+                            <field name="th_payment_gateway_url"/>
+                            <field name="th_payment_gateway_region"/>
+                            <field name="th_payment_gateway_service"/>
+                            <field name="th_payment_gateway_timeout"/>
+                            <field name="th_payment_gateway_expires_time"/>
+                            <field name="th_payment_gateway_sign_url" attrs="{'invisible':[('th_payment_gateway', '!=', 'onepay')]}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_action_payment_gateway" model="ir.actions.act_window">
+        <field name="name">Cổng thanh toán</field>
+        <field name="res_model">th.payment.gateway</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

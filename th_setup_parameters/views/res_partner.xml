@@ -1,0 +1,204 @@
+<odoo>
+    <record id="th_view_partner_form_inherit" model="ir.ui.view">
+        <field name="name">th.view.partner.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet/notebook/preceding-sibling::group[1]" position="replace">
+                <group name="th_address_row">
+                    <!-- Địa chỉ hiện tại -->
+                    <group name="th_current_address_group">
+                        <span class="o_form_label o_td_label" name="th_current_address_name">
+                            <field name="type"
+                                   class="fw-bold"
+                                   attrs="{
+                                       'invisible': [('is_company', '=', True)],
+                                       'required': [('is_company', '!=', True)],
+                                       'readonly': [('user_ids', '!=', [])]
+                                   }"/>
+                            <b attrs="{'invisible': [('is_company', '=', False)]}">Address</b>
+                        </span>
+
+                        <div name="th_current_address_old">
+                            <field name="street"
+                                   placeholder="Street..."
+                                   attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+                            <field name="th_ward_id" placeholder="Xã / Phường"
+                                   style="width:50%"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}"/>
+                            <field name="th_district_id" placeholder="Quận / Huyện" style="width:50%"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   attrs="{'readonly': [('type', '=', 'contact'),('parent_id', '!=', False)]}"/>
+                            <field name="state_id"
+                                   placeholder="Tỉnh / Thành phố"
+                                   style="width:100%"
+                                   options="{'no_open': True, 'no_quick_create': True}"
+                                   attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+                            <field name="country_id"
+                                   placeholder="Quốc gia"
+                                   options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+
+                            <field name="street2" invisible="1"/>
+                            <field name="city" invisible="1"/>
+                            <field name="zip" invisible="1"/>
+                        </div>
+                    </group>
+
+                    <!-- Địa chỉ thường trú -->
+                    <group name="th_permanent_address_group">
+                        <span class="o_form_label o_td_label" name="th_permanent_address_name">
+                            <b>Địa chỉ thường trú</b>
+                        </span>
+
+                        <div class="o_address_format" name="th_permanent_address_old">
+                            <field name="th_street"
+                                   placeholder="Street..."
+                                   class="o_address_street"
+                                   attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+
+                            <field name="th_ward_permanent_id"
+                                   placeholder="Xã / Phường"
+                                   class="o_address_ward"
+                                   style="width:50%"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+
+                            <field name="th_district_permanent_id"
+                                   placeholder="Quận / Huyện"
+                                   class="o_address_district"
+                                   style="width:50%"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+
+                            <field name="th_state_id"
+                                   class="o_address_state"
+                                   style="width:100%"
+                                   placeholder="Tỉnh / Thành phố"
+                                   options="{'no_open': True, 'no_quick_create': True}"
+                                   attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"
+                                   context="{'country_id': th_country_id, 'default_country_id': th_country_id}"/>
+
+                            <field name="th_country_id"
+                                   placeholder="Quốc gia"
+                                   class="o_address_country"
+                                   options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'readonly': [('type', '=', 'contact'), ('parent_id', '!=', False)]}"/>
+                        </div>
+                    </group>
+                </group>
+                <group name="th_info_row">
+                    <group name="th_info_left">
+                        <field name="user_ids" invisible="1"/>
+                        <label for="th_place_of_birth_id"/>
+                        <div class="o_row">
+                            <field name="th_place_of_birth_id" nolabel="1" options="{'no_open': True}"/>
+                            <label for="th_birthday" class="oe_inline"/>
+                            <field name="th_birthday" nolabel="1"/>
+                        </div>
+
+                        <field name="th_gender"/>
+                        <field name="phone" widget="phone"/>
+                        <field name="th_phone2" widget="phone"/>
+                        <field name="email"
+                               widget="email"
+                               context="{'gravatar_image': True}"
+                               attrs="{'required': [('user_ids', '!=', [])]}"/>
+                        <field name="vat"
+                               placeholder="e.g. BE0477472701"
+                               attrs="{'readonly': [('parent_id', '!=', False)]}"/>
+                        <field name="active_lang_count" invisible="1"/>
+                        <field name="lang" attrs="{'invisible': [('active_lang_count', '&lt;=', 1)]}"/>
+                        <field name="th_module_ids" widget="many2many_tags" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                    </group>
+
+                    <group name="th_info_right">
+                        <label for="th_ethnicity_id"/>
+                        <div class="o_row">
+                            <field name="th_ethnicity_id" nolabel="1" options="{'no_open': True}"/>
+                            <label for="th_religion_id" class="oe_inline"/>
+                            <field name="th_religion_id" nolabel="1" options="{'no_open': True}"/>
+                        </div>
+                        <field name="title" options="{'no_open': True}"/>
+                        <field name="function"/>
+                        <field name="th_citizen_identification"/>
+
+                        <label for="th_date_identification"/>
+                        <div class="o_row">
+                            <field name="th_date_identification" nolabel="1"/>
+                            <label for="th_place_identification" class="oe_inline"/>
+                            <field name="th_place_identification" nolabel="1"/>
+                        </div>
+
+                        <field name="th_customer_code" readonly="1"/>
+                        <field name="th_affiliate_code" readonly="1"/>
+                        <field name="th_module_name" readonly="1" groups="base.group_no_one"/>
+
+                        <!-- giữ lại để tránh view khác xpath lỗi -->
+                        <field name="mobile" invisible="1"/>
+                        <field name="website" invisible="1"/>
+                        <field name="category_id" invisible="1"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//form/sheet/notebook" position="inside">
+                <page name="th_teacher_page" string="Thông tin giảng viên">
+                    <group name="th_info_row">
+                        <group name="th_info_left">
+                            <field name="th_partner_type"/>
+                        </group>
+                        <group name="th_info_right">
+                            <field name="th_degree" attrs="{'invisible': [('th_partner_type', '!=', 'lecturer')]}"/>
+                            <field name="th_product_category_ids" widget="many2many_tags" attrs="{'invisible': [('th_partner_type', '=', False)]}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <!-- Thêm tab Mô tả -->
+            <xpath expr="//form/sheet/notebook" position="inside">
+                <page name="th_description_page" string="Mô tả">
+                    <field name="th_description" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="th_res_partner_view_form_inherit_mail" model="ir.ui.view">
+        <field name="name">th.res.partner.view.form.inherit.mail</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="mail.res_partner_view_form_inherit_mail"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='email']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Định nghĩa một danh sách rút gọn (Tree View) cho res.partner không hiển thị số điện thoại -->
+    <record id="view_partner_tree_no_phone" model="ir.ui.view">
+        <field name="name">res.partner.tree.no.phone</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <tree string="Contacts">
+                <field name="display_name" string="Tên"/>
+                <field name="email" string="Email"/>
+                <field name="user_id" string="Nhân viên kinh doanh" widget="many2one_avatar_user"/>
+                <field name="country_id" string="Country"/>
+                <field name="parent_id" string="Công ty"/>
+            </tree>
+        </field>
+    </record>
+    
+<!--    <record id="mail_wizard_invite_form_inherit_hide_phone" model="ir.ui.view">-->
+<!--        <field name="name">mail.wizard.invite.form.inherit.hide.phone</field>-->
+<!--        <field name="model">mail.wizard.invite</field>-->
+<!--        <field name="inherit_id" ref="mail.mail_wizard_invite_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <xpath expr="//field[@name='partner_ids']" position="attributes">-->
+<!--                <attribute name="context">{'force_email': True, 'show_email': True, 'tree_view_ref': 'th_setup_parameters.view_partner_tree_no_phone'}</attribute>-->
+<!--            </xpath>-->
+<!--        </field>-->
+<!--    </record>-->
+</odoo>

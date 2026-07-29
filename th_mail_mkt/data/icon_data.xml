@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="th_mail_mkt_icon" model="mail.activity.type">
+            <field name="name">Chiến dịch</field>
+            <field name="icon">/mass_mailing/static/description/icon.png</field>
+            <field name="res_model">utm.campaign</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="th_feedback_option_error_tree_view" model="ir.ui.view">
+        <field name="name">th.feedback.option.error.tree.view</field>
+        <field name="model">th.feedback.error</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="th_error_detail_ids" widget="many2many_tags"/>
+                <field name="description"/>
+            </tree>
+        </field>
+    </record>
+
+
+    <record id="th_feedback_option_error_form_view" model="ir.ui.view">
+        <field name="name">th.feedback.option.error.form.view</field>
+        <field name="model">th.feedback.error</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="is_no_error" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="Detail error" string="Chi tiết lỗi" attrs="{'invisible': [('is_no_error', '=', True)]}">
+                            <field name="th_error_detail_ids">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="description"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+            <record id="th_feedback_option_error_action" model="ir.actions.act_window">
+                <field name="name">Cấu hình phân loại</field>
+                <field name="res_model">th.feedback.error</field>
+                <field name="view_mode">tree,form</field>
+                <field name="domain">[]</field>
+                <field name="context">{}</field>
+                <field name="help" type="html">
+                    <p>Cấu hình lỗi</p>
+                </field>
+            </record>
+
+        </odoo>

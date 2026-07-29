@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_employee_attendance_period_report_xlsx" model="ir.actions.report">
+        <field name="name">Attendance Period Report</field>
+        <field name="model">report.th_attendance.attendance_period_report</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th_attendance.attendance_period_report</field>
+        <field name="report_file">th_attendance.attendance_period_report</field>
+        <field name="print_report_name">"Attendance of %s" % (object.employee_id.name)</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="th_employee_attendance_period_report_all_xlsx" model="ir.actions.report">
+        <field name="name">Attendance Period Report All</field>
+        <field name="model">report.th_attendance.attendance_period_report_all</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th_attendance.attendance_period_report_all</field>
+        <field name="report_file">th_attendance.attendance_period_report_all</field>
+        <field name="print_report_name">"Dữ liệu công"</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="th_employee_attendance_period_report" model="ir.actions.report">
+        <field name="name">Attendance Report</field>
+        <field name="model">report.th_attendance.attendance_period_report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">th_work_leave.th_employee_attendance_period_report_template</field>
+        <field name="report_file">th_work_leave.th_employee_attendance_period_report_template</field>
+        <field name="print_report_name">'Attendance of %s' % (object.employee_id.name)</field>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="th_employee_attendance_period_report_template">
+        <t t-call="web.basic_layout">
+            <style type="text/css">
+*{ font-family: Arial, Helvetica, sans-serif;}
+
+div{
+width:75%;
+margin:5px auto 20px auto;
+}
+
+table{
+border-collapse: collapse;
+width: 75%;
+margin-left: auto;
+margin-right: auto;
+}
+
+table td, table th{
+border: 1px solid #ddd;
+padding: 8px;}
+
+thead th {
+padding-top: 12px;
+padding-bottom: 12px;
+text-align: left;
+}
+            </style>
+        <div>
+            <span>Attendance of <t t-esc="employee_name"/> from <t t-esc="date_from"/> to <t t-esc="date_to"/></span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Seq:</th>
+                    <th>Date:</th>
+                    <th>Checked In:</th>
+                    <th>Checked Out:</th>
+                    <th>Days:</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-set="sequence" t-value="1"/>
+                <t t-set="total" t-value="0"/>
+                <t t-foreach="attendances" t-as="att">
+                    <tr>
+                        <td><t t-esc="sequence"/></td>
+                        <td><t t-esc="att.get('date')"/></td>
+                        <td><t t-esc="att.get('check_in')"/> </td>
+                        <td><t t-esc="att.get('check_out')"/></td>
+                        <td><t t-esc="att.get('work_numbers')"/></td>
+                    </tr>
+                    <t t-set="sequence" t-value="sequence + 1"/>
+                    <t t-set="total" t-value="total + att.get('work_numbers')"/>
+                </t>
+                <tr>
+                    <td style="font-weight:bold;">Totals</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td style="font-weight:bold;"><t t-esc="round(total,2)"/></td>
+                </tr>
+            </tbody>
+        </table>
+        </t>
+    </template>
+</odoo>

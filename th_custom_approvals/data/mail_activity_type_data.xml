@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="mail_activity_data_approval" model="mail.activity.type">
+            <field name="name">Approval Request</field>
+            <field name="summary">Approval Request</field>
+            <field name="delay_count">5</field>
+            <field name="delay_unit">days</field>
+            <field name="icon">fa-thumbs-up</field>
+            <field name="res_model">th.custom.approval.request</field>
+        </record>
+    </data>
+</odoo>

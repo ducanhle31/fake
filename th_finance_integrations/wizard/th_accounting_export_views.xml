@@ -1,0 +1,25 @@
+<odoo>
+    <!-- Wizard form -->
+    <record id="th_accounting_export_wizard_view_form" model="ir.ui.view">
+        <field name="name">th.accounting.export.wizard.form</field>
+        <field name="model">th.accounting.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xuất báo cáo hạch toán">
+                <group>
+                    <field name="th_report_template" />
+                </group>
+
+                <div>
+                    <field name="preview" readonly="1"/>
+                </div>
+
+                <footer>
+                    <button name="action_preview" string="Xem trước" type="object" class="btn-primary"/>
+                    <button name="action_export" string="Xuất" type="object" class="btn-primary"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

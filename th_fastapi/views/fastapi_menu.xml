@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem id="th_log_api_menu" name="Log API" parent="fastapi.menu_fastapi_root" action="th_log_api_view_action" sequence="99"/>
+    <menuitem id="th_access_auth_menu" name="Auth 2.0" parent="fastapi.menu_fastapi_root" action="th_access_auth_view_action" sequence="99"/>
+    <menuitem id="th_b2b_sync_menu" name="Outbox" parent="fastapi.menu_fastapi_root" sequence="100"/>
+    <menuitem id="th_b2b_sync_outbox_menu" name="Retry outbox" parent="th_b2b_sync_menu" action="th_b2b_sync_outbox_retry_action" sequence="100" groups="base.group_no_one"/>
+    <menuitem id="th_b2b_sync_outbox_queued_menu" name="Sync outbox" parent="th_b2b_sync_menu" action="th_b2b_sync_outbox_queued_action" sequence="20" groups="base.group_no_one"/>
+</odoo>

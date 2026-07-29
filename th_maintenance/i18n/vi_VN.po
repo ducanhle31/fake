@@ -1,0 +1,430 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* th_maintenance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 15.0+e-20220714\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2022-07-25 02:13+0000\n"
+"PO-Revision-Date: 2022-07-25 02:13+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: th_maintenance
+#: code:addons/th_maintenance/models/specification_type.py:0
+#, python-format
+msgid "%s (copy)"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.actions.report,print_report_name:th_maintenance.equipment_print_badge
+msgid "'Equipment - %s' % (object.name)"
+msgstr "'Thiết bị - %s' % (object.name)"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__active
+msgid "Active"
+msgstr "Có hiệu lực"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.specification_type_view_search
+msgid "Active is false"
+msgstr "Không hiệu lực"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.actions.report,name:th_maintenance.equipment_print_badge
+#: model:ir.model.fields,field_description:th_maintenance.field_maintenance_equipment__th_barcode
+msgid "Barcode"
+msgstr "Mã vạch"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_form_inherit
+msgid "Barcode No"
+msgstr "Mã vạch"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line__create_uid
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line__create_date
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__default_code
+msgid "Default Code"
+msgstr "Mã nội bộ"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__description
+msgid "Description"
+msgstr "Mô tả"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line__display_name
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: th_maintenance
+#: code:addons/th_maintenance/models/specification_line.py:0
+#: model:ir.model.constraint,message:th_maintenance.constraint_th_specification_line_specification_type_line_uniq
+#, python-format
+msgid "Duplicate specification type, please check and try again!"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line__equipment_id
+msgid "Equipment"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_maintenance_equipment__th_specification_line_ids
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_form_inherit
+msgid "Equipment Specifications"
+msgstr "Thông số kỹ thuật"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_form_inherit
+msgid "Generate"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line__id
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__id
+msgid "ID"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,help:th_maintenance.field_maintenance_equipment__th_barcode
+msgid "ID used for equipment identification."
+msgstr "ID được sử dụng để xác định trang thiết bị"
+
+#. module: th_maintenance
+#: model:ir.model.fields,help:th_maintenance.field_th_specification_type__message_needaction
+#: model:ir.model.fields,help:th_maintenance.field_th_specification_type__message_unread
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,help:th_maintenance.field_th_specification_type__message_has_error
+#: model:ir.model.fields,help:th_maintenance.field_th_specification_type__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_maintenance_equipment__th_default_code
+msgid "Internal Reference"
+msgstr "Mã nội bộ"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line____last_update
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line__write_uid
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line__write_date
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model,name:th_maintenance.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "Thiết bị bảo trì"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.constraint,message:th_maintenance.constraint_maintenance_equipment_unique_barcode
+msgid ""
+"Mã barcode phải là duy nhất, mã bạn sử dụng đã được cấu hình trong thiết bị "
+"khác."
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.constraint,message:th_maintenance.constraint_maintenance_equipment_unique_default_code
+#: model:ir.model.constraint,message:th_maintenance.constraint_th_specification_type_unique_default_code
+msgid "Mã nội bộ đã được sử dụng!"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__name
+msgid "Name"
+msgstr "Tên thông số"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,help:th_maintenance.field_th_specification_type__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,help:th_maintenance.field_th_specification_type__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,help:th_maintenance.field_th_specification_type__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_form_inherit
+msgid "Print Badge"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model,name:th_maintenance.model_th_specification_line
+msgid "Specification Line"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model,name:th_maintenance.model_th_specification_type
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line__specification_type_id
+#: model_terms:ir.ui.view,arch_db:th_maintenance.specification_type_view_form
+msgid "Specification Type"
+msgstr "Loại thông số"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.specification_type_view_form
+msgid "Specification Type Name"
+msgstr "Tên loại thông số"
+
+#. module: th_maintenance
+#: model:ir.ui.menu,name:th_maintenance.specification_type_categ
+msgid "Specification Types"
+msgstr "Thông số kỹ thuật"
+
+#. module: th_maintenance
+#: model:ir.actions.act_window,name:th_maintenance.specification_type_action
+msgid "Specifications Type"
+msgstr "Loại thông số kỹ thuật"
+
+#. module: th_maintenance
+#: code:addons/th_maintenance/models/maintenance_equipment.py:0
+#, python-format
+msgid ""
+"The Badge ID must be unique, this one is already assigned to another "
+"equipment."
+msgstr ""
+"Mã barcode phải là duy nhất, mã bạn sử dụng đã được cấu hình trong thiết bị "
+"khác."
+
+#. module: th_maintenance
+#: code:addons/th_maintenance/models/maintenance_equipment.py:0
+#: code:addons/th_maintenance/models/specification_type.py:0
+#, python-format
+msgid "This code already exists!"
+msgstr "Mã nội bộ đã được sử dụng!"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_line__value
+msgid "Value"
+msgstr "Giá trị"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_th_specification_type__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: th_maintenance
+#: model:ir.model.fields,help:th_maintenance.field_th_specification_type__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.specification_type_view_form
+msgid "Write description here"
+msgstr "Viết mô tả tại đây ..."
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.specification_type_view_form
+msgid "e.g. Ram, Disk, ..."
+msgstr "e.g. Bộ nhớ ram, ổ cứng, ..."
+
+#. module: maintenance
+#: model_terms:ir.ui.view,arch_db:maintenance.hr_equipment_request_view_form
+msgid "e.g. Screen not working"
+msgstr "VD: Màn hình không hoạt động"
+
+#. module: maintenance
+#: model_terms:ir.ui.view,arch_db:maintenance.hr_equipment_request_view_search
+msgid "High-priority"
+msgstr "Độ ưu tiên cao"
+
+#. module: maintenance
+#: model_terms:ir.ui.view,arch_db:maintenance.hr_equipment_view_form
+msgid "e.g. LED Monitor"
+msgstr "VD: Màn hình LED"
+
+#. module: maintenance
+#: model_terms:ir.ui.view,arch_db:maintenance.hr_equipment_category_view_form
+msgid "e.g. Monitors"
+msgstr "VD: Màn hình"
+
+#. module: th_maintenance
+#: model:res.groups,comment:th_maintenance.group_maintenance_normal_user
+#: model:res.groups,name:th_maintenance.group_maintenance_normal_user
+msgid "Maintenance Normal User"
+msgstr "Người dùng"
+
+#. module: th_maintenance
+#: model:ir.ui.menu,name:th_maintenance.menu_maintenance_barcode_mode
+msgid "Barcode Mode"
+msgstr "Quét mã vạch"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_maintenance_equipment_category__maintenance_team_ids
+msgid "Responsible Team"
+msgstr "Đội ngũ chịu trách nhiệm"
+
+#. module: th_maintenance
+#: code:addons/th_maintenance/models/maintenance_equipment.py:0
+#, python-format
+msgid "Scrap Equipment"
+msgstr "Thanh lý thiết bị"
+
+#. module: th_maintenance
+#: model:ir.model.fields,field_description:th_maintenance.field_maintenance_equipment__th_scrap_reason
+msgid "Scrap Reason"
+msgstr "Lý do thanh lý"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_form_inherit
+#: model_terms:ir.ui.view,arch_db:th_maintenance.scrap_equipment_view_form
+msgid "Scrap"
+msgstr "Loại bỏ"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.scrap_equipment_view_form
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_form_inherit
+msgid "Scrapped on:"
+msgstr "Đã thanh lý vào:"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_form_inherit
+msgid "Reason:"
+msgstr "Lý do:"
+
+#. module: maintenance
+#: model:ir.ui.menu,name:maintenance.menu_maintenance_title
+msgid "Maintenance"
+msgstr "Quản lý tài sản"
+
+#. module: maintenance
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_equipment__scrap_date
+msgid "Scrap Date"
+msgstr "Ngày thanh lý"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_search_inherit
+msgid "My Equipments"
+msgstr "Thiết bị của tôi"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_search_inherit
+msgid "Unassigned"
+msgstr "Thiết bị chưa bàn giao"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_search_inherit
+msgid "Assigned"
+msgstr "Thiết bị đã bàn giao"
+
+#. module: th_maintenance
+#: model_terms:ir.ui.view,arch_db:th_maintenance.hr_equipment_view_search_inherit
+msgid "Archived"
+msgstr "Thiết bị đã thanh lý"
+
+#. module: maintenance
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_equipment__assign_date
+msgid "Assigned Date"
+msgstr "Ngày bàn giao"

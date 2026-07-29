@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_appraisal_paperformat_euro_lowmargin" model="report.paperformat">
+        <field name="name">European A4 low margin CE</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">5</field>
+        <field name="margin_bottom">5</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record id="th_appraisal_report_action" model="ir.actions.report">
+        <field name="name">PDF Print</field>
+        <field name="model">th.appraisal.appraisal</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">th_appraisal.th_appraisal_pdf_report_template</field>
+        <field name="report_file">th_appraisal.th_appraisal_pdf_report_template</field>
+        <field name="print_report_name">'Bản đánh giá nhân viên - %s' % (object.th_employee_id.name)</field>
+        <field name="paperformat_id" ref="th_appraisal.th_appraisal_paperformat_euro_lowmargin"/>
+        <field name="binding_model_id" ref="model_th_appraisal_appraisal"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="th_appraisal_pdf_report_template">
+        <t t-foreach="docs" t-as="doc">
+            <t t-call="web.basic_layout">
+                <div class="page" style="font-family: 'Arial', sans-serif; padding: 20px;">
+                    <div style="text-align: center; border-bottom: 2px solid #875A7B; padding-bottom: 10px; margin-bottom: 20px;">
+                        <h2>BẢN ĐÁNH GIÁ NHÂN VIÊN</h2>
+                        <h4>Nhân viên: <t t-esc="doc.th_employee_id.name"/></h4>
+                        <h5>Ngày đánh giá: <t t-esc="doc.th_date_close"/></h5>
+                    </div>
+                    
+                    <div style="margin-bottom: 30px;">
+                        <h3 style="color: #875A7B; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Ý kiến của nhân viên (Employee's Feedback)</h3>
+                        <div style="padding: 10px; background-color: #f9f9f9; border-radius: 5px;">
+                            <t t-out="doc.th_employee_feedback"/>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 style="color: #875A7B; border-bottom: 1px solid #ddd; padding-bottom: 5px;">Ý kiến của quản lý (Manager's Feedback)</h3>
+                        <div style="padding: 10px; background-color: #f9f9f9; border-radius: 5px;">
+                            <t t-out="doc.th_manager_feedback"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

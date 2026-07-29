@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+     <record id="view_user_activity_wizard_form" model="ir.ui.view">
+        <field name="name">th.user.activity.wizard.form</field>
+        <field name="model">th.user.activity.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Thống Kê Hoạt Động Người Dùng">
+                <group>
+                    <group>
+                        <field name="model_id" required="1"/>
+                        <field name="department_id"/>
+                        <field name="start_datetime" widget="datetime" required="1"/>
+                        <field name="end_datetime" widget="datetime" required="1"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_export_excel" string="Xuất Excel" type="object" class="btn-primary"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_user_activity_wizard" model="ir.actions.act_window">
+        <field name="name">Thống Kê Hoạt Động</field>
+        <field name="res_model">th.user.activity.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

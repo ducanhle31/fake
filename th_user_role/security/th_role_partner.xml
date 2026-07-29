@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+<!--    CRM đối tác-->
+<!--    <record id="th_category_role_partner_crm_root" model="ir.module.category">-->
+<!--        <field name="name">Đối tác CRM</field>-->
+<!--        <field name="description">Nhóm quyền đối tác CRM</field>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_category_role_partner_crm" model="ir.module.category">-->
+<!--        <field name="name">Đối tác CRM</field>-->
+<!--        <field name="description">Nhóm quyền đối tác</field>-->
+<!--        <field name="parent_id" ref="th_category_role_partner_crm_root"/>-->
+<!--        <field name="sequence">10</field>-->
+<!--    </record>-->
+
+    <record id="th_role_partner_crm_user" model="res.groups">
+        <field name="name">Đối tác CRM</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_template_user_base')),
+            (4, ref('th_crm_b2b.th_crm_b2b_partner_group')),
+        ]"/>
+    </record>
+
+
+<!--    APM đối tác-->
+<!--    <record id="th_category_role_partner_apm_root" model="ir.module.category">-->
+<!--        <field name="name">Đối tác APM</field>-->
+<!--        <field name="description">Nhóm quyền đối tác APM</field>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_category_role_partner_apm" model="ir.module.category">-->
+<!--        <field name="name">Đối tác APM</field>-->
+<!--        <field name="description">Nhóm quyền đối tác APM</field>-->
+<!--        <field name="parent_id" ref="th_category_role_partner_apm_root"/>-->
+<!--        <field name="sequence">10</field>-->
+<!--    </record>-->
+
+    <record id="th_role_partner_apm_user" model="res.groups">
+        <field name="name">Đối tác APM</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_template_user_base')),
+            (4, ref('th_apm_b2b.th_apm_group_partner_manager')),
+        ]"/>
+    </record>
+
+<!--    SRM đối tác-->
+<!--    <record id="th_category_role_partner_srm_root" model="ir.module.category">-->
+<!--        <field name="name">Đối tác SRM</field>-->
+<!--        <field name="description">Nhóm quyền đối tác SRM</field>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_category_role_partner_srm" model="ir.module.category">-->
+<!--        <field name="name">Đối tác SRM</field>-->
+<!--        <field name="description">Nhóm quyền đối tác APM</field>-->
+<!--        <field name="parent_id" ref="th_category_role_partner_srm_root"/>-->
+<!--        <field name="sequence">10</field>-->
+<!--    </record>-->
+
+    <record id="th_role_partner_srm_user" model="res.groups">
+        <field name="name">Đối tác SRM</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_template_user_base')),
+            (4, ref('th_srm_b2b.th_srm_b2b_partner_group')),
+        ]"/>
+    </record>
+
+<!--    Chú thích các nhóm quyền-->
+<!--    th_srm_b2b_partner_group: SRM Đối tác: Đối tác-->
+<!--    th_apm_group_partner_manager: APM Đối tác: đối tác-->
+<!--    th_crm_b2b_partner_group: CRM đối tác: đối tác-->
+
+</odoo>

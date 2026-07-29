@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <record id="th_odoo_trigger_info_channel_update" model="base.automation">
+        <field name="name">Base Automation: Create or Write info_channel</field>
+        <field name="model_id" ref="model_th_info_channel"/>
+        <field name="state">code</field>
+        <field name="code">record.th_create_or_update_channel(record)</field>
+        <field name="trigger_field_ids" eval="[(6, 0, [
+            ref('th_setup_parameters.field_th_info_channel__name'),
+            ref('th_setup_parameters.field_th_info_channel__th_description'),
+            ref('th_setup_parameters.field_th_info_channel__th_channel_b2b_id'),
+        ])]" />
+        <field name="trigger">on_create_or_write</field>
+        <field name="active">1</field>
+    </record>
+
+    <record id="th_odoo_trigger_info_channel_delete" model="base.automation">
+        <field name="name">Base Automation: Delete Channel</field>
+        <field name="model_id" ref="model_th_info_channel"/>
+        <field name="state">code</field>
+        <field name="code">record.th_delete_channel(record)</field>
+        <field name="trigger">on_unlink</field>
+        <field name="active">1</field>
+    </record>
+</odoo>

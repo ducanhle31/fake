@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Kanban View cho Đơn vị sở hữu (th.ownership.unit) -->
+        <record id="th_ownership_unit_view_kanban" model="ir.ui.view">
+            <field name="name">th.ownership.unit.kanban</field>
+            <field name="model">th.ownership.unit</field>
+            <field name="arch" type="xml">
+                <kanban create="0" action="th_list_mailing_view_action" type="object">
+                    <field name="name"/>
+                    <field name="color"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="#{!selection_mode ? kanban_color(record.color.raw_value) : ''} oe_kanban_global_click">
+                                <span class="oe_kanban_color_help"
+                                      t-attf-title="In #{kanban_getcolorname(record.color.raw_value)}" role="img"
+                                      t-attf-aria-label="In #{kanban_getcolorname(record.color.raw_value)}"/>
+                                <div t-attf-class="o_kanban_card_header">
+                                    <div class="o_kanban_card_header_title">
+                                        <div class="o_kanban_record_title oe_kanban_details">
+                                            <strong>
+                                                <h4>
+                                                    <field name="name"/>
+                                                </h4>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_dropdown_kanban dropdown">
+                                    <a class="dropdown-toggle o-no-caret btn" role="button" data-bs-toggle="dropdown"
+                                       data-bs-display="static" href="#" aria-label="Dropdown menu"
+                                       title="Dropdown menu">
+                                        <span class="fa fa-ellipsis-v"/>
+                                    </a>
+                                    <div class="dropdown-menu" role="menu">
+                                        <ul class="oe_kanban_colorpicker" data-field="color"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Action Window cho Kanban View của Đơn vị sở hữu -->
+        <record id="th_ownership_unit_action_kanban" model="ir.actions.act_window">
+            <field name="name">Kho Danh sách Mail</field>
+            <field name="res_model">th.ownership.unit</field>
+            <field name="view_mode">kanban</field>
+            <field name="domain">[('th_type', '=', 'aum')]</field>
+            <field name="view_id" ref="th_ownership_unit_view_kanban"/>
+        </record>
+
+    </data>
+</odoo>
+
+

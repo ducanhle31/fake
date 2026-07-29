@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sign_oca.SignerStatusField" owl="1">
+        <div class="o_sign_oca_signers">
+            <div
+                t-foreach="signers"
+                t-as="signer"
+                t-key="signer.id"
+                class="o_sign_oca_signer d-flex align-items-center"
+                t-att-class="{'text-success': signer.isSigned}"
+            >
+                <input
+                    type="checkbox"
+                    class="mt-1 me-1"
+                    disabled="1"
+                    t-att-checked="signer.isSigned ? 'checked' : undefined"
+                />
+                <span>
+                    <t t-esc="signer.name" />
+                    <t t-if="signer.signedOn" t-esc="' ' + signer.signedOn" />
+                </span>
+            </div>
+        </div>
+    </t>
+</templates>

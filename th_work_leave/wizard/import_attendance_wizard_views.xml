@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="th_import_attendance_view_form_inherit" model="ir.ui.view">
+            <field name="name">Import attendance view inherit</field>
+            <field name="model">th.import.attendance</field>
+            <field name="inherit_id" ref="th_attendance.th_import_attendance_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='file_name']" position="after">
+                    <field name="is_send_mail"/>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

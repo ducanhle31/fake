@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="hr_recruitment.menu_crm_case_categ_all_app" model="ir.ui.menu">
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="hr_recruitment.menu_hr_job_position" model="ir.ui.menu">
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="hr_recruitment.menu_hr_recruitment_stage" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('hr_recruitment.group_hr_recruitment_manager')])]"/>
+    </record>
+
+    <record id="hr_recruitment.menu_hr_recruitment_contract_type" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+
+    <record id="hr_recruitment.menu_hr_recruitment_configuration" model="ir.ui.menu">
+        <field name="name">Configuration</field>
+        <field name="parent_id" ref="hr_recruitment.menu_hr_recruitment_root"/>
+        <field name="sequence">100</field>
+        <field name="groups_id" eval="[(6, 0, [ref('hr_recruitment.group_hr_recruitment_manager')])]"/>
+    </record>
+
+    <menuitem id="th_recruitment_campaign_menu"
+              name="Đợt chiêu binh"
+              parent="hr_recruitment.menu_hr_recruitment_root"
+              sequence="4"
+              groups="hr_recruitment.group_hr_recruitment_manager"
+              action="th_recruitment_campaign_action"/>
+    <menuitem name="Reporting"
+              id="report_hr_recruitment"
+              parent="hr_recruitment.menu_hr_recruitment_root"
+              groups="hr_recruitment.group_hr_recruitment_user"
+              sequence="90"/>
+
+    <menuitem id="hr_recruitment.menu_hr_applicant_refuse_reason"
+              action="hr_recruitment.hr_applicant_refuse_reason_action"
+              parent="hr_recruitment.menu_hr_recruitment_config_applications"
+              groups="hr_recruitment.group_hr_recruitment_manager"
+              sequence="10"/>
+
+    <menuitem id="th_recruitment_report_menu"
+              name="Báo cáo Tuyển dụng"
+              parent="hr_recruitment.report_hr_recruitment"
+              action="th_recruitment_report_wizard_action"
+              groups="hr_recruitment.group_hr_recruitment_user"
+              sequence="0"/>
+    <menuitem id="hr_recruitment.hr_applicant_report_menu"
+              parent="hr_recruitment.report_hr_recruitment"
+              action="hr_recruitment_reports.recruitment_report_action"
+              sequence="1"
+              groups="base.group_no_one"/>
+    <menuitem id="hr_recruitment.hr_applicant_report_source_menu"
+              parent="hr_recruitment.report_hr_recruitment"
+              action="hr_recruitment_reports.recruitment_report_source_action"
+              sequence="2"
+              groups="base.group_no_one"/>
+    <menuitem id="hr_recruitment.hr_applicant_stage_report_menu"
+              parent="hr_recruitment.report_hr_recruitment"
+              action="hr_recruitment_reports.recruitment_stage_report_action"
+              sequence="3"
+              groups="base.group_no_one"/>
+    <menuitem id="hr_recruitment.hr_applicant_report_team_menu"
+              parent="hr_recruitment.report_hr_recruitment"
+              action="hr_recruitment_reports.recruitment_report_team_action"
+              sequence="4"
+              groups="base.group_no_one"/>
+
+    <menuitem id="th_area_menu"
+              name="Khu vực"
+              parent="hr_recruitment.menu_hr_recruitment_config_jobs"
+              groups="hr_recruitment.group_hr_recruitment_manager"
+              sequence="2"
+              action="th_area_action"/>
+    <menuitem id="th_channel_conf_menu"
+              name="Nguồn"
+              parent="hr_recruitment.menu_hr_recruitment_config_jobs"
+              groups="hr_recruitment.group_hr_recruitment_manager"
+              sequence="3"
+              action="th_channel_conf_action"/>
+    <menuitem id="hr_recruitment.menu_hr_department"
+              name="Departments"
+              parent="hr_recruitment.menu_hr_recruitment_config_employees"
+              groups="hr_recruitment.group_hr_recruitment_manager"
+              action="hr_recruitment.action_hr_department"/>
+    <menuitem id="hr_recruitment.hr_recruitment_menu_config_activity_type"
+              action="hr_recruitment.mail_activity_type_action_config_hr_applicant"
+              groups="hr_recruitment.group_hr_recruitment_manager"
+              parent="hr_recruitment.menu_hr_recruitment_config_activities"/>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="lpm_summary_report_wizard_form_view" model="ir.ui.view">
+        <field name="name">lpm.summary.report.wizard.form</field>
+        <field name="model">lpm.summary.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="LPM Summary Report">
+                <p>
+                    Nhấn nút "In Báo Cáo" để xuất báo cáo tổng hợp ra file Excel.
+                </p>
+                <footer>
+                    <button name="action_print_xlsx_report" string="In Báo Cáo" type="object" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_lpm_summary_report_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo tổng hợp LPM</field>
+        <field name="res_model">lpm.summary.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

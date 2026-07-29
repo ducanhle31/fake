@@ -1,0 +1,36 @@
+<odoo>
+    <data>
+        <record id="th_recruitment_report_wizard_form_view" model="ir.ui.view">
+            <field name="name">th_recruitment_report_wizard_form_view</field>
+            <field name="model">th.recruitment.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Báo cáo Tuyển dụng">
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="report_type"/>
+                        </group>
+                    </group>
+                    <group attrs="{'invisible': [('file_data', '=', False)]}">
+                        <field name="file_name" invisible="1"/>
+                        <field name="file_data" filename="file_name" widget="binary" string="Tải xuống Báo cáo"/>
+                    </group>
+                    <footer>
+                        <button name="action_export_report" string="Xuất Excel" type="object" class="btn-primary"/>
+                        <button string="Hủy" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_recruitment_report_wizard_action" model="ir.actions.act_window">
+            <field name="name">Báo cáo Tuyển dụng</field>
+            <field name="res_model">th.recruitment.report.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

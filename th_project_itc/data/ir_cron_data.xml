@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="th_ir_cron_rating_project" model="ir.cron">
+        <field name="name">Project: Send rating</field>
+        <field name="model_id" ref="th_project_itc.model_th_project_project"/>
+        <field name="state">code</field>
+        <field name="code">model._send_rating_all()</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">False</field>
+    </record>
+
+    <record id="th_ir_cron_recurring_tasks" model="ir.cron">
+        <field name="name">Project: Create Recurring Tasks</field>
+        <field name="model_id" ref="th_project_itc.model_th_project_task_recurrence"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_create_recurring_tasks()</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="nextcall" eval="(DateTime.now().replace(hour=3, minute=0) + timedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')" />
+        <field name="active">False</field>
+    </record>
+
+    <record id="th_schedule_stop_task" model="ir.cron">
+        <field name="name">schedule dừng task khi tan làm</field>
+        <field name="model_id" ref="th_project_itc.model_th_project_task" />
+        <field name="state">code</field>
+        <field name="code">model.search([]).schedule_stop_task()</field>
+        <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d 10:00:00')" />
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False" />
+    </record>
+</odoo>

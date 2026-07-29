@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View -->
+    <record id="view_th_late_early_request_form" model="ir.ui.view">
+        <field name="name">th.late.early.request.form</field>
+        <field name="model">th.late.early.request</field>
+        <field name="arch" type="xml">
+            <form duplicate="0">
+                <header>
+                    <field name="th_is_visible_button" invisible="1"/>
+                    <button name="action_submit" string="Gửi duyệt" type="object" class="oe_highlight"
+                            attrs="{'invisible': [('th_status', '!=', 'draft')]}"/>
+                    <button name="action_confirm" string="Phê duyệt" type="object" class="oe_highlight"
+                            attrs="{'invisible': [('th_is_visible_button', '!=', True)]}"/>
+                    <button name="action_refuse_open_view" string="Từ chối" type="object" class="btn-danger"
+                            attrs="{'invisible': [('th_is_visible_button', '!=', True)]}"/>
+                    <field name="th_status" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Tên phiếu"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="th_request_type"
+                                   required="1"
+                                   attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                            <field name="th_employee_id"
+                                   options="{'no_open': True, 'no_create': True}"
+                                   attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                            <field name="th_request_date"
+                                   required="1"
+                                   attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                        </group>
+                        <group>
+                            <field name="th_shift"
+                                   required="1"
+                                   attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                            <field name="th_time_from"
+                                   widget="float_time"
+                                   attrs="{'invisible': [('th_request_type', '=', 'late')],
+                                           'required': [('th_request_type', '=', 'early')],
+                                           'readonly': [('th_status', '!=', 'draft')]}"/>
+                            <field name="th_time_to"
+                                   widget="float_time"
+                                   attrs="{'invisible': [('th_request_type', '=', 'early')],
+                                           'required': [('th_request_type', '=', 'late')],
+                                           'readonly': [('th_status', '!=', 'draft')]}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lý do">
+                            <field name="th_reason"
+                                   required="1"
+                                   attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!--popup nhập lý do từ chối-->
+    <record id="th_late_early_request_view_form_refuse" model="ir.ui.view">
+        <field name="name">th_late_early_request_view_form_refuse</field>
+        <field name="model">th.late.early.request</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="th_reason_refuse" required="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_refuse" type="object" string="Lưu" class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_th_late_early_request_tree" model="ir.ui.view">
+        <field name="name">th.late.early.request.tree</field>
+        <field name="model">th.late.early.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <header>
+                    <button name="th_action_many_request_confirm"
+                            type="object"
+                            string="Phê duyệt"
+                            class="btn-primary"
+                            groups="hr_attendance.group_hr_attendance"
+                    />
+                </header>
+                <field name="name"/>
+                <field name="th_request_type"/>
+                <field name="th_employee_id"/>
+                <field name="th_request_date"/>
+                <field name="th_shift"/>
+                <field name="th_time_from" widget="float_time"/>
+                <field name="th_time_to" widget="float_time"/>
+                <field name="th_status"/>
+                <field name="th_is_visible_button" invisible="1"/>
+                <button string="Xác nhận" name="action_confirm" type="object" icon="fa-check" attrs="{'invisible': [('th_is_visible_button', '!=', True)]}"/>
+                <button string="Từ chối" name="action_refuse_open_view" type="object" icon="fa-times" attrs="{'invisible': [('th_is_visible_button', '!=', True)]}"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_th_late_early_request" model="ir.actions.act_window">
+        <field name="name">Phiếu đi muộn/về sớm</field>
+        <field name="res_model">th.late.early.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

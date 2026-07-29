@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_tuition_period_add_action_create_qr_code" model="ir.ui.view">
+            <field name="model">th.tuition.period</field>
+            <field name="inherit_id" ref="th_srm.th_tuition_period_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button name="action_generate_qr_code_period"
+                            attrs="{'invisible': [('th_status', '!=', 'posted')]}"
+                            groups="th_payment_gateway.th_group_create_qr_code"
+                            string="Tạo mã QR"
+                            type="object"
+                            class="btn-primary"/>
+                    <button name="action_export_students_excel"
+                            string="Xuất danh sách sinh viên"
+                            type="object"
+                            class="btn-secondary"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

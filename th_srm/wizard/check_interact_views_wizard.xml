@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_th_srm_log_note_search" model="ir.ui.view">
+            <field name="name">th.srm.lognote.search</field>
+            <field name="model">mail.message</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm Lognote">
+                    <field name="create_uid" string="Người lognote"/>
+                    <field name="body" string="Mô tả" filter_domain="[('body', 'ilike', self)]"/>
+                    <field name="model" invisible="1"/>
+                    <filter name="filter_th_student" string="Chỉ sinh viên" domain="[('model','=','th.student')]"/>
+                </search>
+            </field>
+        </record>
+
+        <record id="th_check_interact_view_form_srm" model="ir.ui.view">
+            <field name="name">th_check_srm_interact_view_form</field>
+            <field name="model">th.check.all.interact.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Lognote">
+                    <group>
+                        <field name="th_team_user" widget="radio" options="{'horizontal': true}"/>
+                        <field name="th_srm_user_id" attrs="{'invisible': [('th_team_user', '=', 'team')], 'required': [('th_team_user', '=', 'individual')]}"/>
+                        <field name="th_srm_team_id" attrs="{'invisible': [('th_team_user', '=', 'individual')], 'required': [('th_team_user', '=', 'team')]}"/>
+                    </group>
+
+                    <footer>
+                        <button string="Kiểm tra" name="action_open_srm_lognote_list" type="object" class="btn-primary"/>
+                        <button string="Hủy" special="cancel" class="btn-primary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_check_interact_action" model="ir.actions.act_window">
+            <field name="name">Kiểm tra tương tác của nhân viên SRM</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.check.all.interact.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'default_th_module': 'srm'}</field>
+            <field name="search_view_id" ref="th_srm.view_th_srm_log_note_search"/>
+        </record>
+
+    </data>
+</odoo>

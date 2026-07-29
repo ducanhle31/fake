@@ -1,0 +1,21 @@
+<odoo>
+    <record id="change_fee_status_wizard_view_form" model="ir.ui.view">
+        <field name="name">change.fee.status.wizard.view.form</field>
+        <field name="model">th.change.fee.status.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="th_fee_status" string="Trạng Thái Học Phí"/>
+                    <field name="th_fee_status_particular_id" string="Trạng thái học phí chi tiết" domain="th_domain_fee_status_particular_tuition"/>
+                    <field name="th_domain_fee_status_particular_tuition" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Xác Nhận" type="object" name="action_change_fee_status"
+                            confirm="Bạn có chắc chắn muốn thay đổi tình trạng học phí cho tất cả các sinh viên đã chọn?"
+                            class="btn-primary"/>
+                    <button string="Huỷ" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

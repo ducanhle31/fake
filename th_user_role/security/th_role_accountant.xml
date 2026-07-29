@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+<!--    <record id="th_category_role_accountant_root" model="ir.module.category">-->
+<!--        <field name="name">Kế toán</field>-->
+<!--        <field name="description">Nhóm quyền kế toán</field>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_category_role_accountant" model="ir.module.category">-->
+<!--        <field name="name">KT</field>-->
+<!--        <field name="description">Nhóm quyền kế toán</field>-->
+<!--        <field name="parent_id" ref="th_category_role_accountant_root"/>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+
+    <record id="th_role_accountant_user" model="res.groups">
+        <field name="name">Nhân viên KT</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_template_user_base')),
+            (4, ref('sales_team.group_sale_salesman_all_leads')),
+            (4, ref('th_finance.th_aum_accountant_group')),
+            (4, ref('th_maintenance.group_maintenance_normal_user')),
+        ]"/>
+    </record>
+
+    <record id="th_role_accountant_admin" model="res.groups">
+        <field name="name">Trưởng phòng KT</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_role_accountant_user')),
+            (3, ref('hr_attendance.group_hr_attendance_user')),
+            (4, ref('hr_attendance.group_hr_attendance')),
+            (4, ref('hr_holidays.group_hr_holidays_user')),
+            (4, ref('th_custom_approvals.th_group_approval_manager_user')),
+        ]"/>
+    </record>
+<!--    Chú thích các nhóm quyền -->
+<!--    th_template_user_base: quyền cơ bản user template-->
+<!--    th_group_user_crm: quyền CRM:Nhân viên-->
+<!--    group_apm_user: quyền APM:Nhân viên-->
+<!--    group_srm_user: quyền SRM:Nhân viên-->
+<!--    group_trm_user: quyền TRM:Nhân viên-->
+<!--    group_lpm_user: quyền LPM:Nhân viên-->
+<!--    group_prm_user: quyền PRM:Nhân viên-->
+<!--    th_aum_accountant_group: quyền nhân viên kế toán AUM-->
+<!--    group_hr_attendance: Chấm công:Người dùng-->
+
+</odoo>

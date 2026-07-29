@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+      <record id="apm_re_signs_tree_view" model="ir.ui.view">
+        <field name="name">apm_re_signs_tree_view</field>
+        <field name="model">th.apm.resign</field>
+        <field name="arch" type="xml">
+            <tree string="Danh mục Học liệu" >
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+    <record id="apm_re_signs_form_view" model="ir.ui.view">
+        <field name="name">apm_re_signs_form_view</field>
+        <field name="model">th.apm.resign</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group name='group_right'>
+                        </group>
+                    </group>
+                      <notebook>
+                        <page string="Chi tiết tái ký">
+                            <field name="th_detail_apm_resign_ids">
+                                <tree  editable="bottom">
+                                 <field name="name"/>
+                                 <field name="th_description"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="apm_re_signs_action" model="ir.actions.act_window">
+        <field name="name">Tái ký</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.apm.resign</field>
+        <field name="view_mode">tree,form,pivot</field>
+    </record>
+</odoo>

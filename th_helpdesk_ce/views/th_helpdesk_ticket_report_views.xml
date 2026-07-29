@@ -1,0 +1,50 @@
+<odoo>
+    <record id="view_th_helpdesk_ticket_report_pivot" model="ir.ui.view">
+        <field name="name">th.helpdesk.ticket.report.pivot</field>
+        <field name="model">th.helpdesk.ticket.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích phiếu hỗ trợ">
+                <field name="th_team_id" type="row"/>
+                <field name="th_stage_id" type="col"/>
+                <field name="th_in_progress_hours" type="measure"/>
+                <field name="th_transfer_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_th_helpdesk_ticket_report_graph" model="ir.ui.view">
+        <field name="name">th.helpdesk.ticket.report.graph</field>
+        <field name="model">th.helpdesk.ticket.report</field>
+        <field name="arch" type="xml">
+            <graph string="Phân tích phiếu hỗ trợ" type="bar">
+                <field name="th_team_id"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_th_helpdesk_ticket_report_tree" model="ir.ui.view">
+        <field name="name">th.helpdesk.ticket.report.tree</field>
+        <field name="model">th.helpdesk.ticket.report</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="th_number"/>
+                <field name="name"/>
+                <field name="th_team_id"/>
+                <field name="th_user_id"/>
+                <field name="th_stage_id"/>
+                <field name="th_category_id"/>
+                <field name="th_topic_id"/>
+                <field name="th_ticket_rating"/>
+                <field name="th_sla_status"/>
+                <field name="th_sla_expired"/>
+                <field name="th_in_progress_hours"/>
+                <field name="th_transfer_count"/>
+            </tree>
+        </field>
+    </record>
+    <record id="action_th_helpdesk_ticket_report" model="ir.actions.act_window">
+        <field name="name">Phân tích phiếu hỗ trợ</field>
+        <field name="res_model">th.helpdesk.ticket.report</field>
+        <field name="view_mode">pivot,graph,tree</field>
+        <field name="context">{'graph_mode': 'pie'}</field>
+    </record>
+</odoo>

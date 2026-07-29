@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="th_receipt_expenditure_book_search_view" model="ir.ui.view">
+            <field name="name">th_receipt_expenditure_book_search_view</field>
+            <field name="model">th.receipt.expenditure.book</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <field name="th_account_move_id"/>
+                    <field name="th_reference_invoice"/>
+                    <field name="th_description"/>
+                    <filter name="th_accounting_date"
+                            date="th_accounting_date"/>
+                    <filter name="th_bill_date"
+                            date="th_bill_date"/>
+                    <group>
+                        <filter name="thaccountjournalid"
+                                string="Sổ nhật ký"
+                                context="{'group_by': 'th_account_journal_id'}"/>
+                    </group>
+                    <searchpanel>
+                        <field name="th_account_journal_id" icon="fa-usd" enable_counters="1"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+        <record id="th_receipt_expenditure_book_tree_view" model="ir.ui.view">
+            <field name="name">th_receipt_expenditure_book_tree_view</field>
+            <field name="model">th.receipt.expenditure.book</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <header>
+                        <button name="th_multiple_link_state_action"
+                                string="Liên kết hàng loạt"
+                                type="object"
+                                class="oe_highlight"
+                                groups="account.group_account_manager"/>
+                        <button name="th_multiple_unlink_state_action"
+                                string="Hủy hàng loạt"
+                                type="object"
+                                class="oe_highlight"
+                                groups="account.group_account_manager"/>
+                    </header>
+                    <field name="name"/>
+                    <field name="th_account_move_id"/>
+                    <field name="th_reference_invoice"/>
+                    <field name="th_accounting_date"/>
+                    <field name="th_bill_date"/>
+                    <field name="th_account_journal_id"/>
+                    <field name="th_amount"
+                           sum="Tổng cộng"
+                           widget="monetary"/>
+                    <field name="th_description"/>
+                    <field name="th_link_state"
+                           invisible="1"/>
+                    <field name="th_company_id"
+                           invisible="1"/>
+                    <button name="action_change_link_state"
+                            string="Hủy liên kết"
+                            type="object"
+                            attrs="{'invisible': ['|', ('th_link_state', '=', False), ('th_account_move_id', '=', False)]}"/>
+                    <button name="action_change_link_state"
+                            string="Liên kết"
+                            type="object"
+                            attrs="{'invisible': ['|', ('th_link_state', '=', True), ('th_account_move_id', '=', False)]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="th_receipt_expenditure_book_form_view" model="ir.ui.view">
+            <field name="name">th_receipt_expenditure_book_form_view</field>
+            <field name="model">th.receipt.expenditure.book</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_change_link_state"
+                                string="Hủy liên kết"
+                                class="oe_highlight"
+                                type="object"
+                                attrs="{'invisible': ['|', '|', ('th_link_state', '=', False), ('id', '=', False), ('th_account_move_id', '=', False)]}"/>
+                        <button name="action_change_link_state"
+                                string="Liên kết"
+                                class="oe_highlight"
+                                type="object"
+                                attrs="{'invisible': ['|', '|', ('th_link_state', '=', True), ('id', '=', False), ('th_account_move_id', '=', False)]}"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="th_action_view_account_move"
+                                    type="object"
+                                    string="Hóa đơn"
+                                    class="oe_stat_button"
+                                    icon="fa-pencil-square-o"
+                                    attrs="{'invisible': ['|', '|', ('th_link_state', '=', False), ('id', '=', False), ('th_account_move_id', '=', False)]}"/>
+                        </div>
+                        <widget name="web_ribbon"
+                                title="Đã liên kết hóa đơn"
+                                attrs="{'invisible': ['|', '|', ('th_link_state', '=', False), ('id', '=', False), ('th_account_move_id', '=', False)]}"/>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="th_payment_type"
+                                       readonly="1"
+                                       widget="radio"/>
+                                <field name="th_accounting_date"
+                                       attrs="{'readonly': [('th_link_state', '=', True), ('id', '!=', False)]}"/>
+                                <field name="th_bill_date"
+                                       attrs="{'readonly': [('th_link_state', '=', True), ('id', '!=', False)]}"/>
+                                <field name="th_account_journal_id"
+                                       attrs="{'readonly': [('th_link_state', '=', True), ('id', '!=', False)]}"
+                                       options="{'no_create': True, 'no_open': True}"/>
+                            </group>
+                            <group>
+                                <field name="th_is_internal" readonly="1"/>
+                                <field name="th_account_move_id"
+                                       attrs="{'readonly': [('th_link_state', '=', True), ('id', '!=', False)],
+                                               'required': [('th_no_invoice', '!=', True)]}"
+                                       options="{'no_create': True, 'no_open': True}"/>
+                                <field name="th_reference_invoice" readonly="1"/>
+                                <field name="th_amount"
+                                       attrs="{'readonly': [('th_link_state', '=', True), ('id', '!=', False)]}"
+                                       widget="monetary"/>
+                                <field name="th_description"
+                                       attrs="{'readonly': [('th_link_state', '=', True), ('id', '!=', False)]}"/>
+                                <field name="th_no_invoice" invisible="1"/>
+                                <field name="th_link_state" invisible="1"/>
+                                <field name="th_company_id" invisible="1"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_receipt_expenditure_register_form" model="ir.ui.view">
+            <field name="name">th_receipt_expenditure_register_form</field>
+            <field name="model">th.receipt.expenditure.book</field>
+            <field name="arch" type="xml">
+                <form string="Tạo phiếu thu chi">
+                    <group>
+                        <group>
+                            <field name="th_accounting_date"/>
+                            <field name="th_bill_date"/>
+                            <field name="th_description"/>
+                        </group>
+                        <group>
+                            <field name="th_account_journal_id"/>
+                            <field name="th_amount"/>
+                            <field name="th_reference_invoice"/>
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
+
+        <record id="th_all_inbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+            <field name="name">Sổ thu tổng</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.receipt.expenditure.book</field>
+            <field name="view_mode">tree,form,pivot</field>
+            <field name="domain">[('th_payment_type', '=', 'inbound')]</field>
+            <field name="context">{'default_th_payment_type': 'inbound'}</field>
+            <field name="search_view_id" ref="th_receipt_expenditure_book_search_view"/>
+        </record>
+
+        <record id="th_internal_inbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+            <field name="name">Sổ thu nội bộ</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.receipt.expenditure.book</field>
+            <field name="view_mode">tree,form,pivot</field>
+            <field name="domain">[('th_is_internal', '=', True), ('th_payment_type', '=', 'inbound')]</field>
+            <field name="context">{'default_th_is_internal': True, 'default_th_payment_type': 'inbound'}</field>
+            <field name="search_view_id" ref="th_receipt_expenditure_book_search_view"/>
+        </record>
+
+        <record id="th_all_outbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+            <field name="name">Sổ chi tổng</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.receipt.expenditure.book</field>
+            <field name="view_mode">tree,form,pivot</field>
+            <field name="domain">[('th_payment_type', '=', 'outbound')]</field>
+            <field name="context">{'default_th_payment_type': 'outbound'}</field>
+            <field name="search_view_id" ref="th_receipt_expenditure_book_search_view"/>
+        </record>
+
+        <record id="th_internal_outbound_receipt_expenditure_book_action" model="ir.actions.act_window">
+            <field name="name">Sổ chi nội bộ</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.receipt.expenditure.book</field>
+            <field name="view_mode">tree,form,pivot</field>
+            <field name="domain">[('th_is_internal', '=', True), ('th_payment_type', '=', 'outbound')]</field>
+            <field name="context">{'default_th_is_internal': True, 'default_th_payment_type': 'outbound'}</field>
+            <field name="search_view_id" ref="th_receipt_expenditure_book_search_view"/>
+        </record>
+    </data>
+</odoo>

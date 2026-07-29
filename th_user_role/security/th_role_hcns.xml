@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!--    <record id="th_category_role_hcns_root" model="ir.module.category">-->
+<!--        <field name="name">Hành chính nhân sự</field>-->
+<!--        <field name="description">Nhóm quyền của Hành chính nhân sự</field>-->
+<!--        <field name="sequence">1</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_category_role_hcns" model="ir.module.category">-->
+<!--        <field name="name">HCNS</field>-->
+<!--        <field name="description">Nhóm quyền của hành chính nhân sự</field>-->
+<!--        <field name="parent_id" ref="th_category_role_hcns_root"/>-->
+<!--        <field name="sequence">10</field>-->
+<!--    </record>-->
+
+    <record id="th_role_hcns_user" model="res.groups">
+        <field name="name">Nhân viên HCNS</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_template_user_base')),
+            (4, ref('th_maintenance.group_maintenance_normal_user')),
+            (4, ref('hr_recruitment.group_hr_recruitment_user')),
+        ]"/>
+    </record>
+
+    <record id="th_role_hcns_admin" model="res.groups">
+        <field name="name">Trưởng phòng HCNS</field>
+<!--        <field name="category_id" ref="th_category_role_aum_root"/>-->
+        <field name="th_group_type">aum</field>
+        <field name="implied_ids" eval="[
+            (4, ref('th_role_hcns_user')),
+            (4, ref('hr_attendance.group_hr_attendance_manager')),
+            (4, ref('maintenance.group_equipment_manager')),
+            (4, ref('hr.group_hr_manager')),
+            (4, ref('hr_holidays.group_hr_holidays_manager')),
+            (4, ref('hr_contract.group_hr_contract_manager')),
+            (4, ref('hr_attendance.group_hr_attendance_manager')),
+        ]"/>
+    </record>
+<!--    Chú thích các nhóm quyền-->
+<!--    th_group_user_crm: CRM:Nhân viên-->
+<!--    group_apm_user: APM: Nhân viên-->
+<!--    group_srm_user: quyền SRM:Nhân viên-->
+<!--    group_trm_user: quyền TRM:Nhân viên-->
+<!--    group_lpm_user: quyền LPM:Nhân viên-->
+<!--    group_prm_user: quyền PRM:Nhân viên-->
+<!--    group_maintenance_normal_user: Bảo trì:Người dùng-->
+
+<!--    group_hr_attendance_manager:CHấm công:Cán bộ-->
+<!--    group_equipment_manager: Bảo trì: QUản lý thiết bị-->
+<!--    group_hr_manager: Nhân viên:Người quản trị-->
+<!--    group_hr_holidays_manager: Ngày nghỉ:Người quản trị-->
+<!--    group_hr_contract_manager: Hợp đồng:Người quản trị-->
+<!--    group_hr_attendance_manager: Chấm công:Người quản trị-->
+
+</odoo>

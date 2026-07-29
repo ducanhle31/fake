@@ -1,0 +1,72 @@
+<odoo>
+    <record id="th_duplicate_check_history_view_tree" model="ir.ui.view">
+        <field name="name">th_duplicate_check_history_view_tree</field>
+        <field name="model">th.duplicate.check.history</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="th_name_lead_lose" optional="show" widget="tree_url"/>
+                <field name="th_ownership_id" optional="show"/>
+                <field name="th_status_group_id" optional="hide"/>
+                <field name="th_status_detail_id" optional="hide"/>
+                <field name="th_stage_id" optional="hide"/>
+                <field name="th_major_id" optional="show"/>
+                <field name="th_graduation_system_id" optional="hide"/>
+                <field name="th_admissions_station_id" optional="hide"/>
+                <field name="th_admissions_region_id" optional="hide"/>
+                <field name="th_registration_date" optional="hide"/>
+                <field name="th_last_check" optional="hide"/>
+                <field name="th_lead_b2b_id" optional="hide"/>
+                <field name="th_lead_samp_id_old" optional="hide"/>
+                <field name="th_lead_samp_id_new" optional="hide"/>
+                <field name="th_description" optional="hide"/>
+                <button name="th_action_merge" string="Chuyển" type="object" icon="fa-refresh text-primary" context="{'default_crm_id': id}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_duplicate_check_history_view_form" model="ir.ui.view">
+        <field name="name">th_duplicate_check_history_view_form</field>
+        <field name="model">th.duplicate.check.history</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="th_name_lead_lose"/>
+                            <field name="th_ownership_id"/>
+                            <field name="th_status_group_id"/>
+                            <field name="th_status_detail_id"/>
+                            <field name="th_stage_id"/>
+                            <field name="th_major_id"/>
+                            <field name="th_graduation_system_id"/>
+                            <field name="th_admissions_station_id"/>
+                        </group>
+                        <group>
+                            <field name="th_admissions_region_id"/>
+                            <field name="th_registration_date"/>
+                            <field name="th_last_check"/>
+                            <field name="th_lead_b2b_id" optional="hide"/>
+                            <field name="th_lead_samp_id_old" optional="hide"/>
+                            <field name="th_lead_samp_id_new" optional="hide"/>
+                            <field name="th_description"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_duplicate_check_history_view_act" model="ir.actions.act_window">
+        <field name="name">Lịch sử kiểm tra trùng</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.duplicate.check.history</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="help" type="html">
+          <p class="oe_view_nocontent_create">
+            <!-- Add Text Here -->
+          </p><p>
+            <!-- More details about what a user can do with this object will be OK -->
+          </p>
+        </field>
+    </record>
+</odoo>

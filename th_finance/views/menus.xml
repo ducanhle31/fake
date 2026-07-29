@@ -1,0 +1,124 @@
+<odoo>
+
+    <!--    Ẩn Menu của base-->
+    <record id="account.menu_board_journal_1" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+    <record id="account.menu_action_account_payments_receivable" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+    <record id="account.menu_action_account_payments_payable" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+
+    <record id="account.menu_finance" model="ir.ui.menu">
+        <field name="name">Kế toán</field>
+        <field name="web_icon">th_finance,static/description/icon.png</field>
+    </record>
+
+        <record id="account.menu_finance" model="ir.ui.menu"
+            context="{'lang': 'vi_VN'}">
+        <field name="name">Kế toán</field>
+    </record>
+
+    <!--    Root Menu Tiền mặt, tiền gửi-->
+    <menuitem id="th_cash_and_deposit_menu"
+              name="Tiền mặt, tiền gửi"
+              parent="account.menu_finance"
+              sequence="10"/>
+
+    <menuitem id="th_bill_menu"
+              name="Hóa đơn"
+              parent="th_cash_and_deposit_menu"
+              sequence="0"/>
+    <menuitem id="th_account_customer_payment_menu"
+              name="Thu tiền hóa đơn theo khách hàng"
+              parent="th_bill_menu"
+              action="th_account_customer_payment_action"
+              groups="th_finance.group_th_account_customer_payment"
+              sequence="0"/>
+    <menuitem id="th_account_vendor_payment_menu"
+              name="Chi tiền hóa đơn theo nhà cung cấp"
+              parent="th_bill_menu"
+              action="th_account_vendor_payment_action"
+              groups="th_finance.group_th_account_vendor_payment"
+              sequence="1"/>
+
+    <!--    Root Menu Giao dịch nội bộ-->
+    <menuitem id="th_internal_transactions_menu"
+              name="Giao dịch nội bộ"
+              parent="account.menu_finance"
+              sequence="12"/>
+
+    <menuitem id="th_move_out_internal_type_menu"
+              name="Hóa đơn thu nội bộ"
+              parent="th_internal_transactions_menu"
+              action="th_action_move_out_internal_type"
+              groups="account.group_account_user"
+              sequence="0"/>
+    <menuitem id="th_move_in_internal_type_menu"
+              name="Hóa đơn chi nội bộ"
+              parent="th_internal_transactions_menu"
+              action="th_action_move_in_internal_type"
+              groups="account.group_account_user"
+              sequence="1"/>
+    <menuitem id="th_internal_transfer_menu"
+              name="Chuyển quỹ nội bộ"
+              parent="th_internal_transactions_menu"
+              action="th_internal_transfer_action"
+              groups="account.group_account_user"
+              sequence="2"/>
+
+    <!--    Root Menu Sổ thu chi-->
+    <menuitem id="th_receipt_expenditure_book_menu"
+              name="Sổ thu chi"
+              parent="account.menu_finance"
+              sequence="13"/>
+
+    <!--    Sổ thu-->
+    <menuitem id="th_inbound_receipt_expenditure_book_menu"
+              name="Sổ thu"
+              parent="th_receipt_expenditure_book_menu"
+              sequence="0"/>
+
+    <menuitem id="th_all_inbound_receipt_expenditure_book_menu"
+              name="Sổ thu tổng"
+              parent="th_inbound_receipt_expenditure_book_menu"
+              action="th_all_inbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="0"/>
+    <menuitem id="th_internal_inbound_receipt_expenditure_book_menu"
+              name="Sổ thu nội bộ"
+              parent="th_inbound_receipt_expenditure_book_menu"
+              action="th_internal_inbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="4"/>
+
+    <!--    Sổ chi-->
+    <menuitem id="th_outbound_receipt_expenditure_book_menu"
+              name="Sổ chi"
+              parent="th_receipt_expenditure_book_menu"
+              sequence="1"/>
+
+    <menuitem id="th_all_outbound_receipt_expenditure_book_menu"
+              name="Sổ chi tổng"
+              parent="th_outbound_receipt_expenditure_book_menu"
+              action="th_all_outbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="0"/>
+    <menuitem id="th_internal_outbound_receipt_expenditure_book_menu"
+              name="Sổ chi nội bộ"
+              parent="th_outbound_receipt_expenditure_book_menu"
+              action="th_internal_outbound_receipt_expenditure_book_action"
+              groups="account.group_account_user"
+              sequence="4"/>
+
+    <!--    Root Menu Sao kê-->
+    <menuitem id="th_account_statement_menu"
+              name="Sao kê"
+              parent="account.menu_finance"
+              action="th_finance.th_account_statement_action"
+              sequence="15"/>
+
+
+</odoo>
