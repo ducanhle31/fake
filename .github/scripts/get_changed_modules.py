@@ -77,4 +77,4 @@ if __name__ == "__main__":
         if modules:
             print(",".join(modules))
         else:
-            print("No modified modules detected. Default fallback: th_base")
+            print("th_base")
