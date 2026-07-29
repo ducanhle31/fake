@@ -86,6 +86,7 @@ jobs:
             wheel \
             psycopg2-binary \
             lxml \
+            lxml_html_clean \
             Pillow \
             pytz \
             pyOpenSSL \
