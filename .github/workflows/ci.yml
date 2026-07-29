@@ -104,6 +104,7 @@ jobs:
             polib \
             psutil \
             pydantic \
+            PyPDF2 \
             pypdf \
             python-dateutil \
             python-stdnum \
