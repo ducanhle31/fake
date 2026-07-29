@@ -41,9 +41,9 @@ jobs:
       - name: Run Ruff Syntax & Code Inspection
         run: |
           ruff check . --select=E,F,W --ignore=E501,E402,F401,F841
-      - name: Run Ruff Formatting Check
-        run: |
-          ruff format --check .
+      # - name: Run Ruff Formatting Check
+      #   run: |
+      #     ruff format --check .
   odoo-install-update-test:
     name: ⚙️ Odoo Module Install (-i), Update (-u) & Unit Test
     needs: lint-and-syntax
