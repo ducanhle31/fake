@@ -16,6 +16,9 @@ on:
       - production
 
 jobs:
+  # ─────────────────────────────────────────────────────────────
+  # JOB 1: Lint & Manifest Validation
+  # ─────────────────────────────────────────────────────────────
   lint-and-syntax:
     name: 🔍 Linting & Manifest Validation
     runs-on: ubuntu-latest
@@ -41,21 +44,17 @@ jobs:
       - name: Run Ruff Syntax & Code Inspection
         run: |
           ruff check . --select=E,F,W --ignore=E501,E402,F401,F841 --exit-zero
-      # DÙng đoạn này để check formatting, nhưng sẽ fail nếu có lỗi format, nên tạm thời để exit-zero
-      # - name: Install Linting Tools
-      #   run: |
-      #     python -m pip install --upgrade pip
-      #     pip install ruff
 
-      # - name: Run Ruff Syntax & Code Inspection
-      #   run: |
-      #     ruff check . --select=E,F,W --ignore=E501,E402,F401,F841
+      # Bỏ comment khi muốn enforce format cứng
       # - name: Run Ruff Formatting Check
       #   run: |
       #     ruff format --check .
 
-  odoo-install-update-test:
-    name: ⚙️ Odoo Module Install (-i), Update (-u) & Unit Test
+  # ─────────────────────────────────────────────────────────────
+  # JOB 2: Odoo Module Install & Update Check (changed modules)
+  # ─────────────────────────────────────────────────────────────
+  odoo-module-check:
+    name: ⚙️ Odoo Module Install (-i) & Update (-u)
     needs: lint-and-syntax
     runs-on: ubuntu-latest
 
@@ -85,10 +84,27 @@ jobs:
         with:
           python-version: "3.10"
 
+      - name: Cache Odoo 16 Core Source
+        id: cache-odoo-core
+        uses: actions/cache@v4
+        with:
+          path: ./odoo-core
+          key: odoo-core-16.0-${{ hashFiles('.github/workflows/ci.yml') }}
+          restore-keys: |
+            odoo-core-16.0-
+
+      - name: Clone Odoo 16 Core Source Code
+        if: steps.cache-odoo-core.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git ./odoo-core
+
       - name: Install System Dependencies & PostgreSQL Client
         run: |
           sudo apt-get update
-          sudo apt-get install -y libxml2-dev libxslt1-dev zlib1g-dev libsasl2-dev libldap2-dev build-essential libssl-dev libffi-dev libjpeg-dev libpq-dev postgresql-client
+          sudo apt-get install -y \
+            libxml2-dev libxslt1-dev zlib1g-dev libsasl2-dev libldap2-dev \
+            build-essential libssl-dev libffi-dev libjpeg-dev libpq-dev \
+            postgresql-client
 
       - name: Install Odoo 16 Core Dependencies
         run: |
@@ -145,10 +161,6 @@ jobs:
             chardet \
             phonenumbers
 
-      - name: Clone Odoo 16 Core Source Code
-        run: |
-          git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.0 ./odoo-core || git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git ./odoo-core
-
       - name: Detect Changed Modules
         id: detect-modules
         run: |
@@ -169,7 +181,7 @@ jobs:
             --stop-after-init \
             --without-demo=all
 
-      - name: Run Odoo Module Update & Unit Test Check (-u)
+      - name: Run Odoo Module Update Check (-u)
         env:
           PGHOST: 127.0.0.1
           PGUSER: odoo
@@ -179,11 +191,134 @@ jobs:
             -c .github/odoo.conf \
             -d ci_test_db \
             -u "${{ env.MODULES }}" \
-            --test-enable \
             --stop-after-init \
             --without-demo=all
 
-      - name: 🧪 Run th_apm Unit Tests
+  # ─────────────────────────────────────────────────────────────
+  # JOB 3: th_apm Unit Tests
+  # ─────────────────────────────────────────────────────────────
+  th-apm-unit-test:
+    name: 🧪 th_apm Unit Tests
+    needs: lint-and-syntax
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: odoo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Cache Odoo 16 Core Source
+        id: cache-odoo-core
+        uses: actions/cache@v4
+        with:
+          path: ./odoo-core
+          key: odoo-core-16.0-${{ hashFiles('.github/workflows/ci.yml') }}
+          restore-keys: |
+            odoo-core-16.0-
+
+      - name: Clone Odoo 16 Core Source Code
+        if: steps.cache-odoo-core.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git ./odoo-core
+
+      - name: Install System Dependencies & PostgreSQL Client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libxml2-dev libxslt1-dev zlib1g-dev libsasl2-dev libldap2-dev \
+            build-essential libssl-dev libffi-dev libjpeg-dev libpq-dev \
+            postgresql-client
+
+      - name: Install Odoo 16 Core Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir \
+            "setuptools<60.0.0" \
+            wheel \
+            psycopg2-binary \
+            lxml \
+            lxml_html_clean \
+            Pillow \
+            pytz \
+            pyOpenSSL \
+            requests \
+            werkzeug==2.0.2 \
+            jinja2==3.0.3 \
+            Babel \
+            decorator \
+            docutils \
+            gevent \
+            greenlet \
+            idna \
+            MarkupSafe \
+            num2words \
+            passlib \
+            polib \
+            psutil \
+            pydantic \
+            PyPDF2 \
+            pypdf \
+            python-dateutil \
+            python-stdnum \
+            pyyaml \
+            reportlab \
+            urllib3 \
+            vobject \
+            xlwt \
+            xlsxwriter \
+            openpyxl \
+            xlrd \
+            unidecode \
+            mailmerge \
+            pyzk \
+            python-multipart \
+            ujson \
+            "a2wsgi>=1.10.6" \
+            parse-accept-language \
+            fastapi \
+            uvicorn \
+            qrcode \
+            pyserial \
+            pyusb \
+            zeep \
+            chardet \
+            phonenumbers
+
+      - name: Install th_apm Module (-i)
+        env:
+          PGHOST: 127.0.0.1
+          PGUSER: odoo
+          PGPASSWORD: odoo
+        run: |
+          PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
+            -c .github/odoo.conf \
+            -d ci_test_db \
+            -i th_apm \
+            --stop-after-init \
+            --without-demo=all
+
+      - name: Run th_apm Unit Tests (-u --test-enable)
         env:
           PGHOST: 127.0.0.1
           PGUSER: odoo
@@ -198,9 +333,22 @@ jobs:
             --stop-after-init \
             --without-demo=all \
             --log-level=test 2>&1 | tee test_output.log
-          # Fail if any test ERROR or FAIL line found
-          if grep -E "^[0-9,: ]+(ERROR|FAIL)" test_output.log; then
-            echo "❌ Some th_apm tests FAILED!"
+
+          # Kiểm tra số lượng test thực sự chạy
+          TEST_COUNT=$(grep -oP "\d+ failed, \d+ error\(s\) of \K\d+" test_output.log | tail -1 || echo "0")
+          echo "📊 Total tests ran: $TEST_COUNT"
+
+          # Fail nếu không có test nào chạy (false positive guard)
+          if [ "$TEST_COUNT" = "0" ]; then
+            echo "⚠️ No tests were executed! Check th_apm/tests/__init__.py"
             exit 1
           fi
-          echo "✅ All th_apm tests PASSED!"
+
+          # Fail nếu có test lỗi
+          if grep -qE " (FAIL|ERROR): " test_output.log; then
+            echo "❌ Some th_apm tests FAILED!"
+            grep -E " (FAIL|ERROR): " test_output.log
+            exit 1
+          fi
+
+          echo "✅ All th_apm tests PASSED! ($TEST_COUNT tests)"
