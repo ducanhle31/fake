@@ -100,7 +100,7 @@ jobs:
             Babel decorator docutils gevent greenlet idna MarkupSafe \
             num2words passlib polib psutil pydantic PyPDF2 pypdf \
             python-dateutil python-stdnum pyyaml reportlab urllib3 vobject \
-            xlwt xlsxwriter openpyxl xlrd unidecode mailmerge pyzk \
+            xlwt xlsxwriter openpyxl xlrd unidecode docx-mailmerge2 pyzk \
             python-multipart ujson "a2wsgi>=1.10.6" parse-accept-language \
             fastapi uvicorn qrcode pyserial pyusb zeep chardet phonenumbers
 
@@ -202,7 +202,7 @@ jobs:
             Babel decorator docutils gevent greenlet idna MarkupSafe \
             num2words passlib polib psutil pydantic PyPDF2 pypdf \
             python-dateutil python-stdnum pyyaml reportlab urllib3 vobject \
-            xlwt xlsxwriter openpyxl xlrd unidecode mailmerge pyzk \
+            xlwt xlsxwriter openpyxl xlrd unidecode docx-mailmerge2 pyzk \
             python-multipart ujson "a2wsgi>=1.10.6" parse-accept-language \
             fastapi uvicorn qrcode pyserial pyusb zeep chardet phonenumbers
 
