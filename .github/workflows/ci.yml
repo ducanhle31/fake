@@ -15,6 +15,12 @@ on:
       - master
       - production
 
+# Các bước dùng chung — tránh lặp code
+env:
+  PYTHON_VERSION: "3.10"
+  ODOO_CONF: .github/odoo.conf
+  ODOO_DB: ci_test_db
+
 jobs:
   # ─────────────────────────────────────────────────────────────
   # JOB 1: Lint & Manifest Validation
@@ -22,39 +28,26 @@ jobs:
   lint-and-syntax:
     name: 🔍 Linting & Manifest Validation
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python 3.10
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: Validate Odoo __manifest__.py Files
-        run: |
-          python .github/scripts/check_manifests.py
+      - name: Validate __manifest__.py Files
+        run: python .github/scripts/check_manifests.py
 
-      - name: Install Linting Tools
+      - name: Install & Run Ruff
         run: |
-          python -m pip install --upgrade pip
           pip install ruff
-
-      - name: Run Ruff Syntax & Code Inspection
-        run: |
           ruff check . --select=E,F,W --ignore=E501,E402,F401,F841 --exit-zero
 
-      # Bỏ comment khi muốn enforce format cứng
-      # - name: Run Ruff Formatting Check
-      #   run: |
-      #     ruff format --check .
-
   # ─────────────────────────────────────────────────────────────
-  # JOB 2: Odoo Module Install & Update (changed modules only)
+  # JOB 2: Odoo Module Install & Update (changed modules)
   # ─────────────────────────────────────────────────────────────
   odoo-module-check:
-    name: ⚙️ Odoo Module Install & Update
+    name: ⚙️ Module Install & Update Check
     needs: lint-and-syntax
     runs-on: ubuntu-latest
 
@@ -74,41 +67,33 @@ jobs:
           --health-retries 5
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up Python 3.10
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: Cache Odoo 16 Core Source
-        id: cache-odoo-core
+      - name: Cache Odoo Core
+        id: cache-odoo
         uses: actions/cache@v4
         with:
           path: ./odoo-core
           key: odoo-core-16.0-${{ hashFiles('.github/workflows/ci.yml') }}
-          restore-keys: |
-            odoo-core-16.0-
 
-      - name: Clone Odoo 16 Core Source Code
-        if: steps.cache-odoo-core.outputs.cache-hit != 'true'
-        run: |
-          git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git ./odoo-core
+      - name: Clone Odoo Core (if not cached)
+        if: steps.cache-odoo.outputs.cache-hit != 'true'
+        run: git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git ./odoo-core
 
-      - name: Install System Dependencies
+      - name: Install System & Python Dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
             libxml2-dev libxslt1-dev zlib1g-dev libsasl2-dev libldap2-dev \
             build-essential libssl-dev libffi-dev libjpeg-dev libpq-dev \
             postgresql-client
-
-      - name: Install Odoo 16 Core Dependencies
-        run: |
-          python -m pip install --upgrade pip
+          pip install --upgrade pip
           pip install --no-cache-dir \
             "setuptools<60.0.0" wheel psycopg2-binary lxml lxml_html_clean \
             Pillow pytz pyOpenSSL requests werkzeug==2.0.2 jinja2==3.0.3 \
@@ -122,56 +107,51 @@ jobs:
       - name: Detect Changed Modules
         run: |
           MODULES=$(python .github/scripts/get_changed_modules.py)
-          echo "Detected changed modules: $MODULES"
+          echo "Changed modules: $MODULES"
           echo "MODULES=$MODULES" >> $GITHUB_ENV
 
-      - name: Install Changed Modules (-i)
+      - name: Install Modules (-i)
         env:
           PGHOST: 127.0.0.1
           PGUSER: odoo
           PGPASSWORD: odoo
         run: |
           PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
-            -c .github/odoo.conf \
-            -d ci_test_db \
+            -c ${{ env.ODOO_CONF }} -d ${{ env.ODOO_DB }} \
             -i "${{ env.MODULES }}" \
-            --stop-after-init \
-            --without-demo=all
+            --stop-after-init --without-demo=all
 
-      - name: Update Changed Modules (-u)
+      - name: Update Modules (-u)
         env:
           PGHOST: 127.0.0.1
           PGUSER: odoo
           PGPASSWORD: odoo
         run: |
           PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
-            -c .github/odoo.conf \
-            -d ci_test_db \
+            -c ${{ env.ODOO_CONF }} -d ${{ env.ODOO_DB }} \
             -u "${{ env.MODULES }}" \
-            --stop-after-init \
-            --without-demo=all
+            --stop-after-init --without-demo=all
 
   # ─────────────────────────────────────────────────────────────
-  # JOB 3: Unit Tests — Matrix (mỗi module = 1 node riêng)
+  # JOB 3: Unit Tests — chạy SAU job 2, mỗi module 1 node riêng
+  # Thêm module: bỏ comment dòng tương ứng trong matrix bên dưới
   # ─────────────────────────────────────────────────────────────
   module-unit-tests:
-    name: "🧪 Unit Test: ${{ matrix.module }}"
-    needs: lint-and-syntax
+    name: "🧪 ${{ matrix.module }}"
+    needs: odoo-module-check # ← tuần tự: chờ job 2 xong mới chạy
     runs-on: ubuntu-latest
 
-    # ── Thêm/bỏ module tại đây ──────────────────────────────────
     strategy:
-      fail-fast: false          # module khác vẫn chạy dù 1 module fail
+      fail-fast: false
       matrix:
         module:
           - th_apm
-          # - th_apm_b2b      # bỏ comment để bật thêm module
+          # - th_apm_b2b
           # - th_crm
           # - th_crm_b2b
           # - th_srm
           # - th_fastapi_form
           # - th_project_itc
-    # ────────────────────────────────────────────────────────────
 
     services:
       postgres:
@@ -189,41 +169,33 @@ jobs:
           --health-retries 5
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up Python 3.10
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: ${{ env.PYTHON_VERSION }}
 
-      - name: Cache Odoo 16 Core Source
-        id: cache-odoo-core
+      - name: Cache Odoo Core
+        id: cache-odoo
         uses: actions/cache@v4
         with:
           path: ./odoo-core
           key: odoo-core-16.0-${{ hashFiles('.github/workflows/ci.yml') }}
-          restore-keys: |
-            odoo-core-16.0-
 
-      - name: Clone Odoo 16 Core Source Code
-        if: steps.cache-odoo-core.outputs.cache-hit != 'true'
-        run: |
-          git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git ./odoo-core
+      - name: Clone Odoo Core (if not cached)
+        if: steps.cache-odoo.outputs.cache-hit != 'true'
+        run: git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git ./odoo-core
 
-      - name: Install System Dependencies
+      - name: Install System & Python Dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
             libxml2-dev libxslt1-dev zlib1g-dev libsasl2-dev libldap2-dev \
             build-essential libssl-dev libffi-dev libjpeg-dev libpq-dev \
             postgresql-client
-
-      - name: Install Odoo 16 Core Dependencies
-        run: |
-          python -m pip install --upgrade pip
+          pip install --upgrade pip
           pip install --no-cache-dir \
             "setuptools<60.0.0" wheel psycopg2-binary lxml lxml_html_clean \
             Pillow pytz pyOpenSSL requests werkzeug==2.0.2 jinja2==3.0.3 \
@@ -241,41 +213,34 @@ jobs:
           PGPASSWORD: odoo
         run: |
           PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
-            -c .github/odoo.conf \
-            -d ci_test_db \
+            -c ${{ env.ODOO_CONF }} -d ${{ env.ODOO_DB }} \
             -i ${{ matrix.module }} \
-            --stop-after-init \
-            --without-demo=all
+            --stop-after-init --without-demo=all
 
-      - name: Run ${{ matrix.module }} Unit Tests
+      - name: Run Unit Tests for ${{ matrix.module }}
         env:
           PGHOST: 127.0.0.1
           PGUSER: odoo
           PGPASSWORD: odoo
         run: |
           PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
-            -c .github/odoo.conf \
-            -d ci_test_db \
+            -c ${{ env.ODOO_CONF }} -d ${{ env.ODOO_DB }} \
             -u ${{ matrix.module }} \
             --test-enable \
             --test-tags /${{ matrix.module }} \
-            --stop-after-init \
-            --without-demo=all \
+            --stop-after-init --without-demo=all \
             --log-level=test 2>&1 | tee test_output.log
 
-          # Kiểm tra số lượng test thực sự chạy
           TEST_COUNT=$(grep -oP "\d+ failed, \d+ error\(s\) of \K\d+" test_output.log | tail -1 || echo "0")
-          echo "📊 Total tests ran: $TEST_COUNT"
+          echo "📊 Tests ran: $TEST_COUNT"
 
-          # Fail nếu không có test nào chạy
           if [ "$TEST_COUNT" = "0" ]; then
-            echo "⚠️ No tests executed! Check ${{ matrix.module }}/tests/__init__.py"
+            echo "⚠️ No tests ran! Check ${{ matrix.module }}/tests/__init__.py"
             exit 1
           fi
 
-          # Fail nếu có test lỗi
           if grep -qE " (FAIL|ERROR): " test_output.log; then
-            echo "❌ Some tests in ${{ matrix.module }} FAILED!"
+            echo "❌ FAILED tests in ${{ matrix.module }}:"
             grep -E " (FAIL|ERROR): " test_output.log
             exit 1
           fi
