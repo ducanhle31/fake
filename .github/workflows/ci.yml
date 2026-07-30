@@ -182,3 +182,25 @@ jobs:
             --test-enable \
             --stop-after-init \
             --without-demo=all
+
+      - name: 🧪 Run th_apm Unit Tests
+        env:
+          PGHOST: 127.0.0.1
+          PGUSER: odoo
+          PGPASSWORD: odoo
+        run: |
+          PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
+            -c .github/odoo.conf \
+            -d ci_test_db \
+            -u th_apm \
+            --test-enable \
+            --test-tags /th_apm \
+            --stop-after-init \
+            --without-demo=all \
+            --log-level=test 2>&1 | tee test_output.log
+          # Fail if any test ERROR or FAIL line found
+          if grep -E "^[0-9,: ]+(ERROR|FAIL)" test_output.log; then
+            echo "❌ Some th_apm tests FAILED!"
+            exit 1
+          fi
+          echo "✅ All th_apm tests PASSED!"
