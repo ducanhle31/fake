@@ -32,6 +32,35 @@ class InternshipConditions(models.Model):
             elif action == 'delete':
                 self.sudo().th_func_delete(val)
 
+class ExemptedSubject(models.Model):
+    _name = "th.exempted.subject"
+    _inherit = ["th.exempted.subject", "th.intermediate.table"]
+
+    th_exempted_subject_b2b_id = fields.Integer("Id tình trạng miễn môn B2B", copy=False)
+
+    def get_data_sync(self, rec, is_mapping=True):
+        data = {
+            'name': rec.name if rec.name else False,
+        }
+        data_send = data.copy()
+        return data, data_send
+
+    @api.model
+    def th_trigger_exempted_subject(self, records, action):
+        for rec in records:
+            th_data, th_data_send = self.get_data_sync(rec)
+            val = {
+                'name': rec.name,
+                'th_type_sync': 'ontime',
+                'th_internal_id': rec.id,
+                'th_data': th_data,
+                'th_system': 'b2b',
+            }
+            if action == 'create_or_update':
+                val['th_data_send'] = th_data_send
+                self.sudo().th_func_create_or_update(val)
+            elif action == 'delete':
+                self.sudo().th_func_delete(val)
 
 class SubjectRegistrationStatus(models.Model):
     _name = "th.subject.registration.status"

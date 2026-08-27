@@ -74,7 +74,7 @@
                     <group string="Tài sản cấp phát">
                         <field name="th_maintenance_equipment_ids" nolabel="1" colspan="2"
                                attrs="{'readonly': [('state', 'in', ['confirm', 'cancel'])]}"
-                               domain="[('th_equipment_states','=','stock'),('employee_id','=',False),('department_id','=',False)]">
+                               domain="[('th_equipment_states','=','stock')]">
                             <tree create="0" delete="0" editable="bottom">
                                 <field name="th_default_code" string="Mã tài sản"/>
                                 <field name="name" string="Tên tài sản"/>

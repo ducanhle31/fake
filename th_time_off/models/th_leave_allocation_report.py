@@ -11,7 +11,7 @@ class ThLeaveAllocationReport(models.Model):
 
     th_department_id = fields.Many2one('hr.department', string="Phòng ban", related="th_employee_id.department_id", readonly=True)
     th_employee_id = fields.Many2one('hr.employee', string="Nhân viên", readonly=True)
-    th_registration_number = fields.Char(string="Mã nhân viên", compute="_compute_th_registration_number")
+    th_registration_number = fields.Char(string="Mã nhân viên", compute="_cumpute_th_registration_number")
     th_holiday_status_id = fields.Many2one(comodel_name="hr.leave.type", string="Loại nghỉ")
     th_leave_allocation_id = fields.One2many(comodel_name="hr.leave.allocation", inverse_name='th_leave_allocation_report_id', string="Cấp phát")
     th_date_from = fields.Date(string="Từ ngày", default=fields.Date.today().replace(month=1, day=1))
@@ -21,7 +21,7 @@ class ThLeaveAllocationReport(models.Model):
     th_remaining_days = fields.Float(string="Số ngày còn lại", compute="_compute_th_remaining_days")
 
     @api.depends('th_employee_id')
-    def _compute_th_registration_number(self):
+    def _cumpute_th_registration_number(self):
         for rec in self:
             rec.th_registration_number = rec.th_employee_id.registration_number if rec.th_employee_id else False
 

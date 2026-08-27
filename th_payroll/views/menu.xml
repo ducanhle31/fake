@@ -1,69 +1,156 @@
 <odoo>
-    <data>
-        <!--Ghi đè menu của base-->
-        <record id="hr_payroll.menu_hr_payroll_root" model="ir.ui.menu">
-            <field name="groups_id"
-                   eval="[(3, ref('hr_payroll.group_hr_payroll_employee_manager')),
-                          (3, ref('hr_contract.group_hr_contract_employee_manager')),
-                          (4, ref('th_payroll.th_group_hr_payroll_employee'))]"/>
-        </record>
-        <record id="hr_payroll.menu_hr_payroll_payslips" model="ir.ui.menu">
-            <field name="groups_id"
-                   eval="[(3, ref('hr_payroll.group_hr_payroll_manager')),
-                          (4, ref('th_payroll.th_group_hr_payroll_employee'))]"/>
-        </record>
-        <record id="hr_payroll.menu_hr_payroll_employee_payslips" model="ir.ui.menu">
-            <field name="groups_id"
-                   eval="[(3, ref('hr_payroll.group_hr_payroll_user')),
-                          (4, ref('th_payroll.th_group_hr_payroll_employee'))]"/>
-        </record>
-        <menuitem id="hr_payroll.menu_hr_payslip_run"
-                  name="Đợt lương"
-                  sequence="80"
-                  groups="hr_payroll.group_hr_payroll_user"
-                  parent="hr_payroll.menu_hr_payroll_payslips"/>
+    <record model="ir.actions.server" id="action_confirm_from_work_entries">
+        <field name="name">Chốt công</field>
+        <field name="model_id" ref="model_hr_work_entry"/>
+        <field name="binding_model_id" ref="model_hr_work_entry"/>
+        <field name="state">code</field>
+        <field name="code">
+            action = env['hr.work.entry'].confirm_attendance_work_entry()
+        </field>
+    </record>
 
-        <menuitem id="hr_work_entry_contract_enterprise.menu_hr_work_entry_type_view"
-                  parent="hr_work_entry_contract_enterprise.menu_hr_work_entry_configuration"
-                  groups="hr_payroll.group_hr_payroll_manager"/>
-        <menuitem id="hr_work_entry_contract_enterprise.menu_resource_calendar_view"
-                  parent="hr_work_entry_contract_enterprise.menu_hr_work_entry_configuration"
-                  groups="hr_payroll.group_hr_payroll_manager"/>
+    <record id="th_action_hr_payslip_run_form" model="ir.actions.act_window">
+        <field name="name">Đợt trả lương</field>
+        <field name="res_model">hr.payslip.run</field>
+        <field name="view_mode">form</field>
+        <field name="search_view_id" ref="hr_payroll.hr_payslip_run_filter"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+                          (0, 0, {'view_mode': 'form', 'view_id': ref('th_payroll.create_hr_payslip_run_form_inherit')})]"/>
+    </record>
 
-        <menuitem id="th_import_data_menu_action"
-                  name="Import dữ liệu"
-                  parent="hr_work_entry_contract_enterprise.menu_hr_payroll_root"
-                  groups="hr_payroll.group_hr_payroll_user"
-                  action="th_open_import_data_action"
-                  sequence="90"/>
+    <record id="th_my_payslip_action" model="ir.actions.act_window">
+        <field name="name">Phiếu lương của tôi</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">hr.payslip</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('employee_id.user_id', '=', uid)]</field>
+    </record>
 
-        <record id="hr_payroll.menu_hr_payroll_employees_root" model="ir.ui.menu">
-            <field name="groups_id"
-                   eval="[(3, ref('hr_payroll.group_hr_payroll_employee_manager')),
-                          (4, ref('hr_payroll.group_hr_payroll_user'))]"/>
-        </record>
-        <menuitem id="th_history_salary_menu_action"
-                  name="Lịch sử lương"
-                  action="th_contract_action_salary_history"
-                  parent="hr_payroll.menu_hr_payroll_employees_root"
-                  sequence="40"/>
-        <menuitem id="th_rank_code_view_menu"
-                  name="Mã ngạch"
-                  parent="hr_payroll.menu_hr_payroll_employees_root"
-                  action="th_rank_code_view_act"
-                  sequence="30"/>
+    <menuitem id="th_my_payslip_menu_root"
+      name="Phiếu lương của tôi"
+      action="th_my_payslip_action"
+      parent="hr_work_entry_contract_enterprise.menu_hr_payroll_root"
+      sequence="41"/>
 
-        <!--Menu item Khiếu nại lương dưới Payroll -->
-        <menuitem id="th_payroll_menu_complaint"
-                  name="Khiếu nại lương"
-                  parent="hr_work_entry_contract_enterprise.menu_hr_payroll_root"
-                  groups="th_payroll.th_group_hr_payroll_employee"
-                  action="th_payslip_complaint_action"
-                  sequence="70"/>
+    <record id="hr_payroll.menu_hr_payroll_dashboard_root" model="ir.ui.menu">
+        <field name="sequence">2</field>
+    </record>
 
-        <menuitem id="menu_export_payroll_report"
-                  name="Xuất báo cáo Payroll"
-                  parent="hr_payroll.menu_hr_payroll_report"
-                  action="action_export_payroll_report_wizard"/>
-    </data>
+    <menuitem id="th_action_hr_payslip_run_root" name="Đợt trả lương" parent="hr_payroll.menu_hr_payroll_payslips" action="th_action_hr_payslip_run_form" sequence="1"/>
+
+    <record id="hr_work_entry_contract_enterprise.menu_hr_payroll_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(3, ref('hr_payroll.group_hr_payroll_user')), (3, ref('hr_contract.group_hr_contract_employee_manager'))]" />
+    </record>
+    <record id="hr_work_entry_contract_enterprise.menu_hr_payroll_work_entries_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('hr_payroll.group_hr_payroll_user'), ref('hr_payroll.group_hr_payroll_manager')])]" />
+    </record>
+    <record id="hr_work_entry_contract_enterprise.menu_hr_payroll_configuration" model="ir.ui.menu">
+        <field name="groups_id" eval="[(6, 0, [ref('hr_payroll.group_hr_payroll_manager')])]" />
+    </record>
+
+<!--    <menuitem id="th_kpi_menu_root" parent="hr_work_entry_contract_enterprise.menu_hr_payroll_root" name="KPI" sequence="90" groups="hr_payroll.group_hr_payroll_user">-->
+        <menuitem id="th_kpi_menu" parent="hr_payroll.menu_hr_payroll_payslips" action="th_kpi_action" name="Lương KPI" sequence="2"/>
+        <menuitem id="th_kpi_type_menu" parent="hr_payroll.menu_hr_salary_configuration" action="th_kpi_type_action" name="KPI Type" sequence="20"/>
+<!--    </menuitem>-->
+
+    <record id="hr_payroll.menu_report_payroll" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+    <record id="hr_payroll.menu_hr_work_entry_report" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+    <record id="hr_payroll.menu_hr_payroll_attachment_salary_report" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+    <record id="hr_payroll.menu_hr_payroll_employee_payslips_to_pay" model="ir.ui.menu">
+        <field name="active">True</field>
+        <field name="sequence">111</field>
+    </record>
+    <record id="hr_payroll.menu_hr_payroll_employee_payslips" model="ir.ui.menu">
+        <field name="active">False</field>
+    </record>
+
+
+<!--    <menuitem id="aum_payroll_report_menu_action"-->
+<!--              action="aum_payroll_report_action"-->
+<!--              parent="hr_payroll.menu_hr_payroll_report"-->
+<!--              groups="base.group_no_one"-->
+<!--              sequence="15"/>-->
+
+
+    <menuitem id="transfer_money_report_bank_menu_root"
+          name="Bank report"
+          parent="hr_payroll.menu_hr_payroll_report"
+          sequence="90"
+          groups="base.group_no_one"
+    >
+<!--        <menuitem id="transfer_money_report_menu_action"-->
+<!--              name="Transfer money in batches outside of TCB"-->
+<!--              action="transfer_money_report_action"-->
+<!--              sequence="20"-->
+<!--        />-->
+<!--        <menuitem id="transfer_money_in_report_menu_action"-->
+<!--              name="Transfer money in batches inside of TCB"-->
+<!--              action="transfer_money_in_report_action"-->
+<!--              sequence="25"-->
+<!--        />-->
+<!--        <menuitem id="salary_payment_out_report_menu_action"-->
+<!--              name="Non-TCB salary payment"-->
+<!--              action="salary_payment_out_report_action"-->
+<!--              sequence="30"-->
+<!--        />-->
+<!--        <menuitem id="salary_payment_in_report_menu_action"-->
+<!--              name="Payroll in TCB"-->
+<!--              action="salary_payment_in_report_action"-->
+<!--              sequence="35"-->
+<!--        />-->
+        <menuitem id="bank_report_menu"
+              action="bank_report_action"
+              groups="base.group_no_one"
+              sequence="15"/>
+    </menuitem>
+    <!-- <menuitem id="transfer_money_report_tax_menu_root"
+          name="Tax report"
+          parent="hr_payroll.menu_hr_payroll_report"
+          sequence="90"
+    >
+        <menuitem id="personal_tax_report_menu_action"
+              name="Personal tax"
+              action="personal_tax_report_action"
+              sequence="10"
+        />
+    </menuitem> -->
+
+    <menuitem id="transfer_money_report_union_menu_root"
+          name="Union report"
+          parent="hr_payroll.menu_hr_payroll_report"
+          sequence="90"
+    >
+    </menuitem>
+
+    <record id="hr_payroll.menu_hr_salary_rule_category" model="ir.ui.menu">
+        <field name="groups_id" eval="[(5,0,0)]" />
+    </record>
+
+    <record id="hr_payroll.menu_action_hr_salary_rule_parameter" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('base.group_no_one'))]"/>
+    </record>
+
+    <menuitem id="th_salary_management_root" name="Quản lý lương" parent="hr_work_entry_contract_enterprise.menu_hr_payroll_root" sequence="62" groups="hr_payroll.group_hr_payroll_user"/>
+    <record id="th_employee.th_salary_menu_root" model="ir.ui.menu">
+        <field name="parent_id" ref="th_payroll.th_salary_management_root"/>
+    </record>
+    <record id="hr_payroll.menu_hr_payroll_payslips" model="ir.ui.menu">
+        <field name="parent_id" ref="th_payroll.th_salary_management_root"/>
+    </record>
+    <menuitem id="th_salary_advance_request_menu" parent="th_payroll.th_salary_management_root"
+          action="salary_advance_request_action" name="Salary Advance" sequence="75"/>
+
+    <record id="hr_payroll.menu_hr_payroll_report" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('hr_payroll.group_hr_payroll_user'))]" />
+    </record>
+
+    <record id="hr_work_entry_contract_enterprise.menu_hr_payroll_work_entries_root" model="ir.ui.menu">
+        <field name="groups_id" eval="[(4, ref('hr_payroll.group_hr_payroll_employee_manager'))]" />
+    </record>
 </odoo>

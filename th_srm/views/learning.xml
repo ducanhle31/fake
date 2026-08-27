@@ -53,66 +53,24 @@
                             </div>
                         </group>
                     </group>
-<!--                    <group>-->
-<!--                        <group string="Điều kiện">-->
-<!--                            <field name="th_origin_id" attrs="{'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>-->
-<!--&lt;!&ndash;                            <field name="th_major_id" domain="th_domain_major" widget="many2many_tags"&ndash;&gt;-->
-<!--&lt;!&ndash;                                   attrs="{'invisible': [('th_origin_id', '=', False)], 'readonly': [('th_status', '!=', 'draft')]}" options="{'no_quick_create': True, 'no_create_edit': True}"/>&ndash;&gt;-->
-<!--                            <field name="th_domain_major" invisible="1"/>-->
-<!--                            <field name="th_number_contact" attrs="{'invisible': [('th_number_contact', '=', 0)]}"/>-->
-<!--                            <button name="action_view_details_students_find" type="object" class="btn-primary fa fa-users"-->
-<!--                                    attrs="{'invisible': [('th_origin_id', '=', False)]}" title="Tìm kiếm danh sách sinh viên"/>-->
-<!--                        </group>-->
-                    <group string="Thông tin">
-                        <field name="th_team_user" widget="radio" options="{'horizontal': true}" attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
-                        <field name="th_team_id"
-                               attrs="{'invisible': [('th_team_user', '=', 'individual')], 'required': [('th_team_user', '=', 'team')], 'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>
-                        <field name="th_individual_id"
-                               attrs="{'invisible': [('th_team_user', '=', 'team')], 'required': [('th_team_user', '=', 'individual')], 'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>
+                    <group>
+                        <group string="Điều kiện">
+                            <field name="th_origin_id" attrs="{'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>
+<!--                            <field name="th_major_id" domain="th_domain_major" widget="many2many_tags"-->
+<!--                                   attrs="{'invisible': [('th_origin_id', '=', False)], 'readonly': [('th_status', '!=', 'draft')]}" options="{'no_quick_create': True, 'no_create_edit': True}"/>-->
+                            <field name="th_domain_major" invisible="1"/>
+                            <field name="th_number_contact" attrs="{'invisible': [('th_number_contact', '=', 0)]}"/>
+                            <button name="action_view_details_students_find" type="object" class="btn-primary fa fa-users"
+                                    attrs="{'invisible': [('th_origin_id', '=', False)]}" title="Tìm kiếm danh sách sinh viên"/>
+                        </group>
+                        <group string="Thông tin">
+                            <field name="th_team_user" widget="radio" options="{'horizontal': true}" attrs="{'readonly': [('th_status', '!=', 'draft')]}"/>
+                            <field name="th_team_id"
+                                   attrs="{'invisible': [('th_team_user', '=', 'individual')], 'required': [('th_team_user', '=', 'team')], 'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_individual_id"
+                                   attrs="{'invisible': [('th_team_user', '=', 'team')], 'required': [('th_team_user', '=', 'individual')], 'readonly': [('th_status', '!=', 'draft')]}" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
                     </group>
-<!--                    </group>-->
-                    <notebook>
-                    <page string="Danh Sách Sinh Viên" name="student_list_learning_period">
-
-                        <!-- Upload file -->
-                        <field name="file"
-                               filename="file_name"
-                               string="Excel file"
-                               attrs="{'readonly':[('th_list_student_in_learning_period_ids','!=',[])]}"/>
-
-                        <field name="file_name" invisible="1"/>
-
-                        <!-- File Mẫu -->
-                        <button name="get_learning_period_template"
-                                string="File mẫu"
-                                type="object"
-                                class="btn-secondary"
-                                attrs="{'invisible':[('file','!=',False)]}"/>
-
-                        <!-- Button Import -->
-                        <button name="action_import_student_learning_list"
-                                string="Import"
-                                type="object"
-                                class="btn-secondary"
-                                attrs="{'invisible':[('th_list_student_in_learning_period_ids','!=',[])]}"/>
-
-                        <!-- One2many List -->
-                        <field name="th_list_student_in_learning_period_ids"
-                               widget="section_and_note_one2many"
-                               mode="tree"
-                               attrs="{'readonly': [('th_status', '!=', 'draft')]}"
-                               >
-                            <tree create="0" editable="bottom" no_open="1">
-                                <field name="th_code" readonly="1" optional="show"/>
-                                <field name="th_student_code" readonly="1" optional="hide"/>
-                                <field name="th_student_id" string="Họ và tên" readonly="1" optional="show"/>
-                                <field name="th_course" string="Khóa" optional="show"/>
-                                <field name="th_class" string="Lớp" optional="show"/>
-                            </tree>
-                        </field>
-
-                    </page>
-                </notebook>
                 </sheet>
                 <div class="oe_chatter">
                     <field name="message_follower_ids"/>

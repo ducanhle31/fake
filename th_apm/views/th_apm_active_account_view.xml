@@ -60,7 +60,6 @@
                                 <tree>
                                     <field name="th_function_call" optional="show"/>
                                     <field name="create_date" optional="show"/>
-                                    <field name="th_time_response" optional="show"/>
                                     <field name="state" optional="show"/>
                                     <field name="th_model" optional="hide"/>
                                     <field name="th_record_id" optional="hide"/>
@@ -107,6 +106,6 @@
         <field name="name">Trạng thái kích hoạt tài khoản</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.apm.active.account</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
     </record>
 </odoo>

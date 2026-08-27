@@ -247,6 +247,7 @@
         <field name="model">th.apm</field>
         <field name="arch" type="xml">
             <tree string="" default_order="th_last_check desc">
+                <field name="th_customer_code" widget="tree_url" options="{'th_view_id': %(th_apm_b2b.apm_lead_b2b_view_form)d, 'action_id': %(th_apm_b2b.apm_lead_view_b2b_act)d}" optional="show"/>
                 <field name="th_customer_code_aum" widget="tree_url" invisible="1"/>
                 <field name="th_last_check" widget="remaining_days" optional="show" readonly="1"/>
                 <field name="th_partner_id" optional="show"/>
@@ -565,7 +566,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="domain">[('th_after_sales_care', '!=', True)]</field>
         <field name="res_model">th.apm</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="view_ids" eval="[(5, 0, 0),
                 (0, 0, {'view_mode': 'tree', 'view_id': ref('apm_lead_b2b_view_tree')}),
                 (0, 0, {'view_mode': 'form', 'view_id': ref('apm_lead_b2b_view_form')}),
@@ -578,22 +579,14 @@
         <field name="domain">[('th_after_sales_care', '=', True)]</field>
         <field name="res_model">th.apm</field>
         <field name="context">{'create':0,'edit':0,'delete':0, 'is_after_order': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="view_ids" eval="[(5, 0, 0),
                 (0, 0, {'view_mode': 'tree', 'view_id': ref('th_apm_b2b.apm_lead_b2b_view_tree')}),
                 (0, 0, {'view_mode': 'form', 'view_id': ref('th_apm_b2b.apm_after_sale_b2b_view_form')}),
                 ]"/>
     </record>
 
-    <record id="apm_lead_b2b_view_tree_inherit" model="ir.ui.view">
-        <field name="name">apm_lead_b2b_view_tree_inherit</field>
-        <field name="model">th.apm</field>
-        <field name="inherit_id" ref="apm_lead_b2b_view_tree"/>
-        <field name="arch" type="xml">
-            <xpath expr="//tree/field[@name='th_customer_code_aum']" position="after">
-                <field name="th_customer_code" widget="tree_url" options="{'th_view_id': %(th_apm_b2b.apm_lead_b2b_view_form)d, 'action_id': %(th_apm_b2b.apm_lead_view_b2b_act)d}" optional="show"/>
-            </xpath>
-        </field>
-    </record>
+
+
 
 </odoo>

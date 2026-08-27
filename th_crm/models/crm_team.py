@@ -40,27 +40,9 @@ class CrmTeam(models.Model):
         for team in res:
             (team.member_ids + team.user_id).write({'th_manager_crm_ids': [(4, man.id) for man in team.th_leader_ids + team.user_id]})
             team.th_flag = json.dumps({'unknown': [flag, False]})
-        
-        # Lấy danh sách thành viên + trưởng nhóm
-        affected_user_ids = (
-            res.mapped('user_id').ids
-            + res.mapped('member_ids').ids
-        )
-        # Logic cập nhật đội nhóm trong lead nếu thay đổi thành viên + leader trong nhóm
-        # Áp dụng Queue Job để cập nhật đội nhóm trong lead
-        for user_id in affected_user_ids:
-            self.env['crm.lead'].with_delay(
-                channel='root.operation',
-                description=f'Cập nhật đội CRM trên cơ hội của user {user_id}'
-            ).th_sync_team_crm_user_ids_by_users([user_id])
-
         return res
 
     def write(self, vals):
-        # Lấy danh sách thành viên + trưởng nhóm trước đó
-        old_user_ids = self.mapped('user_id').ids if 'user_id' in vals else []
-        old_member_ids = self.mapped('member_ids').ids if 'member_ids' in vals else []
-
         for rec in self:
             user_id = rec.user_id
             member_ids = rec.member_ids
@@ -93,41 +75,12 @@ class CrmTeam(models.Model):
                     rec.member_ids.write({'th_manager_crm_ids': [(3, user_id.id)] + [(4, man.id) for man in rec.th_leader_ids + rec.user_id]})
                 if (member_ids - rec.member_ids):
                     (member_ids - rec.member_ids).write({'th_manager_crm_ids': [(3, user_id.id)]})
-
-            # Lấy danh sách thành viên + leader trước và sau thay đổi
-            affected_user_ids = list(set(
-                old_user_ids
-                + old_member_ids
-                + self.mapped('user_id').ids
-                + self.mapped('member_ids').ids
-            ))
-            # Logic cập nhật đội nhóm trong lead nếu thay đổi thành viên + leader trong nhóm
-            # Áp dụng Queue Job để cập nhật đội nhóm trong lead
-            for user_id in affected_user_ids:
-                self.env['crm.lead'].with_delay(
-                    channel='root.operation',
-                    description=f'Cập nhật đội CRM trên cơ hội của user {user_id}'
-                ).th_sync_team_crm_user_ids_by_users([user_id])
-        
         return res
 
     def unlink(self):
-        # Lấy danh sách thành viên + leader
-        affected_user_ids = list(set(
-            self.mapped('user_id').ids
-            + self.mapped('member_ids').ids
-        ))
         for rec in self:
             (rec.member_ids + rec.user_id).write({'th_manager_crm_ids': [(3, man.id) for man in rec.th_leader_ids + rec.user_id]})
         res = super().unlink()
-
-        # Logic cập nhật đội nhóm trong lead nếu thay đổi thành viên + leader trong nhóm
-        # Áp dụng Queue Job để cập nhật đội nhóm trong lead
-        for user_id in affected_user_ids:
-            self.env['crm.lead'].with_delay(
-                channel='root.operation',
-                description=f'Cập nhật đội CRM trên cơ hội của user {user_id}'
-            ).th_sync_team_crm_user_ids_by_users([user_id])
         return res
 
     def action_assign_leads(self, lead_id):

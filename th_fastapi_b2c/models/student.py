@@ -7,7 +7,7 @@ class StudentCare(models.Model):
         res = super(StudentCare, self).write(vals)
 
         # Những trường cần đồng bộ
-        fields_to_sync = {'th_student_code', 'th_class', 'th_origin_id'}
+        fields_to_sync = {'th_student_code', 'th_class', 'th_origin_id', 'th_major_id'}
 
         if not fields_to_sync.intersection(vals.keys()):
             return res

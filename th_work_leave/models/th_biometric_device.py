@@ -35,6 +35,7 @@ class ThBiometricDevice(models.Model):
                             string="Khu vực",
                             required=True,
                             default='hn')
+    th_user_id = fields.Many2one('res.users', string='Người phụ trách', tracking=True)
 
 
     def device_connect(self, zk):
@@ -124,8 +125,11 @@ class ThBiometricDevice(models.Model):
                     password=0, force_udp=False, ommit_ping=False)
             conn = self.device_connect(zk)
             if not conn:
+                self._th_create_connection_alert_activity("Không thể kết nối tới máy chấm công")
                 _logger.error("Queue Job: Không thể kết nối tới máy chấm công %s", self.name)
                 return False
+
+            self._th_resolve_connection_alert_activity()
 
             conn.disable_device()
             attendances = conn.get_attendance()
@@ -466,6 +470,60 @@ class ThBiometricDevice(models.Model):
             except Exception as e:
                 _logger.error("Lỗi khi chạy cron job cho thiết bị %s: %s", record.name, e)
         _logger.info("Kết thúc cron job tải dữ liệu chấm công.")
+        
+    def _th_create_connection_alert_activity(self, error_message=False):
+        """Tạo hoạt độgn"""
+        self.ensure_one()
+        
+        responsible_user = self.th_user_id
+        if not responsible_user:
+            _logger.warning("Máy chấm công %s chưa cấu hình người phụ trách", self.name)
+            return False
+        
+        todo_activity_type = self.env.ref('mail.mail_activity_data_todo', raise_if_not_found=False)
+        if not todo_activity_type:
+            return False
+        
+        existing_activity = self.env['mail.activity'].search([('res_model', '=', self._name),
+                                                              ('res_id', '=', self.id),
+                                                              ('user_id', '=', responsible_user.id),
+                                                              ('activity_type_id', '=', todo_activity_type.id),
+                                                              ('summary', 'like', 'Sự cố kết nối')])
+        if existing_activity:
+            return False
+        
+        summary = f"Sự cố kết nối: Máy chấm công {self.name}"
+        note = f"""
+            <p><strong>Cảnh báo mất kết nối máy chấm công:</strong></p>
+            <ul>
+                <li><strong>Tên máy:</strong> {self.name}</li>
+                <li><strong>Địa chỉ IP:</strong> {self.th_device_ip}:{self.th_device_port}</li>
+                <li><strong>Khu vực:</strong> {dict(self._fields['th_area'].selection).get(self.th_area, '')}</li>
+                <li><strong>Chi tiết lỗi:</strong> {error_message or 'Không thể kết nối (Timeout)'}</li>
+            </ul>
+            <p>Vui lòng kiểm tra lại đường truyền mạng hoặc nguồn điện của máy chấm công.</p>
+        """
+        
+        self.activity_schedule(
+            act_type_xmlid='mail.mail_activity_data_todo',
+            date_deadline=fields.Date.today(),
+            summary=summary,
+            note=note,
+            user_id=responsible_user.id,
+        )
+        return True
+    
+    def _th_resolve_connection_alert_activity(self):
+        """Đánh dấu hoàn thành activity cảnh báo khi máy kết nối lại thành công."""
+        self.ensure_one()
+        activities = self.env['mail.activity'].search([
+            ('res_model', '=', self._name),
+            ('res_id', '=', self.id),
+            ('summary', 'like', 'Sự cố kết nối'),
+        ])
+        if activities:
+            activities.action_feedback(feedback="Kết nối máy chấm công đã được phục hồi tự động.")
+
 
     @api.model
     def schedule_process_pending_staging(self):

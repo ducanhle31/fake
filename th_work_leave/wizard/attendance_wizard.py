@@ -80,39 +80,7 @@ class ThAttendanceWizard(models.TransientModel):
                     attendances = self.env['hr.attendance'].search([('employee_id', '=', th_employee.id), ('th_attendance_date', '=', date_replace), ('state', '=', 'approved')])
                     afternoon_saturday = attendances.filtered(lambda d: not d.th_is_morning_att)
                     work_number = float(Decimal(sum(attendances.mapped('th_work_numbers'))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
-                    add_time = th_employee.th_spec_att_id.th_time if th_employee.th_spec_att_id else False
-                    late_time = th_employee.th_spec_att_id.th_time_is_late if th_employee.th_spec_att_id else False
-                    th_date_accept = th_employee.th_date_accept
-                    th_rounding_end_date = th_employee.th_rounding_end_date
-                    if add_time and th_date_accept and th_date_accept <= date_replace and (not th_rounding_end_date or date_replace <= th_rounding_end_date):
-                        # Cho phép làm tròn công đối với chế độ thai sản khi chấm online (WFH)
-                        if not attendances.filtered(lambda rec: rec.th_att_code == 'WFH') or th_employee.th_spec_att_id.th_type == 'maternity':
-                            check_time_late = float(Decimal((late_time if late_time else add_time) / (480 if date_replace.weekday() != saturday  or (date_replace.weekday() == saturday and date_replace in saturday_all) else 960)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) + work_number
-                            work_add_time = float(Decimal(add_time / (480 if date_replace.weekday() != saturday or (date_replace.weekday() == saturday and date_replace in saturday_all) else 960)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) + work_number
-
-                            if max_day == work_all_day / 2:
-                                if th_employee.th_attendance_type == 'four_times':
-                                    work_add_time = work_add_time if check_time_late >= work_all_day/2 else work_number
-
-                                elif th_employee.th_attendance_type == 'two_times':
-                                    work_add_time = work_add_time if check_time_late >= work_all_day/2 else work_number
-
-                            if max_day == work_all_day:
-                                if th_employee.th_attendance_type == 'four_times':
-                                    work_add_time = work_add_time if check_time_late >= work_all_day else work_number
-
-                                elif th_employee.th_attendance_type == 'two_times':
-                                    work_add_time = work_add_time if check_time_late >= work_all_day else work_number
-
-                            if attendances and date_replace.weekday() == saturday or (len(attendances) >= work_all_day and 0 < work_number <= work_all_day/2):
-                                work_number = float(Decimal(work_add_time).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) if work_add_time <= work_all_day else work_all_day
-                                if date_replace not in saturday_all:
-                                    work_number = float(Decimal(work_add_time).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) if work_add_time <= work_all_day / 2 else work_all_day / 2
-
-                            elif date_replace.weekday() != sunday and attendances and work_number > 0:
-                                work_number = float(Decimal(work_add_time).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) if work_add_time <= work_all_day else work_all_day
-                            elif not attendances:
-                                work_number = 0
+                    work_number = min(work_number, max_day)
 
                     if attendances.filtered(lambda a: a.th_att_code == self.env['ir.config_parameter'].sudo().get_param('th_kiosk_att')):
                         wfh.append(c)

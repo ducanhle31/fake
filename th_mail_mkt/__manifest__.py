@@ -1,6 +1,6 @@
 {
     'name': 'TH Mass Mailing Custom',
-    'version': '1.0',
+    'version': '16.1.04032026',
     'category': 'Marketing',
     'summary': 'Customization for Mass Mailing module with Team configuration',
     'description': """

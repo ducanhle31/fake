@@ -17,6 +17,7 @@
                     <field name="th_permanent_new_wardname_id" options="{'no_open': True, 'no_create': True}" placeholder="Xã / Phường " />
                     <field name="th_permanent_new_province_id" options="{'no_open': True, 'no_create': True}" placeholder="Tỉnh" />
                 </div>
+
             </xpath>
 
             <!-- Thay thế khối Địa chỉ hiện tại -->

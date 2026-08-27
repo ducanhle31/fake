@@ -76,11 +76,9 @@ class FeeStatus(BaseModel):
             elif action == 'delete':
                 self.sudo().th_func_delete(val)
 
-
 class FeeStatus(BaseModel):
     _name = "th.exempted.subject"
     _inherit = ["th.exempted.subject", "th.intermediate.table"]
-
     def get_data_sync(self, rec, is_mapping=True):
         data = {
             'name': rec.name if rec.name else False,
@@ -106,3 +104,6 @@ class FeeStatus(BaseModel):
                 self.sudo().th_func_create_or_update(val)
             elif action == 'delete':
                 self.sudo().th_func_delete(val)
+
+
+

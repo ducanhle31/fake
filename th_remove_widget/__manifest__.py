@@ -5,7 +5,7 @@
     'summary': """TH Remove Widget""",
     'category': "AUM Business System/ Remove Widget",
     'website': "https://aum.edu.vn/",
-    'version': "16.0.1",
+    "version": "16.0.16072026",
     'license': "LGPL-3",
     'depends': [
         # 'th_base',

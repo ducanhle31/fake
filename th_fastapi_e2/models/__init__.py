@@ -10,3 +10,4 @@ from . import res_partner
 from . import th_apm_company
 from . import account_move
 from . import th_change_ticket
+from . import th_apm_account_move

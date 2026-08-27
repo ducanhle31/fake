@@ -6,7 +6,7 @@ import requests
 class THSyncHelper:
     @staticmethod
     def sync_to_b2b(env, root_path, endpoint, method, data=None, record_id=None):
-        th_api = env['th.api.server'].search([('state', '=', 'deploy'), ('th_type', '=', 'b2b')], limit=1,
+        th_api = env['th.api.server'].search([('state', '=', 'deploy'), ('th_type', '=', 'aff')], limit=1,
                                              order='id desc')
         if not th_api:
             raise UserError("No active API server configuration found for 'samp'.")

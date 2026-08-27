@@ -52,7 +52,6 @@ class ThMajor(models.Model):
     def unlink(self):
         for rec in self:
             self.delete_major(rec.id)
-        return super(ThMajor, self).unlink()
 
 
     def create_major(self, data):

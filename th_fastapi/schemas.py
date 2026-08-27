@@ -213,41 +213,6 @@ class RecordDatas(BaseModel):
     th_data_dup_CRM: duplicateLeadNotifyDatas | None = None
     th_data_res_partner: ResPartnerDatas | None = None
     th_data_mail: MailMessageDatas | None = None
-
-class PrmLeadDatas(BaseModel):
-    id: Union[int, bool] | None = None
-    name: Union[str, bool] | None = None
-    th_partner_id: Union[int, bool] | None = None
-    th_ownership_unit_id: Union[int, bool] | None = None
-    th_stage_id: Union[int, bool] | None = None
-    th_description: Union[str, bool] | None = None
-    th_partner_reference_id: Union[int, bool] | None = None
-    th_partner_code: Union[str, bool] | None = None
-    th_partner_phone: Union[str, bool] | None = None
-    th_partner_email: Union[str, bool] | None = None
-    th_partner_phone2: Union[str, bool] | None = None
-    th_partner_level: Union[str, bool] | None = None
-    th_cooperation_program: Union[str, bool] | None = None
-    th_ownership_code: Union[str, bool] | None = None
-    th_affiliate_code: Union[str, bool] | None = None
-    th_phone: Union[str, bool] | None = None
-    th_email: Union[str, bool] | None = None
-    th_customer: Union[str, bool] | None = None
-    domain: Union[List, bool] | None = None
-    context: Union[dict, bool] | None = None
-    
-class PrmAffiliateDatas(BaseModel):
-    username: Union[str, bool] | None = None
-    phone: Union[str, bool] | None = None
-    email: Union[str, bool] | None = None
-    cooperate: Union[str, bool] | None = None
-
-
-class Auth02(BaseModel):
-    grant_type: Union[str, bool] | None = None
-    client_id: Union[str, bool] | None = None
-    client_secret: Union[str, bool] | None = None
-
 class ResponseEndpoint(BaseModel):
     status: str = None
     message: str = None
@@ -273,6 +238,7 @@ class MailMessageData(BaseModel):
     model: Optional[str] = None
     relation_th_uuid: Optional[str] = None
     author_th_uuid: Optional[str] = None
+    author_email: Optional[str] = None
     message_type: Optional[str] = "comment"
     subtype_xmlid: Optional[str] = "mail.mt_note"
     body: Optional[str] = None

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="0">
-    <!-- <record id="th_odoo_trigger_partner_update_ontime" model="base.automation">
+     <record id="th_odoo_trigger_partner_update_ontime" model="base.automation">
         <field name="name">Base Automation: Write Contact Partner Ontime</field>
         <field name="model_id" ref="model_res_partner"/>
         <field name="state">code</field>
@@ -9,14 +9,13 @@ if not env.context.get('th_sync'):
     record.th_trigger_update_contact(record, 'update', th_type_sync='ontime')
         </field>
         <field name="trigger_field_ids" eval="[(6, 0, [
-            ref('base.field_res_partner__name'),
             ref('base.field_res_partner__phone'),
             ref('th_setup_parameters.field_res_partner__th_phone2'),
             ref('base.field_res_partner__email'),
         ])]" />
-        <field name="trigger">on_create</field>
+        <field name="trigger">on_write</field>
         <field name="active">1</field>
-    </record> -->
+    </record>
 
     <record id="th_odoo_trigger_partner_update_an_hour" model="base.automation">
         <field name="name">Base Automation: Write Contact Partner An Hour</field>
@@ -27,11 +26,8 @@ if not env.context.get('th_sync'):
     record.th_trigger_update_contact(record, 'update', th_type_sync='an_hour')
         </field>
         <field name="trigger_field_ids" eval="[(6, 0, [
-            ref('base.field_res_partner__name'),
-            ref('base.field_res_partner__phone'),
-            ref('th_setup_parameters.field_res_partner__th_phone2'),
-            ref('base.field_res_partner__email'),
             ref('th_setup_parameters.field_res_partner__th_customer_code'),
+            ref('base.field_res_partner__name'),
             ref('th_setup_parameters.field_res_partner__th_gender'),
             ref('th_setup_parameters.field_res_partner__th_birthday'),
             ref('th_setup_parameters.field_res_partner__th_place_of_birth_id'),

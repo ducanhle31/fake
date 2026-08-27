@@ -16,7 +16,6 @@ class PRMAssignLeadsToTeam(models.TransientModel):
     th_stage_id = fields.Many2one(comodel_name="prm.level", string="Mối quan hệ", domain=lambda self: self._get_domain_th_stage_id())
     th_call_status_id = fields.Many2one(comodel_name="th.status.category", string="Tình trạng gọi", domain="[('th_type', '=', 'prm')]")
     th_call_status_detail_id = fields.Many2one(comodel_name="th.status.detail", string="Trạng thái chi tiết", domain="[('th_type', '=', 'prm'), ('th_status_category_id', '=?', th_call_status_id)]")
-    th_reuse = fields.Char(string="Tái sử dụng")
 
     def _get_domain_th_stage_id(self):
         if self.env.context.get('active_model') == 'prm.lead':
@@ -53,10 +52,6 @@ class PRMAssignLeadsToTeam(models.TransientModel):
             return
         th_team_user = self._context.get('th_team_user') or self.th_team_user
         vals = self._context.get('vals') or {}
-
-        if self.th_reuse:
-            vals['th_reuse'] = self.th_reuse
-
         if th_team_user == 'team':
             th_team_id = self._context.get('th_team_id') or self.th_team_id
             member_ids = th_team_id.th_member_ids.ids

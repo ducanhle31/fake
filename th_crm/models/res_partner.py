@@ -13,6 +13,51 @@ class ResPartner(models.Model):
 
     th_partner_aff_id = fields.Integer('Id liên hệ B2B', copy=False)
     phone = fields.Char(string="Điện thoại", required=True)
+    th_check_module = fields.Boolean(default=False, copy=False)
+
+    @api.model
+    def _action_process_check_module(self):
+        crm_module = self.env.ref('th_setup_parameters.th_crm_module', raise_if_not_found=False)
+        if not crm_module:
+            return
+
+        # Lấy partner và thông tin về các lead liên kết
+        query = """
+            SELECT p.id, cl.id AS lead_id, cl.active
+            FROM res_partner p
+            LEFT JOIN crm_lead cl ON p.id = cl.partner_id
+            WHERE p.th_check_module = True
+        """
+        self.env.cr.execute(query)
+        partners = self.env.cr.fetchall()
+
+        # Phân loại partners theo trạng thái của các lead
+        partner_ids_with_opportunity = []
+        partner_ids_without_opportunity = []
+        for partner in partners:
+            partner_id = partner[0]
+            lead_id = partner[1]
+            lead_active = partner[2]  # Trạng thái active của cơ hội (lead)
+
+            if lead_id:
+                if lead_active:
+                    partner_ids_with_opportunity.append(partner_id)  # Lead active, không xóa crm_module
+                else:
+                    partner_ids_without_opportunity.append(partner_id)  # Lead inactive, xóa crm_module
+            else:
+                partner_ids_without_opportunity.append(partner_id)  # Không có lead, xóa crm_module
+
+        # Cập nhật th_module_ids của partner có opportunity_ids (active leads)
+        if partner_ids_with_opportunity:
+            self.env['res.partner'].browse(partner_ids_with_opportunity).sudo().write({
+                'th_module_ids': [(4, crm_module.id)]
+            })
+
+        # Cập nhật th_module_ids của partner không có opportunity_ids hoặc có lead inactive
+        if partner_ids_without_opportunity:
+            self.env['res.partner'].browse(partner_ids_without_opportunity).sudo().write({
+                'th_module_ids': [(3, crm_module.id)]
+            })
 
     @api.model_create_multi
     def create(self, vals_list):

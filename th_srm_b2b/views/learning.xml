@@ -3,7 +3,7 @@
         <field name="name">Đợt Chăm Sóc Học Tập</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.learning.period</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
     </record>
 
     <record id="th_srm_b2b_action_learning_ticket" model="ir.actions.act_window">
@@ -11,6 +11,6 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.learning.ticket</field>
         <field name="search_view_id" ref="th_srm.srm_learning_ticket_view_search" />
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
     </record>
 </odoo>

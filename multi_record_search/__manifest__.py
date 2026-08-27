@@ -1,6 +1,6 @@
 {
     'name': 'Multi Record Search',
-    'version': '16.0.1.0.0',
+    'version': '16.1.06072026',
     'category': 'Tools',
     'summary': 'Multi Search Mixin for Odoo Models',
     'description': """

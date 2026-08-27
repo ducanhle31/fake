@@ -2,21 +2,24 @@
     'name': 'ABS Base',
     'author': "TH Company",
     'summary': 'ABS Base',
-    'version': '16.0.05022025',
+    'version': '16.0.18102025',
     'category': 'AUM Business System/ Base',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
     'depends': [
         'base',
         'mail',
-        'report_xlsx'
+        'report_xlsx',
     ],
     'data': [
         'security/ir.model.access.csv',
+        'report/actions.xml',
+        'report/th_report_data.xml',
         'views/th_api.xml',
         'views/res_config_settings.xml',
         'views/th_unsend_assign_view.xml',
-        
+        'wizard/th_wizard_import.xml',
+        'wizard/th_import_custom.xml',
     ],
 
     'assets': {

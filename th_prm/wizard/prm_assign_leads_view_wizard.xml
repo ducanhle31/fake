@@ -24,7 +24,6 @@
                                options="{'no_open': True, 'no_create': True}"/>
                         <field name="th_call_status_detail_id"
                                options="{'no_open': True, 'no_create': True}"/>
-                        <field name="th_reuse"/>
                     </group>
                 </group>
                 <footer>

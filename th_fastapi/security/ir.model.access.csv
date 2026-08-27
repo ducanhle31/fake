@@ -1,3 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_access_url,access_th_access_url,model_th_access_url,,1,1,1,1
 access_th_access_auth,access_th_access_auth,model_th_access_auth,,1,1,1,1
 access_th_b2b_sync_outbox,access_th_b2b_sync_outbox,model_th_b2b_sync_outbox,,1,1,1,1

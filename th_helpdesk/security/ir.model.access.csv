@@ -14,3 +14,5 @@ access_th_transferred,access_th_transferred,model_th_transferred,,1,1,1,1
 access_th_sla_deadline,access_th_sla_deadline,model_th_sla_deadline,,1,1,1,1
 access_th_help_provider_units,access_th_help_provider_units,model_th_help_provider_units,,1,1,1,1
 access_th_support_area,access_th_support_area,model_th_support_area,,1,1,1,1
+access_th_maintenance_wizard,access_th_maintenance_wizard,model_th_maintenance_wizard,,1,1,1,1
+

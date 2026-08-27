@@ -1,7 +1,7 @@
 {
     "name": "CE Helpdesk (Sambala)",
     "summary": "Independent Helpdesk module without Odoo Enterprise dependency",
-    "version": "16.0.1.060626",
+    "version": "16.0.16072026",
     "category": "Services/Helpdesk",
     "author": "TH",
     "license": "LGPL-3",

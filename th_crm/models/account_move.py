@@ -19,10 +19,8 @@ class AccountMove(models.Model):
     th_crm_partner_referred_id = fields.Many2one(string="Người giới thiệu", related="th_crm_lead_id.th_partner_referred_id", store=True)
     # th_profile_status = fields.Selection(string="Tình trạng hồ sơ", related="th_crm_lead_id.th_student_profile_id.th_profile_status", store=True)
     th_crm_lead_name = fields.Char(string="Mã cơ hội CRM", compute="_compute_th_crm_lead_name", store=True)
-    th_recheck_reason = fields.Many2one('th.recheck.reason',string="Lý do xét lại", readonly=True)
     th_admission_status = fields.Selection(string='Trạng thái xét tuyển',
                                            related="th_crm_lead_id.th_admission_status", store=True)
-
     @api.depends('th_crm_school')
     def _compute_crm_major_id_domain(self):
         for rec in self:
@@ -42,17 +40,15 @@ class AccountMove(models.Model):
 
     def js_assign_outstanding_line(self, line_id):
         res = super(AccountMove, self).js_assign_outstanding_line(line_id)
-        auto_next_level = self.th_crm_lead_id.th_auto_next_level()
-        if auto_next_level:
-            self.th_crm_lead_id.stage_id = auto_next_level.th_crm_level.id
+        if self.th_crm_lead_id.th_auto_next_level():
+            self.th_crm_lead_id.stage_id = self.th_crm_lead_id.th_auto_next_level().th_crm_level.id
         return res
 
     def js_remove_outstanding_partial(self, partial_id):
         move_id = self.env['account.partial.reconcile'].browse(partial_id).debit_move_id.move_id
         res = super(AccountMove, self).js_remove_outstanding_partial(partial_id)
-        auto_next_level = move_id.th_crm_lead_id.th_auto_next_level()
-        if auto_next_level:
-            move_id.th_crm_lead_id.stage_id = auto_next_level.th_crm_level.id
+        if move_id.th_crm_lead_id.th_auto_next_level():
+            move_id.th_crm_lead_id.stage_id = move_id.th_crm_lead_id.th_auto_next_level().th_crm_level.id
         return res
 
 
@@ -74,11 +70,8 @@ class AccountMove(models.Model):
                     rec.sudo().action_post()
                     msg = ("Đã tạo hóa đơn thu với mã <b>%s</b>" % rec.name)
                     rec.th_crm_lead_id.message_post(body=msg)
-            if sale_order_id.th_recheck_reason:
-                rec.th_recheck_reason = sale_order_id.th_recheck_reason
-            auto_next_level = rec.th_crm_lead_id.th_auto_next_level()
-            if rec.th_crm_lead_id and auto_next_level:
-                rec.th_crm_lead_id.stage_id = auto_next_level.th_crm_level.id
+            if rec.th_crm_lead_id and rec.th_crm_lead_id.th_auto_next_level():
+                rec.th_crm_lead_id.stage_id = rec.th_crm_lead_id.th_auto_next_level().th_crm_level.id
         return res
 
     def _compute_payment_state(self):
@@ -94,10 +87,9 @@ class AccountMove(models.Model):
         for move in self:
             if move.state == 'posted':
                 # Logic xử lý với hóa đơn gắn với CRM
-                auto_next_level = move.th_crm_lead_id.th_auto_next_level()
-                if move.th_crm_lead_id and auto_next_level:
+                if move.th_crm_lead_id and move.th_crm_lead_id.th_auto_next_level():
                     sale_order_id = self.env['sale.order'].search([('invoice_ids', 'in', move.ids)], limit=1)
-                    move.th_crm_lead_id.stage_id = auto_next_level.th_crm_level.id
+                    move.th_crm_lead_id.stage_id = move.th_crm_lead_id.th_auto_next_level().th_crm_level.id
                     if move.reversed_entry_id:
                         for rec in sale_order_id.invoice_ids:
                             if not rec.reversed_entry_id:

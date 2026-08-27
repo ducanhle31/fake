@@ -6,7 +6,7 @@
     'website': 'https://aum.edu.vn/',
     'description': "",
     'license': 'LGPL-3',
-    'version': '16.0.20022025',
+    'version': '16.0.05052026',
     'depends': ['th_contact',
                 'portal',
                 'th_setup_parameters',

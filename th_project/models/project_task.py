@@ -3,9 +3,9 @@ from odoo import fields, models, _, api
 class ProjectTask(models.Model):
     _inherit = "project.task"
 
-    date_deadline = fields.Date(compute="_compute_date_deadline", store=True, compute_sudo=True)
+    date_deadline = fields.Date(compute="_compute_date_deadline", store=True)
     th_date_deadline_ids = fields.One2many("th.date.deadline.project","th_project_task_id", string="Tiến độ", copy=False)
-    th_date_deadline = fields.Date("Hạn chót", copy=False, compute="_compute_date_deadline", compute_sudo=True)
+    th_date_deadline = fields.Date("Hạn chót", copy=False, compute="_compute_date_deadline")
 
     @api.depends("th_date_deadline_ids")
     def _compute_date_deadline(self):

@@ -38,12 +38,12 @@ class FastapiEndpoint(models.Model):
             return [hr_recruitment_router]
         return super()._get_fastapi_routers()
 
-    @api.model
-    def _fastapi_app_fields(self) -> List[str]:
-        field = super()._fastapi_app_fields()
-        # Khi thêm 1 trường mới thì phải thêm ở đây(theo hướng dẫn của fastapi)
-        field.append("th_auth_method")
-        return field
+    # @api.model
+    # def _fastapi_app_fields(self) -> List[str]:
+    #     field = super()._fastapi_app_fields()
+    #     # Khi thêm 1 trường mới thì phải thêm ở đây(theo hướng dẫn của fastapi)
+    #     field.append("th_auth_method")
+    #     return field
 
     def _get_app(self):
         # self.clear_caches()

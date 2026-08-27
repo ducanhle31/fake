@@ -1,1 +1,0 @@
-from . import th_export_receipt

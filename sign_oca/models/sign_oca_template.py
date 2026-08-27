@@ -153,15 +153,6 @@ class SignOcaTemplateItem(models.Model):
     height = fields.Float()
     placeholder = fields.Char()
 
-    def write(self, vals):
-        if "template_id" in vals and not self.env.su:
-            target_template = self.env["sign.oca.template"].browse(
-                vals["template_id"]
-            )
-            target_template.check_access_rights("write")
-            target_template.check_access_rule("write")
-        return super().write(vals)
-
     @api.model
     def _get_default_role(self):
         return self.env.ref("sign_oca.sign_role_customer")

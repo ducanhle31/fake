@@ -23,7 +23,7 @@ class ApmSaleOrder(models.Model):
             'th_status': rec.th_status if rec.th_status else False,
             'state': rec.state if rec.state else False,
             'th_identifier_code': rec.th_identifier_code if rec.th_identifier_code else False,
-            # 'th_partner_birthday': rec.th_partner_birthday if rec.th_partner_birthday else False,
+            'th_partner_birthday': rec.th_partner_birthday if rec.th_partner_birthday else False,
             'th_srm_class': rec.th_srm_class if rec.th_srm_class else False,
             'th_srm_specialization_class': rec.th_srm_specialization_class if rec.th_srm_specialization_class else False,
             'th_srm_major': rec.th_srm_major.id if rec.th_srm_major else False,
@@ -38,7 +38,6 @@ class ApmSaleOrder(models.Model):
         if rec.order_line:
             for order_l in rec.order_line:
                 order_l_data = {
-                    'product_template_id': order_l.product_template_id.id,
                     'product_id': order_l.product_id.id,
                     'product_uom_qty': order_l.product_uom_qty,
                     'discount': order_l.discount,
@@ -50,10 +49,6 @@ class ApmSaleOrder(models.Model):
                     'product_id': self.sudo()._find_external_id(
                         th_internal_id=order_l.product_id.id,
                         th_model_name='product.product'
-                    ) if order_l.id else False,
-                    'product_template_id': self.sudo()._find_external_id(
-                        th_internal_id=order_l.product_template_id.id,
-                        th_model_name='product.template'
                     ) if order_l.id else False,
                     'product_uom_qty': order_l.product_uom_qty,
                     'discount': order_l.discount,
@@ -81,7 +76,7 @@ class ApmSaleOrder(models.Model):
     def th_trigger_sale_order(self, records, action, th_type_sync='an_hour'):
         for rec in records:
             mapping = self.env['th.mapping.id'].sudo().search([('th_internal_id', '=', rec.id), ('th_model_name', '=', 'sale.order')], limit=1)
-            if rec.th_complete_payment and rec.th_sale_order!='crm' or mapping:
+            if rec.th_status_payment_invoiced == 'paid' or mapping:
                 old_values = rec._context.get('old_values', {}).values()
                 if old_values and mapping:
                     th_data= self.optimal_data(rec, list(old_values))

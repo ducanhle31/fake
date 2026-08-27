@@ -52,6 +52,5 @@ access_th_cohort_class,access_th_cohort_class,model_th_cohort_class,,1,1,1,1
 
 access_th_apm_reuse,access_th_apm_reuse,model_th_apm_reuse,,1,1,1,1
 access_th_apm_reuse_history,access_th_apm_reuse_history,model_th_apm_reuse_history,,1,1,1,1
-th_promotional_event,th_promotional_event,model_th_promotional_event,,1,1,1,1
 access_th_apm_company,access_th_apm_company,model_th_apm_company,,1,1,1,1
 access_th_change_ticket,access_th_change_ticket,model_th_change_ticket,,1,1,0,1

@@ -22,6 +22,8 @@ class FastapiEndpoint(models.Model):
     _name = "fastapi.endpoint"
     _inherit = ["fastapi.endpoint", "th.intermediate.table"]
 
+    # th_auth_method = fields.Selection([("api_key", "Api Key")], string="Auth method")
+    th_api_key = fields.Char(string="API Key")
     app = fields.Selection(selection_add=[('e2_v1', 'E2')], ondelete={"e2_v1": "cascade"})
 
     def _get_fastapi_routers(self) -> List[APIRouter]:
@@ -30,12 +32,12 @@ class FastapiEndpoint(models.Model):
             return [th_e2_router]
         return super()._get_fastapi_routers()
 
-    @api.model
-    def _fastapi_app_fields(self) -> List[str]:
-        field = super()._fastapi_app_fields()
-        # Khi thêm 1 trường mới thì phải thêm ở đây(theo hướng dẫn của fastapi)
-        field.append("th_auth_method")
-        return field
+    # @api.model
+    # def _fastapi_app_fields(self) -> List[str]:
+    #     field = super()._fastapi_app_fields()
+    #     # Khi thêm 1 trường mới thì phải thêm ở đây(theo hướng dẫn của fastapi)
+    #     field.append("th_auth_method")
+    #     return field
 
     def _get_app(self):
         # self.clear_caches()

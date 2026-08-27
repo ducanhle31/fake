@@ -30,6 +30,7 @@
                         <field name="th_device_ip"/>
                         <field name="th_device_port"/>
                         <field name="th_area"/>
+                        <field name="th_user_id"/>
                     </group>
                     <button name="action_test_connection"
                             type="object" class="btn btn-secondary">

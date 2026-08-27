@@ -151,6 +151,7 @@ def create_prm_lead(
 
         result['th_processing_time'] = round(time.perf_counter() - start, 4) * 1000
 
+
         _write_log(
             fastapi,
             state='success',
@@ -175,3 +176,4 @@ def create_prm_lead(
         )
         fastapi.env.cr.commit()
         raise HTTPException(status_code=400, detail=str(e))
+

@@ -5,14 +5,11 @@
     'category': 'AUM Business System/ Payment Gateway',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
-    'version': '16.0.18092025',
+    'version': '16.0.21072026',
     'depends': [
         'th_payment_integration',
         'th_fastapi_payment',
     ],
-    'external_dependencies': {
-        'python': ['unidecode'],
-    },
     'data': [
     ],
     'assets': {

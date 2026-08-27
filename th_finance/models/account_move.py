@@ -5,7 +5,6 @@ from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 from datetime import date, datetime, time
 from pytz import timezone
-from psycopg2.extras import execute_values
 
 
 def th_is_working_hour(user_timezone):
@@ -67,9 +66,6 @@ class AccountMove(models.Model):
                                          store=True,
                                          precompute=False,
                                          tracking=True)
-    th_receipt_count = fields.Integer(string="Số phiếu thu liên kết",
-                                      compute='_compute_th_receipt_count',
-                                      store=True)
 
     th_origin_id = fields.Many2one('th.origin', string="Đơn vị sử dụng")
 
@@ -116,7 +112,8 @@ class AccountMove(models.Model):
 
     th_mail_invoice = fields.Boolean("Gửi email kế toán")
     th_payment_method = fields.Selection([('bank', 'Thủ công'),
-                                          ('onepay', 'Onepay'), ('vnpay', 'VNpay'),('momo', 'Momo')],
+                                          ('onepay', 'Onepay'), ('vnpay', 'VNpay'),('momo', 'Momo'),
+                                          ('cod', 'COD')],
                                          string="Phương thức thanh toán")
     th_tax = fields.Char(string="Thuế",
                          related='partner_id.vat')
@@ -127,6 +124,8 @@ class AccountMove(models.Model):
 
     th_journal_id = fields.Many2one('account.journal', string="Sổ nhật ký")
     th_reference_invoice = fields.Char(string="Mã tham chiếu hóa đơn", readonly=True, index=True)
+
+    th_apm_lead_id = fields.Many2one(comodel_name="th.apm", string="Cơ hội APM")
 
     th_withdraw_status = fields.Selection(
         selection=[
@@ -151,42 +150,6 @@ class AccountMove(models.Model):
              "Chỉ gửi 1 lần khi th_payment_status='paid' va th_vat_invoice_date co gia tri."
     )
 
-    def _th_prepare_reference_invoice(self, invoice_name):
-        invoice_name = (invoice_name or "").strip()
-        if not invoice_name or invoice_name == "/":
-            return False
-
-        return re.sub(r'\W+', '', invoice_name)
-
-    def _th_sync_reference_invoice_from_name(self):
-        moves = self.filtered(lambda m: m.move_type == 'out_invoice' and m.name and m.name != '/')
-        if not moves:
-            return
-
-        update_data = []
-        for move in moves:
-            new_ref = move._th_prepare_reference_invoice(move.name)
-            if new_ref and move.th_reference_invoice != new_ref:
-                update_data.append((new_ref, move.id))
-
-        if not update_data:
-            return
-
-        query = """
-            UPDATE account_move
-               SET th_reference_invoice = data.new_ref
-              FROM (VALUES %s) AS data(new_ref, id)
-             WHERE account_move.id = data.id
-        """
-        execute_values(
-            self.env.cr,
-            query,
-            update_data,
-            template="(%s, %s)"
-        )
-
-        self.invalidate_recordset(['th_reference_invoice'])
-
     @api.model
     def create(self, vals):
         # Gán sổ nhật ký nếu có th_origin_id
@@ -199,11 +162,6 @@ class AccountMove(models.Model):
 
     def write(self, vals):
         res = super(AccountMove, self).write(vals)
-
-        # Đồng bộ mã tham chiếu khi mã hóa đơn thay đổi
-        if 'name' in vals and not self.env.context.get('skip_sync_th_reference_invoice'):
-            self._th_sync_reference_invoice_from_name()
-
         # Dong bo thong tin VAT nguoc lai Sale Order
         vat_fields = [
             'th_request_invoice', 'th_vat_type', 'th_buyer_name',
@@ -225,7 +183,10 @@ class AccountMove(models.Model):
 
     def action_post(self):
         res = super().action_post()
-        self._th_sync_reference_invoice_from_name()
+        for rec in self.filtered(lambda r: r.name and not r.th_reference_invoice):
+            rec.sudo().write({
+                'th_reference_invoice': re.sub(r'\W+', '', rec.name)
+            })
         return res
 
     # Kế thừa nút Đưa về dự thảo của base
@@ -285,12 +246,6 @@ class AccountMove(models.Model):
                 move.th_final_payment_date = max(all_payment_date) if all_payment_date else None
                 if move.payment_state in ('not_paid', 'partial'):
                     move.th_final_payment_date = False
-
-    @api.depends('th_receipt_expenditure_book_ids.th_link_state')
-    def _compute_th_receipt_count(self):
-        # Tính số lượng phiếu thu chi đã liên kết thực tế (th_link_state = True)
-        for move in self:
-            move.th_receipt_count = len(move.th_receipt_expenditure_book_ids.filtered(lambda line: line.th_link_state))
 
     # Logic khi thay đổi Sổ thu chi
     @api.depends('th_receipt_expenditure_book_ids', 'th_receipt_expenditure_book_ids.th_link_state',

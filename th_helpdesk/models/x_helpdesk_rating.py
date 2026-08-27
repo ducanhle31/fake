@@ -49,6 +49,7 @@ class HelpdeskRating(models.Model):
                     next_stage = self._get_next_stage(ticket.team_id.id)
                     self._update_ticket_stage(ticket_id, next_stage)
 
+        # Đánh dấu tất cả các bản ghi là readonly
         for values in values_list:
             values['th_readonly'] = True
 

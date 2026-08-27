@@ -13,6 +13,7 @@ patch(ListController.prototype, "list_scroll_memory", {
         useEffect(() => {
             const renderer = this.rootRef?.el?.querySelector(".o_list_renderer");
             if (!renderer) return;
+            console.log('props:', this.props)
 
             // Tạo key riêng theo model + domain để scroll không bị giữ khi domain khác
             const key = `scroll_${this.props.resModel}_${JSON.stringify(this.props.domain || [])}`;

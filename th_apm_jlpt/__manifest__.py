@@ -5,7 +5,7 @@
     'summary': 'ABS APM JLPT',
     'category': 'AUM Business System/ APM JLPT',
     'website': 'https://aum.edu.vn/',
-    'version': '',
+    'version': '16.1.25062026',
     'license': 'LGPL-3',
     'depends': ['th_apm'],
     'application': True,

@@ -11,8 +11,6 @@ mapping_key_model = {
     'th_admissions_station_id': 'th.admissions.station',
     'th_admissions_region_id': 'th.admissions.region',
     'th_graduation_system_id': 'th.graduation.system',
-    'th_training_system_id': 'th.training.system',
-    'tag_ids': 'crm.tag',
     'th_ownership_id': 'th.ownership.unit',
     'th_major_id': 'th.major',
     'stage_id': 'crm.stage',
@@ -59,14 +57,12 @@ class CrmLead(BaseModel):
             'th_admissions_region_id': rec.th_admissions_region_id.id if rec.th_admissions_region_id else False,
             'th_level_up_date': rec.th_level_up_date.isoformat() if rec.th_level_up_date else False,
             'th_graduation_system_id': rec.th_graduation_system_id.id if rec.th_graduation_system_id else False,
-            'th_training_system_id': rec.th_training_system_id.id if rec.th_training_system_id else False,
             'th_utm_source': rec.th_utm_source,
             'th_utm_medium': rec.th_utm_medium,
             'th_utm_campaign': rec.th_utm_campaign,
             'th_utm_term': rec.th_utm_term,
             'th_utm_content': rec.th_utm_content,
             'th_crm_job': rec.th_crm_job,
-            'tag_ids': rec.tag_ids.ids if rec.tag_ids else [],
             'partner_id': rec.partner_id.id if rec.partner_id else False,
             'th_self_lead': rec.th_self_lead,
             'th_dividing_ring_id': rec.th_dividing_ring_id.id if rec.th_dividing_ring_id else False,
@@ -96,15 +92,6 @@ class CrmLead(BaseModel):
             for key, model_name in mapping_key_model.items()
             if key in data
         })
-
-        # Xử lý tag_ids (Many2many field)
-        if 'tag_ids' in data and data['tag_ids']:
-            th_tag_external_ids = []
-            for tag_id in data['tag_ids']:
-                th_external_id = self.sudo()._find_external_id(th_internal_id=tag_id, th_model_name='crm.tag')
-                if th_external_id:
-                    th_tag_external_ids.append(th_external_id)
-            data_send['tag_ids'] = th_tag_external_ids
 
         if not data_send['partner_id'] and action == 'create': # partner mới
             partner = rec.partner_id
@@ -151,8 +138,6 @@ class CrmLead(BaseModel):
                 [('th_internal_id', '=', rec.id), ('th_model_name', '=', 'crm.lead')], limit=1)
             if rec.th_ownership_id.th_is_sync == True or mapping:
                 if mapping:
-                    if not rec._context.get('old_values', {}):
-                        continue
                     old_values = rec._context.get('old_values', {}).values()
                     th_data = self.optimal_data(rec, list(old_values))
                     val = {
@@ -164,8 +149,7 @@ class CrmLead(BaseModel):
                     }
                     if action == 'update':
                         val['th_data_send'] = th_data[0]
-                        self.sudo().th_func_create_or_update(
-                            val)
+                        self.sudo().th_func_create_or_update(val)
                 else:
                     th_data, th_data_send = self.get_data_sync(rec, action, th_type_sync)
                     if self._context.get('duplicate_arbitration', False):
@@ -195,68 +179,3 @@ class CrmLead(BaseModel):
                     elif th_data_send:
                         val['th_data_send'] = th_data_send
                         self.sudo().th_func_create_or_update(val)
-
-    @api.model
-    def th_trigger_crm_lead_daily_sync(self, records, action):
-        """
-        Đồng bộ hóa hàng ngày cho các trường:
-        - th_admissions_region_id (Vùng tuyển sinh)
-        - th_admissions_station_id (Trạm tuyển sinh)
-        - th_major_id (Ngành đăng ký)
-        - th_graduation_system_id (Hệ tốt nghiệp)
-        - th_training_system_id (Hệ đào tạo)
-        - tag_ids (Nhóm cơ hội)
-        - th_crm_job (Nghề nghiệp)
-        """
-        for rec in records:
-            mapping = self.env['th.mapping.id'].sudo().search(
-                [('th_internal_id', '=', rec.id), ('th_model_name', '=', 'crm.lead')], limit=1)
-            if rec.th_ownership_id.th_is_sync == True or mapping:
-                # Chỉ đồng bộ các trường được yêu cầu
-                th_daily_fields = {
-                    'th_admissions_region_id': rec.th_admissions_region_id.id if rec.th_admissions_region_id else False,
-                    'th_admissions_station_id': rec.th_admissions_station_id.id if rec.th_admissions_station_id else False,
-                    'th_major_id': rec.th_major_id.id if rec.th_major_id else False,
-                    'th_graduation_system_id': rec.th_graduation_system_id.id if rec.th_graduation_system_id else False,
-                    'th_training_system_id': rec.th_training_system_id.id if rec.th_training_system_id else False,
-                    'tag_ids': rec.tag_ids.ids if rec.tag_ids else [],
-                    'th_crm_job': rec.th_crm_job,
-                }
-
-                th_data_send = th_daily_fields.copy()
-
-                # Mapping external IDs cho các trường Many2one
-                def get_value_external_id(field_name, model_name):
-                    field_value = getattr(rec, field_name, None)
-                    if field_value:
-                        return self.sudo()._find_external_id(th_internal_id=field_value.id, th_model_name=model_name)
-                    return False
-
-                th_data_send.update({
-                    key: get_value_external_id(key, model_name)
-                    for key, model_name in mapping_key_model.items()
-                    if key in th_daily_fields and th_daily_fields[key]
-                })
-
-                # Xử lý tag_ids (Many2many field)
-                if th_daily_fields['tag_ids']:
-                    th_tag_external_ids = []
-                    for tag_id in th_daily_fields['tag_ids']:
-                        th_external_id = self.sudo()._find_external_id(th_internal_id=tag_id, th_model_name='crm.tag')
-                        if th_external_id:
-                            th_tag_external_ids.append(th_external_id)
-                    th_data_send['tag_ids'] = th_tag_external_ids
-
-                val = {
-                    'name': rec.name,
-                    'th_type_sync': 'a_day',
-                    'th_internal_id': rec.id,
-                    'th_data': th_daily_fields,
-                    'th_data_send': th_data_send,
-                    'th_system': 'b2b',
-                }
-
-                if action == 'update' and th_data_send:
-                    self.sudo().th_func_create_or_update(val)
-                elif action == 'delete':
-                    self.sudo().th_func_delete(val)

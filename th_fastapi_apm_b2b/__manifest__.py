@@ -5,7 +5,7 @@
     'summary': 'ABS widget',
     'category': 'AUM Business System/ Odoo FastAPI',
     'description': "",
-    "version": "1.0",
+    'version': '16.0.18072026',
     'license': 'LGPL-3',
     'depends': ['th_fastapi', 'th_apm', 'queue_job'],
     'data': [

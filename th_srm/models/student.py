@@ -1,8 +1,8 @@
 import json
-from uuid import uuid4
 
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
+from uuid import uuid4
 
 
 PARTNER_ADDRESS_FIELDS_TO_SYNC = [
@@ -33,7 +33,6 @@ class StudentCare(models.Model):
     _name = "th.student"
     _description = "Students"
     _inherit = ["mail.thread", "mail.activity.mixin"]
-    _mailing_enabled = True
 
     # _sql_constraints = [
     #     ("th_code_uniq", "unique(th_code)", "Mã sinh viên không được trùng lặp!"),
@@ -105,7 +104,6 @@ class StudentCare(models.Model):
     th_status = fields.Selection(
         [('on_learning', 'Đang Học'), ('stop_learning', 'Ngưng Học'), ('graduated', 'Tốt Nghiệp'), ('defer', 'Bảo Lưu'),
          ('close_station', 'Đóng trạm'), ('finish_course', 'Kết Thúc Khóa Học')], string='Tình Trạng Sinh Viên', tracking=True)
-
     th_stop_learning_particular = fields.Selection([('stop_learning_decided', 'Ngưng Học Đã Có Quyết Định'),
                                                     ('stop_learning_undecided', 'Ngưng Học Chưa Có Quyết Định')],
                                                    string='Tình Trạng Ngưng Học Chi Tiết')
@@ -310,11 +308,8 @@ class StudentCare(models.Model):
         self.update({'th_last_check': fields.Datetime.now()})
 
     def _compute_sale_order_count_in_student(self):
-        for rec in self:
-            rec.sale_order_count = self.env['sale.order'].search_count([
-                ('partner_id', '=', rec.th_partner_id.id),
-                ('th_sale_order', '=', 'srm')
-            ]) if rec.th_partner_id else 0
+        self.sale_order_count = len(
+            self.env['sale.order'].search([('partner_id', '=', self.th_partner_id.id), ('th_sale_order', '=', 'srm')]))
 
     def _compute_learning_ticket_count(self):
         for rec in self:
@@ -396,42 +391,28 @@ class StudentCare(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        self = self.with_context(skip_student_sync=True)
-
         for vals in vals_list:
             if not vals.get('th_uuid'):
                 vals['th_uuid'] = str(uuid4())
-            if not vals.get('th_customer_code_aum') and vals.get('th_partner_id'):
-                partner = self.env['res.partner'].browse(vals['th_partner_id'])
-                vals['th_customer_code_aum'] = partner.th_customer_code
-
-            if not vals.get('name') and vals.get('th_partner_id'):
-                partner = self.env['res.partner'].browse(vals['th_partner_id'])
-                if vals.get('th_code'):
-                    vals['name'] = f"[{vals['th_code']}] {partner.name}"
-                elif vals.get('th_customer_code_gf'):
-                    vals['name'] = f"[{vals['th_customer_code_gf']}] {partner.name}"
-                else:
-                    vals['name'] = partner.name or ''
-
-        records = super().create(vals_list)
-
-        records.mapped('th_partner_id').write({'th_check_module': True})
-
-        for rec in records:
-            if rec.th_student_code:
-                duplicate_students = self.search([
-                    ('th_student_code', '=', rec.th_student_code),
-                    ('id', '!=', rec.id),
-                    ('th_student_code', '!=', False),
-                ], limit=1)
-                if duplicate_students:
-                    raise ValidationError(
-                        "Mã sinh viên đã trùng với sinh viên %r"
-                        % duplicate_students.th_partner_id.name
-                    )
-
-        return records
+            if not vals.get('th_customer_code_aum'):
+                vals['th_customer_code_aum'] = self.env['res.partner'].search([('id', '=', vals.get('th_partner_id'))]).th_customer_code
+        res = super().create(vals_list)
+        for rec in res:
+            rec.th_partner_id.th_check_module = True
+        duplicate_students = self.env['th.student'].search(
+            [('th_student_code', '=', res.th_student_code), ('id', '!=', res.id), ('th_student_code', '!=', False)])
+        if duplicate_students:
+            raise ValidationError(
+                "Mã sinh viên đã trùng với sinh viên %r" % duplicate_students.mapped('th_partner_id.name'))
+        for vals in res:
+            if not vals.name:
+                # vals['name_id_sequence'] = self.env['ir.sequence'].next_by_code('th.student')
+                # vals.name = '[' + vals['name_id_sequence'] + '] ' + vals.th_partner_id.name
+                if vals.th_code:
+                    vals.name = '[' + vals.th_code + '] ' + vals.th_partner_id.name
+                if vals.th_customer_code_gf:
+                    vals.name = '[' + vals.th_customer_code_gf + '] ' + vals.th_partner_id.name
+        return res
 
     # def action_increase_semester(self):
     #     self.ensure_one()
@@ -485,26 +466,20 @@ class StudentCare(models.Model):
         }
 
     def write(self, vals):
-        vals = dict(vals)
-
-        if vals.get('th_status_category_id'):
-            vals['th_last_check'] = fields.Date.today()
-
-        if 'th_status' in vals:
-            vals['th_stop_learning_date'] = (
-                fields.Date.today() if vals['th_status'] == 'stop_learning' else False
-            )
-
-        if 'th_partner_id' not in vals:
-            return super().write(vals)
-
-        for rec in self:
-            rec_vals = dict(vals)
-            rec_vals['th_old_partner_id'] = rec.th_partner_id.id
-            rec_vals['th_check_module'] = True
-            super(StudentCare, rec.with_context(skip_student_sync=True)).write(rec_vals)
-
-        return True
+        if 'th_partner_id' in vals:
+            for rec in self:
+                rec.th_old_partner_id = rec.th_partner_id
+        if 'th_status_category_id' in vals and vals.get('th_status_category_id'):
+            for rec in self:
+                vals['th_last_check'] = fields.Date.today()
+        if 'th_status' in vals and vals['th_status'] == 'stop_learning':
+            vals['th_stop_learning_date'] = fields.Date.today()
+        if 'th_status' in vals and vals['th_status'] != 'stop_learning':
+            vals['th_stop_learning_date'] = False
+        res = super().write(vals)
+        if 'th_partner_id' in vals:
+            vals['th_check_module'] = True
+        return res
 
     @api.depends('th_origin_id')
     def action_domain_th_origin(self):
@@ -621,6 +596,25 @@ class StudentCare(models.Model):
     def onchange_th_fee_status(self):
         if self.th_fee_status_particular:
             self.th_fee_status_particular = False
+
+    def action_create_sale_order_from_student(self):
+        return {
+            'name': _('Đơn hàng'),
+            'view_mode': 'form',
+            'res_model': 'sale.order',
+            'target': 'new',
+            'type': 'ir.actions.act_window',
+            'context': {'default_partner_id': self.th_partner_id.id,
+                        'default_th_srm_school': self.th_origin_id.id,
+                        'default_th_srm_major': self.th_major_id.id,
+                        'default_th_srm_class': self.th_class,
+                        'default_th_srm_specialization_class': self.th_specialization_class,
+                        'default_th_srm_lead_id': self.id,
+                        'default_th_srm_phone': self.th_partner_phone,
+                        'default_th_srm_email': self.th_partner_email,
+                        'default_th_sale_order': 'srm',
+                        }
+        }
 
     def action_select_student_create_learning_period(self):
         active_student_ids = self.env['th.student'].browse(self.env.context.get('active_ids'))

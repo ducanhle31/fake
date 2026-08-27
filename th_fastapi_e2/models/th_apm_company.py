@@ -25,24 +25,24 @@ class ThApmCompany(models.Model):
                 data = {
                     'name': res.name,
                     'company_code': res.th_company_code,
-                    'free_company': res.th_is_original_company
+                    'is_original_company': res.th_is_original_company,
+                    "company_sambala_id": res.id,
                 }
                 res.create_company(data)
         return rec
 
     def write(self, vals):
-        old_data = { rec.id: rec.th_company_code for rec in self }
         res = super().write(vals)
         for rec in self:
             if not self._context.get('th_test_import') and  not self._context.get('th_sync') and rec.th_company_2e_id:
-                company_code_old = old_data[rec.id]
+
                 data = {
                     'name': rec.name,
                     'company_code': rec.th_company_code,
-                    'company_code_old': company_code_old,
-                    'free_company': rec.th_is_original_company
+                    'is_original_company': rec.th_is_original_company,
+                    "company_sambala_id": rec.id,
                 }
-                rec.update_company(data, company_code_old)
+                rec.update_company(data, rec.id)
 
         return res
 
@@ -50,7 +50,7 @@ class ThApmCompany(models.Model):
         for rec in self:
             try:
                 if rec.th_company_2e_id:
-                    rec.delete_company(rec.th_company_code)
+                    rec.delete_company(rec.id)
             except Exception as e:
                 self.env['th.log.api'].create({
                     'state': 'error',
@@ -100,7 +100,7 @@ class ThApmCompany(models.Model):
         except requests.exceptions.RequestException as e:
             self._log_api('error', str(e), data, 'create_company')
 
-    def update_company(self, data, company_code_old):
+    def update_company(self, data, company_sambala_id):
         th_api = self.env['th.api.server'].search(
             [('state', '=', 'deploy'), ('th_type', '=', 'e2')],
             limit=1, order='id desc'
@@ -117,7 +117,7 @@ class ThApmCompany(models.Model):
             "Content-Type": "application/json"
         }
 
-        url = f"{th_api.th_url_api}{th_api.th_api_root}/company/{company_code_old}"
+        url = f"{th_api.th_url_api}{th_api.th_api_root}/company/{company_sambala_id}"
 
         try:
             response = requests.put(url, json=data, headers=headers)
@@ -134,7 +134,7 @@ class ThApmCompany(models.Model):
         except requests.exceptions.RequestException as e:
             self._log_api('error', str(e), data, 'update_company')
 
-    def delete_company(self, company_code):
+    def delete_company(self, company_sambala_id):
         th_api = self.env['th.api.server'].search(
             [('state', '=', 'deploy'), ('th_type', '=', 'e2')],
             limit=1, order='id desc'
@@ -142,7 +142,7 @@ class ThApmCompany(models.Model):
 
         if not th_api:
             msg = "Không tìm thấy cấu hình API server đang hoạt động."
-            self._log_api('error', msg, company_code, 'delete_company')
+            self._log_api('error', msg, company_sambala_id, 'delete_company')
             return {"status_code": 500, "message": msg}
 
         headers = {
@@ -151,15 +151,15 @@ class ThApmCompany(models.Model):
             "Content-Type": "application/json"
         }
 
-        url = f"{th_api.th_url_api}{th_api.th_api_root}/company/{company_code}"
+        url = f"{th_api.th_url_api}{th_api.th_api_root}/company/{company_sambala_id}"
 
         try:
             response = requests.delete(url, headers=headers)
 
             if response.status_code == 200:
-                self._log_api('success', 'Xóa đơn vị thành công', company_code, 'delete_company')
+                self._log_api('success', 'Xóa đơn vị thành công', company_sambala_id, 'delete_company')
             else:
-                self._log_api('error', response.text, company_code, 'delete_company')
+                self._log_api('error', response.text, company_sambala_id, 'delete_company')
 
         except requests.exceptions.RequestException as e:
-            self._log_api('error', str(e), company_code, 'delete_company')
+            self._log_api('error', str(e), company_sambala_id, 'delete_company')

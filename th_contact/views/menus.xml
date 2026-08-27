@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem id="th_menu_export_import_contact" name="Import export dữ liệu" parent="contacts.menu_contacts" sequence="200"/>
+    <menuitem id="th_menu_export_contact" name="Lấy template" parent="th_menu_export_import_contact" sequence="200" action="th_base.th_export_data_action"/>
+    <menuitem id="th_menu_import_contact" name="Import dữ liệu" parent="th_menu_export_import_contact" sequence="200" action="th_base.th_import_data_action"/>
+    <menuitem id="th_menu_import_cus" name="Import dữ liệu dev" parent="th_menu_export_import_contact" sequence="200" action="th_base.th_import_cus_data_action" groups="base.group_no_one"/>
+</odoo>

@@ -11,16 +11,10 @@ class ThApmCampaign(models.Model):
             'th_origin_id': rec.th_origin_id.id if rec.th_origin_id else False,
             'th_divide': rec.th_divide if rec.th_divide else False,
             'is_campaign_auto': rec.is_campaign_auto if rec.is_campaign_auto else False,
-            'th_apm_trait_ids': rec.th_apm_trait_ids.ids if rec.th_apm_trait_ids else False,
-            'th_apm_trait_value_ids': rec.th_apm_trait_value_ids.ids if rec.th_apm_trait_value_ids else False,
         }
         data_send = data.copy()
         data_send.update({
             'th_origin_id': self.sudo()._find_external_id(th_internal_id=rec.th_origin_id.id, th_model_name='th.origin') if rec.th_origin_id else False,
-            'th_apm_trait_ids': self.sudo()._find_external_id(th_internal_ids=rec.th_apm_trait_ids.ids,
-                                                            th_model_name='th.apm.trait') if rec.th_apm_trait_ids else False,
-            'th_apm_trait_value_ids': self.sudo()._find_external_id(th_internal_ids=rec.th_apm_trait_value_ids.ids,
-                                                              th_model_name='th.apm.trait.value') if rec.th_apm_trait_value_ids else False,
         })
         return data, data_send
 

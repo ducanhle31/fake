@@ -189,7 +189,7 @@
                 <field name="partner_id" filter_domain="[('partner_id.phone', '=', self)]" string="Số điện thoại"/>
 <!--                <field name="name" string="Order" filter_domain="['|', '|', ('name', 'ilike', self), ('client_order_ref', 'ilike', self), ('partner_id', 'child_of', self)]" />-->
                 <field name="partner_id" operator="child_of" string="Khách hàng"/>
-                <field name="th_reference_invoice"/>
+                <field name="th_reference_invoice" optional="show"/>
                 <field name="user_id"/>
                 <field name="th_apm_id"/>
                 <field name="opportunity_id"/>

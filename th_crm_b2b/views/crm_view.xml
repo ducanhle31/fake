@@ -479,7 +479,7 @@
     <record id="th_crm_b2b_lead_all_archives_action" model="ir.actions.act_window">
         <field name="name">Kho tổng</field>
         <field name="res_model">crm.lead</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('type','=','opportunity'), ('th_storage', '=', True)]</field>
         <field name="context">{'default_th_storage': True, 'create':0, 'edit':1, 'delete':0, 'archives': True,
             'b2b': True, 'default_state':'keep','view_b2b':True}</field>
@@ -503,7 +503,7 @@
     <record id="th_crm_b2b_lead_action_archives" model="ir.actions.act_window">
         <field name="name">Kho lưu trữ</field>
         <field name="res_model">crm.lead</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('type','=','opportunity'), ('th_storage', '=', True), ('th_origin_id', '=', active_id), ('th_is_a_duplicate_opportunity', '=', False)]
         </field>
         <field name="context">{
@@ -523,7 +523,7 @@
         <field name="name">Cơ hội trùng</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">crm.lead</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('type','=','opportunity'),('th_is_a_duplicate_opportunity', '=', True),
             ('th_storage','=', False)]
         </field>
@@ -548,7 +548,7 @@
     <record id="th_crm_b2b_lead_action_pipeline" model="ir.actions.act_window">
         <field name="name">Cơ hội của tôi</field>
         <field name="res_model">crm.lead</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="search_view_id" ref="th_crm_b2b_lead_search_view"/>
         <field name="domain">[
             ('type','=','opportunity'), ('th_origin_id', '=', active_id),
@@ -581,23 +581,22 @@
     </record>
 
     <record id="th_crm_b2b_case_tree_view_oppor_inherit" model="ir.ui.view">
-    <field name="name">th.crm.b2b.case.tree.view.oppor.inherit</field>
-    <field name="model">crm.lead</field>
-    <field name="inherit_id" ref="th_crm_b2b.th_crm_b2b_case_tree_view_oppor"/>
-    <field name="arch" type="xml">
-        <xpath expr="//tree/field[@name='th_customer_code_aum']" position="after">
-            <field name="th_customer_code" widget="tree_url" options="{'th_view_id': %(th_crm_b2b.th_crm_lead_b2b_view)d, 'action_id': %(th_crm_b2b_lead_act)d}" readonly="1"/>
-        </xpath>
+        <field name="name">th.crm.b2b.case.tree.view.oppor.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="th_crm_b2b.th_crm_b2b_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='th_customer_code_aum']" position="after">
+                <field name="th_customer_code" widget="tree_url" options="{'th_view_id': %(th_crm_b2b.th_crm_lead_b2b_view)d, 'action_id': %(th_crm_b2b_lead_act)d}" readonly="1"/>
+            </xpath>
 
-        <!-- Hoặc ẩn một field -->
-        <!--
-        <xpath expr="//field[@name='email_from']" position="attributes">
-            <attribute name="invisible">1</attribute>
-        </xpath>
-        -->
-    </field>
-</record>
-
+            <!-- Hoặc ẩn một field -->
+            <!--
+            <xpath expr="//field[@name='email_from']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            -->
+        </field>
+    </record>
 
     <!--    Popup bàn giao cơ hội-->
     <record id="th_crm_popup_view_form" model="ir.ui.view">

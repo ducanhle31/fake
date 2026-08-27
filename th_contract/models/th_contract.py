@@ -37,10 +37,7 @@ class ThContract(models.Model):
     th_termination_reason = fields.Text(string='Lý do chấm dứt hợp đồng')
     th_termination_date = fields.Date(string='Ngày kết thúc')
 
-    # Phụ cấp
-    th_responsibility_allowance = fields.Monetary(string='Phụ cấp trách nhiệm',currency_field='currency_id',help='Phụ cấp trách nhiệm theo hợp đồng lao động')
-    th_probation_coefficient = fields.Float(string='Hệ số thử việc', help='Hệ số thử việc theo hợp đồng lao động' )
-
+    
     # Các trường để hỗ trợ filter trong search view
     th_is_probation = fields.Boolean(string='Là hợp đồng thử việc', compute='_compute_th_contract_types', search='_search_th_is_probation', store=False)
     th_is_first = fields.Boolean(string='Là hợp đồng lần 1', compute='_compute_th_contract_types', search='_search_th_is_first', store=False)
@@ -49,10 +46,7 @@ class ThContract(models.Model):
     th_is_termination = fields.Boolean(string='Là quyết định chấm dứt', compute='_compute_th_contract_types', search='_search_th_is_termination', store=False)
     th_is_appointment = fields.Boolean(string='Là quyết định bổ nhiệm', compute='_compute_th_contract_types', search='_search_th_is_appointment', store=False)
     th_is_others = fields.Boolean(string='Là hợp đồng khác', compute='_compute_th_contract_types', search='_search_th_is_others', store=False)
-
-    # Thông tin bảo hiểm xã hội
-    th_social_insurance_total_amount = fields.Monetary(string="Tổng tiền hưởng BHXH",tracking=True)
-    th_social_insurance_salary = fields.Monetary(string="Mức lương đóng BHXH",tracking=True)
+    
 
     @api.depends('contract_type_id')
     def _compute_th_contract_types(self):
@@ -75,18 +69,6 @@ class ThContract(models.Model):
             rec.th_is_appointment = bool(appointment_type and rec.contract_type_id == appointment_type)
             rec.th_is_termination = bool(termination_type and rec.contract_type_id == termination_type)
             rec.th_is_others = bool(rec.contract_type_id and rec.contract_type_id.id not in defined_type_ids)
-            if not rec.th_is_probation:
-                rec.th_probation_coefficient = 0.0
-
-    @api.onchange('th_probation_coefficient','wage')
-    def _onchange_th_probation_coefficient(self):
-        """ Tự động tính lương thử việc khi thay đổi hệ số thử việc
-        """
-        for rec in self:
-            if rec.th_is_probation and rec.th_probation_coefficient and rec.wage:
-                rec.th_probation_wage = rec.wage * rec.th_probation_coefficient / 100.0
-            else:
-                rec.th_probation_wage = 0.0
 
     def _search_th_is_probation(self, operator, value):
         """Hỗ trợ tìm kiếm cho hợp đồng thử việc"""

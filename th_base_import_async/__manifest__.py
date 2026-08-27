@@ -1,6 +1,6 @@
 {
     "name": "Base Import Async Extended",
-    "version": "1.0",
+    "version": "16.0.081225",
     "depends": ["base_import_async"],
     "assets": {
         "web.assets_backend": [

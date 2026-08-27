@@ -57,7 +57,7 @@
     <record id="th_enrollment_list_view_action" model="ir.actions.act_window">
         <field name="name">Danh sách khai giảng</field>
         <field name="res_model">th.enrollment.list</field>
-        <field name="view_mode">tree,form,pivot,search</field>
+        <field name="view_mode">tree,form</field>
         <field name="target">current</field>
     </record>
 

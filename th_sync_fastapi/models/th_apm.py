@@ -87,14 +87,21 @@ class ThApm(BaseModel):
                                                            th_model_name='product.template') if rec.th_product_ids else False,
         })
         if data_send['th_apm_contact_trait_ids']:
-            updated_data = []
-            for res in data_send.get('th_apm_contact_trait_ids', []):
-                external_id = self.sudo()._find_external_id(th_internal_id=res,
-                                                            th_model_name='th.apm.contact.trait') if res else False
-                if external_id:
-                    updated_data.append(external_id)
-            if updated_data:
-                data_send['th_apm_contact_trait_ids'] = updated_data
+            data_send['th_apm_contact_trait_ids'] = []
+            for i in rec.th_partner_id.th_apm_contact_trait_ids:
+                val = {
+                    'th_origin_id': self.sudo()._find_external_id(th_internal_ids=i.th_origin_id.ids,
+                                                                  th_model_name='th.origin')[
+                        0] if i.th_origin_id else False,
+                    'th_apm_trait_id': self.sudo()._find_external_id(th_internal_ids=i.th_apm_trait_id.ids,
+                                                                     th_model_name='th.apm.trait')[
+                        0] if i.th_apm_trait_id else False,
+                    'th_apm_trait_value_ids': self.sudo()._find_external_id(
+                        th_internal_ids=i.th_apm_trait_value_ids.ids,
+                        th_model_name='th.apm.trait.value') if i.th_apm_trait_value_ids else False,
+                }
+                data_send['th_apm_contact_trait_ids'].append(val)
+
         if not data_send['th_partner_id']: # partner mới
             partner = rec.th_partner_id
             data['partner_info'] = {
@@ -138,22 +145,10 @@ class ThApm(BaseModel):
                 trigger_field_names = automation.trigger_field_ids.mapped('name')
                 data = {field: data[field] for field in trigger_field_names if field in data}
 
-            if 'partner_info' in data:
-                data_send['partner_info'] = data['partner_info'].copy()
-             # or set a default value
-                data_send['partner_info'].update({
-                    'th_module_ids': partner.th_module_ids.mapped('th_module_b2b_id') if partner.th_module_ids else [],
-                    'title': self.sudo()._find_external_id(th_internal_id=partner.title.id, th_model_name='res.partner.title')  if partner.title else False,
-                    'th_ward_id': self.sudo()._find_external_id(th_internal_id=partner.th_ward_id.id, th_model_name='th.country.ward')  if partner.th_ward_id else False,
-                    'th_district_id': self.sudo()._find_external_id(th_internal_id=partner.th_district_id.id, th_model_name='th.country.district')  if partner.th_district_id else False,
-                    'state_id': self.sudo()._find_external_id(th_internal_id=partner.state_id.id, th_model_name='res.country.state')  if partner.state_id else False,
-                    'th_ward_permanent_id': self.sudo()._find_external_id(th_internal_id=partner.th_ward_permanent_id.id, th_model_name='th.country.ward')  if partner.th_ward_permanent_id else False,
-                    'th_district_permanent_id': self.sudo()._find_external_id(th_internal_id=partner.th_district_permanent_id.id, th_model_name='th.country.district')  if partner.th_district_permanent_id else False,
-                    'th_state_id': self.sudo()._find_external_id(th_internal_id=partner.th_state_id.id, th_model_name='res.country.state')  if partner.th_state_id else False,
-                    'th_place_of_birth_id': self.sudo()._find_external_id(th_internal_id=partner.th_place_of_birth_id.id, th_model_name='res.country.state')  if partner.th_place_of_birth_id else False,
-                    'th_ethnicity_id':  self.sudo()._find_external_id(th_internal_id=partner.th_ethnicity_id.id, th_model_name='th.ethnicity')  if partner.th_ethnicity_id else False,
-                    'th_religion_id':  self.sudo()._find_external_id(th_internal_id=partner.th_religion_id.id, th_model_name='th.religion')  if partner.th_religion_id else False,
-                })
+            data_send['partner_info'] = data['partner_info'].copy()
+            data_send['partner_info'].update({
+                'th_module_ids': partner.th_module_ids.mapped('th_module_b2b_id') if partner.th_module_ids else [],
+            })
         return data, data_send
 
     @api.model

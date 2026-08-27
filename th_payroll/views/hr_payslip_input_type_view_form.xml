@@ -1,0 +1,20 @@
+<odoo>
+    <record id="th_hr_payslip_input_type_view_form" model="ir.ui.view">
+        <field name="name">th_hr_payslip_input_type_view_form</field>
+        <field name="model">hr.payslip.input.type</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_input_type_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//form" position="attributes">
+                 <attribute name="create">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='country_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='struct_ids']" position="attributes">
+                <attribute name="options">{'no_create': True, 'no_open': True}</attribute>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

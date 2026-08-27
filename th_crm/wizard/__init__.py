@@ -6,4 +6,5 @@ from . import th_care_history
 from . import th_check_crm_interact
 from . import check_interact_views_wizard
 from . import th_activity_report
+from . import th_crm_lead_view_readonly
 from . import th_crm_lead_multi_code_wizard

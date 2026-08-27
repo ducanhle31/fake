@@ -1,0 +1,92 @@
+<odoo>
+    <template id="report_retail_return_purchase_order">
+        <div class="main" style="color: # 0000CD">
+            <h3 style="color: #0000CD">Phiếu chấm công tháng:<span t-esc="month"></span></h3>
+            <table border="0">
+                <tr>
+                    <td style="text-align: right; color: #0000CD">Họ và tên:</td>
+                    <td style="text-align: left; color: #0000CD" t-esc="employee"/>
+                    <td style="text-align: right; color: #0000CD">Thời gian tính lương từ ngày:</td>
+                    <td style="text-align: left; color: #0000CD" t-esc="date_start"/>
+                </tr>
+                <tr>
+                    <td style="text-align: right; color: #0000CD">Email:</td>
+                    <td style="text-align: left; color: #0000CD" t-esc="email"/>
+                    <td style="text-align: right; color: #0000CD">đến ngày:</td>
+                    <td style="text-align: left; color: #0000CD" t-esc="date_end"/>
+                </tr>
+                <tr>
+                    <td style="text-align: right; color: #0000CD"/>
+                    <td style="text-align: left; color: #0000CD"/>
+                    <td style="text-align: right; color: #0000CD">Số ngày trong tháng:</td>
+                    <td style="text-align: left; color: #0000CD" t-esc="number_of_date"/>
+                </tr>
+                <tr>
+                    <td style="text-align: right; color: #0000CD"/>
+                    <td style="text-align: left; color: #0000CD"/>
+                    <td style="text-align: right; color: #0000CD">Số ngày làm việc: </td>
+                    <td style="text-align: left; color: #0000CD" t-esc="number_of_working"/>
+                </tr>
+            </table>
+
+
+            <br/>
+            <table class="table table-sm text-center" border="1">
+                <thead>
+                    <tr style="background-color:#FFFF33;">
+                        <td style="color: #0000CD"><b>Ngày công thực tế</b></td>
+                        <td style="color: #0000CD"><b>Ngày nghỉ phép</b></td>
+                        <td style="color: #0000CD"><b>Nghỉ lễ có hưởng lương</b></td>
+                        <td style="color: #0000CD"><b>Số ngày nghỉ chế độ</b></td>
+                        <td style="color: #0000CD"><b>Tổng số ngày được hưởng lương</b></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color: #0000CD" t-esc="actual_working_day"></td>
+                        <td style="color: #0000CD" t-esc="day_paid_leave"></td>
+                        <td style="color: #0000CD">1</td>
+                        <td style="color: #0000CD">0</td>
+                        <td style="color: #0000CD" t-esc="total_date"></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="color: #0000CD"><u><i>Chi tiết dữ liệu ngày công thực tế:</i></u></p>
+            <table class="table table-sm text-center" border="1">
+                <thead>
+                    <tr style="background-color:#FFFF33;">
+                        <td style="width:200px; color: #0000CD"><b>Thứ</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Thứ 2</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Thứ 3</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Thứ 4</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Thứ 5</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Thứ 6</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Thứ 7</b></td>
+                        <td style="width:100px; color: #0000CD"><b>Chủ nhật</b></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="body" t-as="dates">
+                        <tr style="background-color:#DDDDDD;">
+                            <td style="width:100px; color: #0000CD"><b>Ngày</b></td>
+                            <t t-foreach="dates" t-as="date">
+                                <td style="width:100px; color: #0000CD" t-if="date != 0"><b t-esc="date"> </b></td>
+                                <td style="width:100px; color: #0000CD" t-if="date == 0"></td>
+                            </t>
+                        </tr>
+                        <tr>
+                            <t t-set="widgets" t-value="workentry_by_date"/>
+                            <td style="width:100px; color: #0000CD">Ngày công</td>
+                            <t t-foreach="dates" t-as="date">
+                                <td style="width:100px; color: #0000CD" t-if="date != 0"><span style="color: #0000CD" t-if="widgets.get(date)" t-esc="widgets.get(date)"/>
+                                    <span style="color: #0000CD" t-else="">0</span></td>
+                                <td style="width:100px; color: #0000CD" t-if="date == 0"></td>
+                            </t>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+            <p style="color: #0000CD"><i><u>Ngày nghỉ phép:</u></i><span t-esc="day_paid"></span></p>
+        </div>
+    </template>
+</odoo>

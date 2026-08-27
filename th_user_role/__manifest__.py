@@ -2,7 +2,7 @@
 {
     'name': "Phân quyền GĐ1",
 
-    'version': '16.0.080525',
+    "version": "16.0.10072026",
     'website': 'https://aum.edu.vn/',
     'category': 'AUM/Role',
     'sequence': 45,
@@ -23,8 +23,6 @@
                 'th_lpm',
                 'th_lpm2',
                 'th_prm',
-                'th_mkt',
-                'th_mkt',
                 'th_finance',
                 'th_project_itc',
                 'th_appraisal',
@@ -47,7 +45,6 @@
         'security/th_template_user.xml',
         'security/th_role_ttvh.xml',
         'security/th_role_ttts.xml',
-        'security/th_role_mkt.xml',
         'security/th_role_mkt.xml',
         'security/th_role_hl.xml',
         'security/th_role_itc.xml',

@@ -5,13 +5,11 @@ from ..schemas import CrmLeadDatas,MailMessageDatas, CareHistoryResponse, duplic
 from fastapi import APIRouter, Depends, HTTPException, Path
 from ..dependencies import authenticated_fastapi_endpoint
 from odoo.addons.fastapi.models.fastapi_endpoint import FastapiEndpoint as ThFastapi
-import time
-from odoo.fields import Datetime, Date
 
 router = APIRouter(tags=["CRM"])
 
 
-@router.post("/api/crmlead/{id_b2b}")
+@router.post("/api/crmLead/{id_b2b}")
 def call_crm_lead(
     crm_lead_data: CrmLeadDatas,
     fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
@@ -19,10 +17,7 @@ def call_crm_lead(
 ):
     try:
         if fastapi:
-            start = time.perf_counter()
-            result = update_data_crm(crm_lead_data, fastapi, id_b2b)
-            result['processing_time'] = round((time.perf_counter() - start) * 1000, 2)
-            return result
+            return update_data_crm(crm_lead_data, fastapi, id_b2b)
     except UserError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -35,18 +30,13 @@ def update_data_crm(
     values_b2b = crm_lead_data.model_dump(exclude_none=True, exclude_unset=True)
     partner_b2b_id = values_b2b.get('partner_id', None)
     # partner_b2b_info = values_b2b.get('partner_info').copy() if values_b2b.get('partner_info') else None
-    values = fastapi.env['crm.lead'].map_data_from_sync(values_b2b) or {} # val_samp
+    values = fastapi.env['crm.lead'].map_data_from_sync(values_b2b)  # val_samp
     partner_info = values.pop('partner_info', None) if values_b2b.get('partner_info') else None
-    # Nếu id_b2b là None, tìm kiếm mapping theo th_internal_id từ dữ liệu gửi lên
-    if id_b2b is None:
-        # Đây là record mới chưa có external_id, cần tạo mới
-        mapid = None
-    else:
-        mapid = fastapi.env['th.mapping.id'].search([
-            ('th_external_id', '=', id_b2b),
-            ('th_model_name', '=', 'crm.lead'),
-            ('th_system', '=', 'b2b')
-        ], limit=1)
+    mapid = fastapi.env['th.mapping.id'].search([
+        ('th_external_id', '=', id_b2b),
+        ('th_model_name', '=', 'crm.lead'),
+        ('th_system', '=', 'b2b')
+    ], limit=1)
 
     if mapid and mapid.th_internal_id:  # write
         fastapi.env['crm.lead'].browse(mapid.th_internal_id).sudo().with_context(th_sync=True).write(values)
@@ -85,41 +75,24 @@ def update_data_crm(
                 partner_map = partner
         crm_lead = fastapi.env['crm.lead'].sudo().with_context(th_sync=True).create(values)
         if crm_lead:
-            # Tạo mapping mới với external_id là ID của CRM lead vừa tạo
-            # Nếu id_b2b là None, sử dụng crm_lead.id làm external_id
-            external_id = id_b2b if id_b2b is not None else crm_lead.id
             fastapi.env['th.mapping.id'].create({
                 'name': crm_lead.name,
                 'th_model_name': 'crm.lead',
                 'th_internal_id': crm_lead.id,
-                'th_external_id': external_id,
+                'th_external_id': id_b2b,
                 'th_system': 'b2b',
                 'th_module_id': fastapi.env.ref('th_setup_parameters.th_crm_module').id,
             })
             if partner_map:
-                # Tạo hoặc cập nhật mapping cho partner
-                partner_mapping = fastapi.env['th.mapping.id'].search([
-                    ('th_model_name', '=', 'res.partner'),
-                    ('th_internal_id', '=', partner_map.id),
-                    ('th_system', '=', 'b2b')
-                ], limit=1)
-
-                if partner_mapping:
-                    # Cập nhật external_id nếu có
-                    if partner_b2b_id:
-                        partner_mapping.th_external_id = partner_b2b_id
-                else:
-                    # Tạo mapping mới
-                    fastapi.env['th.mapping.id'].create({
-                        'name': partner_map.name,
-                        'th_model_name': 'res.partner',
-                        'th_internal_id': partner_map.id,
-                        'th_external_id': partner_b2b_id,
-                        'th_system': 'b2b',
-                    })
+                fastapi.env['th.mapping.id'].create({
+                    'name': partner_map.name,
+                    'th_model_name': 'res.partner',
+                    'th_internal_id': partner_map.id,
+                    'th_external_id': partner_b2b_id,
+                    'th_system': 'b2b',
+                })
 
         result = {
-            'id': external_id,  # Trả về external_id để cập nhật mapping
             'crm_lead': {
                 'name': crm_lead.name,
                 'th_is_a_duplicate_opportunity': crm_lead.th_is_a_duplicate_opportunity,
@@ -128,22 +101,10 @@ def update_data_crm(
             'partner_id': data_partner
         }
 
-        # Thêm partner_id vào response để xử lý mapping
-        if partner_map:
-            # Tìm external_id của partner từ mapping
-            partner_mapping = fastapi.env['th.mapping.id'].search([
-                ('th_model_name', '=', 'res.partner'),
-                ('th_internal_id', '=', partner_map.id),
-                ('th_system', '=', 'b2b')
-            ], limit=1)
-
-            if partner_mapping and partner_mapping.th_external_id:
-                result['partner_id_external'] = partner_mapping.th_external_id
-
         return result
 
 
-@router.post("/api/updatecrm/{id_b2b}")
+@router.post("/api/updateCrm")
 async def sync_crm(
     records: list[RecordDatas],
     fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)]
@@ -168,7 +129,7 @@ async def sync_crm(
         raise HTTPException(status_code=400, detail=str(e))
 
 
-@router.delete("/api/crmlead/{id_b2b}")
+@router.delete("/api/crmLead/{id_b2b}")
 def delete_crm_lead(
     fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
     id_b2b: int = Path(..., ge=0)
@@ -211,7 +172,7 @@ def delete_crm_lead(
         raise HTTPException(status_code=500, detail=f"Lỗi hệ thống: {str(e)}")
 
 
-@router.post("/api/mailmessages/{id_b2b}")
+@router.post("/api/MailMessages/")
 async def create_mail_messages(
     records: list[RecordDatas],
     fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)]
@@ -279,7 +240,7 @@ def create_mail_message(
         raise HTTPException(status_code=400, detail=str(e))
 
 
-@router.delete("/api/mailmessage/{id}")
+@router.delete("/api/MailMessage/{id}")
 def delete_apm_lead(
     fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
     id: int = Path(..., ge=0)
@@ -303,7 +264,7 @@ def delete_apm_lead(
         raise HTTPException(status_code=400, detail=str(e))
 
 
-@router.post("/api/carehistory/{id_crm_b2b}")
+@router.post("/api/careHistory/{id_crm_b2b}")
 def call_crm_lead(
     fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
     id_crm_b2b: int = Path(..., ge=1)
@@ -345,7 +306,7 @@ def call_crm_lead(
         raise HTTPException(status_code=400, detail=str(e))
 
 
-@router.post("/api/duplicateleadnotify/{id_b2b}")
+@router.post("/api/duplicateLeadNotify/")
 def create_duplicate_lead_notify(
     duplicateLeadNotifyDatas: list[RecordDatas],
     fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
@@ -383,7 +344,7 @@ def create_duplicate_lead_notify(
         raise HTTPException(status_code=400, detail=str(e))
 
 
-@router.post("/api/mappingidcrmstage/")
+@router.post("/api/mappingIdCrmStage/")
 def mapping_id_crm_stage(
     fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
     ids_b2b: list[int]
@@ -408,7 +369,7 @@ def mapping_id_crm_stage(
         raise HTTPException(status_code=400, detail=str(e))
 
 
-@router.post("/api/contact/{id_b2b}")
+@router.post("/api/Contact/{id_b2b}")
 def call_contact(
     contact_data: ResPartnerDatas,
     fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
@@ -457,4 +418,5 @@ def update_contact(
     partner.sudo().with_context(th_sync=True).write(values_b2b)
 
     return {"message": "Liên hệ đã được cập nhật thành công.", "contact_id": partner.id}
+
 

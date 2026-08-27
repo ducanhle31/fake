@@ -23,7 +23,6 @@
             (4, ref('th_crm.th_group_user_crm')),
             (4, ref('th_crm.th_group_crm_can_create')),
             (4, ref('th_apm.group_apm_user')),
-            (4, ref('th_mkt.group_mkt_user')),
             (4, ref('th_maintenance.group_maintenance_normal_user'))
             ]"/>
     </record>
@@ -36,7 +35,6 @@
             (4, ref('th_user_group_of_mkt')),
             (4, ref('th_crm.th_group_leader_crm')),
             (4, ref('th_apm.group_apm_leader')),
-            (4, ref('th_mkt.group_mkt_leader')),
             (3, ref('hr_attendance.group_hr_attendance_user')),
             (4, ref('hr_attendance.group_hr_attendance')),
             (4, ref('hr_holidays.group_hr_holidays_user'))

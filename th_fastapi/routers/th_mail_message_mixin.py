@@ -121,6 +121,7 @@ class ThSyncMailMessageMixin:
         model_name = values.get("model")
         relation_th_uuid = values.get("relation_th_uuid")
         author_th_uuid = values.get("author_th_uuid")
+        author_email = values.get("author_email")
 
         if not model_name or not relation_th_uuid:
             raise UserError("Thiếu model hoặc relation_th_uuid")
@@ -135,9 +136,9 @@ class ThSyncMailMessageMixin:
             )
 
         author_partner = False
-        if author_th_uuid:
+        if author_th_uuid or author_email:
             author_partner = env["res.partner"].sudo().search(
-                [("th_uuid", "=", author_th_uuid)],
+                ['|', ("th_uuid", "=", author_th_uuid), ("email", "=", author_email)],
                 limit=1
             )
 

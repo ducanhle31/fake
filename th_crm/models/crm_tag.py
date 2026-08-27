@@ -20,7 +20,7 @@ class CrmTag(models.Model):
         for rec in self:
             rec.th_lead_ids.write({'tag_ids': [(4, rec.id)]})
 
-    @api.model_create_multi
+    @api.model
     def create(self, vals_list):
         records = super(CrmTag, self).create(vals_list)
         for record, vals in zip(records, vals_list):

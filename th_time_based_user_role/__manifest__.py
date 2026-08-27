@@ -20,7 +20,7 @@
     'author': "Dev 02",
     'website': 'https://aum.edu.vn/',
     'category': 'AUM Business System',
-    'version': '16.0.1.0.0',
+    'version': '16.231225',
     'license': 'LGPL-3',
 
     'depends': [

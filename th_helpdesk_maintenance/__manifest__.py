@@ -2,6 +2,7 @@
     'name': 'ABS Helpdesk Maintenance',
     'author': "TH Company",
     'summary': 'ABS Helpdesk',
+    "version": "16.0.10072026",
     'category': 'AUM Business System/ Helpdesk',
     'website': 'https://aum.edu.vn/',
     'description': "",

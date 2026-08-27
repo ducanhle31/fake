@@ -28,8 +28,7 @@
                                 attrs="{'invisible': [('th_student_profile_count', '=', 0)]}">
                             <field name="th_student_profile_count" widget="statinfo" string="Hồ sơ đã bàn giao"/>
                         </button>
-                        <button name="action_open_selected_exist_profile" type="object" class="oe_stat_button" icon="fa-star"
-                                attrs="{'invisible': ['|',('th_student_selected_profile_count', '=', 0),('th_student_profile_count', '!=', 0)]}">
+                        <button name="action_open_selected_exist_profile" type="object" class="oe_stat_button" icon="fa-star">
                             <field name="th_student_selected_profile_count" widget="statinfo" string="Hồ sơ đã chọn"/>
                         </button>
                     </div>

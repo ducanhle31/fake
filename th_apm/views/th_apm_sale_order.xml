@@ -105,9 +105,9 @@
                             <field name="partner_invoice_id" groups="account.group_delivery_invoice_address" context="{'default_type':'invoice'}" options='{"always_reload": True}'/>
                             <field name="partner_shipping_id" groups="account.group_delivery_invoice_address" context="{'default_type':'delivery'}" options='{"always_reload": True}'/>
 
-                            <field name="th_utm_medium" readonly="1" attrs="{'invisible': [('th_utm_medium', '=', False)]}"/>
-                            <field name="th_utm_campaign" readonly="1" attrs="{'invisible': [('th_utm_campaign', '=', False)]}"/>
-                            <field name="th_utm_source" readonly="1" attrs="{'invisible': [('th_utm_source', '=', False)]}"/>
+                            <field name="th_utm_medium" readonly="1" attrs="{'invisible': [('th_order_vmc_name', '=', False)]}"/>
+                            <field name="th_utm_campaign" readonly="1" attrs="{'invisible': [('th_order_vmc_name', '=', False)]}"/>
+                            <field name="th_utm_source" readonly="1" attrs="{'invisible': [('th_order_vmc_name', '=', False)]}"/>
                             <field name="th_status" readonly="1" attrs="{'invisible': [('th_order_vmc_name', '=', False)]}"/>
                             <field name="th_order_vmc_name" readonly="1" attrs="{'invisible': [('th_order_vmc_name', '=', False)]}"/>
 
@@ -292,7 +292,6 @@
                                     <field name="product_type" invisible="1"/>
                                     <field name="product_updatable" invisible="1"/>
                                     <field name="th_domain_line" invisible="1"/>
-                                    <field name="is_reward_line" invisible="1"/>
 
                                     <field
                                         name="product_id"
@@ -1256,7 +1255,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0, 'invisible_button': True, 'view_apm': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_apm_id', '!=', False)]</field>
         <field name="search_view_id" ref="th_view_orders_search"/>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -1269,7 +1268,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0, 'invisible_button': True, 'view_apm': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_apm_id', '!=', False),('th_apm_id.th_ownership_unit_id.th_type', '=', 'other')]</field>
         <field name="search_view_id" ref="th_view_orders_search"/>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -1321,7 +1320,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0, 'refund_apm': True,'invisible_button': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="search_view_id" ref="th_view_orders_account_search"/>
         <field name="domain">[('th_apm_id', '!=', False),('th_refund_invoice_apm', '!=', False)]</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -1335,7 +1334,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="search_view_id" ref="th_view_orders_account_search"/>
         <field name="domain">[('th_apm_id', '!=', False),('th_refunded_invoice_apm', '!=', False)]</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -1348,7 +1347,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0, 'refund_apm': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="search_view_id" ref="th_view_orders_account_search"/>
         <field name="domain">[('th_apm_id', '!=', False),'|',('th_refunded_invoice_apm', '!=', False),('th_refund_invoice_apm', '!=', False)]</field>
         <field name="view_ids" eval="[(5, 0, 0),

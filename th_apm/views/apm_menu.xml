@@ -45,5 +45,5 @@
         <menuitem id="th_cohort_menu" name="Khóa tuyển sinh" action="th_cohort_action" parent="th_menu_apm_setting" sequence="1" />
         <menuitem id="th_apm_check_condition_menu" parent="th_menu_apm_setting" name="Cấu hình điều kiện" sequence="999"/>
                 <menuitem id="th_apm_check_condition" name="Điều kiện kiểm tra trùng" parent="th_apm_check_condition_menu" action="th_apm_check_condition_view_act" />
-    </data>
+        </data>
 </odoo>

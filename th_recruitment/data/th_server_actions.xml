@@ -50,10 +50,7 @@ action = {
 }
             </field>
         </record>
-    <!-- Ẩn action server digitize CV từ hr_recruitment_extract -->
-    <record id="hr_recruitment_extract.ir_actions_server_digitize_cv" model="ir.actions.server">
-        <field name="binding_model_id" eval="False"/>
-    </record>
+    
     <!-- Ẩn action server gửi email từ hr_recruitment -->
     <record id="hr_recruitment.action_applicant_send_mail" model="ir.actions.server">
         <field name="binding_model_id" eval="False"/>

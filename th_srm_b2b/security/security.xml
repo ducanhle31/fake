@@ -31,20 +31,4 @@
         <field name="perm_create" eval="0"/>
         <field name="perm_unlink" eval="0"/>
     </record>
-
-    <record id="th_srm_b2b_partner_rule_receipt_expenditure_book" model="ir.rule">
-        <field name="name">ĐT. Chỉ xem phiếu thu SRM thuộc đơn hàng được phép xem</field>
-        <field name="model_id" ref="th_finance.model_th_receipt_expenditure_book"/>
-        <field name="groups" eval="[(4, ref('th_srm_b2b.th_srm_b2b_partner_group'))]"/>
-        <field name="domain_force">
-            [
-                ('th_account_move_id.invoice_line_ids.sale_line_ids.order_id.th_srm_lead_id.th_owner_id.th_user_partner_srm_b2b_ids', 'in', user.ids)
-            ]
-        </field>
-        <field name="perm_read" eval="1"/>
-        <field name="perm_write" eval="0"/>
-        <field name="perm_create" eval="0"/>
-        <field name="perm_unlink" eval="0"/>
-    </record>
-
 </odoo>

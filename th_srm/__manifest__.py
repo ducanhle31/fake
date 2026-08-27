@@ -1,11 +1,11 @@
 {
     'name': 'ABS Student Relationship Management',
-    'version': '16.0.07032026',
+    'version': '16.0.07072026',
     'category': 'AUM Business System/ SRM',
     'summary': 'Student Relationship Management',
     'author': 'AUM Company',
     'website': 'https://aum.edu.vn/',
-    'depends': ['base', 'th_setup_parameters', 'th_contact', 'account', 'th_select_module', 'form_readonly', 'th_queue_job'],
+    'depends': ['base', 'th_setup_parameters', 'th_contact', 'account', 'th_select_module', 'form_readonly'],
     'data': [
         'security/th_student_security.xml',
         'security/ir.model.access.csv',
@@ -25,6 +25,7 @@
         'views/ballot_type_view.xml',
         'views/university_view_kanban.xml',
         'views/view_mail_message.xml',
+        'wizard/tuition_period_wizard.xml',
         'wizard/srm_import_view_wizard.xml',
         'wizard/srm_share_opportunities_view_wizard.xml',
         'wizard/import_learning_results_wizard.xml',

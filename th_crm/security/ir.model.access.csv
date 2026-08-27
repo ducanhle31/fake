@@ -35,7 +35,6 @@ access_th_enrollment_list_admin,access_th_enrollment_list_admin,model_th_enrollm
 access_th_duplicate_check_history,access_th_duplicate_check_history,model_th_duplicate_check_history,,1,1,1,1
 access_th_dividing_ring,access_th_dividing_ring,model_th_dividing_ring,,1,1,1,1
 access_th_customer_attitude,access_th_customer_attitude,model_th_customer_attitude,,1,1,1,1
-access_th_recheck_reason,access_th_recheck_reason,model_th_recheck_reason,,1,1,1,1
 access_th_training_system,access_th_training_system,model_th_training_system,,1,1,1,1
 access_message_wizard_crm,access_message_wizard_crm,model_th_message_wizard_crm,,1,1,1,1
 

@@ -21,37 +21,17 @@ class ThTimesheetTask(models.Model):
             else:
                 record.th_check_group_admin = False
 
-    # @api.model
-    # def create(self, values):
-    #     rec = super(ThTimesheetTask, self).create(values)
-    #     parent_value = values
-    #     parent_value['th_project_task_id'] = rec.th_project_task_id.parent_id.id
-    #     parent_value['description'] = rec.th_project_task_id.name
-    #     parent_value['th_time_spent'] = rec.th_time_spent
-    #
-    #
-    #     task = rec.th_project_task_id.parent_id.write({
-    #         'th_timesheet_task_ids': [(0, 0, parent_value)]
-    #     })
-    #
-    #     return rec
+    @api.model
+    def create(self, values):
+        rec = super(ThTimesheetTask, self).create(values)
+        parent_value = values
+        parent_value['th_project_task_id'] = rec.th_project_task_id.parent_id.id
+        parent_value['description'] = rec.th_project_task_id.name
+        parent_value['th_time_spent'] = rec.th_time_spent
 
-    @api.model_create_multi
-    def create(self, values_list):
-        recs = super().create(values_list)
 
-        for rec, values in zip(recs, values_list):
-            parent_task = rec.th_project_task_id.parent_id
-            if parent_task:
-                parent_value = values.copy()
-                parent_value.update({
-                    'th_project_task_id': parent_task.id,
-                    'description': rec.th_project_task_id.name,
-                    'th_time_spent': rec.th_time_spent,
-                })
+        task = rec.th_project_task_id.parent_id.write({
+            'th_timesheet_task_ids': [(0, 0, parent_value)]
+        })
 
-                parent_task.write({
-                    'th_timesheet_task_ids': [(0, 0, parent_value)]
-                })
-        print("run")
-        return recs
+        return rec

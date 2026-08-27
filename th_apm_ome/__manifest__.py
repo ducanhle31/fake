@@ -5,7 +5,7 @@
     'summary': 'ABS APM OME',
     'category': 'AUM Business System/ APM OME',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.140325',
+    'version': '16.1.28052026',
     'license': 'LGPL-3',
     'depends': ['base', 'th_apm'],
     'application': True,

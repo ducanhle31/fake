@@ -7,45 +7,7 @@ class ResPartner(models.Model):
     _name = "res.partner"
     _inherit = ["res.partner", "th.intermediate.table"]
 
-
-    def map_data_res_partner_from_sync(self, data_send):
-        data = data_send.copy()
-        data.update({
-            'title': self.sudo()._find_internal_id(th_external_id=data_send.get('title'),
-                                                   th_model_name='res.partner.title') if data_send.get('title') else False,
-            'th_ward_id': self.sudo()._find_internal_id(th_external_id=data_send.get('th_ward_id'),
-                                                        th_model_name='th.country.ward') if data_send.get('th_ward_id') else False,
-            'th_district_id': self.sudo()._find_internal_id(th_external_id=data_send.get('th_district_id'),
-                                                            th_model_name='th.country.district') if data_send.get('th_district_id') else False,
-            'state_id': self.sudo()._find_internal_id(th_external_id=data_send.get('state_id'),
-                                                      th_model_name='res.country.state') if data_send.get('state_id') else False,
-            'th_ward_permanent_id': self.sudo()._find_internal_id(th_external_id=data_send.get('th_ward_permanent_id'),
-                                                                  th_model_name='th.country.ward') if data_send.get('th_ward_permanent_id') else False,
-            'th_district_permanent_id':self.sudo()._find_internal_id(th_external_id=data_send.get('th_district_permanent_id'),
-                                                                  th_model_name='th.country.district') if data_send.get('th_district_permanent_id') else False,
-            'th_state_id': self.sudo()._find_internal_id(th_external_id=data_send.get('th_state_id'),
-                                                         th_model_name='res.country.state') if data_send.get('th_state_id') else False,
-            'th_place_of_birth_id': self.sudo()._find_internal_id(th_external_id=data_send.get('th_place_of_birth_id'),
-                                                                  th_model_name='res.country.state') if data_send.get('th_place_of_birth_id') else False,
-            'th_ethnicity_id': self.sudo()._find_internal_id(th_external_id=data_send.get('th_ethnicity_id'),
-                                                             th_model_name='th.ethnicity') if data_send.get('th_ethnicity_id') else False,
-            'th_religion_id': self.sudo()._find_internal_id(th_external_id=data_send.get('th_religion_id'),
-                                                            th_model_name='th.religion') if data_send.get('th_religion_id')  else False,
-        })
-        return data
-
     def get_contact_data_sync(self, partner, action, th_type_sync='ontime'):
-        """
-        Chuẩn bị dữ liệu đối tác để đồng bộ với hệ thống bên ngoài qua FastAPI.
-
-            Args:
-                partner: Bản ghi (res.partner).
-                action: Loại hành động ('update' hoặc khác).
-                th_type_sync: Kiểu đồng bộ (mặc định 'ontime').
-
-            Returns:
-                Tuple chứa dữ liệu đối tác (`data`) và dữ liệu đã chuyển đổi (`data_send`).
-        """
         data = {
             'th_customer_code': partner.th_customer_code if partner.th_customer_code else False,
             'name': partner.name if partner.name else False,
@@ -109,20 +71,21 @@ class ResPartner(models.Model):
                                                              th_model_name='th.ethnicity') if partner.th_ethnicity_id else False,
             'th_religion_id': self.sudo()._find_external_id(th_internal_id=partner.th_religion_id.id,
                                                             th_model_name='th.religion') if partner.th_religion_id else False,
-            'title': self.sudo()._find_external_id(th_internal_id=partner.title.id,
-                                                   th_model_name='res.partner.title') if partner.title else False,
             # 'th_module_ids': self.sudo()._find_external_id(th_internal_ids=partner.th_module_ids.ids,
             #                                                th_model_name='therp.module') if partner.th_module_ids else False,
         })
         if data_send.get('th_apm_contact_trait_ids',False):
-            updated_data = []
-            for res in data_send.get('th_apm_contact_trait_ids', []):
-                external_id = self.sudo()._find_external_id(th_internal_id=res,
-                                                            th_model_name='th.apm.contact.trait') if res else False
-                if external_id:
-                    updated_data.append(external_id)
-            if updated_data:
-                data_send['th_apm_contact_trait_ids'] = updated_data
+            data_send['th_apm_contact_trait_ids'] = []
+            for i in partner.th_apm_contact_trait_ids:
+                val = {
+                    'th_origin_id': self.sudo()._find_external_id(th_internal_ids=i.th_origin_id.ids,
+                                                           th_model_name='th.origin')[0] if i.th_origin_id else False,
+                    'th_apm_trait_id': self.sudo()._find_external_id(th_internal_ids=i.th_apm_trait_id.ids,
+                                                           th_model_name='th.apm.trait')[0] if i.th_apm_trait_id else False,
+                    'th_apm_trait_value_ids': self.sudo()._find_external_id(th_internal_ids=i.th_apm_trait_value_ids.ids,
+                                                           th_model_name='th.apm.trait.value') if i.th_apm_trait_value_ids else False,
+                }
+                data_send['th_apm_contact_trait_ids'].append(val)
         return data, data_send
     @api.model
     def th_trigger_update_contact(self, records, action, th_type_sync='ontime'):

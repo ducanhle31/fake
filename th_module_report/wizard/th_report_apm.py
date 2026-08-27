@@ -247,6 +247,7 @@ class ThReportAPM(models.TransientModel):
             empty_product = self.env['product.product'].search([('categ_id.th_origin_ids', 'in', hsk_origin.id)]).ids
             convert_value = ','.join([str(i) for i in empty_product]) if empty_product else ''
             product_ids = ','.join([str(i) for i in data.get('th_product_ids')]) if data.get('th_product_ids') else convert_value
+
         elif self._context.get('origin') == 'jlpt':
             # Lọc sản phẩm jlpt dựa trên th_origin_ids
             jlpt_origin = self.env.ref('th_apm_jlpt.th_origin_jlpt')

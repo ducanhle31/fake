@@ -1,0 +1,43 @@
+<odoo>
+    <record id="th_kpi_view_tree" model="ir.ui.view">
+        <field name="name">th.kpi.view.tree</field>
+        <field name="model">th.kpi</field>
+        <field name="arch" type="xml">
+            <tree string="KPI" create="0" editable="bottom" delete="1" js_class="th_kpi_list">
+                <field name="currency_id" invisible="1"/>
+                <field name="th_month"/>
+                <field name="th_employee" options="{'no_edit': True, 'no_create': True}"/>
+                <field name="th_login"/>
+                <field name="th_kpi_type" options="{'no_edit': True, 'no_create': True}"/>
+                <field name="th_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                <field name="th_qty"/>
+                <field name="th_total" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_kpi_action" model="ir.actions.act_window">
+        <field name="name">KPI</field>
+        <field name="res_model">th.kpi</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="th_kpi_view_tree"/>
+    </record>
+
+    <record id="th_kpi_search_view" model="ir.ui.view">
+        <field name="name">th.kpi.search.view</field>
+        <field name="model">th.kpi</field>
+        <field name="arch" type="xml">
+            <search string="KPI">
+                <field name="th_month"/>
+                <field name="th_employee"/>
+                <field name="th_login"/>
+                <field name="th_kpi_type"/>
+                <group string='Th kpi group by'>
+                    <filter name="month_group" string='Month' context="{'group_by': 'th_month'}"/>
+                    <filter name="kpi_types_group" string='Kpi Type' context="{'group_by': 'th_kpi_type'}"/>
+                    <filter name="Employee_group" string='Employee' context="{'group_by': 'th_employee'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

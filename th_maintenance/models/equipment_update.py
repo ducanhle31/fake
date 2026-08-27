@@ -9,7 +9,8 @@ class ThEquipmentUpdate(models.Model):
     th_equipment_id = fields.Many2one(
         'maintenance.equipment',
         string="Thiết bị",
-        required=True
+        required=True,
+        ondelete='cascade'
     )
 
     th_specification_type = fields.Many2one(

@@ -61,7 +61,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0, 'edit':0, 'delete': 0, 'sale_order_srm' : True, 'refund_order_srm': True, 'th_is_srm_b2b': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_sale_order','=', 'srm')]</field>
     </record>
 </odoo>

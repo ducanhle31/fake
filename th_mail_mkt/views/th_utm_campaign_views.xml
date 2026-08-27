@@ -45,7 +45,7 @@
 
             </xpath>
             <xpath expr="//field[@name='user_id']" position="after">
-                <field name="th_mailing_team_domain"  invisible="1" required="1"/>
+                <field name="th_mailing_team_domain"  invisible="1"/>
                 <field name="th_mailing_team_id" domain="th_mailing_team_domain" required="1" options="{'no_open': True, 'no_create': True}"/>
             </xpath>
             <xpath expr="//sheet" position="after">

@@ -46,8 +46,8 @@ PROJECT_TASK_READABLE_FIELDS = {
     'legend_done',
     'user_ids',
     'display_parent_task_button',
-    # 'allow_milestones',
-    # 'milestone_id',
+    'allow_milestones',
+    'milestone_id',
     'has_late_and_unreached_milestone',
 }
 
@@ -113,8 +113,6 @@ class ProjectTaskType(models.Model):
     is_itc_stage = fields.Boolean(default=False)
     th_record_start_time = fields.Boolean(default=False,help="Giai đoạn cần tính thời gian nhiệm vụ")
     th_is_complete_stage= fields.Boolean(default=False,help="Là giai đoạn hoàn thành")
-    th_is_done_plan= fields.Boolean(default=False,help="Là giai đoạn hoàn thành update")
-    th_is_close_plan= fields.Boolean(default=False,help="Là giai đoạn đóng update")
     is_other_tasks_stage = fields.Boolean(default=False)
     program_or_test_day = fields.Selection(
         [("programming", "Người thực hiện"), ("testing", "Người kiểm thử")],
@@ -292,7 +290,9 @@ class Project(models.Model):
         for project in projects:
             project.sudo().write({
                 'th_task_completed_count': completed_task_counts.get(project.id, 0),
-                'th_task_count': all_tasks_wo_subtasks.get(project.id, 0) if not project.active else result_wo_subtask.get(project.id, 0),
+                'th_task_count': all_tasks_wo_subtasks.get(project.id,
+                                                           0) if not project.active else result_wo_subtask.get(
+                    project.id, 0),
                 'task_count_with_subtasks': result_with_subtasks.get(project.id, 0),
             })
 
@@ -339,13 +339,13 @@ class Project(models.Model):
     commercial_partner_id = fields.Many2one(related="partner_id.commercial_partner_id")
     company_id = fields.Many2one('res.company', string='Company', required=True, default=lambda self: self.env.company)
     currency_id = fields.Many2one('res.currency', related="company_id.currency_id", string="Currency", readonly=True)
-    # analytic_account_id = fields.Many2one('account.analytic.account', string="Analytic Account", copy=False, ondelete='set null',
-    #     domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]", check_company=True,
-    #     help="Analytic account to which this project, its tasks and its timesheets are linked. \n"
-    #         "Track the costs and revenues of your project by setting this analytic account on your related documents (e.g. sales orders, invoices, purchase orders, vendor bills, expenses etc.).\n"
-    #         "This analytic account can be changed on each task individually if necessary.\n"
-    #         "An analytic account is required in order to use timesheets.")
-    # analytic_account_balance = fields.Monetary(related="analytic_account_id.balance")
+    analytic_account_id = fields.Many2one('account.analytic.account', string="Analytic Account", copy=False, ondelete='set null',
+        domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]", check_company=True,
+        help="Analytic account to which this project, its tasks and its timesheets are linked. \n"
+            "Track the costs and revenues of your project by setting this analytic account on your related documents (e.g. sales orders, invoices, purchase orders, vendor bills, expenses etc.).\n"
+            "This analytic account can be changed on each task individually if necessary.\n"
+            "An analytic account is required in order to use timesheets.")
+    analytic_account_balance = fields.Monetary(related="analytic_account_id.balance")
 
     favorite_user_ids = fields.Many2many(
         'res.users', 'th_project_favorite_user_rel', 'project_id', 'user_id',
@@ -430,7 +430,7 @@ class Project(models.Model):
     stage_id = fields.Many2one('th.project.project.stage', string='Stage', ondelete='restrict',
         tracking=True, index=True, copy=False, default=_default_stage_id, group_expand='_read_group_stage_ids')
 
-    # update_ids = fields.One2many('th.project.update', 'project_id')
+    update_ids = fields.One2many('th.project.update', 'project_id')
     last_update_id = fields.Many2one('th.project.update', string='Last Update', copy=False)
     last_update_status = fields.Selection(selection=[
         ('on_track', 'On Track'),
@@ -440,10 +440,10 @@ class Project(models.Model):
         ('to_define', 'Set Status'),
     ], default='to_define', compute='_compute_last_update_status', store=True, readonly=False, required=True)
     last_update_color = fields.Integer(compute='_compute_last_update_color')
-    # milestone_ids = fields.One2many('th.project.milestone', 'project_id', copy=True)
-    # milestone_count = fields.Integer(compute='_compute_milestone_count', groups='th_project_itc.th_group_project_milestone')
-    # milestone_count_reached = fields.Integer(compute='_compute_milestone_reached_count', groups='th_project_itc.th_group_project_milestone')
-    # is_milestone_exceeded = fields.Boolean(compute="_compute_is_milestone_exceeded", search='_search_is_milestone_exceeded')
+    milestone_ids = fields.One2many('th.project.milestone', 'project_id', copy=True)
+    milestone_count = fields.Integer(compute='_compute_milestone_count', groups='th_project_itc.th_group_project_milestone')
+    milestone_count_reached = fields.Integer(compute='_compute_milestone_reached_count', groups='th_project_itc.th_group_project_milestone')
+    is_milestone_exceeded = fields.Boolean(compute="_compute_is_milestone_exceeded", search='_search_is_milestone_exceeded')
     th_link_sheet = fields.Html("Link sheet")
     th_pro_task_type_ids = fields.Many2many('th.project.task.type', string='Giai đoạn nhiệm vụ',relation='ref_th_pro_task_type_ids', copy=False)
     th_member_ids = fields.Many2many(comodel_name="res.users", relation="th_member_project_rel", column1="th_project_id",
@@ -461,27 +461,27 @@ class Project(models.Model):
             if project.partner_id.email != project.partner_email:
                 project.partner_email = project.partner_id.email
 
-# tính phần trăm task hoàn thành
+    # tính phần trăm task hoàn thành
     def _compute_th_difficulty_point(self):
         for rec in self:
             rec.th_difficulty_point_total = 0
             if len(rec.th_task_ids)>0:
                 project_id = rec.id
                 self.env.cr.execute("""
-                    SELECT 
-                        SUM(th_difficulty_point) as sum_all_task
-                    FROM th_project_task t
-                    JOIN th_project_task_type s ON t.stage_id = s.id
-                    WHERE t.project_id = %s
-                """, (project_id,))
+                                SELECT 
+                                    SUM(th_difficulty_point) as sum_all_task
+                                FROM th_project_task t
+                                JOIN th_project_task_type s ON t.stage_id = s.id
+                                WHERE t.project_id = %s
+                            """, (project_id,))
                 result = self.env.cr.fetchone()
                 self.env.cr.execute("""
-                                    SELECT 
-                                        SUM(th_difficulty_point) as sum_all_task
-                                    FROM th_project_task t
-                                    JOIN th_project_task_type s ON t.stage_id = s.id
-                                    WHERE t.project_id = %s and s.th_is_complete_stage = True
-                                """, (project_id,))
+                                                SELECT 
+                                                    SUM(th_difficulty_point) as sum_all_task
+                                                FROM th_project_task t
+                                                JOIN th_project_task_type s ON t.stage_id = s.id
+                                                WHERE t.project_id = %s and s.th_is_complete_stage = True
+                                            """, (project_id,))
                 result1 = self.env.cr.fetchone()
                 if result and result1:
                     total_point = result[0] or 1
@@ -544,55 +544,55 @@ class Project(models.Model):
         for project in self:
             project.last_update_color = STATUS_COLOR[project.last_update_status]
 
-    # @api.depends('milestone_ids')
-    # def _compute_milestone_count(self):
-    #     read_group = self.env['th.project.milestone']._read_group([('project_id', 'in', self.ids)], ['project_id'], ['project_id'])
-    #     mapped_count = {group['project_id'][0]: group['project_id_count'] for group in read_group}
-    #     for project in self:
-    #         project.milestone_count = mapped_count.get(project.id, 0)
+    @api.depends('milestone_ids')
+    def _compute_milestone_count(self):
+        read_group = self.env['th.project.milestone']._read_group([('project_id', 'in', self.ids)], ['project_id'], ['project_id'])
+        mapped_count = {group['project_id'][0]: group['project_id_count'] for group in read_group}
+        for project in self:
+            project.milestone_count = mapped_count.get(project.id, 0)
 
-    # @api.depends('milestone_ids.is_reached')
-    # def _compute_milestone_reached_count(self):
-    #     read_group = self.env['th.project.milestone']._read_group(
-    #         [('project_id', 'in', self.ids), ('is_reached', '=', True)],
-    #         ['project_id'],
-    #         ['project_id'],
-    #     )
-    #     mapped_count = {group['project_id'][0]: group['project_id_count'] for group in read_group}
-    #     for project in self:
-    #         project.milestone_count_reached = mapped_count.get(project.id, 0)
+    @api.depends('milestone_ids.is_reached')
+    def _compute_milestone_reached_count(self):
+        read_group = self.env['th.project.milestone']._read_group(
+            [('project_id', 'in', self.ids), ('is_reached', '=', True)],
+            ['project_id'],
+            ['project_id'],
+        )
+        mapped_count = {group['project_id'][0]: group['project_id_count'] for group in read_group}
+        for project in self:
+            project.milestone_count_reached = mapped_count.get(project.id, 0)
 
-    # @api.depends('milestone_ids', 'milestone_ids.is_reached', 'milestone_ids.deadline', 'allow_milestones')
-    # def _compute_is_milestone_exceeded(self):
-    #     today = fields.Date.context_today(self)
-    #     read_group = self.env['th.project.milestone']._read_group([
-    #         ('project_id', 'in', self.filtered('allow_milestones').ids),
-    #         ('is_reached', '=', False),
-    #         ('deadline', '<', today)], ['project_id'], ['project_id'])
-    #     mapped_count = {group['project_id'][0]: group['project_id_count'] for group in read_group}
-    #     for project in self:
-    #         project.is_milestone_exceeded = bool(mapped_count.get(project.id, 0))
+    @api.depends('milestone_ids', 'milestone_ids.is_reached', 'milestone_ids.deadline', 'allow_milestones')
+    def _compute_is_milestone_exceeded(self):
+        today = fields.Date.context_today(self)
+        read_group = self.env['th.project.milestone']._read_group([
+            ('project_id', 'in', self.filtered('allow_milestones').ids),
+            ('is_reached', '=', False),
+            ('deadline', '<', today)], ['project_id'], ['project_id'])
+        mapped_count = {group['project_id'][0]: group['project_id_count'] for group in read_group}
+        for project in self:
+            project.is_milestone_exceeded = bool(mapped_count.get(project.id, 0))
 
-    # @api.model
-    # def _search_is_milestone_exceeded(self, operator, value):
-    #     if not isinstance(value, bool):
-    #         raise ValueError(_('Invalid value: %s') % value)
-    #     if operator not in ['=', '!=']:
-    #         raise ValueError(_('Invalid operator: %s') % operator)
-    #
-    #     query = """
-    #         SELECT P.id
-    #           FROM th_project_project P
-    #      LEFT JOIN th_project_milestone M ON P.id = M.project_id
-    #          WHERE M.is_reached IS false
-    #            AND P.allow_milestones IS true
-    #            AND M.deadline < CAST(now() AS date)
-    #     """
-    #     if (operator == '=' and value is True) or (operator == '!=' and value is False):
-    #         operator_new = 'inselect'
-    #     else:
-    #         operator_new = 'not inselect'
-    #     return [('id', operator_new, (query, ()))]
+    @api.model
+    def _search_is_milestone_exceeded(self, operator, value):
+        if not isinstance(value, bool):
+            raise ValueError(_('Invalid value: %s') % value)
+        if operator not in ['=', '!=']:
+            raise ValueError(_('Invalid operator: %s') % operator)
+
+        query = """
+            SELECT P.id
+              FROM th_project_project P
+         LEFT JOIN th_project_milestone M ON P.id = M.project_id
+             WHERE M.is_reached IS false
+               AND P.allow_milestones IS true
+               AND M.deadline < CAST(now() AS date)
+        """
+        if (operator == '=' and value is True) or (operator == '!=' and value is False):
+            operator_new = 'inselect'
+        else:
+            operator_new = 'not inselect'
+        return [('id', operator_new, (query, ()))]
 
     @api.depends('alias_name', 'alias_domain')
     def _compute_alias_value(self):
@@ -715,22 +715,22 @@ class Project(models.Model):
             self._fields['is_favorite'].determine_inverse(self)
         if 'th_pro_task_type_ids' in vals:
             stage_before = self.th_pro_task_type_ids
-        # if 'last_update_status' in vals and vals['last_update_status'] != 'to_define':
-        #     for project in self:
-        #         # This does not benefit from multi create, this is to allow the default description from being built.
-        #         # This does seem ok since last_update_status should only be updated on one record at once.
-        #         self.env['th.project.update'].with_context(default_project_id=project.id).create({
-        #             'name': _('Status Update - ') + fields.Date.today().strftime(get_lang(self.env).date_format),
-        #             'status': vals.get('last_update_status'),
-        #         })
-        #     vals.pop('last_update_status')
+        if 'last_update_status' in vals and vals['last_update_status'] != 'to_define':
+            for project in self:
+                # This does not benefit from multi create, this is to allow the default description from being built.
+                # This does seem ok since last_update_status should only be updated on one record at once.
+                self.env['th.project.update'].with_context(default_project_id=project.id).create({
+                    'name': _('Status Update - ') + fields.Date.today().strftime(get_lang(self.env).date_format),
+                    'status': vals.get('last_update_status'),
+                })
+            vals.pop('last_update_status')
         if vals.get('privacy_visibility'):
             self._change_privacy_visibility(vals['privacy_visibility'])
 
         res = super(Project, self).write(vals) if vals else True
 
-        # if 'allow_recurring_tasks' in vals and not vals.get('allow_recurring_tasks'):
-        #     self.env['th.project.task'].search([('project_id', 'in', self.ids), ('recurring_task', '=', True)]).write({'recurring_task': False})
+        if 'allow_recurring_tasks' in vals and not vals.get('allow_recurring_tasks'):
+            self.env['th.project.task'].search([('project_id', 'in', self.ids), ('recurring_task', '=', True)]).write({'recurring_task': False})
         if 'th_pro_task_type_ids' in vals:
             if stage_before:
                 for rec in stage_before:
@@ -742,30 +742,30 @@ class Project(models.Model):
         if 'active' in vals:
             # archiving/unarchiving a project does it on its tasks, too
             self.with_context(active_test=False).mapped('tasks').write({'active': vals['active']})
-        # if 'name' in vals and self.analytic_account_id:
-        #     projects_read_group = self.env['th.project.project']._read_group(
-        #         [('analytic_account_id', 'in', self.analytic_account_id.ids)],
-        #         ['analytic_account_id'],
-        #         ['analytic_account_id']
-        #     )
-        #     analytic_account_to_update = self.env['account.analytic.account'].browse([
-        #         res['analytic_account_id'][0]
-        #         for res in projects_read_group
-        #         if res['analytic_account_id'] and res['analytic_account_id_count'] == 1
-        #     ])
-        #     analytic_account_to_update.write({'name': self.name})
+        if 'name' in vals and self.analytic_account_id:
+            projects_read_group = self.env['th.project.project']._read_group(
+                [('analytic_account_id', 'in', self.analytic_account_id.ids)],
+                ['analytic_account_id'],
+                ['analytic_account_id']
+            )
+            analytic_account_to_update = self.env['account.analytic.account'].browse([
+                res['analytic_account_id'][0]
+                for res in projects_read_group
+                if res['analytic_account_id'] and res['analytic_account_id_count'] == 1
+            ])
+            analytic_account_to_update.write({'name': self.name})
         return res
 
     def unlink(self):
         # Delete the empty related analytic account
-        # analytic_accounts_to_delete = self.env['account.analytic.account']
+        analytic_accounts_to_delete = self.env['account.analytic.account']
         tasks = self.with_context(active_test=False).tasks
-        # for project in self:
-        #     if project.analytic_account_id and not project.analytic_account_id.line_ids:
-        #         analytic_accounts_to_delete |= project.analytic_account_id
+        for project in self:
+            if project.analytic_account_id and not project.analytic_account_id.line_ids:
+                analytic_accounts_to_delete |= project.analytic_account_id
         result = super(Project, self).unlink()
         tasks.unlink()
-        # analytic_accounts_to_delete.unlink()
+        analytic_accounts_to_delete.unlink()
         return result
 
     def message_subscribe(self, partner_ids=None, subtype_ids=None):
@@ -832,10 +832,10 @@ class Project(models.Model):
         action['display_name'] = _("%(name)s's Burndown Chart", name=self.name)
         return action
 
-    # def action_project_timesheets(self):
-    #     action = self.env['ir.actions.act_window']._for_xml_id('hr_timesheet.act_hr_timesheet_line_by_project')
-    #     action['display_name'] = _("%(name)s's Timesheets", name=self.name)
-    #     return action
+    def action_project_timesheets(self):
+        action = self.env['ir.actions.act_window']._for_xml_id('hr_timesheet.act_hr_timesheet_line_by_project')
+        action['display_name'] = _("%(name)s's Timesheets", name=self.name)
+        return action
 
     def project_update_all_action(self):
         action = self.env['ir.actions.act_window']._for_xml_id('th_project_itc.th_project_update_all_action')
@@ -896,27 +896,27 @@ class Project(models.Model):
         action_context['search_default_project_id'] = self.id
         return dict(action, context=action_context)
 
-    # def action_get_list_view(self):
-    #     self.ensure_one()
-    #     return {
-    #         'type': 'ir.actions.act_window',
-    #         'name': _("%(name)s's Milestones", name=self.name),
-    #         'domain': [('project_id', '=', self.id)],
-    #         'res_model': 'th.project.milestone',
-    #         'views': [(self.env.ref('th_project_itc.th_project_milestone_view_tree').id, 'tree')],
-    #         'view_mode': 'tree',
-    #         'help': _("""
-    #             <p class="o_view_nocontent_smiling_face">
-    #                 No milestones found. Let's create one!
-    #             </p><p>
-    #                 Track major progress points that must be reached to achieve success.
-    #             </p>
-    #         """),
-    #         'context': {
-    #             'default_project_id': self.id,
-    #             **self.env.context
-    #         }
-    #     }
+    def action_get_list_view(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _("%(name)s's Milestones", name=self.name),
+            'domain': [('project_id', '=', self.id)],
+            'res_model': 'th.project.milestone',
+            'views': [(self.env.ref('th_project_itc.th_project_milestone_view_tree').id, 'tree')],
+            'view_mode': 'tree',
+            'help': _("""
+                <p class="o_view_nocontent_smiling_face">
+                    No milestones found. Let's create one!
+                </p><p>
+                    Track major progress points that must be reached to achieve success.
+                </p>
+            """),
+            'context': {
+                'default_project_id': self.id,
+                **self.env.context
+            }
+        }
 
     # ---------------------------------------------
     #  PROJECT UPDATES
@@ -973,8 +973,8 @@ class Project(models.Model):
         self.ensure_one()
         return True
 
-    # def _get_profitability_aal_domain(self):
-    #     return [('account_id', 'in', self.analytic_account_id.ids)]
+    def _get_profitability_aal_domain(self):
+        return [('account_id', 'in', self.analytic_account_id.ids)]
 
     def _get_profitability_items(self, with_action=True):
         return {
@@ -1030,45 +1030,45 @@ class Project(models.Model):
                 'show': True,
                 'sequence': 60,
             })
-            # buttons.append({
-            #     'icon': 'users',
-            #     'text': _lt('Collaborators'),
-            #     'number': self.collaborator_count,
-            #     'action_type': 'action',
-            #     'action': 'th_project_itc.th_project_collaborator_action',
-            #     'additional_context': json.dumps({
-            #         'active_id': self.id,
-            #     }),
-            #     'show': self.privacy_visibility == "portal",
-            #     'sequence': 66,
-            # })
+            buttons.append({
+                'icon': 'users',
+                'text': _lt('Collaborators'),
+                'number': self.collaborator_count,
+                'action_type': 'action',
+                'action': 'th_project_itc.th_project_collaborator_action',
+                'additional_context': json.dumps({
+                    'active_id': self.id,
+                }),
+                'show': self.privacy_visibility == "portal",
+                'sequence': 66,
+            })
         return buttons
 
     # ---------------------------------------------------
     #  Business Methods
     # ---------------------------------------------------
 
-    # @api.model
-    # def _create_analytic_account_from_values(self, values):
-    #     company = self.env['res.company'].browse(values.get('company_id')) if values.get('company_id') else self.env.company
-    #     analytic_account = self.env['account.analytic.account'].create({
-    #         'name': values.get('name', _('Unknown Analytic Account')),
-    #         'company_id': company.id,
-    #         'partner_id': values.get('partner_id'),
-    #         'plan_id': company.th_analytic_plan_id.id,
-    #     })
-    #     return analytic_account
+    @api.model
+    def _create_analytic_account_from_values(self, values):
+        company = self.env['res.company'].browse(values.get('company_id')) if values.get('company_id') else self.env.company
+        analytic_account = self.env['account.analytic.account'].create({
+            'name': values.get('name', _('Unknown Analytic Account')),
+            'company_id': company.id,
+            'partner_id': values.get('partner_id'),
+            'plan_id': company.th_analytic_plan_id.id,
+        })
+        return analytic_account
 
-    # def _create_analytic_account(self):
-    #     for project in self:
-    #         analytic_account = self.env['account.analytic.account'].create({
-    #             'name': project.name,
-    #             'company_id': project.company_id.id,
-    #             'partner_id': project.partner_id.id,
-    #             'plan_id': project.company_id.th_analytic_plan_id.id,
-    #             'active': True,
-    #         })
-    #         project.write({'analytic_account_id': analytic_account.id})
+    def _create_analytic_account(self):
+        for project in self:
+            analytic_account = self.env['account.analytic.account'].create({
+                'name': project.name,
+                'company_id': project.company_id.id,
+                'partner_id': project.partner_id.id,
+                'plan_id': project.company_id.th_analytic_plan_id.id,
+                'active': True,
+            })
+            project.write({'analytic_account_id': analytic_account.id})
 
     # ---------------------------------------------------
     # Rating business
@@ -1309,22 +1309,22 @@ class Task(models.Model):
     # customer portal: include comment and incoming emails in communication history
     website_message_ids = fields.One2many(domain=lambda self: [('model', '=', self._name), ('message_type', 'in', ['email', 'comment'])])
     is_private = fields.Boolean(compute='_compute_is_private', search='_search_is_private')
-    # allow_milestones = fields.Boolean(related='project_id.allow_milestones')
-    # milestone_id = fields.Many2one(
-    #     'th.project.milestone',
-    #     'Milestone',
-    #     domain="[('project_id', '=', project_id)]",
-    #     compute='_compute_milestone_id',
-    #     readonly=False,
-    #     store=True,
-    #     tracking=True,
-    #     index='btree_not_null',
-    #     help="Deliver your services automatically when a milestone is reached by linking it to a sales order item."
-    # )
-    # has_late_and_unreached_milestone = fields.Boolean(
-    #     compute='_compute_has_late_and_unreached_milestone',
-    #     search='_search_has_late_and_unreached_milestone',
-    # )
+    allow_milestones = fields.Boolean(related='project_id.allow_milestones')
+    milestone_id = fields.Many2one(
+        'th.project.milestone',
+        'Milestone',
+        domain="[('project_id', '=', project_id)]",
+        compute='_compute_milestone_id',
+        readonly=False,
+        store=True,
+        tracking=True,
+        index='btree_not_null',
+        help="Deliver your services automatically when a milestone is reached by linking it to a sales order item."
+    )
+    has_late_and_unreached_milestone = fields.Boolean(
+        compute='_compute_has_late_and_unreached_milestone',
+        search='_search_has_late_and_unreached_milestone',
+    )
 
     # Task Dependencies fields
     allow_task_dependencies = fields.Boolean(related='project_id.allow_task_dependencies')
@@ -1425,13 +1425,13 @@ class Task(models.Model):
     repeat_show_month = fields.Boolean(compute='_compute_repeat_visibility')
 
     # Account analytic
-    # analytic_account_id = fields.Many2one('account.analytic.account', ondelete='set null', compute='_compute_analytic_account_id', store=True, readonly=False,
-    #     domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]", check_company=True,
-    #     help="Analytic account to which this task and its timesheets are linked.\n"
-    #         "Track the costs and revenues of your task by setting its analytic account on your related documents (e.g. sales orders, invoices, purchase orders, vendor bills, expenses etc.).\n"
-    #         "By default, the analytic account of the project is set. However, it can be changed on each task individually if necessary.")
-    # is_analytic_account_id_changed = fields.Boolean('Is Analytic Account Manually Changed', compute='_compute_is_analytic_account_id_changed', store=True)
-    # project_analytic_account_id = fields.Many2one('account.analytic.account', string='Project Analytic Account', related='project_id.analytic_account_id')
+    analytic_account_id = fields.Many2one('account.analytic.account', ondelete='set null', compute='_compute_analytic_account_id', store=True, readonly=False,
+        domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]", check_company=True,
+        help="Analytic account to which this task and its timesheets are linked.\n"
+            "Track the costs and revenues of your task by setting its analytic account on your related documents (e.g. sales orders, invoices, purchase orders, vendor bills, expenses etc.).\n"
+            "By default, the analytic account of the project is set. However, it can be changed on each task individually if necessary.")
+    is_analytic_account_id_changed = fields.Boolean('Is Analytic Account Manually Changed', compute='_compute_is_analytic_account_id_changed', store=True)
+    project_analytic_account_id = fields.Many2one('account.analytic.account', string='Project Analytic Account', related='project_id.analytic_account_id')
     th_finish_date = fields.Date("Ngày hoàn thành", copy=False)
     # th_difficulty = fields.Char(copy=False, string="Độ khó")
     th_difficulty_id = fields.Many2one("th.difficulty.level", copy=False,string="Độ khó")
@@ -1467,38 +1467,22 @@ class Task(models.Model):
     th_date_run_task_ex = fields.Date(string="Ngày thực hiện", tracking=True, copy=False)
     th_update_module = fields.Char("Module")
 
-    # Quy trình theo dõi update hệ thống
-    th_pr_ids = fields.One2many('th.project.pull.request', 'th_task_id', 'Pull Requests', help='Danh sách Pull Request liên kết với nhiệm vụ này')
-    th_is_staging = fields.Boolean(default=False, compute='_compute_th_is_staging', store=True, help='Đánh dấu nhiệm vụ này đang thuộc một bản kế hoạch đang duyệt')
-    th_is_close = fields.Boolean(default=False, help='Đánh dấu nhiệm vụ này đã bị đóng trong kế hoạch')
-    th_is_done = fields.Boolean(default=False, help='Đánh dấu nhiệm vụ này đã hoàn thành trong kế hoạch')
-    th_deploy_state = fields.Selection([('samdev', 'Samdev'),
-                              ('uat', 'UAT'),
-                              ('staging', 'Staging'),
-                              ('product', 'Production')
-                              ], 'Triển khai', tracking=True, help='Triển khai')
-
-    #  Kiểm tra tất cả PR của task đã staging chưa
-    @api.depends('th_pr_ids.state')
-    def _compute_th_is_staging(self):
-        for record in self:
-            all_staging = all(pr.state == 'staging' for pr in record.th_pr_ids) if record.th_pr_ids else False
-            record.th_is_staging = all_staging
-
-
-    @api.depends('th_date_deadline_ids.th_deadline_end', 'create_uid')
+    @api.depends('th_date_deadline_ids','create_uid')
     def _compute_date_deadline(self):
         for rec in self:
-            deadlines = rec.th_date_deadline_ids.mapped('th_deadline_end')
-            max_deadline = max(deadlines) if deadlines else False
-
-            rec.date_deadline = max_deadline
-            rec.date_deadline_comp = max_deadline
-
-            if max_deadline:
-                deadline_record = rec.th_date_deadline_ids.filtered(lambda d: d.th_deadline_end == max_deadline)[:1]
-                rec.th_evaluate_type_last = deadline_record.get_th_evaluate_type_value() if deadline_record else False
+            if rec.th_date_deadline_ids and rec.create_uid:
+                rec.date_deadline = max(rec.th_date_deadline_ids.mapped('th_deadline_end'))
+                rec.date_deadline_comp = max(rec.th_date_deadline_ids.mapped('th_deadline_end'))
+                th_date_deadline = rec.th_date_deadline_ids.mapped('th_deadline_end')
+                if th_date_deadline:
+                    th_date_deadline_id = self.env['th.date.deadline'].search(
+                        [("th_deadline_end", "=", max(th_date_deadline)), ("th_project_task_id", "=", rec.id)],
+                        limit=1)
+                    th_date_deadline_id.get_th_evaluate_type_value()
+                    rec.th_evaluate_type_last = th_date_deadline_id.get_th_evaluate_type_value()
             else:
+                rec.date_deadline = False
+                rec.date_deadline_comp = False
                 rec.th_evaluate_type_last = False
 
     @api.depends('create_uid')
@@ -1711,17 +1695,17 @@ class Task(models.Model):
     def SELF_WRITABLE_FIELDS(self):
         return PROJECT_TASK_WRITABLE_FIELDS
 
-    # @api.depends('project_id.analytic_account_id')
-    # def _compute_analytic_account_id(self):
-    #     self.env.remove_to_compute(self._fields['is_analytic_account_id_changed'], self)
-    #     for task in self:
-    #         if not task.is_analytic_account_id_changed:
-    #             task.analytic_account_id = task.project_id.analytic_account_id
+    @api.depends('project_id.analytic_account_id')
+    def _compute_analytic_account_id(self):
+        self.env.remove_to_compute(self._fields['is_analytic_account_id_changed'], self)
+        for task in self:
+            if not task.is_analytic_account_id_changed:
+                task.analytic_account_id = task.project_id.analytic_account_id
 
-    # @api.depends('analytic_account_id')
-    # def _compute_is_analytic_account_id_changed(self):
-    #     for task in self:
-    #         task.is_analytic_account_id_changed = task.project_id and task.analytic_account_id != task.project_id.analytic_account_id
+    @api.depends('analytic_account_id')
+    def _compute_is_analytic_account_id_changed(self):
+        for task in self:
+            task.is_analytic_account_id_changed = task.project_id and task.analytic_account_id != task.project_id.analytic_account_id
 
     @api.depends('project_id', 'parent_id')
     def _compute_is_private(self):
@@ -2345,8 +2329,8 @@ class Task(models.Model):
         project_id = vals.get('project_id', self.env.context.get('default_project_id'))
         if project_id:
             project = self.env['th.project.project'].browse(project_id)
-            # if project.analytic_account_id:
-            #     vals['analytic_account_id'] = project.analytic_account_id.id
+            if project.analytic_account_id:
+                vals['analytic_account_id'] = project.analytic_account_id.id
         elif 'default_user_ids' not in self.env.context:
             user_ids = vals.get('user_ids', [])
             user_ids.append(Command.link(self.env.user.id))
@@ -2638,11 +2622,6 @@ class Task(models.Model):
                 elif 'date_assign' not in vals and task.id in task_ids_without_user_set:
                     task.date_assign = now
 
-        #thay đổi triển khai
-        for task in self:
-            if task.th_pr_ids != False and task.th_deploy_state == False:
-                task.th_deploy_state = 'samdev'
-
         # rating on stage
         if 'stage_id' in vals and vals.get('stage_id'):
             tasks.filtered(lambda x: x.project_id.rating_active and x.project_id.rating_status == 'stage')._send_task_rating_mail(force_send=True)
@@ -2699,37 +2678,37 @@ class Task(models.Model):
             if task.parent_id:
                 task.project_id = task.display_project_id or task.parent_id.project_id
 
-    # @api.depends('project_id')
-    # def _compute_milestone_id(self):
-    #     for task in self:
-    #         if task.project_id != task.milestone_id.project_id:
-    #             task.milestone_id = False
+    @api.depends('project_id')
+    def _compute_milestone_id(self):
+        for task in self:
+            if task.project_id != task.milestone_id.project_id:
+                task.milestone_id = False
 
-    # def _compute_has_late_and_unreached_milestone(self):
-    #     if all(not task.allow_milestones for task in self):
-    #         self.has_late_and_unreached_milestone = False
-    #         return
-    #     late_milestones = self.env['th.project.milestone'].sudo()._search([  # sudo is needed for the portal user in Project Sharing.
-    #         ('id', 'in', self.milestone_id.ids),
-    #         ('is_reached', '=', False),
-    #         ('deadline', '<', fields.Date.today()),
-    #     ])
-    #     for task in self:
-    #         task.has_late_and_unreached_milestone = task.allow_milestones and task.milestone_id.id in late_milestones
+    def _compute_has_late_and_unreached_milestone(self):
+        if all(not task.allow_milestones for task in self):
+            self.has_late_and_unreached_milestone = False
+            return
+        late_milestones = self.env['th.project.milestone'].sudo()._search([  # sudo is needed for the portal user in Project Sharing.
+            ('id', 'in', self.milestone_id.ids),
+            ('is_reached', '=', False),
+            ('deadline', '<', fields.Date.today()),
+        ])
+        for task in self:
+            task.has_late_and_unreached_milestone = task.allow_milestones and task.milestone_id.id in late_milestones
 
-    # def _search_has_late_and_unreached_milestone(self, operator, value):
-    #     if operator not in ('=', '!=') or not isinstance(value, bool):
-    #         raise NotImplementedError(_('The search does not support the %s operator or %s value.', operator, value))
-    #     domain = [
-    #         ('allow_milestones', '=', True),
-    #         ('milestone_id', '!=', False),
-    #         ('milestone_id.is_reached', '=', False),
-    #         ('milestone_id.deadline', '!=', False), ('milestone_id.deadline', '<', fields.Date.today())
-    #     ]
-    #     if (operator == '!=' and value) or (operator == '=' and not value):
-    #         domain.insert(0, expression.NOT_OPERATOR)
-    #         domain = expression.distribute_not(domain)
-    #     return domain
+    def _search_has_late_and_unreached_milestone(self, operator, value):
+        if operator not in ('=', '!=') or not isinstance(value, bool):
+            raise NotImplementedError(_('The search does not support the %s operator or %s value.', operator, value))
+        domain = [
+            ('allow_milestones', '=', True),
+            ('milestone_id', '!=', False),
+            ('milestone_id.is_reached', '=', False),
+            ('milestone_id.deadline', '!=', False), ('milestone_id.deadline', '<', fields.Date.today())
+        ]
+        if (operator == '!=' and value) or (operator == '=' and not value):
+            domain.insert(0, expression.NOT_OPERATOR)
+            domain = expression.distribute_not(domain)
+        return domain
 
     # ---------------------------------------------------
     # Mail gateway
@@ -3195,9 +3174,9 @@ class Task(models.Model):
     # ---------------------------------------------------
     # Analytic accounting
     # ---------------------------------------------------
-    # def _get_task_analytic_account_id(self):
-    #     self.ensure_one()
-    #     return self.analytic_account_id or self.project_analytic_account_id
+    def _get_task_analytic_account_id(self):
+        self.ensure_one()
+        return self.analytic_account_id or self.project_analytic_account_id
 
     @api.model
     def get_unusual_days(self, date_from, date_to=None):

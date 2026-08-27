@@ -45,6 +45,6 @@
         <field name="name">Tái ký</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.apm.resign</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
     </record>
 </odoo>

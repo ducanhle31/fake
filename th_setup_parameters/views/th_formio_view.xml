@@ -25,7 +25,7 @@
                              <field name="th_uuid"/>
                              <field name="th_module" required="1"/>
                              <field name="th_ownership_unit_id" />
-                             <field name="th_caregiver_ids" widget="many2many_tags" attrs="{'invisible': [('th_module', '!=', 'prm')]}" options="{'no_create': True}"/>
+                             <field name="th_caregiver_ids" widget="many2many_tags" attrs="{'invisible': [('th_module', '!=', 'prm')]}"/>
                              <field name="th_status_category_id" attrs="{'invisible': [('th_module', '!=', 'prm')]}"/>
                             <field name="th_flag" invisible="1"/>
                         </group>

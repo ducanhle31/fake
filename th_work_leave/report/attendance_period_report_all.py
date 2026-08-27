@@ -3,9 +3,25 @@ from odoo import models, fields, api, _
 from datetime import timedelta, datetime, date
 from dateutil.relativedelta import relativedelta
 from odoo.exceptions import ValidationError
-from odoo.addons.resource.models.resource import float_to_time
+from datetime import time
 import calendar
 from dateutil.rrule import rrule, WEEKLY, SA, SU
+
+
+def safe_float_to_time(hours):
+    if hours is None or hours is False:
+        return ""
+    try:
+        h = int(hours)
+        m = round((hours - h) * 60)
+        if m >= 60:
+            h += 1
+            m = 0
+        if 0 <= h < 24 and 0 <= m < 60:
+            return time(h, m, 0)
+    except Exception:
+        pass
+    return ""
 
 class AttendancePeriodWizardAll(models.TransientModel):
     _name = 'report.th_attendance.attendance_period_report_all'
@@ -547,127 +563,9 @@ class AttendancePeriodWizardAll(models.TransientModel):
                 else:
                     worksheet.write(F"BN{real_row_index}", "", date_format)
 
-            add_time = employee.th_spec_att_id.th_time if employee.th_spec_att_id else False
-            late_time = employee.th_spec_att_id.th_time_is_late if employee.th_spec_att_id else False
-            add_number = True if employee.th_attendance_type and employee.th_attendance_type == 'two_times' else False
-            # Cho phép làm tròn công đối với chế độ thai sản khi chấm online (WFH)
-            is_maternity = employee.th_spec_att_id.th_type == 'maternity'
-            condition_wfh_fomula = F"""SUMIFS('Dữ liệu công'!$G$5:$G${number_of_att_row},'Dữ liệu công'!$A$5:$A${number_of_att_row},'Bảng tính công'!$C%s, 'Dữ liệu công'!I5:I{number_of_att_row},"WFH",'Dữ liệu công'!$D$5:$D${number_of_att_row},'Bảng tính công'!%s$4)"""
-            condition_wfh_fomula1 = F""" IF(ISBLANK('Bảng tính công'!BM%s), FALSE, IF(ISBLANK('Bảng tính công'!BN%s), 'Bảng tính công'!BM%s <= 'Bảng tính công'!%s$4, AND('Bảng tính công'!BM%s <= 'Bảng tính công'!%s$4, 'Bảng tính công'!%s$4 <= 'Bảng tính công'!BN%s))) """
-            work_day = F"""SUMIFS('Dữ liệu công'!$G$5:$G${number_of_att_row},'Dữ liệu công'!$A$5:$A${number_of_att_row},'Bảng tính công'!$C%s,'Dữ liệu công'!$D$5:$D${number_of_att_row},'Bảng tính công'!%s$4)"""
-            if employee.id == 4725:
-                print(1)
-            if add_time and not add_number:
-                parameters_one = F"""{work_day} > 0,"""
-                condition_count = F"""IF((COUNTIFS('Dữ liệu công'!$A$5:$A${number_of_att_row},'Bảng tính công'!$C%s,'Dữ liệu công'!$D$5:$D${number_of_att_row},'Bảng tính công'!%s$4)-COUNTIFS('Dữ liệu công'!$A$5:$A${number_of_att_row},'Bảng tính công'!$C%s,'Dữ liệu công'!$D$5:$D${number_of_att_row},'Bảng tính công'!%s$4,'Dữ liệu công'!$G$5:$G${number_of_att_row}, 0))>1,1,0.5)"""
-                for column_name in att_column_name_lst:
-                    wfh_check_late = F"IF({condition_wfh_fomula % (start_row_index + 1, column_name)} > 0, 0, ROUND({late_time / 480}, 2))" if not is_maternity else F"ROUND({late_time / 480}, 2)"
-                    wfh_check_late_half = F"IF({condition_wfh_fomula % (start_row_index + 1, column_name)} > 0, 0, ROUND({late_time / 960}, 2))" if not is_maternity else F"ROUND({late_time / 960}, 2)"
-                    wfh_round = F"IF({condition_wfh_fomula % (start_row_index + 1, column_name)} > 0, 0, ROUND({add_time / 480}, 2))" if not is_maternity else F"ROUND({add_time / 480}, 2)"
-                    wfh_round_half = F"IF({condition_wfh_fomula % (start_row_index + 1, column_name)} > 0, 0, ROUND({add_time / 960}, 2))" if not is_maternity else F"ROUND({add_time / 960}, 2)"
-
-                    check_time_late = F"""{work_day % (start_row_index + 1, column_name)} + IF({condition_wfh_fomula1 % (start_row_index + 1, start_row_index + 1, start_row_index + 1, column_name, start_row_index + 1, column_name, column_name, start_row_index + 1)}, {wfh_check_late}, 0)"""
-                    check_time_late_half_day = F"""{work_day % (start_row_index + 1, column_name)} + IF({condition_wfh_fomula1 % (start_row_index + 1, start_row_index + 1, start_row_index + 1, column_name, start_row_index + 1, column_name, column_name, start_row_index + 1)}, {wfh_check_late_half}, 0)"""
-                    condition_round = F"""IF({condition_wfh_fomula1 % (start_row_index + 1, start_row_index + 1, start_row_index + 1, column_name, start_row_index + 1, column_name, column_name, start_row_index + 1)}, {wfh_round}, 0)"""
-                    condition_round_half_day = F"""IF({condition_wfh_fomula1 % (start_row_index + 1, start_row_index + 1, start_row_index + 1, column_name, start_row_index + 1, column_name, column_name, start_row_index + 1)}, {wfh_round_half}, 0)"""
-                    parameters_two = F"""IF(%s5 = "T7", MIN(IF({check_time_late_half_day} >=0.5, {work_day % (start_row_index + 1, column_name)} + {condition_round_half_day}, {work_day % (start_row_index + 1, column_name)}), 0.5),
-                                         IF(%s5 = "CN", MIN(IF({check_time_late} >=0, {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}), 0),
-                                         MIN(IF({check_time_late} >=1, {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}),
-                                         {condition_count % (start_row_index + 1, column_name, start_row_index + 1, column_name)})))"""
-
-                    if column_name in col_wfl_day_sat_all:
-                        parameters_two = F"""IF(%s5 = "CN", MIN(IF({check_time_late} >=0, {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}), 0),
-                                             MIN(IF(({work_day % (start_row_index + 1, column_name)} + {condition_round}) >=1, {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}), {condition_count % (start_row_index + 1, column_name, start_row_index + 1, column_name)}))"""
-
-                        work_days_fomula_extra = F"""=IF({parameters_one % (start_row_index + 1, column_name)} {parameters_two % (column_name)}, 0)"""
-
-                    elif column_name in col_wfl_day_san:
-                        parameters_two = F"""IF(%s5 = "T7", MIN(IF({check_time_late_half_day} >=0.5, {work_day % (start_row_index + 1, column_name)} + {condition_round_half_day}, {work_day % (start_row_index + 1, column_name)}), 0.5),
-                                             IF(%s5 = "CN", MIN(IF({check_time_late_half_day} >=0.5, {work_day % (start_row_index + 1, column_name)} + {condition_round_half_day}, {work_day % (start_row_index + 1, column_name)}), 0.5),
-                                             MIN(IF(({check_time_late}) >=1, {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}),
-                                             {condition_count % (start_row_index + 1, column_name, start_row_index + 1, column_name)})))"""
-
-                        work_days_fomula_extra = F"""=IF({parameters_one % (start_row_index + 1, column_name)} {parameters_two % (column_name, column_name)}, 0)"""
-
-                    elif column_name in col_wfl_day_san_all:
-                        parameters_two = F"""IF(%s5 = "T7", MIN(IF({check_time_late_half_day} >=0.5, {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}), 0.5),
-                                             MIN(IF(({check_time_late}) >=1, {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}),
-                                             {condition_count % (start_row_index + 1, column_name, start_row_index + 1, column_name)}))"""
-
-                        work_days_fomula_extra = F"""=IF({parameters_one % (start_row_index + 1, column_name)} {parameters_two % (column_name)}, 0)"""
-
-                    else:
-                        work_days_fomula_extra = F"""=IF({parameters_one % (start_row_index + 1, column_name)} {parameters_two % (column_name, column_name)}, 0)"""
-
-                    worksheet.write_formula(F"{column_name}{start_row_index+1}", work_days_fomula_extra, work_day_format)
-
-            elif add_time and add_number:
-                parameters_one = F"""{work_day} <= 0, 0, """
-                for column_name in att_column_name_lst:
-                    wfh_check_late = F"IF({condition_wfh_fomula % (start_row_index + 1, column_name)} > 0, 0, ROUND({late_time / 480}, 2))" if not is_maternity else F"ROUND({late_time / 480}, 2)"
-                    wfh_check_late_half = F"IF({condition_wfh_fomula % (start_row_index + 1, column_name)} > 0, 0, ROUND({late_time / 960}, 2))" if not is_maternity else F"ROUND({late_time / 960}, 2)"
-                    wfh_round = F"IF({condition_wfh_fomula % (start_row_index + 1, column_name)} > 0, 0, ROUND({add_time / 480}, 2))" if not is_maternity else F"ROUND({add_time / 480}, 2)"
-                    wfh_round_half = F"IF({condition_wfh_fomula % (start_row_index + 1, column_name)} > 0, 0, ROUND({add_time / 960}, 2))" if not is_maternity else F"ROUND({add_time / 960}, 2)"
-
-                    check_time_late = F"""{work_day % (start_row_index + 1, column_name)} + IF({condition_wfh_fomula1 % (start_row_index + 1, start_row_index + 1, start_row_index + 1, column_name, start_row_index + 1, column_name, column_name, start_row_index + 1)}, {wfh_check_late}, 0)"""
-                    check_time_late_half_day = F"""{work_day % (start_row_index + 1, column_name)} + IF({condition_wfh_fomula1 % (start_row_index + 1, start_row_index + 1, start_row_index + 1, column_name, start_row_index + 1, column_name, column_name, start_row_index + 1)}, {wfh_check_late_half}, 0)"""
-                    condition_round = F"""IF({condition_wfh_fomula1 % (start_row_index + 1, start_row_index + 1, start_row_index + 1, column_name, start_row_index + 1, column_name, column_name, start_row_index + 1)}, {wfh_round}, 0)"""
-                    condition_round_half_day = F"""IF({condition_wfh_fomula1 % (start_row_index + 1, start_row_index + 1, start_row_index + 1, column_name, start_row_index + 1, column_name, column_name, start_row_index + 1)}, {wfh_round_half}, 0)"""
-                    pregnancy_date = work_day % (start_row_index + 1, column_name) if late_time == add_time else f'{work_day % (start_row_index + 1, column_name)} + {condition_round}'
-
-                    parameters_two = F"""IF( %s5 = "T7", MIN(IF({check_time_late_half_day} >= 0.5,
-                                        {work_day % (start_row_index + 1, column_name)} + {condition_round_half_day}, {work_day % (start_row_index + 1, column_name)}), 0.5),
-                                        IF( % s5 = "CN", MIN(IF({check_time_late} >= 0,
-                                        {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}), 0),
-                                        
-                                        IF({work_day % (start_row_index + 1, column_name,)} <= 0.5, {work_day % (start_row_index + 1, column_name)},
-                                        IF(({check_time_late}) >= 1, 
-                                        IF(({work_day % (start_row_index + 1, column_name)} + {condition_round})>=1, 1, ({work_day % (start_row_index + 1, column_name)} + {condition_round})),
-                                        {work_day % (start_row_index + 1, column_name)}))))"""
-                    work_days_fomula_extra_add = F""""""
-
-                    if column_name in col_wfl_day_sat_all:
-                        parameters_two = F"""IF( %s5 = "CN", MIN(IF({check_time_late} >= 0,
-                                            {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}), 0),
-                                            IF({work_day % (start_row_index + 1, column_name,)} <= 0.5, {work_day % (start_row_index + 1, column_name)},
-                                            IF(({check_time_late}) >= 1,
-                                            IF(({work_day % (start_row_index + 1, column_name)} + {condition_round})>=1, 1,
-                                            ({work_day % (start_row_index + 1, column_name)} + {condition_round})),
-                                            {work_day % (start_row_index + 1, column_name)})))"""
-
-                        work_days_fomula_extra_add = F"""=IF({parameters_one % (start_row_index + 1, column_name,)}{parameters_two % (column_name,)})"""
-
-                    elif column_name in col_wfl_day_san:
-                        parameters_two = F"""IF( %s5 = "T7", MIN(IF({check_time_late_half_day} >= 0.5,
-                                        {work_day % (start_row_index + 1, column_name)} + {condition_round_half_day}, {work_day % (start_row_index + 1, column_name)}), 0.5),
-                                        IF( % s5 = "CN", MIN(IF({check_time_late_half_day} >= 0.5,
-                                        {work_day % (start_row_index + 1, column_name)} + {condition_round_half_day}, {work_day % (start_row_index + 1, column_name)}), 0.5),
-                                        IF({work_day % (start_row_index + 1, column_name,)} <= 0.5, {work_day % (start_row_index + 1, column_name)},
-                                        IF(({check_time_late}) >= 1,
-                                        IF(({work_day % (start_row_index + 1, column_name)} + {condition_round})>=1, 1,
-                                        ({work_day % (start_row_index + 1, column_name)} + {condition_round})),
-                                        {work_day % (start_row_index + 1, column_name)}))))"""
-
-                        work_days_fomula_extra_add = F"""=IF({parameters_one % (start_row_index + 1, column_name,)} {parameters_two % (column_name, column_name)})"""
-
-                    elif column_name in col_wfl_day_san_all:
-                        parameters_two = F"""IF( %s5 = "T7", MIN(IF({check_time_late_half_day} >= 0.5,
-                                        {work_day % (start_row_index + 1, column_name)} + {condition_round}, {work_day % (start_row_index + 1, column_name)}), 0.5),
-                                        IF({work_day % (start_row_index + 1, column_name,)} <= 0.5, {work_day % (start_row_index + 1, column_name)},
-                                        IF(({check_time_late}) >= 1,
-                                        IF(({work_day % (start_row_index + 1, column_name)} + {condition_round})>=1, 1,
-                                        ({work_day % (start_row_index + 1, column_name)} + {condition_round})),
-                                        {work_day % (start_row_index + 1, column_name)})))"""
-
-                        work_days_fomula_extra_add = F"""=IF({parameters_one % (start_row_index + 1, column_name,)} {parameters_two % (column_name)})"""
-
-                    else:
-                        work_days_fomula_extra_add = F"""=IF({parameters_one % (start_row_index + 1, column_name,)}{parameters_two % (column_name, column_name)})"""
-
-                    worksheet.write_formula(F"{column_name}{start_row_index + 1}", work_days_fomula_extra_add, work_day_format)
-            else:
-                for column_name in att_column_name_lst:
-                    worksheet.write_formula(F"{column_name}{start_row_index+1}", work_days_fomula % (start_row_index+1, column_name), work_day_format)
+            # Gán công thức tính công từng ngày lấy trực tiếp từ sheet Dữ liệu công
+            for column_name in att_column_name_lst:
+                worksheet.write_formula(F"{column_name}{start_row_index+1}", work_days_fomula % (start_row_index+1, column_name), work_day_format)
 
             start_row_index += 1
             index += 1
@@ -733,7 +631,7 @@ class AttendancePeriodWizardAll(models.TransientModel):
             worksheet.write(start_row_index, 3, adjustment_type.get(request.th_attendance_type) if adjustment_type.get(request.th_attendance_type) else "", normal_format)
             worksheet.write(start_row_index, 4, request_type.get(request.th_type) if request_type.get(request.th_type) else "", normal_format)
             worksheet.write(start_row_index, 5, request.th_date_req if request.th_date_req else "", date_format)
-            worksheet.write(start_row_index, 6, float_to_time(request.th_time) if float_to_time(request.th_time) and request.th_attendance_type == 'compensation' else "", time_format)
+            worksheet.write(start_row_index, 6, safe_float_to_time(request.th_time) if request.th_attendance_type == 'compensation' else "", time_format)
             worksheet.write(start_row_index, 7, "Duyệt" if request.th_status == "confirm" else "", normal_format)
             start_row_index += 1
 

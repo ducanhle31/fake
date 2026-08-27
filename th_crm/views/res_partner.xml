@@ -28,7 +28,7 @@
         <field name="name">Liên hệ</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">res.partner</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="context">{'search_default_th_potential_customers_crm_groupby': 1, 'crm_contact': True, 'create':0}</field>
     </record>
 </odoo>

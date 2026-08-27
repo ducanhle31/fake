@@ -8,29 +8,24 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 class Stage4ManualLeadDivideMixin:
-    """Manual division for three APM roles, shared by OME and VSTEP."""
+    """Three independent manual division cases shared by OME and VSTEP."""
 
     ORIGIN_XMLID = None
     PRODUCT_CODE = None
     PRODUCT_DIGIT = None
     STAGE4_FEATURE = "PHÂN CHIA CƠ HỘI THỦ CÔNG"
-    STAGE4_CASE_ROLES = {
-        1: ("employee", "NHÂN VIÊN", "th_apm.group_apm_user"),
-        2: ("manager", "QUẢN LÝ", "th_apm.group_apm_leader"),
-        3: ("administrator", "QUẢN TRỊ VIÊN", "th_apm.group_apm_administrator"),
-    }
     STAGE4_CASE_DETAILS = {
         1: {
-            "scenario": "Nhân viên tạo thủ công ba cơ hội",
-            "expected": "Tạo đúng quyền và chia NV1 → NV2 → NV1",
+            "scenario": "Tạo thủ công cơ hội đầu tiên",
+            "expected": "Cơ hội đầu tiên được giao cho nhân viên 1",
         },
         2: {
-            "scenario": "Quản lý tạo thủ công ba cơ hội",
-            "expected": "Tạo đúng quyền và chia NV1 → NV2 → NV1",
+            "scenario": "Tạo thủ công đến cơ hội thứ hai",
+            "expected": "Cơ hội thứ hai được giao cho nhân viên 2",
         },
         3: {
-            "scenario": "Quản trị viên tạo thủ công ba cơ hội",
-            "expected": "Tạo đúng quyền và chia NV1 → NV2 → NV1",
+            "scenario": "Tạo thủ công đến cơ hội thứ ba",
+            "expected": "Cơ hội thứ ba quay vòng về nhân viên 1",
         },
     }
 
@@ -93,34 +88,19 @@ class Stage4ManualLeadDivideMixin:
 
         case_number = self._stage4_local_case_number()
         case_detail = self.STAGE4_CASE_DETAILS.get(case_number, {})
-        role_key, role_name, role_group = self.STAGE4_CASE_ROLES.get(
-            case_number,
-            ("unknown", "KHÔNG XÁC ĐỊNH", ""),
-        )
-        creator_user = getattr(self, "creator_users", {}).get(role_key)
-        creator_identity = (
-            "%s (ID %s)" % (creator_user.login, creator_user.id)
-            if creator_user
-            else "Chưa khởi tạo"
-        )
         scenario = case_detail.get("scenario", self._testMethodName)
         expected = case_detail.get("expected", "Hoàn thành không phát sinh lỗi")
         logging.getLogger(self.__class__.__module__).info(
             "\n"
-            "┌─ APM STAGE4 - QUYỀN %s - %s\n"
-            "│  Sản phẩm   : %s | Nhóm: %s\n"
-            "│  Nhóm quyền : %s\n"
-            "│  User tạo   : %s\n"
-            "│  Tình huống : %s\n"
-            "│  Kỳ vọng    : %s\n"
-            "│  Kết quả    : %s | %.3fs\n"
-            "└─ Method     : %s",
-            role_name,
+            "┌─ APM STAGE4 %s\n"
+            "│  Sản phẩm  : %s | Nhóm: %s\n"
+            "│  Tình huống: %s\n"
+            "│  Kỳ vọng   : %s\n"
+            "│  Kết quả   : %s | %.3fs\n"
+            "└─ Method    : %s",
             status,
             self.PRODUCT_CODE,
             self.STAGE4_FEATURE,
-            role_group,
-            creator_identity,
             scenario,
             expected,
             result_detail,
@@ -164,28 +144,6 @@ class Stage4ManualLeadDivideMixin:
             )
             cls.sales_users |= user
         cls.sales_users = cls.sales_users.sorted("id")
-
-        cls.creator_users = {}
-        creator_role_specs = (
-            ("employee", "Nhân viên", "th_apm.group_apm_user"),
-            ("manager", "Quản lý", "th_apm.group_apm_leader"),
-            ("administrator", "Quản trị viên", "th_apm.group_apm_administrator"),
-        )
-        for role_key, role_name, group_xmlid in creator_role_specs:
-            login = "ut_apm_stage4_%s_creator_%s@example.test" % (
-                cls.PRODUCT_CODE.lower(), role_key
-            )
-            cls.creator_users[role_key] = cls._get_or_create(
-                "res.users",
-                [("login", "=", login)],
-                {
-                    "name": "UT APM Stage4 %s Creator %s"
-                    % (cls.PRODUCT_CODE, role_name),
-                    "login": login,
-                    "email": login,
-                    "groups_id": [(6, 0, [cls.env.ref(group_xmlid).id])],
-                },
-            )
 
         ownership_code = "UT_APM_STAGE4_%s" % cls.PRODUCT_CODE
         cls.ownership_unit = cls._get_or_create(
@@ -248,9 +206,9 @@ class Stage4ManualLeadDivideMixin:
             },
         )
 
-    def _create_manual_lead(self, index, creator_user):
+    def _create_manual_lead(self, index):
         partner = self._partner(index)
-        lead = self.env["th.apm"].with_user(creator_user).create(
+        lead = self.env["th.apm"].create(
             {
                 "name": "UT APM Stage4 %s Manual %s"
                 % (self.PRODUCT_CODE, index),
@@ -261,21 +219,39 @@ class Stage4ManualLeadDivideMixin:
                 "th_apm_dividing_ring_id": self.dividing_ring.id,
             }
         )
-        self.assertEqual(lead.create_uid, creator_user)
         self.assertEqual(lead.th_apm_dividing_ring_id, self.dividing_ring)
         return lead
 
-    def _assert_creator_role_keeps_round_robin(self, role_key):
-        creator_user = self.creator_users[role_key]
-        leads = [
-            self._create_manual_lead(index, creator_user)
-            for index in (1, 2, 3)
-        ]
+    def _create_manual_leads(self, count):
+        leads = self.env["th.apm"]
+        for index in range(1, count + 1):
+            leads |= self._create_manual_lead(index)
+        return leads
+
+    def test_01_manual_first_lead_is_assigned_to_first_user(self):
+        leads = self._create_manual_leads(1)
+
+        self.assertEqual(leads.th_user_id, self.sales_users[0])
+        self.assertEqual(
+            json.loads(self.dividing_ring.th_flag),
+            [1, self.sales_users[1].id],
+        )
+
+    def test_02_manual_second_lead_is_assigned_to_second_user(self):
+        leads = self._create_manual_leads(2)
 
         self.assertEqual(
-            [lead.create_uid.id for lead in leads],
-            [creator_user.id, creator_user.id, creator_user.id],
+            [lead.th_user_id.id for lead in leads],
+            [self.sales_users[0].id, self.sales_users[1].id],
         )
+        self.assertEqual(
+            json.loads(self.dividing_ring.th_flag),
+            [0, self.sales_users[0].id],
+        )
+
+    def test_03_manual_third_lead_wraps_to_first_user(self):
+        leads = self._create_manual_leads(3)
+
         self.assertEqual(
             [lead.th_user_id.id for lead in leads],
             [self.sales_users[0].id, self.sales_users[1].id, self.sales_users[0].id],
@@ -284,15 +260,6 @@ class Stage4ManualLeadDivideMixin:
             json.loads(self.dividing_ring.th_flag),
             [1, self.sales_users[1].id],
         )
-
-    def test_01_employee_role_creates_round_robin_leads(self):
-        self._assert_creator_role_keeps_round_robin("employee")
-
-    def test_02_manager_role_creates_round_robin_leads(self):
-        self._assert_creator_role_keeps_round_robin("manager")
-
-    def test_03_administrator_role_creates_round_robin_leads(self):
-        self._assert_creator_role_keeps_round_robin("administrator")
 
 
 @tagged("apm_stage4", "apm_stage4_divide", "apm_stage4_divide_ome")

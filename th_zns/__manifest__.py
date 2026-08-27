@@ -4,7 +4,7 @@
     'summary': 'ABS ZNS',
     'category': 'AUM Business System/ ZNS',
     'website': 'https://aum.edu.vn/',
-    'version': '1.0',
+    'version': '16.0.01042026',
     'license': 'LGPL-3',
     'depends': [
         'base', 'mail', 'form_readonly'

@@ -6,7 +6,7 @@
     'description': """Long description of module's purpose""",
     'author': "ABS",
     'website': "http://www.yourcompany.com",
-    'version': '16.0.07032026',
+    'version': '16.1.16072026',
     'depends': ['th_setup_parameters',
                 'th_base',
                 'th_finance',
@@ -36,9 +36,4 @@
     },
     'license': 'LGPL-3',
     'application': False,
-    'external_dependencies': {
-        "python": [
-            "mailmerge",
-        ],
-    },
 }

@@ -1,6 +1,6 @@
 {
     'name': 'Hide Spreadsheet Export Button',
-    'version': '16.0.1.0',
+    'version': '16.0.291025',
     'depends': ['web', 'spreadsheet_edition'],
     'assets': {
         'web.assets_backend': [

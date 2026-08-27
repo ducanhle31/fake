@@ -71,6 +71,7 @@ class ThCohort(models.Model):
                 if res.th_cohort_2e_id and not self._context.get('th_test_import', False):
                     res.update_cohort(data, res.id)
         return rec
+
     def unlink(self):
         """
         Gọi API xóa sản phẩm trên hệ thống 2E trước khi xóa trong Odoo.
@@ -99,7 +100,7 @@ class ThCohort(models.Model):
                     'is_log_fast_api': True,
                 })
         return super(ThCohort, self).unlink()
-            
+
     def create_cohort(self, data):
         """
         Gửi thông tin khóa tuyển sinh đến hệ thống 2e thông qua API.

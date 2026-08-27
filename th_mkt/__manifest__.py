@@ -3,7 +3,7 @@
     'name': 'ABS MKT',
     'author': "TH Company",
     'summary': 'ABS MKT',
-    'version': '1.0',
+    'version': '16.1.09072026',
     'category': 'AUM Business System/ MKT',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',

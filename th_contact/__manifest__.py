@@ -15,6 +15,7 @@
         'data/th_contact_type_data.xml',
         'security/ir.model.access.csv',
         'views/res_partner.xml',
+        'views/menus.xml',
     ],
     'assets': {
         'web.assets_backend': [

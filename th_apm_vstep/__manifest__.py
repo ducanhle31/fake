@@ -4,7 +4,7 @@
     'summary': 'ABS APM VSTEP',
     'category': 'AUM Business System/ APM VSTEP',
     'website': 'https://aum.edu.vn/',
-    'version': '',
+    'version': '16.1.25062026',
     'license': 'LGPL-3',
     'depends': ['base', 'th_apm'],
     'application': True,

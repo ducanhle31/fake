@@ -1,0 +1,1278 @@
+<odoo>
+    <template id="th_report_payslip_document">
+        <style type="text/css">
+            *{
+                color: #0000CD
+                font-size: 12px ;
+                font-family:Arial, Helvetica, sans-serif ;
+                }
+        </style>
+        <t t-set="o" t-value="o.with_context(lang=o.env.lang)"/>
+        <div style="text-align: right; color: #0000CD;  font-size: 17px; font-family:Arial, Helvetica, sans-serif ; font-weight:bold;">
+                Phiếu lương tháng
+                <t t-esc="o.date_from.strftime('%m/%Y')"/>
+        </div>
+        <table style="margin-top: 10px; width: 100%;  color: #0000CD;  font-size: 12px; font-family:Arial, Helvetica, sans-serif ;">
+            <colgroup width="35%"></colgroup>
+            <colgroup width="15%"></colgroup>
+            <colgroup width="25%"></colgroup>
+            <colgroup width="25%"></colgroup>
+            <thead></thead>
+            <tbody>
+                <tr style="height:25px !important;">
+                    <td style="text-align: right;">
+                        <span>Thời gian tính lương từ ngày:</span>
+                    </td>
+                    <td style="text-align: left; padding:0 0 0 20px !important;">
+                        <span style="font-weight: bold;">
+                            <t t-esc="o.date_from.strftime('%d/%m/%Y')"/>
+                        </span>
+                    </td>
+                    <td style="text-align: right;">
+                        <span>Mã nhân viên:</span>
+                    </td>
+                    <td style="text-align: left; padding:0 0 0 20px !important;">
+                        <span style="font-weight: bold;">
+                            <t t-esc="o.employee_id.registration_number"/>
+                        </span>
+                    </td>
+                </tr>
+                <tr style="height:25px !important;">
+                    <td style="text-align: right;">
+                        <span>Đến ngày:</span>
+                    </td>
+                    <td style="text-align: left; padding:0 0 0 20px !important;">
+                        <span style="font-weight: bold;">
+                            <t t-esc="o.date_to.strftime('%d/%m/%Y')"/>
+                        </span>
+                    </td>
+                    <td style="text-align: right;">
+                        <span>Họ và tên:</span>
+                    </td>
+                    <td style="text-align: left; padding:0 0 0 20px !important;">
+                        <span style="font-weight: bold;">
+                            <t t-esc="o.employee_id.name"/>
+                        </span>
+                    </td>
+                </tr>
+                <tr style="height:25px !important;">
+                    <td style="text-align: right;">
+                        <span>Số ngày trong tháng:</span>
+                    </td>
+                    <td style="text-align: left; padding:0 0 0 20px !important;">
+                        <span style="font-weight: bold;">
+                            <t t-esc="o.date_to.strftime('%d')"/>
+                        </span>
+                    </td>
+                    <td style="text-align: right;">
+                        <span>Chức danh:</span>
+                    </td>
+                    <td style="text-align: left; padding:0 0 0 20px !important;">
+                        <span style="font-weight: bold;">
+                            <t t-esc="o.employee_id.job_id.name"/>
+                        </span>
+                    </td>
+                </tr>
+                <tr style="height:25px !important;">
+                    <td style="text-align: right;">
+                        <span>Số ngày làm việc và nghỉ lễ có hưởng lương:</span>
+                    </td>
+                    <td style="text-align: left; padding:0 0 0 20px !important;">
+                        <span style="font-weight: bold;">
+                            <t t-esc="o.th_month_days"/>
+                        </span>
+                    </td>
+                    <td style="text-align: right;">
+                        <span>Đơn vị:</span>
+                    </td>
+                    <td style="text-align: left; padding:0 0 0 20px !important;">
+                        <span style="font-weight: bold;">
+                            <t t-esc="o.employee_id.department_id.name"/>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top: 7px;  font-size: 17px; font-family:Arial, Helvetica, sans-serif ; color: #0000CD; font-weight:bold">I. Lương theo ngày công</div>
+        <table style="margin-top: 7px; width:100%; color: #0000CD;  font-size: 12px; font-family:Arial, Helvetica, sans-serif ;">
+            <colgroup width="19%"></colgroup>
+            <colgroup width="10%"></colgroup>
+            <colgroup width="27%"></colgroup>
+            <colgroup width="13%"></colgroup>
+            <colgroup width="18%"></colgroup>
+            <colgroup width="13%"></colgroup>
+            <tbody>
+                <t t-set="number_worked_days" t-value="sum(o.worked_days_line_ids.filtered_domain([('work_entry_type_id.unpaid_structure_ids', 'not in', o.struct_id.ids)]).mapped('th_num_of_days'))"/>
+                <t t-set="paid_for_worked_days" t-value="sum(o.worked_days_line_ids.mapped('amount'))"/>
+                <t t-if="o.contract_id.contract_type_id.code == 'PC'">
+                    <tr style="height:25px !important;">
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Thử việc từ ngày:</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;"><t t-esc="o.date_from.strftime('%d/%m/%Y')"/></td>
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Lương cơ bản thử việc (VNĐ):</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;"><t t-esc="'{:,}'.format(round(o.contract_id.wage * o.contract_id.th_factor))"/></td>
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Lương thử việc:</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;"><t t-esc="'{:,}'.format(round(paid_for_worked_days))"/></td>
+                    </tr>
+
+                    <tr style="height:25px !important;">
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Đến ngày:</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;"><t t-esc="o.date_to.strftime('%d/%m/%Y')"/></td>
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Số ngày hưởng lương:</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;"><t t-esc="number_worked_days"/></td>
+                    </tr>
+                </t>
+
+                <t t-if="o.contract_id.contract_type_id.code == 'OC'">
+                    <tr style="height:25px !important;">
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Chính thức từ ngày:</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;">
+                            <t t-esc="o.date_from.strftime('%d/%m/%Y')"/>
+                        </td>
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Lương cơ bản (VNĐ):</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;">
+                            <t t-esc="'{:,}'.format(round(o.contract_id.wage))"/>
+                        </td>
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Lương tháng (VNĐ):</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;">
+                            <t t-esc="'{:,}'.format(round(paid_for_worked_days))"/>
+                        </td>
+                    </tr>
+
+                    <tr style="height:25px !important;">
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Đến ngày:</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;">
+                            <t t-esc="o.date_to.strftime('%d/%m/%Y')"/>
+                        </td>
+                        <td style="text-align: right; padding: 0 10px 0 0 !important;">Số ngày hưởng lương:</td>
+                        <td style="text-align: left; padding: 0 0 0 10px !important;">
+                            <t t-esc="number_worked_days"/>
+                        </td>
+                    </tr>
+                </t>
+
+            </tbody>
+        </table>
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'KPI2')]) != []" t-set="kpi2"
+           t-value="round(o.line_ids.filtered_domain([('code', '=', 'KPI2')]).amount)"/>
+        <t t-else="0"/>
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'LAL')]) != []" t-set="meal_allo"
+           t-value="round(o.line_ids.filtered_domain([('code', '=', 'LAL')]).amount)"/>
+        <t t-else="0"/>
+        <t t-set="total_value2" t-value="kpi2 + meal_allo"/>
+
+        <div style="margin-top:7px;  font-size: 17px; font-family:Arial, Helvetica, sans-serif ; color: #0000CD; font-weight:bold ">II. Phụ cấp:
+            <t t-if="total_value2">
+                <span style="font-size: 17px !important;" >
+                    <t t-esc="'{:,}'.format(kpi2+meal_allo)"/>
+                    VNĐ
+                </span>
+            </t>
+            <t t-else="">
+                <span style="font-size: 17px !important;" >
+                    -
+                    VNĐ
+                </span>
+            </t>
+        </div>
+        <table style="margin-top: 7px; width: 100%; color: #0000CD; font-size: 12px; font-family:Arial, Helvetica, sans-serif ;">
+            <colgroup width="20%"></colgroup>
+            <colgroup width="45%"></colgroup>
+            <colgroup width="20%"></colgroup>
+            <colgroup width="15%"></colgroup>
+            <thead></thead>
+            <tbody>
+                <t t-if="meal_allo">
+                    <tr style="height:25px !important;">
+                            <td style="text-align: right;">Phụ cấp ăn trưa (VNĐ):</td>
+                            <td style="text-align: left; padding:0 0 0 20px !important;">
+                                <t t-esc="'{:,}'.format(meal_allo)"/>
+                            </td>
+                            <td style="text-align: right;"></td>
+                            <td style="text-align: left; padding:0 0 0 20px !important;"></td>
+                        <!-- <t t-else="">
+                            <td style="text-align: right;"></td>
+                            <td style="text-align: left; padding:0 0 0 20px !important;"></td>
+                        </t> -->
+                        
+                           <!-- <td style="text-align: right;">Xăng xe đi công tác (VNĐ):</td> -->
+                           <!-- <td style="text-align: left; padding:0 0 0 20px !important;">-</td> -->
+                    </tr>
+                </t>
+
+                <t t-if="kpi2 != 0">
+                    <tr style="height:25px !important;">
+                            <td style="text-align: right;">KPI 2 (VNĐ):</td>
+                            <td style="text-align: left; padding:0 0 0 20px !important;">
+                                <t t-esc="'{:,}'.format(kpi2)"/>
+                            </td>
+                            <td style="text-align: right;"></td>
+                            <td style="text-align: left; padding:0 0 0 20px !important;"></td>
+                        <!-- <t t-else="">
+                            <td style="text-align: right;"></td>
+                            <td style="text-align: left; padding:0 0 0 20px !important;"></td>
+                        </t>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: left; padding:0 0 0 20px !important;"></td> -->
+                        <!-- <td style="text-align: right;">Làm ngoài giờ (VNĐ):</td> -->
+                        <!-- <td style="text-align: left; padding:0 0 0 20px !important;">-</td> -->
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'KPI')]) != []" t-set="kpi4" t-value="round(o.line_ids.filtered_domain([('code', '=', 'KPI')]).amount)"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'KPI3')]) != []" t-set="KPI3" t-value="o.line_ids.filtered_domain([('code', '=', 'KPI3')])"/>
+        <t t-else="0"/>
+        <t t-if="KPI3 != 0" t-set="KPI3_amount" t-value="KPI3.amount"/>
+        <t t-else="0"/>
+        <t t-if="KPI3 != 0" t-set="KPI3_quantity" t-value="KPI3.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'KPI4')]) != []" t-set="KPI4" t-value="o.line_ids.filtered_domain([('code', '=', 'KPI4')])"/>
+        <t t-else="0"/>
+        <t t-if="KPI4 != 0" t-set="KPI4_amount" t-value="KPI4.amount"/>
+        <t t-else="0"/>
+        <t t-if="KPI4 != 0" t-set="KPI4_quantity" t-value="KPI4.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'L8')]) != []" t-set="L8" t-value="o.line_ids.filtered_domain([('code', '=', 'L8')])"/>
+        <t t-else="0"/>
+        <t t-if="L8 != 0" t-set="L8_amount" t-value="L8.amount"/>
+        <t t-else="0"/>
+        <t t-if="L8 != 0" t-set="L8_quantity" t-value="L8.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'KPI5')]) != []" t-set="KPI5" t-value="o.line_ids.filtered_domain([('code', '=', 'KPI5')])"/>
+        <t t-else="0"/>
+        <t t-if="KPI5 != 0" t-set="KPI5_amount" t-value="KPI5.amount"/>
+        <t t-else="0"/>
+        <t t-if="KPI5 != 0" t-set="KPI5_quantity" t-value="KPI5.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'L5a')]) != []" t-set="L5a" t-value="o.line_ids.filtered_domain([('code', '=', 'L5a')])"/>
+        <t t-else="0"/>
+        <t t-if="L5a != 0" t-set="L5a_amount" t-value="L5a.amount"/>
+        <t t-else="0"/>
+        <t t-if="L5a != 0" t-set="L5a_quantity" t-value="L5a.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'L2')]) != []" t-set="L2" t-value="o.line_ids.filtered_domain([('code', '=', 'L2')])"/>
+        <t t-else="0"/>
+        <t t-if="L2 != 0" t-set="L2_amount" t-value="L2.amount"/>
+        <t t-else="0"/>
+        <t t-if="L2 != 0" t-set="L2_quantity" t-value="L2.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'TCT')]) != []" t-set="TCT" t-value="o.line_ids.filtered_domain([('code', '=', 'TCT')])"/>
+        <t t-else="0"/>
+        <t t-if="TCT != 0" t-set="TCT_amount" t-value="TCT.amount"/>
+        <t t-else="0"/>
+        <t t-if="TCT != 0" t-set="TCT_quantity" t-value="TCT.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'HPDH')]) != []" t-set="HPDH" t-value="o.line_ids.filtered_domain([('code', '=', 'HPDH')])"/>
+        <t t-else="0"/>
+        <t t-if="HPDH != 0" t-set="HPDH_amount" t-value="HPDH.amount"/>
+        <t t-else="0"/>
+        <t t-if="HPDH != 0" t-set="HPDH_quantity" t-value="HPDH.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'QLHT')]) != []" t-set="QLHT" t-value="o.line_ids.filtered_domain([('code', '=', 'QLHT')])"/>
+        <t t-else="0"/>
+        <t t-if="QLHT != 0" t-set="QLHT_amount" t-value="QLHT.amount"/>
+        <t t-else="0"/>
+        <t t-if="QLHT != 0" t-set="QLHT_quantity" t-value="QLHT.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'HPQH')]) != []" t-set="HPQH" t-value="o.line_ids.filtered_domain([('code', '=', 'HPQH')])"/>
+        <t t-else="0"/>
+        <t t-if="HPQH != 0" t-set="HPQH_amount" t-value="HPQH.amount"/>
+        <t t-else="0"/>
+        <t t-if="HPQH != 0" t-set="HPQH_quantity" t-value="HPQH.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'TSCN')]) != []" t-set="TSCN" t-value="o.line_ids.filtered_domain([('code', '=', 'TSCN')])"/>
+        <t t-else="0"/>
+        <t t-if="TSCN != 0" t-set="TSCN_amount" t-value="TSCN.amount"/>
+        <t t-else="0"/>
+        <t t-if="TSCN != 0" t-set="TSCN_quantity" t-value="TSCN.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'TSVMC')]) != []" t-set="TSVMC" t-value="o.line_ids.filtered_domain([('code', '=', 'TSVMC')])"/>
+        <t t-else="0"/>
+        <t t-if="TSVMC != 0" t-set="TSVMC_amount" t-value="TSVMC.amount"/>
+        <t t-else="0"/>
+        <t t-if="TSVMC != 0" t-set="TSVMC_quantity" t-value="TSVMC.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'MH')]) != []" t-set="MH" t-value="o.line_ids.filtered_domain([('code', '=', 'MH')])"/>
+        <t t-else="0"/>
+        <t t-if="MH != 0" t-set="MH_amount" t-value="MH.amount"/>
+        <t t-else="0"/>
+        <t t-if="MH != 0" t-set="MH_quantity" t-value="MH.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'KNGV')]) != []" t-set="KNGV" t-value="o.line_ids.filtered_domain([('code', '=', 'KNGV')])"/>
+        <t t-else="0"/>
+        <t t-if="KNGV != 0" t-set="KNGV_amount" t-value="KNGV.amount"/>
+        <t t-else="0"/>
+        <t t-if="KNGV != 0" t-set="KNGV_quantity" t-value="KNGV.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'L4VMC')]) != []" t-set="CTVMC" t-value="o.line_ids.filtered_domain([('code', '=', 'L4VMC')])"/>
+        <t t-else="0"/>
+        <t t-if="CTVMC != 0" t-set="CTVMC_amount" t-value="CTVMC.amount"/>
+        <t t-else="0"/>
+        <t t-if="CTVMC != 0" t-set="CTVMC_quantity" t-value="CTVMC.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'HLAOF')]) != []" t-set="HLAOF" t-value="o.line_ids.filtered_domain([('code', '=', 'HLAOF')])"/>
+        <t t-else="0"/>
+        <t t-if="HLAOF != 0" t-set="HLAOF_amount" t-value="HLAOF.amount"/>
+        <t t-else="0"/>
+        <t t-if="HLAOF != 0" t-set="HLAOF_quantity" t-value="HLAOF.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'HSBG')]) != []" t-set="HSBG" t-value="o.line_ids.filtered_domain([('code', '=', 'HSBG')])"/>
+        <t t-else="0"/>
+        <t t-if="HSBG != 0" t-set="HSBG_amount" t-value="HSBG.amount"/>
+        <t t-else="0"/>
+        <t t-if="HSBG != 0" t-set="HSBG_quantity" t-value="HSBG.quantity"/>
+        <t t-else="0"/>
+
+        <t t-if="o.line_ids.filtered_domain([('code', '=', 'THST')]) != []" t-set="THST" t-value="o.line_ids.filtered_domain([('code', '=', 'THST')])"/>
+        <t t-else="0"/>
+        <t t-if="THST != 0" t-set="THST_amount" t-value="THST.amount"/>
+        <t t-else="0"/>
+        <t t-if="THST != 0" t-set="THST_quantity" t-value="THST.quantity"/>
+        <t t-else="0"/>
+
+        <t t-set="total_value3" t-value="kpi4+KPI3_amount+L8_amount+KPI5_amount+L5a_amount+L2_amount+TCT_amount+HPDH_amount+TSCN_amount+TSVMC_amount+MH_amount+KNGV_amount+CTVMC_amount+HLAOF_amount+HSBG_amount+THST_amount"/>
+
+        <div style="margin-top:7px; font-size: 17px; color: #0000CD; font-weight:bold; font-family:Arial, Helvetica, sans-serif ;">III. Lương theo năng suất:
+            <span style="font-size: 17px !important;" t-if="total_value3"> <t t-esc="'{:,}'.format(round(total_value3))"/> VNĐ </span>
+            <span style="font-size: 17px !important;" t-else=""> - VNĐ </span>
+        </div>
+        <t t-if="kpi4 or KPI3_amount != 0
+            or KPI3_amount != 0 or L8_amount != 0
+            or KPI5_amount != 0 or L5a_amount != 0
+            or L5a_amount != 0 or L2_amount != 0
+            or TCT_amount != 0 or HPDH_amount != 0
+            or TSCN_amount != 0 or TSVMC_amount != 0
+            or MH_amount != 0 or KNGV_amount != 0
+            or CTVMC_amount != 0 or HLAOF_amount != 0
+            or HSBG_amount != 0 or THST_amount != 0">
+                <table style="color: #0000CD; width: 100%; margin-top: 7px; font-size: 12px; font-family:Arial, Helvetica, sans-serif ;border-color:red; border-collapse: collapse;">
+                    <colgroup width="25%"></colgroup>
+                    <colgroup width="10%"></colgroup>
+                    <colgroup width="15%"></colgroup>
+                    <colgroup width="25%"></colgroup>
+                    <colgroup width="10%"></colgroup>
+                    <colgroup width="15%"></colgroup>
+                    <thead>
+                        <tr style="height:25px; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                            <td></td>
+                            <td> <i style="font-weight: bold;">Số lượng</i> </td>
+                            <td style="">
+                                <i style="font-weight: bold;">Tiền lương (VNĐ) </i>
+                            </td>
+                        </tr>
+                    </thead>
+    
+                    <tbody>
+                       <t t-if="KPI3_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                               <t t-if="KPI3_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0;">HCKT - KPI 3:</td>
+                                    <td>
+                                        <t t-esc="KPI3_quantity"/>
+                                    </td>
+                                    <td style="">
+                                        <t t-esc="'{:,}'.format(int(KPI3_amount))"/>
+                                    </td>
+                               </t>
+                               <t t-else="">
+                                   <td></td>
+                                   <td></td>
+                                   <td style=""></td>
+                               </t>
+                            </tr>
+                       </t>
+
+                       <t t-if="KPI4_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                                <t t-if="KPI4_amount != 0">
+                                        <td style="text-align: right; padding:3px 100px 0 0;">Khối công nghệ - KPI 4:</td>
+                                        <td>
+                                            <t t-esc="KPI3_quantity"/>
+                                        </td>
+                                        <td style="">
+                                            <t t-esc="'{:,}'.format(int(KPI4_amount))"/>
+                                        </td>
+                                </t>
+                                <t t-else="">
+                                    <td></td>
+                                    <td></td>
+                                    <td style=""></td>
+                                </t>
+                            </tr>
+                        </t>
+    
+                       <t t-if="L8_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                               <t t-if="L8_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0;">Số L8</td>
+                                    <td>
+                                        <t t-esc="L8_quantity"/>
+                                    </td>
+                                    <td style="">
+                                        <t t-esc="'{:,}'.format(int(L8_amount))"/>
+                                    </td>
+                               </t>
+                               <t t-else="">
+                                   <td></td>
+                                   <td></td>
+                                   <td style=""></td>
+                               </t>
+                            </tr>
+                       </t>
+
+                       <t t-if="KPI5_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                            <t t-if="KPI5_amount != 0">
+                                <td style="text-align: right; padding:3px 100px 0 0;">Hỗ trợ/ Quản lý - KPI 5:</td>
+                                <td>
+                                    <t t-esc="KPI5_quantity"/>
+                                </td>
+                                <td style="">
+                                    <t t-esc="'{:,}'.format(int(KPI5_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                        </t>
+    
+                       <t t-if="L5a_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                               <t t-if="L5a_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0;">Số L5a:</td>
+                                    <td>
+                                        <t t-esc="L5a_quantity"/>
+                                    </td>
+                                    <td style="">
+                                        <t t-esc="'{:,}'.format(int(L5a_amount))"/>
+                                    </td>
+                               </t>
+                               <t t-else="">
+                                   <td></td>
+                                   <td></td>
+                                   <td style=""></td>
+                               </t>
+                            </tr>
+                       </t>
+
+                       <t t-if="L2_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="L2_amount != 0">
+                                <td style="text-align: right; padding:3px 100px 0 0;">L2:</td>
+                                <td>
+                                    <t t-esc="L2_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(L2_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+    
+                       <t t-if="TCT_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                               <t t-if="TCT_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0;">Thưởng đạt chỉ tiêu kế hoạch:</td>
+                                    <td>
+                                        <t t-esc="TCT_quantity"/>
+                                    </td>
+                                    <td style="">
+                                        <t t-esc="'{:,}'.format(int(TCT_amount))"/>
+                                    </td>
+                               </t>
+                               <t t-else="">
+                                   <td></td>
+                                   <td></td>
+                                   <td style=""></td>
+                               </t>
+                            </tr>
+                       </t>
+
+                       <t t-if="HPDH_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                            <t t-if="HPDH_amount != 0">
+                                <td style="text-align: right; padding:3px 100px 0 0;">Học viên nộp học phí đúng hạn:</td>
+                                <td>
+                                    <t t-esc="HPDH_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(HPDH_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+    
+                       <t t-if="QLHT_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                               <t t-if="QLHT_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0;">Quản lý học tập:</td>
+                                    <td>
+                                        <t t-esc="QLHT_quantity"/>
+                                    </td>
+                                    <td style="">
+                                        <t t-esc="'{:,}'.format(int(QLHT_amount))"/>
+                                    </td>
+                               </t>
+                            </tr>
+                       </t>
+
+                       <t t-if="HPQH_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                            <t t-if="HPQH_amount != 0">
+                                <td style="text-align: right; padding:3px 100px 0 0;">Học viên nộp học phí quá hạn:</td>
+                                <td>
+                                    <t t-esc="HPQH_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(HPQH_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+    
+                       <t t-if="TSCN_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                               <t t-if="TSCN_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0;">Tuyển sinh cử nhân:</td>
+                                    <td>
+                                        <t t-esc="TSCN_quantity"/>
+                                    </td>
+                                    <td style="">
+                                        <t t-esc="'{:,}'.format(int(TSCN_amount))"/>
+                                    </td>
+                               </t>
+                               <t t-else="">
+                                   <td></td>
+                                   <td></td>
+                                   <td style=""></td>
+                               </t>
+                            </tr>
+                       </t>
+
+                       <t t-if="TSVMC_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                            <t t-if="TSVMC_amount != 0">
+                                <td style="text-align: right; padding:3px 100px 0 0;">Tuyển sinh VMC:</td>
+                                <td>
+                                    <t t-esc="TSVMC_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(TSVMC_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+    
+                       <t t-if="MH_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                               <t t-if="MH_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0;">Môn học:</td>
+                                    <td>
+                                        <t t-esc="MH_quantity"/>
+                                    </td>
+                                    <td style="">
+                                        <t t-esc="'{:,}'.format(int(MH_amount))"/>
+                                    </td>
+                               </t>
+                               <t t-else="">
+                                   <td></td>
+                                   <td></td>
+                                   <td style=""></td>
+                               </t>
+                            </tr>
+                       </t>
+
+                       <t t-if="KNGV_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                            <t t-if="KNGV_amount != 0">
+                                <td style="text-align: right; padding:3px 100px 0 0;">Kết nối giáo viên:</td>
+                                <td>
+                                    <t t-esc="KNGV_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(KNGV_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+    
+                       <t t-if="CTVMC_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                               <t t-if="CTVMC_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0;">L4 Chương trình VMC:</td>
+                                    <td>
+                                        <t t-esc="CTVMC_quantity"/>
+                                    </td>
+                                    <td style="">
+                                        <t t-esc="'{:,}'.format(int(CTVMC_amount))"/>
+                                    </td>
+                               </t>
+                               <t t-else="">
+                                   <td></td>
+                                   <td></td>
+                                   <td style=""></td>
+                               </t>
+                               
+                            </tr>
+                       </t>
+
+                       <t t-if="HLAOF_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                            <t t-if="HLAOF_amount != 0">
+                                <td style="text-align: right; padding:3px 100px 0 0;">Chỉnh sửa học liệu AOF:</td>
+                                <td>
+                                    <t t-esc="HLAOF_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(HLAOF_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+    
+                       <t t-if="HSBG_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                               <t t-if="HSBG_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0;">Số hồ sơ bàn giao:</td>
+                                    <td>
+                                        <t t-esc="HSBG_quantity"/>
+                                    </td>
+                                    <td style="">
+                                        <t t-esc="'{:,}'.format(int(HSBG_amount))"/>
+                                    </td>
+                               </t>
+                               <t t-else="">
+                                   <td></td>
+                                   <td></td>
+                                   <td style=""></td>
+                               </t>
+                            </tr>
+                       </t>
+
+                       <t t-if="THST_amount != 0">
+                            <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3); border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                                <t t-if="THST_amount != 0">
+                                    <td style="text-align: right; padding:3px 100px 0 0">Thu hồ sơ thiếu:</td>
+                                    <td>
+                                        <t t-esc="THST_quantity"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="'{:,}'.format(int(THST_amount))"/>
+                                    </td>
+                            </t>
+                            <t t-else="">
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </t>
+                            </tr>
+                        </t>
+    
+                    </tbody>
+                </table>
+            <!-- <table style="color: #0000CD; width: 100%; margin-top: 7px; font-size: 12px; font-family:Arial, Helvetica, sans-serif ;border-color:red; border-collapse: collapse;">
+                <colgroup width="25%"></colgroup>
+                <colgroup width="10%"></colgroup>
+                <colgroup width="15%"></colgroup>
+                <colgroup width="25%"></colgroup>
+                <colgroup width="10%"></colgroup>
+                <colgroup width="15%"></colgroup>
+                <thead>
+                    <tr style="height:25px; border-top: 1px solid rgba(192, 192, 192, 0.3);">
+                        <td></td>
+                        <td> <i style="font-weight: bold;">Số lượng</i> </td>
+                        <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                            <i style="font-weight: bold;">Tiền lương (VNĐ) </i>
+                        </td>
+                        <td></td>
+                        <td style="font-style: italic !important;">
+                            <i style="font-weight: bold;">Số
+                            lượng</i>
+                        </td>
+                        <td  style="font-style: oblique !important;">
+                           <i style="font-weight: bold;"> Tiền lương
+                            (VNĐ)</i>
+                        </td>
+                    </tr>
+                </thead>
+
+                <tbody>
+                   <t t-if="KPI4_amount != 0 or KPI3_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="KPI3_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">HCKT - KPI 3:</td>
+                                <td>
+                                    <t t-esc="KPI3_quantity"/>
+                                </td>
+                                <td style="border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                                    <t t-esc="'{:,}'.format(int(KPI3_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td style="border-right: 1px solid rgba(192, 192, 192, 0.3);"></td>
+                           </t>
+                           <t t-if="KPI4_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Khối công nghệ - KPI 4:</td>
+                                <td> <t t-esc="KPI4_quantity"/> </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(KPI4_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+
+                   <t t-if="L8_amount != 0 or KPI5_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="L8_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Số L8</td>
+                                <td>
+                                    <t t-esc="L8_quantity"/>
+                                </td>
+                                <td style="border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                                    <t t-esc="'{:,}'.format(int(L8_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);"></td>
+                           </t>
+                           <t t-if="KPI5_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Hỗ trợ/ Quản lý - KPI 5:</td>
+                                <td>
+                                    <t t-esc="KPI5_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(KPI5_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+
+                   <t t-if="L5a_amount != 0 or L2_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="L5a_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Số L5a:</td>
+                                <td>
+                                    <t t-esc="L5a_quantity"/>
+                                </td>
+                                <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                                    <t t-esc="'{:,}'.format(int(L5a_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);"></td>
+                           </t>
+                           <t t-if="L2_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">L2:</td>
+                                <td>
+                                    <t t-esc="L2_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(L2_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+
+                   <t t-if="TCT_amount != 0 or HPDH_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="TCT_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Thưởng đạt chỉ tiêu kế hoạch:</td>
+                                <td>
+                                    <t t-esc="TCT_quantity"/>
+                                </td>
+                                <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                                    <t t-esc="'{:,}'.format(int(TCT_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);"></td>
+                           </t>
+                           <t t-if="HPDH_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Học viên nộp học phí đúng hạn:</td>
+                                <td>
+                                    <t t-esc="HPDH_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(HPDH_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+
+                   <t t-if="QLHT_amount != 0 or HPQH_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="QLHT_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Quản lý học tập:</td>
+                                <td>
+                                    <t t-esc="QLHT_quantity"/>
+                                </td>
+                                <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                                    <t t-esc="'{:,}'.format(int(QLHT_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);"></td>
+                           </t>
+
+                           <t t-if="HPQH_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Học viên nộp học phí quá hạn:</td>
+                                <td>
+                                    <t t-esc="HPQH_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(HPQH_amount))"/>
+                                </td>
+                           </t>
+                        </tr>
+                   </t>
+
+                   <t t-if="TSCN_amount != 0 or TSVMC_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="TSCN_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Tuyển sinh cử nhân:</td>
+                                <td>
+                                    <t t-esc="TSCN_quantity"/>
+                                </td>
+                                <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                                    <t t-esc="'{:,}'.format(int(TSCN_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);"></td>
+                           </t>
+                           <t t-if="TSVMC_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Tuyển sinh VMC:</td>
+                                <td>
+                                    <t t-esc="TSVMC_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(TSVMC_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+
+                   <t t-if="MH_amount != 0 or KNGV_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="MH_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Môn học:</td>
+                                <td>
+                                    <t t-esc="MH_quantity"/>
+                                </td>
+                                <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                                    <t t-esc="'{:,}'.format(int(MH_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);"></td>
+                           </t>
+
+                           <t t-if="KNGV_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Kết nối giáo viên:</td>
+                                <td>
+                                    <t t-esc="KNGV_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(KNGV_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+
+                   <t t-if="CTVMC_amount != 0 or HLAOF_amount != 0">
+                        <tr style="height:25px !important; border-top: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="CTVMC_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">L4 Chương trình VMC:</td>
+                                <td>
+                                    <t t-esc="CTVMC_quantity"/>
+                                </td>
+                                <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                                    <t t-esc="'{:,}'.format(int(CTVMC_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);"></td>
+                           </t>
+                           <t t-if="HLAOF_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Chỉnh sửa học liệu AOF:</td>
+                                <td>
+                                    <t t-esc="HLAOF_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(HLAOF_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+
+                   <t t-if="HSBG_amount != 0 or THST_amount != 0">
+                        <tr style="height:25px !important;  border-top: 1px solid rgba(192, 192, 192, 0.3);  border-bottom: 1px solid rgba(192, 192, 192, 0.3);">
+                           <t t-if="HSBG_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0;">Số hồ sơ bàn giao:</td>
+                                <td>
+                                    <t t-esc="HSBG_quantity"/>
+                                </td>
+                                <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);">
+                                    <t t-esc="'{:,}'.format(int(HSBG_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td style=" border-right: 1px solid rgba(192, 192, 192, 0.3);"></td>
+                           </t>
+                           <t t-if="THST_amount != 0">
+                                <td style="text-align: right; padding:3px 20px 0 0">Thu hồ sơ thiếu:</td>
+                                <td>
+                                    <t t-esc="THST_quantity"/>
+                                </td>
+                                <td>
+                                    <t t-esc="'{:,}'.format(int(THST_amount))"/>
+                                </td>
+                           </t>
+                           <t t-else="">
+                               <td></td>
+                               <td></td>
+                               <td></td>
+                           </t>
+                        </tr>
+                   </t>
+
+                </tbody>
+            </table> -->
+       </t>
+       <t t-else=""/>
+
+        <t t-set="total_earnings" t-value="round(paid_for_worked_days+total_value2+total_value3)"/>
+        <div style=" color: #0000CD; font-size: 12px; font-family:Arial, Helvetica, sans-serif ; margin-top: 7px; font-weight: bold;">A. Tổng lương và các thu nhập khác:
+            <t t-esc="'{:,}'.format(total_earnings)"/>
+        </div>
+        <t t-set="salary_advance" t-value="round(sum((o.env['th.salary.advance.request'].search([('creation_date', '&gt;=', o.date_from), ('creation_date', '&lt;=', o.date_to), ('requested_by', '=', o.employee_id.id), ('state', '=', 'paid')])).mapped('requested_value')))"/>
+        <div style=" color: #0000CD; font-size: 12px; font-family:Arial, Helvetica, sans-serif; margin-top: 7px;  font-weight: bold;">B. Tổng tiền thưởng và khấu trừ/ trả bù vào lương: - VNĐ</div>
+        <table style="margin-top: 7px; width:100%; color: #0000CD; font-size: 12px; font-family:Arial, Helvetica, sans-serif ;">
+            <colgroup width="40%"></colgroup>
+            <colgroup width="20%"></colgroup>
+            <colgroup width="20%"></colgroup>
+            <colgroup width="20%"></colgroup>
+            <tr style="height:25px !important;">
+                <td style="text-align: right;">Lễ tết hoặc khen thưởng (VNĐ):</td>
+                <td style="text-align: left; padding:0 0 0 20px !important;">-</td>
+                <td style="text-align: right;">Tạm ứng (VNĐ):</td>
+                <td style="text-align: left; padding:0 0 0 20px !important;">
+                    <t t-if="salary_advance"><t t-esc="'{:,}'.format(salary_advance)"/></t><t t-else="">-</t>
+                </td>
+            </tr>
+            <tr style="height:25px !important;">
+                <td style="text-align: right;">Trả bù phát sinh trong tháng (VNĐ):</td>
+                <td style="text-align: left; padding:0 0 0 20px !important;">-</td>
+                <td style="text-align: right;">Trả bù tháng trước (VNĐ):</td>
+                <td style="text-align: left; padding:0 0 0 20px !important;">-</td>
+            </tr>
+        </table>
+        <t t-set="company_insurance" t-value="round(o.contract_id.th_code.th_insurance_paid*22/100)"/>
+        <t t-set="employee_insurance" t-value="round(o.line_ids.filtered_domain([('code', '=', 'INS')]).amount)"/>
+        <t t-set="employee_union" t-value="round(o.line_ids.filtered_domain([('code', '=', 'UNI')]).amount)"/>
+        <t t-set="total_earnings_bonus_ins" t-value="round(total_earnings+company_insurance)"/>
+
+        <div style="margin-top: 7px; font-size: 17px; font-family:Arial, Helvetica, sans-serif ; color: #0000CD; font-weight:bold ">
+            V. Tổng thu nhập trong tháng:
+            <span style="font-size: 17px !important;" t-if="total_earnings_bonus_ins">
+                <t t-esc="'{:,}'.format(total_earnings_bonus_ins)"/>
+                VNĐ (bao gồm cả bảo hiểm và công đoàn phí AUM chi trả cho thành viên)
+            </span>
+        </div>
+        <table style="margin-top: 7px; color: #0000CD; width: 100%; color: #0000CD; font-size: 12px; font-family:Arial, Helvetica, sans-serif ;">
+            <colgroup width="60%"></colgroup>
+            <colgroup width="40%"></colgroup>
+            <tbody>
+                <tr style="height:25px !important;">
+                    <td>
+                        <span>
+                            <span style=" font-weight: bold;">C. Bảo hiểm: </span>
+                            Mã bậc lương:
+                            <t t-esc="o.contract_id.th_code.th_code"/>
+                        </span>
+
+                    </td>
+                    <td style="padding: 0 0 0 40px !important;">
+                        Mức lương đóng bảo hiểm:
+                        <t t-if="o.contract_id.th_code.th_insurance_paid">
+                            <t t-esc="'{:,}'.format(round(o.contract_id.th_code.th_insurance_paid))"/>
+                        </t>
+                        <t t-else=""> - </t>
+                        VNĐ
+                    </td>
+                </tr>
+                <tr style="height:25px !important;">
+                    <td>
+                        - Chi trả bảo hiểm:
+                        <t t-if="company_insurance or employee_insurance">
+                            <t t-esc="'{:,}'.format(company_insurance+employee_insurance)"/>
+                        </t>
+                        <t t-else=""> - </t>
+                        VNĐ
+                    </td>
+                    <td style="padding: 0 0 0 40px !important;"></td>
+                </tr>
+                <tr style="height:25px !important;">
+                    <td style="padding: 0 0 0 40px !important;">
+                        Trong đó, (a) AUM:
+                        <t t-if="company_insurance">
+                             <t t-esc="'{:,}'.format(company_insurance)"/>
+                        </t>
+                        <t t-else=""> - </t>
+                        VNĐ
+                    </td>
+                    <td style="padding: 0 0 0 40px !important;">
+                        (b) Thành viên:
+                        <t t-if="employee_insurance">
+                            <t t-esc="'{:,}'.format(employee_insurance)"/>
+                        </t>
+                        <t t-else=""> - </t>
+                        VNĐ
+                    </td>
+                </tr>
+                <tr style="height:25px !important;">
+                    <t t-set="UNI_amount" t-value="o.line_ids.filtered_domain([('code', '=', 'UNI')]).amount"/>
+                    <td>
+                        - Công đoàn phí:
+                        <t t-if="UNI_amount">
+                            <t t-esc="'{:,}'.format(round(o.line_ids.filtered_domain([('code', '=', 'UNI')]).amount))"/>
+                        </t>
+                        <t t-else=""> - </t>
+                        VNĐ
+                    </td>
+                    <td style="padding: 0 0 0 40px !important;"></td>
+                </tr>
+                <tr style="height:25px !important;">
+                    <td>
+                        <span style=" font-weight: bold;">
+                            D. Đã chi trả hoặc khấu trừ/ Hoàn trả tạm ứng:
+                            <t t-foreach="o.line_ids" t-as="record">
+                                <t t-if="record.code == 'SAV'">
+                                    - VNĐ
+                                </t>
+                            </t>
+                        </span>
+                    </td>
+                    <td style="padding: 0 0 0 40px !important;"></td>
+                </tr>
+                <t t-set="NET_amount" t-value="round(o.line_ids.filtered_domain([('code', '=', 'NET')]).amount)"/>
+
+                <t t-foreach="o.line_ids" t-as="record">
+                    <t t-if="record.code == 'SAV'">
+                        <tr style="height:25px !important;">
+                            <td style="padding: 0 0 0 100px !important;">Đã chi trả (VNĐ):
+                                <t t-if="0 == 1">
+                                    <t t-esc="'{:,}'.format(NET_amount)"/>
+                                </t>
+                                <t t-else=""> - </t>
+                            </td>
+                            <td style="padding: 0 0 0 100px !important;">Tạm ứng (VNĐ):
+                                <t t-if="salary_advance">
+                                    <t t-esc="'{:,}'.format(salary_advance)" />
+                                </t>
+                                <t t-else=""> - </t>
+                            </td>
+                        </tr>
+                    </t>
+                </t>
+
+            </tbody>
+        </table>
+
+        <t t-set="earnings_before_tax" t-value="round(total_earnings-employee_insurance-employee_union)"/>
+        <div style=" font-size: 17px; font-family:Arial, Helvetica, sans-serif ; color: #0000CD; font-weight:bold">VI. Tổng tiền lương trước thuế:
+            <t t-esc="'{:,}'.format(earnings_before_tax - salary_advance)"/>
+            VNĐ
+        </div>
+        <table style="margin-top: 7px; color: #0000CD; width: 100%; color: #0000CD; font-size: 12px; font-family:Arial, Helvetica, sans-serif ;">
+            <colgroup width="50%"></colgroup>
+            <colgroup width="50%"></colgroup>
+            <t t-set="personal_tax" t-value="round(o.line_ids.filtered_domain([('code', '=', 'TAX')]).amount)"/>
+            <t t-set="earnings_after_tax" t-value="round(earnings_before_tax-personal_tax)"/>
+            <tbody>
+                <t t-foreach="o.line_ids" t-as="record">
+                    <t t-if="record.code == 'SAV'">
+                        <tr style="height:25px !important;">
+                            <t t-if="personal_tax != 0">
+                                <td>Thuế thu nhập cá nhân: <t t-esc="'{:,}'.format(personal_tax)"/> VNĐ</td>
+                            </t>
+                            <t t-else="">
+                                <td>Thuế thu nhập cá nhân: - VNĐ</td>
+                            </t>
+                            
+                            <td style="padding: 0 0 0 40px !important;">
+                                Tổng lương chi trả sau thuế TNCN:
+                                <t t-esc="'{:,}'.format(earnings_after_tax-salary_advance)"/>
+                                VNĐ
+                            </td>
+                        </tr>
+                    </t>
+                </t>
+
+                <tr style="height:25px !important;">
+                    <td style="font-weight:bold">
+                        Tổng tiền chi trả ngày
+                        <t t-esc="o.create_date.strftime('%d/%m/%Y')"/>
+                        :
+                        <t t-esc="'{:,}'.format(NET_amount)"/>
+                        VNĐ
+                    </td>
+                    <td style="padding: 0 0 0 40px !important; font-weight:bold">Trả kỳ sau: - VNĐ</td>
+                </tr>
+                <tr style="height:25px !important;">
+                    <td style="text-decoration: underline; font-style: italic">Ghi chú:</td>
+                    <td style="padding: 0 0 0 40px !important;"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer" style="margin-bottom:10px;">
+            <div class="text-center" style="text-align:center; border-top: 1px solid black; font-size: 12px; font-family:Arial, Helvetica, sans-serif ;">
+
+                <ul class="list-inline" style="list-style-type: none;">
+                    <li>
+                        <t t-if="datetime">
+                            Page:
+                            <span class="page"/>
+                            /
+                            <span class="topage"/>
+                            <span>---</span>
+                        </t>
+                        <span>
+                            <t t-if="datetime">
+                                <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%H:%M %d-%m-%Y')"/>
+                            </t>
+                            <t t-else="">
+                                <span t-esc="td"/>
+                            </t>
+                        </span>
+                        <span>---</span>
+                        <span>Generated by Sambala</span>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </template>
+
+    <template id="th_report_payslip">
+        <t t-call="web.basic_layout">
+            <style>
+                *{
+                color: #0000CD;
+                font-size: 12px ;
+                }
+
+            </style>
+            <t t-foreach="docs" t-as="o">
+                <t t-call="th_payroll.th_report_payslip_document" t-lang="o.env.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

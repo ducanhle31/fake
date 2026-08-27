@@ -76,8 +76,6 @@ class ThStaffInteractLog(models.Model):
     ]
 
     # def init(self):
-    #     if not tools.table_exists(self._cr, self._table):
-    #         return
     #     tools.create_index(
     #         self._cr,
     #         "th_staff_interact_log_model_user_date_idx",

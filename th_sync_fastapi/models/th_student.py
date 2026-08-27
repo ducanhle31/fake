@@ -12,7 +12,7 @@ class ThStudent(models.Model):
             'th_major_id': rec.th_major_id.id if rec.th_major_id else False,
             'th_class': rec.th_class if rec.th_class else False,
             'th_specialization_class': rec.th_specialization_class if rec.th_specialization_class else False,
-            'th_user_sam': rec.th_user_id.name if rec.th_user_id else False,
+            # 'th_user_id': rec.th_user_id.id if rec.th_user_id else False,
             'th_student_code': rec.th_student_code if rec.th_student_code else False,
             'th_status': rec.th_status if rec.th_status else False,
             'th_student_status_particular': rec.th_student_status_particular.id if rec.th_student_status_particular else False,

@@ -36,6 +36,7 @@ class ThProfileHandoverSession(models.Model):
     th_date_of_delivery = fields.Date(string="Ngày bàn giao trường")
 
     def action_take_profile(self):
+        self.ensure_one()
         if not self.env.user.has_group('th_pms.th_group_leader_pms'):
             raise ValidationError("Bạn không có quyền thực hiện hành động này!")
 
@@ -46,8 +47,7 @@ class ThProfileHandoverSession(models.Model):
              ('th_selected_handover', '=', False),
              ('th_check_handover', '=', False)])
         if list_profile:
-            for rec in list_profile:
-                rec.th_handover_list_id = self.id
+            list_profile.write({'th_handover_list_id': self.id})
             domain = [('id', 'in', list_profile.ids)]
             return {
                 'name': 'Hồ sơ sinh viên',
@@ -73,19 +73,23 @@ class ThProfileHandoverSession(models.Model):
 
 
     def action_open_profile(self):
+        self.ensure_one()
         action = self.env['ir.actions.act_window']._for_xml_id('th_setup_parameters.th_student_profile_view_act')
-        profile_list = self.env['th.student.profile'].search(
-            [('th_handover_list_id', '=', self.id), ('th_check_handover', '=', True)])
-        action['domain'] = [('id', 'in', profile_list.ids)]
+        action['domain'] = [
+            ('th_handover_list_id', '=', self.id),
+            ('th_check_handover', '=', True),
+        ]
         action['context'] = {'create': 0}
         return action
 
     def action_open_selected_profile(self):
+        self.ensure_one()
         action = self.env['ir.actions.act_window']._for_xml_id('th_setup_parameters.th_student_profile_view_act')
-        profile_list = self.env['th.student.profile'].search(
-            [('th_handover_list_id', '=', self.id), ('th_selected_handover', '=', True)])
         action['name'] = 'Hồ sơ đã chọn (đang chờ bàn giao)'
-        action['domain'] = [('id', 'in', profile_list.ids)]
+        action['domain'] = [
+            ('th_handover_list_id', '=', self.id),
+            ('th_selected_handover', '=', True),
+        ]
         action['target'] = 'new'
         action['context'] = {'create': 0, 'cancel_profile': True}
         return action
@@ -101,15 +105,39 @@ class ThProfileHandoverSession(models.Model):
                 rec.state = 'draft'
 
     def _compute_th_student_profile_count(self):
+        counts = {
+            session.id: {'handed_over': 0, 'selected': 0}
+            for session in self
+        }
+        grouped_profiles = self.env['th.student.profile'].read_group(
+            domain=[('th_handover_list_id', 'in', self.ids)],
+            fields=[
+                'th_handover_list_id',
+                'th_check_handover',
+                'th_selected_handover',
+            ],
+            groupby=[
+                'th_handover_list_id',
+                'th_check_handover',
+                'th_selected_handover',
+            ],
+            lazy=False,
+        )
+        for group in grouped_profiles:
+            session = group.get('th_handover_list_id')
+            if not session:
+                continue
+            session_counts = counts[session[0]]
+            if group.get('th_check_handover'):
+                session_counts['handed_over'] += group['__count']
+            if group.get('th_selected_handover'):
+                session_counts['selected'] += group['__count']
+
         for rec in self:
-            rec.th_student_profile_count = self.env['th.student.profile'].search_count([
-                ('th_handover_list_id', '=', rec.id),
-                ('th_check_handover', '=', True),
-            ])
-            rec.th_student_selected_profile_count = self.env['th.student.profile'].search_count([
-                ('th_handover_list_id', '=', rec.id),
-                ('th_selected_handover', '=', True),
-            ])
+            rec.update({
+                'th_student_profile_count': counts[rec.id]['handed_over'],
+                'th_student_selected_profile_count': counts[rec.id]['selected'],
+            })
 
     def action_handover(self):
         if not self.env.user.has_group('th_pms.th_group_leader_pms'):

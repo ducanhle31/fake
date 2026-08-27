@@ -70,7 +70,6 @@
         <record id="th_channel_unknown" model="th.info.channel">
             <field name="name">Không xác định</field>
         </record>
-
     </data>
     <record id="th_setup_seq_customer_code" model="ir.sequence">
         <field name="name">Customer Code</field>
@@ -86,5 +85,7 @@
         <field name="padding">6</field>
         <field name="company_id" eval="False"></field>
     </record>
-
 </odoo>
+
+
+

@@ -177,7 +177,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0, 'refund_srm': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <!--        <field name="search_view_id" ref="th_view_orders_account_search"/>-->
         <field name="domain">['|',('tuition_ticket_id', '!=', False),('th_sale_order', '=', 'srm')]</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -191,7 +191,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <!--        <field name="search_view_id" ref="th_view_orders_account_search"/>-->
         <field name="domain">[('tuition_ticket_id', '!=', False),('th_refunded_invoice_srm', '!=', False)]</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -204,7 +204,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0, 'refund_srm': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <!--        <field name="search_view_id" ref="th_view_orders_account_search"/>-->
         <field name="domain">['|',('tuition_ticket_id', '!=', False),('th_sale_order', '=', 'srm'),('th_refund_invoice_srm', '!=', False)]</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -217,7 +217,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0, 'refund_srm': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <!--        <field name="search_view_id" ref="th_view_orders_account_search"/>-->
         <field name="domain">[('tuition_ticket_id', '!=', False),'|',('th_refund_invoice_srm', '!=', False),('th_refunded_invoice_srm', '!=', False)]</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -230,7 +230,7 @@
 <!--        <field name="type">ir.actions.act_window</field>-->
 <!--        <field name="res_model">sale.order</field>-->
 <!--        <field name="context">{'create':0}</field>-->
-<!--        <field name="view_mode">tree,form,pivot</field>-->
+<!--        <field name="view_mode">tree,form</field>-->
 <!--        <field name="domain">[('th_sale_order','=', 'srm'),('th_paid_order', '!=', False)]</field>-->
 <!--        <field name="view_ids" eval="[(5, 0, 0),-->
 <!--            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale.view_order_tree')}),-->
@@ -242,7 +242,7 @@
 <!--        <field name="type">ir.actions.act_window</field>-->
 <!--        <field name="res_model">sale.order</field>-->
 <!--        <field name="context">{'create':0,'no_invoice': True}</field>-->
-<!--        <field name="view_mode">tree,form,pivot</field>-->
+<!--        <field name="view_mode">tree,form</field>-->
 <!--        <field name="domain">[('th_sale_order','=', 'srm'),('th_paid_order', '=', False)]</field>-->
 <!--        <field name="view_ids" eval="[(5, 0, 0),-->
 <!--            (0, 0, {'view_mode': 'tree', 'view_id': ref('sale.view_order_tree')}),-->

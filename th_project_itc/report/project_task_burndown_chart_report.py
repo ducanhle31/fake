@@ -62,7 +62,7 @@ class ReportProjectTaskBurndownChart(models.AbstractModel):
     date_deadline = fields.Date(string='Deadline', readonly=True)
     display_project_id = fields.Many2one('th.project.project', readonly=True)
     is_closed = fields.Boolean("Closing Stage", readonly=True)
-    # milestone_id = fields.Many2one('th.project.milestone', readonly=True)
+    milestone_id = fields.Many2one('th.project.milestone', readonly=True)
     partner_id = fields.Many2one('res.partner', string='Customer', readonly=True)
     project_id = fields.Many2one('th.project.project', readonly=True)
     stage_id = fields.Many2one('th.project.task.type', readonly=True)
@@ -82,7 +82,7 @@ class ReportProjectTaskBurndownChart(models.AbstractModel):
         'display_project_id',
         'has_late_and_unreached_milestone',
         'is_closed',
-        # 'milestone_id',
+        'milestone_id',
         'partner_id',
         'project_id',
         'stage_id',

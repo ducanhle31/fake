@@ -23,7 +23,7 @@ class PRMTeam(models.Model):
     parent_path = fields.Char(index=True, unaccent=False)
     master_team_id = fields.Many2one(
         'prm.team', 'Đội chính', compute='_compute_master_team_id', store=True)
-    manager_id = fields.Many2one(comodel_name="res.users", string="Quản lý")
+    manager_id = fields.Many2one(comodel_name="res.users", string="Quản lý", tracking=True)
     domain_manager_id = fields.Char(string="Quản lý", compute="_compute_domain_manager_id")
     th_description = fields.Char(string="Mô tả")
     th_member_ids = fields.Many2many(comodel_name="res.users", relation="prm_team_users_rel", string="Thành viên")
@@ -102,7 +102,7 @@ class PRMTeam(models.Model):
     @api.constrains('name')
     def _check_name_uniq(self):
         for rec in self:
-            if self.name and self.search([('name', '=', rec.name), ('id', '!=', rec.id)], limit=1):
+            if self.search_count([('name', '=', rec.name), ('id', '!=', rec.id)]) > 0:
                 raise exceptions.ValidationError("Tên %s đã tồn tại." % rec.name)
 
     @api.model_create_multi

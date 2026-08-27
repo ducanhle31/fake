@@ -103,7 +103,7 @@ class CcsLead(models.Model):
     th_admissions_region_id = fields.Many2one(comodel_name="th.admissions.region", string="Vùng tuyển sinh",
                                               tracking=True)
     th_origin_id = fields.Many2one(comodel_name="th.origin", string="Trường", tracking=True)
-    th_reuse_origin_ids = fields.Many2many(comodel_name="th.origin", string="Trường từng tái sử dụng")
+    th_reuse_origin_ids = fields.Many2many(comodel_name="th.origin", string="Trường tái sử dụng")
     th_channel_id = fields.Many2one(comodel_name="th.info.channel", string="Kênh", tracking=True)
     th_source_group_id = fields.Many2one(comodel_name="th.source.group", string="Nhóm nguồn", tracking=True)
     th_reuse_source = fields.Char(string="Tái sử dụng CSKH", tracking=True)
@@ -118,7 +118,7 @@ class CcsLead(models.Model):
     th_domain_user_id = fields.Char(compute="_compute_th_domain_user")
     # th_domain_stage = fields.Char()
     th_block_css = fields.Boolean(copy=False,string="Block khi có cơ hội crm lead")
-    th_block_css_lead = fields.Boolean(copy=False,string="Danh sách đen")
+    th_block_css_lead = fields.Boolean(copy=False, string="Danh sách đen")
     th_css_lead_b2b_id = fields.Integer('ID CSKH B2B')
     th_customer_attitude_id = fields.Many2one(comodel_name="th.customer.attitude", string="Phân loại thái độ khách hàng")
     th_dividing_ring_id = fields.Many2one(comodel_name='th.dividing.ring', string='Vòng chia')
@@ -292,7 +292,8 @@ class CcsLead(models.Model):
                 exist_lead = self.env['crm.lead'].sudo().search(
                     [('th_origin_id', '=', rec.th_origin_id.id), ('th_check_unlink_record', '=', False),
                      ('partner_id', '=', rec.th_partner_id.id), ('th_is_a_duplicate_opportunity', '=', False)], limit=1)
-                if exist_lead:
+                if exist_lead and rec.th_lead_id != exist_lead:
+                    exist_lead = exist_lead.sudo()
                     rec.th_block_css = True
                     msg = ("Cơ hội này đã bị block vì đã có cơ hội mới %s" % exist_lead.name)
                     rec.message_post(body=msg)
@@ -367,8 +368,7 @@ class CcsLead(models.Model):
                         [('th_origin_id', '=', rec.th_origin_id.id),
                          ('partner_id', '=', rec.th_partner_id.id), ('th_is_a_duplicate_opportunity', '=', False)],
                         limit=1)
-                    if exist_lead and rec.th_lead_id != exist_lead:
-                        exist_lead = exist_lead.sudo()
+                    if exist_lead:
                         rec.th_block_css = True
                         msg = ("CSKH này đã bị block vì đã có cơ hội %s" % exist_lead.name)
                         rec.message_post(body=msg)
@@ -456,33 +456,6 @@ class CcsLead(models.Model):
             context = self.env.context.copy()
             context.update({'default_th_create_from_ccs': True})
             context.update({'is_crm': True})
-            # if not self._context.get('active_ids') or self._context.get('active_id'):
-            #     context.update({'crm_form_id': self.id})
-            # self.env['crm.lead.reuse'].browse(self._context.get('active_id')).th_create_reuse = True
-            return {
-                'name': 'Tạo cơ hội và chia',
-                'view_mode': 'form',
-                'res_model': 'crm.lead.reuse',
-                'type': 'ir.actions.act_window',
-                'target': 'new',
-                'views': [[view_id, 'form']],
-                # 'res_id': self._context.get('active_id'),
-                'context': context,
-            }
-
-    def action_create_crm_lead_form(self):
-        if self.filtered(lambda t: not t.th_stage_id.is_won == True) or self.filtered(lambda t: t.th_opportunity_ready != False):
-            stage = self.env['crm.stage'].search([('is_won', '=', True), ('th_type', '=', 'ccs')], limit=1)
-            raise ValidationError(_(f"Tồn tại bản ghi không phải mối quan hệ {stage.name} hoặc bản ghi đã tạo cơ hội"))
-        check_block_css_lead = self.filtered(lambda x: x.th_block_css != False)
-        if check_block_css_lead:
-            raise ValidationError("Tồn tại cơ hội chăm sóc bị block, vui lòng xem lại!")
-        else:
-            view_id = self.env.ref('th_crm.th_lead_reuse_view_form2').id
-            context = self.env.context.copy()
-            context.update({'default_th_create_from_ccs': True})
-            context.update({'is_crm': True})
-            # if not self._context.get('active_ids') or self._context.get('active_id'):
             context.update({'crm_form_id': self.id})
             # self.env['crm.lead.reuse'].browse(self._context.get('active_id')).th_create_reuse = True
             return {
@@ -495,6 +468,8 @@ class CcsLead(models.Model):
                 # 'res_id': self._context.get('active_id'),
                 'context': context,
             }
+            # for rec in self:
+            #     rec.action_create_crm_lead()
 
     def update_th_last_check(self):
         self.update({'th_last_check': fields.Datetime.now()})

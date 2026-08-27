@@ -10,7 +10,7 @@ class UtmCampaign(models.Model):
 
     stage_id = fields.Many2one(
         'utm.stage', string='Stage', ondelete='cascade', required=False)
-    th_mailing_team_id = fields.Many2one('th.mailing.team', string='Đội nhóm')
+    th_mailing_team_id = fields.Many2one('th.mailing.team', string='Đội nhóm', required=True)
     th_state = fields.Selection(
         [
             ('draft', 'Nháp'),

@@ -5,7 +5,7 @@
     'category': 'AUM Business System/ Time Off',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
-    'version': '16.0.260124',
+    'version': '16.0.22072026',
     'depends': [
         'base',
         'hr_holidays',

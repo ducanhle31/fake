@@ -8,7 +8,7 @@
     'author': "AUM",
     'license': 'AGPL-3',
     'category': 'Custom/Custom',
-    'version': '16.0.1.0.0',
+    'version': '16.231225',
     'depends': ['base', 'web'],
     'assets': {
         'web.assets_backend': [

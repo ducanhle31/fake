@@ -25,22 +25,6 @@
                     <attribute name="string">Thời gian hợp đồng đến ngày</attribute>
                     <attribute name="attrs">{'invisible': [('th_is_third', '=', True)]}</attribute>
                 </xpath>
-                <xpath expr="//group[@name='salary']" position="inside">
-                    <field name="th_responsibility_allowance" widget="monetary"/>
-                    <field name="th_probation_wage" widget="monetary" force_save="1" readonly="1" attrs="{'invisible': [('th_is_probation', '=', False)]}"/>
-                </xpath>
-                <xpath expr="//group[@name='salary']" position="after">
-                    <group>
-                        <field name="th_is_probation" invisible="1"/>
-                        <label for="th_probation_coefficient" attrs="{'invisible': [('th_is_probation', '=', False)]}"/>
-                        <div class="o_row mw-50" name="th_probation_coefficient" attrs="{'invisible': [('th_is_probation', '=', False)]}">
-                            <field name="th_probation_coefficient" class="oe_inline o_hr_narrow_field" nolabel="1" />
-                            <div class="mb-3">%</div>
-                        </div>
-                        <field name="th_social_insurance_total_amount" widget="monetary"/>
-                        <field name="th_social_insurance_salary" widget="monetary"/>
-                    </group>
-                </xpath>
 
                 <xpath expr="//page[@name='information']" position="after">
                     <page string="Thông tin nhân viên">
@@ -69,7 +53,7 @@
                             </group>
                         </group>
 
-
+                        
                         <group name="work_group" string="Công việc phải làm">
                             <field name="th_work_description" nolabel="1" colspan="2" placeholder="Mô tả công việc phải làm..."/>
                         </group>
@@ -83,11 +67,12 @@
                             <field name="th_is_termination" invisible="1"/>
                             <field name="th_contract_code"/>
                             <field name="th_decision_date" />
+                            <field name="th_contract_sign_date"/>
                             <field name="th_termination_date" attrs="{'invisible': [('th_is_termination', '=', False)]}"/>
                         </group>
                         <group>
-                            <field name="th_contract_sign_date"/>
                             <field name="th_contract_number"/>
+                            <field name="th_probation_wage" widget="monetary"/>
                             <field name="th_termination_reason" placeholder="Lý do chấm dứt hợp đồng..." attrs="{'invisible': [('th_is_termination', '=', False)]}"/>
                         </group>
                     </group>
@@ -102,29 +87,37 @@
             <field name="model">hr.contract</field>
             <field name="inherit_id" ref="hr_contract.hr_contract_view_search"/>
             <field name="arch" type="xml">
-
+                
                 <xpath expr="//search" position="inside">
                     <separator/>
-                    <filter string="Hợp đồng thử việc" name="filter_probation" domain="[('th_is_probation', '=', True)]"/>
-                    <filter string="Hợp đồng lần 1" name="filter_first" domain="[('th_is_first', '=', True)]"/>
-                    <filter string="Hợp đồng lần 2" name="filter_second" domain="[('th_is_second', '=', True)]"/>
-                    <filter string="Hợp đồng lần 3" name="filter_third" domain="[('th_is_third', '=', True)]"/>
-                    <filter string="Quyết định chấm dứt hợp đồng lao động" name="filter_termination" domain="[('th_is_termination', '=', True)]"/>
-                    <filter string="Quyết định bổ nhiệm" name="filter_appointment" domain="[('th_is_appointment', '=', True)]"/>
-                    <filter string="Hợp đồng khác" name="filter_others" domain="[('th_is_others', '=', True)]"/>
-
+                    <filter string="Hợp đồng thử việc" name="filter_probation" 
+                            domain="[('th_is_probation', '=', True)]"/>
+                    <filter string="Hợp đồng lần 1" name="filter_first" 
+                            domain="[('th_is_first', '=', True)]"/>
+                    <filter string="Hợp đồng lần 2" name="filter_second" 
+                            domain="[('th_is_second', '=', True)]"/>
+                    <filter string="Hợp đồng lần 3" name="filter_third" 
+                            domain="[('th_is_third', '=', True)]"/>
+                    <!-- <filter string="Quyết định chấm dứt hợp đồng lao động" name="filter_termination" 
+                            domain="[('th_is_termination', '=', True)]"/> -->
+                    <filter string="Quyết định bổ nhiệm" name="filter_appointment" 
+                            domain="[('th_is_appointment', '=', True)]"/>
+                    <filter string="Hợp đồng khác" name="filter_others" 
+                            domain="[('th_is_others', '=', True)]"/>
+                    
                     <separator/>
                     <filter string="Loại hợp đồng" name="group_contract_type" context="{'group_by': 'contract_type_id'}"/>
                 </xpath>
-
+                
                 <xpath expr="//search" position="inside">
                     <searchpanel>
-                        <field name="contract_type_id" string="Loại hợp đồng" icon="fa-file-text-o" enable_counters="1" select="multi"/>
+                        <field name="contract_type_id" string="Loại hợp đồng" icon="fa-file-text-o" 
+                            enable_counters="1" select="multi"/>
                     </searchpanel>
                 </xpath>
             </field>
         </record>
-
+        
         <record id="hr_contract.action_hr_contract" model="ir.actions.act_window">
             <field name="context">{}</field>
             <field name="view_mode">tree,kanban,form</field>

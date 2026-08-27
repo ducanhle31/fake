@@ -22,32 +22,31 @@ class FastapiEndpoint(models.Model):
     _name = "fastapi.endpoint"
     _inherit = ["fastapi.endpoint", "th.intermediate.table"]
 
-    app = fields.Selection(selection_add=[("zns", "ZNS")], ondelete={"zns": "cascade"})
+    app = fields.Selection(
+        selection_add=[("b2c", "B2C")],
+        ondelete={"b2c": "cascade"},
+    )
 
     def _get_fastapi_routers(self) -> List[APIRouter]:
-        # Trả về router đã định tuyến theo trường "app" được cấu hình
-        if self.app == 'e2_v1':
-            return [th_b2c_router]
+        # Trả về router đã định tuyến theo trường "app" được cấu hình cho B2C
+        if self.app == "b2c":
+            return []
         return super()._get_fastapi_routers()
 
-    @api.model
-    def _fastapi_app_fields(self) -> List[str]:
-        field = super()._fastapi_app_fields()
-        # Khi thêm 1 trường mới thì phải thêm ở đây(theo hướng dẫn của fastapi)
-        field.append("th_auth_method")
-        return field
+    # @api.model
+    # def _fastapi_app_fields(self) -> List[str]:
+    #     field = super()._fastapi_app_fields()
+    #     # Khi thêm 1 trường mới thì phải thêm ở đây(theo hướng dẫn của fastapi)
+    #     field.append("th_auth_method")
+    #     return field
 
     def _get_app(self):
         # self.clear_caches()
         app = super()._get_app()
         # Kiểm tra lại xem router có sử dụng phương thức bảo mật không (api_key)
-        if self.app in ['e2_v1']:
-            auth_fast_endpoint = (
-                th_api_key_based
-            )
-            app.dependency_overrides[
-                fastapi_endpoint_impl
-            ] = auth_fast_endpoint
+        if self.app in ["b2c"]:
+            auth_fast_endpoint = th_api_key_based
+            app.dependency_overrides[fastapi_endpoint_impl] = auth_fast_endpoint
         return app
 
     def _get_fastapi_app_dependencies(self) -> List[Depends]:

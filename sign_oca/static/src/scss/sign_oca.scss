@@ -41,35 +41,3 @@ html
         }
     }
 }
-
-// Keep request kanban cards compact when a request has many signers.
-.o_sign_oca_kanban_signers {
-    width: 100%;
-
-    .o_field_widget,
-    .o_sign_oca_signers {
-        display: block;
-        width: 100%;
-    }
-
-    .o_sign_oca_signers:has(> .o_sign_oca_signer:nth-child(5)) {
-        max-height: 6rem;
-        overflow-x: hidden;
-        overflow-y: auto;
-    }
-
-    .o_sign_oca_signer {
-        height: 1.5rem;
-
-        input {
-            flex: 0 0 auto;
-        }
-
-        span {
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-    }
-}

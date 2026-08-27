@@ -1,6 +1,9 @@
 import json
 import html
+import logging
 from odoo import models, fields
+
+_logger = logging.getLogger(__name__)
 
 class TuitionTicket(models.Model):
     _name = "th.tuition.ticket"
@@ -8,12 +11,29 @@ class TuitionTicket(models.Model):
 
     th_is_sync_b2c = fields.Boolean(string='Đã đồng bộ', default=False, copy=False, tracking=True)
 
+    def _th_is_b2c_sync_enabled(self):
+        """Kiem tra co bat dong bo B2C tu dong hay khong.
+
+        True  -> write/unlink tu dong goi API B2C cap nhat
+        False -> chi dong bo khi user bam nut thu cong
+
+        Doc tu ir.config_parameter key 'th.b2c.realtime.mode.all',
+        cache tren cursor de tranh query lap lai trong cung request.
+        """
+        cr = self.env.cr
+        cache_key = '_th_realtime_mode_b2c_all'
+        if not hasattr(cr, cache_key):
+            param_sudo = self.env['ir.config_parameter'].sudo()
+            val = param_sudo.get_param('th.b2c.realtime.mode.all')
+            setattr(cr, cache_key, bool(val and val not in ('0', 'False', 'false')))
+        return getattr(cr, cache_key)
+
     def write(self, vals):
         """
         Cập nhật phiếu đã đồng bộ trên hệ thống B2C khi có thay đổi các trường cần thiết.
         """
         res = super(TuitionTicket, self).write(vals)
-        if self._context.get('skip_b2c_update'):
+        if self._context.get('skip_b2c_update') or not self._th_is_b2c_sync_enabled():
             return res
         b2c_fields = {
             'th_student_code',
@@ -21,6 +41,7 @@ class TuitionTicket(models.Model):
             'th_invoice_id',
             'th_qr_code',
             'th_origin_id',
+            'th_major_id',
             'th_fee_status',
             'th_quantity',
             'th_amount',
@@ -45,7 +66,7 @@ class TuitionTicket(models.Model):
                 "th_number_of_credits": subject.number_of_credits or 0
             })
             total_number_of_credits += (subject.number_of_credits or 0)
-        return [{
+        return {
             "th_ticket_code": "SRM.HP" + (self.name_id_sequence or ''),
             "th_tuition_ticket_id": self.id,
             "th_student_code": self.th_student_code or '',
@@ -55,6 +76,8 @@ class TuitionTicket(models.Model):
             "th_class": self.th_class or '',
             "th_qr_code": self.th_qr_code.decode('utf-8') if self.th_qr_code else '',
             "th_origin_id": self.th_origin_id.name or '',
+            "th_major_id": self.th_major_id.name or '',
+            "th_major": self.th_major_id.name or '',
             "th_fee_status": self.th_fee_status or '',
             "created_by": self.create_uid.name or '',
             "th_total_amount": (self.th_quantity or 0) * (self.th_amount or 0),
@@ -64,14 +87,16 @@ class TuitionTicket(models.Model):
             "th_end_paying_tuition": fields.Date.to_string(self.th_tuition_period_id.th_end_date) if self.th_tuition_period_id and self.th_tuition_period_id.th_end_date else '',
             "th_tuition_period": self.th_tuition_period_id.name or '',
             "th_subject_ids": subject_data
-        }]
+        }
 
     def unlink(self):
-        th_ticket_codes = []
-        for rec in self:
-            if rec.th_is_sync_b2c:
-                th_ticket_codes.append("SRM.HP" + rec.name_id_sequence)
-        self.unlink_ticket_b2c({"th_ticket_codes": th_ticket_codes})
+        if self._th_is_b2c_sync_enabled():
+            th_ticket_codes = []
+            for rec in self:
+                if rec.th_is_sync_b2c:
+                    th_ticket_codes.append("SRM.HP" + rec.name_id_sequence)
+            if th_ticket_codes:
+                self.unlink_ticket_b2c({"th_ticket_codes": th_ticket_codes})
         return super(TuitionTicket, self).unlink()
 
     def action_sync_b2c_from_ticket(self):
@@ -79,7 +104,8 @@ class TuitionTicket(models.Model):
         if self.th_is_sync_b2c:
             return
         data = self._prepare_b2c_data()
-        self.create_ticket_b2c(data)
+        # POST can list, _prepare_b2c_data tra ve dict nen boc trong list
+        self.create_ticket_b2c([data])
 
     def create_ticket_b2c(self, data):
         """
@@ -157,6 +183,8 @@ class TuitionPeriod(models.Model):
                     "th_class": ticket.th_class or '',
                     "th_qr_code": ticket.th_qr_code.decode('utf-8') if ticket.th_qr_code else '',
                     "th_origin_id": ticket.th_origin_id.name or '',
+                    "th_major_id": ticket.th_major_id.name or '',
+                    "th_major": ticket.th_major_id.name or '',
                     "th_fee_status": ticket.th_fee_status or '',
                     "created_by": ticket.create_uid.name or '',
                     "th_total_amount": (ticket.th_quantity or 0) * (ticket.th_amount or 0),

@@ -580,44 +580,52 @@ class ThProfileHandoverSession(models.Model):
 
     # Duyệt hồ sơ tải lên
     def action_take_upload_profile(self):
+        self.ensure_one()
         if not self.env.user.has_group('th_pms.th_group_leader_pms'):
             raise ValidationError("Bạn không có quyền thực hiện hành động này!")
 
-        all_error_lead_codes = []
+        if not self.th_handover_list:
+            raise ValidationError('Hệ thống không tìm thấy Danh sách hồ sơ tải lên!')
 
-        for rec in self:
-            if not rec.th_handover_list:
-                raise ValidationError('Hệ thống không tìm thấy Danh sách hồ sơ tải lên!')
+        workbook = xlrd.open_workbook(
+            file_contents=base64.decodebytes(self.th_handover_list)
+        )
+        sheet = workbook.sheet_by_index(0)
+        lead_codes = []
+        for row_index in range(1, sheet.nrows):
+            row = sheet.row_values(row_index)
+            lead_code = str(row[0]).strip() if row and row[0] else False
+            if lead_code:
+                lead_codes.append(lead_code)
 
-            wb = xlrd.open_workbook(file_contents=base64.decodebytes(rec.th_handover_list))
-            sheet = wb.sheet_by_index(0)
+        # Một truy vấn cho toàn bộ mã trong Excel, thay vì một truy vấn cho mỗi dòng.
+        profiles = self.env['th.student.profile'].search([
+            ('th_origin_id', '=', self.th_origin_id.id),
+            ('th_handover_status', '=', 'handing_over'),
+            ('th_lead_code', 'in', list(dict.fromkeys(lead_codes))),
+        ])
+        profiles_by_lead_code = {}
+        for profile in profiles:
+            # Giữ hành vi limit=1 trước đây nếu dữ liệu có mã cơ hội trùng.
+            profiles_by_lead_code.setdefault(profile.th_lead_code, profile)
 
-            valid_profiles = self.env['th.student.profile']
-
-            for i in range(1, sheet.nrows):
-                row = sheet.row_values(i)
-                lead_code = str(row[0]).strip() if row and row[0] else False
-                if not lead_code:
-                    continue
-
-                profile = self.env['th.student.profile'].search([
-                    ('th_origin_id', '=', rec.th_origin_id.id),
-                    ('th_handover_status', '=', 'handing_over'),
-                    ('th_lead_code', '=', lead_code)
-                ], limit=1)
-
-                if profile:
-                    valid_profiles |= profile
-                else:
-                    all_error_lead_codes.append(lead_code)
-
-            if valid_profiles:
-                valid_profiles.write({
-                    'th_handover_list_id': rec.id,
-                    'th_selected_handover': True,
-                })
-
-        if all_error_lead_codes:
+        error_lead_codes = [
+            lead_code
+            for lead_code in lead_codes
+            if lead_code not in profiles_by_lead_code
+        ]
+        if error_lead_codes:
             raise ValidationError(
-                'Tập tin tải lên có chứa hồ sơ không hợp lệ. Vui lòng kiểm tra lại hồ sơ có Mã cơ hội: %s' % ', '.join(all_error_lead_codes)
+                'Tập tin tải lên có chứa hồ sơ không hợp lệ. Vui lòng kiểm tra lại hồ sơ có Mã cơ hội: %s'
+                % ', '.join(error_lead_codes)
             )
+
+        valid_profile_ids = {
+            profiles_by_lead_code[lead_code].id
+            for lead_code in lead_codes
+        }
+        if valid_profile_ids:
+            self.env['th.student.profile'].browse(list(valid_profile_ids)).write({
+                'th_handover_list_id': self.id,
+                'th_selected_handover': True,
+            })

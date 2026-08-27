@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<!--    <record id="th_contract_type_official" model="hr.contract.type">-->
+<!--        <field name="name">Official Contract</field>-->
+<!--        <field name="code">OC</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_contract_type_probationary" model="hr.contract.type">-->
+<!--        <field name="name">Probationary Contract</field>-->
+<!--        <field name="code">PC</field>-->
+<!--    </record>-->
+
+<!--    <record id="th_contract_type_intern" model="hr.contract.type">-->
+<!--        <field name="name">Intern Contract</field>-->
+<!--        <field name="code">IC</field>-->
+<!--    </record>-->
+</odoo>

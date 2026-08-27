@@ -1,0 +1,33 @@
+<odoo>
+    <record id="th_crm_b2b_university_view_kanban_action_profile" model="ir.actions.act_window">
+        <field name="name">Hồ sơ</field>
+        <field name="res_model">th.origin</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="context">{'create': 0, 'profile_b2b': True}</field>
+        <field name="domain">[('th_module_ids.name', '=', 'CRM')]</field>
+        <field name="view_id" ref="th_crm.th_university_view_kanban"/>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                <!-- Add Text Here -->
+            </p>
+            <p>
+                <!-- More details about what a user can do with this object will be OK -->
+            </p>
+        </field>
+    </record>
+
+    <record id="th_crm_b2b_student_profile_all_view_act" model="ir.actions.act_window">
+        <field name="name">Tất cả hồ sơ</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student.profile</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'edit':0,'profile_b2b': True}</field>
+        <field name="help" type="html">
+          <p class="oe_view_nocontent_create">
+            <!-- Add Text Here -->
+          </p><p>
+            <!-- More details about what a user can do with this object will be OK -->
+          </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+<odoo>
+    <record id="th_hr_contract_type_view_form" model="ir.ui.view">
+        <field name="name">th_hr_contract_type_view_form</field>
+        <field name="model">hr.contract.type</field>
+<!--        <field name="inherit_id" ref=""/>-->
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="name" />
+                    <field name="code"/>
+                </group>
+            </form>
+
+        </field>
+    </record>
+</odoo>

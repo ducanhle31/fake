@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': "Readonly User Access",
-    'version': '16.0.1.0.0',
+    'version': '16.0.050725',
     'category': 'Custom/Custom',
     'summary': """Grant read-only access to users""",
     'description': """This module helps you to grant read-only

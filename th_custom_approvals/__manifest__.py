@@ -6,7 +6,7 @@
     'category': 'Phê duyệt',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
-    'version': '16.0.13072026',
+    'version': '16.0.18082026',
     'depends': ['mail', 'hr', 'product'],
     'data': [
         'security/approval_security.xml',

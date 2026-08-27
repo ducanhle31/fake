@@ -21,7 +21,7 @@ if not env.context.get('th_sync'): record.th_trigger_sale_order(record, 'create_
             ref('sale.field_sale_order__partner_shipping_id'),
             ref('th_apm.field_sale_order__th_status_payment_invoiced'),
             ref('th_srm.field_sale_order__th_identifier_code'),
-            ref('th_select_module.field_sale_order__th_complete_payment'),
+
         ])]" />
         <field name="trigger">on_create_or_write</field>
         <field name="active">1</field>

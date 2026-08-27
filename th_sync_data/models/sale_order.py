@@ -20,7 +20,6 @@ class SaleOrder(models.Model):
                         rec.action_confirm()
         return sale_order
 
-
     def write(self, vals):
         res = super(SaleOrder, self).write(vals)
         if self.env.context.get('th_sync'):
@@ -208,12 +207,9 @@ class SaleOrder(models.Model):
                 return True
         elif not claimable_rewards:
             return True
-        order_type = "vmc" if self.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vmc').id else "vstep"
-
         res = self.env['ir.actions.actions']._for_xml_id('sale_loyalty.sale_loyalty_reward_wizard_action')
         res['context'] = {
             'promotion': 'True',
-            'default_order_type': order_type,
         }
         return res
 
@@ -228,7 +224,7 @@ class SaleOrder(models.Model):
 
         if not th_api:
             msg = "Không tìm thấy cấu hình API server đang hoạt động."
-            self._log_api('error', msg, rec, 'th_create_order')
+            self._log_api('error', msg, rec.id, 'th_create_order')
             return {"status_code": 500, "message": msg}
 
         headers = {
@@ -290,15 +286,15 @@ class SaleOrder(models.Model):
                     "simple_notification",
                     {"title": "Thông báo", "message": msg, "sticky": False, "warning": False}
                 )
-                self._log_api('success', msg, data, 'th_create_order')
+                self._log_api('success', msg, rec.id, 'th_create_order')
             else:
                 msg = f"⚠️ Lỗi từ API: {response_data.get('detail', 'Không rõ lỗi')}"
-                self._log_api('error', msg, data, 'th_create_order')
+                self._log_api('error', msg, rec.id, 'th_create_order')
                 return {"status_code": response.status_code, "message": msg}
 
         except requests.exceptions.RequestException as e:
             msg = f"❌ Lỗi hệ thống khi gọi API: {str(e)}"
-            self._log_api('error', msg, data, 'th_create_order')
+            self._log_api('error', msg, rec.id, 'th_create_order')
             return {"status_code": 500, "message": msg}
 
     def th_update_status_sale_order_vstep(self):
@@ -313,7 +309,7 @@ class SaleOrder(models.Model):
         if not th_api:
             msg = "Không tìm thấy cấu hình API server đang hoạt động."
             for rec in self:
-                self._log_api('error', msg, rec, 'th_update_status_sale_order')
+                self._log_api('error', msg, rec.id, 'th_update_status_sale_order')
             return {"status_code": 500, "message": msg}
 
         headers = {
@@ -348,7 +344,7 @@ class SaleOrder(models.Model):
                         "simple_notification",
                         {"title": "Thông báo", "message": msg, "sticky": False, "warning": False}
                     )
-                    self._log_api('success', msg, data, 'th_update_status_sale_order')
+                    self._log_api('success', msg, rec.id, 'th_update_status_sale_order')
                     courses = response_data.get('courses', [])
                     userinfor = response_data.get('userinfor',False)
 
@@ -393,12 +389,12 @@ class SaleOrder(models.Model):
                                 body=f"📌 Thông báo từ hệ thống E2: {message} và gán khóa học lỗi")
                 else:
                     msg = f"⚠️ Lỗi từ API: {response_data.get('detail', 'Không rõ lỗi')}"
-                    self._log_api('error', msg, data, 'th_update_status_sale_order')
+                    self._log_api('error', msg, rec.id, 'th_update_status_sale_order')
                     return {"status_code": response.status_code, "message": msg}
 
             except requests.exceptions.RequestException as e:
                 msg = f"❌ Lỗi hệ thống khi gọi API: {str(e)}"
-                self._log_api('error', msg, data, 'th_update_status_sale_order')
+                self._log_api('error', msg, rec.id, 'th_update_status_sale_order')
                 return {"status_code": 500, "message": msg}
 
     def _log_api(self, state, description, input_data, function_name):

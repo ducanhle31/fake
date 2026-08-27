@@ -115,6 +115,62 @@ class AdmissionDecision(models.Model):
             rec.state = 'complete'
 
         return True
+        for rec in self:
+            if not rec.th_attachment_id:
+                raise ValidationError(_('Cần thiết lập danh sách trúng tuyển!'))
+            else:
+                wb = xlrd.open_workbook(file_contents=base64.decodebytes(rec.th_attachment_id))
+                sheet = wb.sheet_by_index(0)
+                for i in range(1, sheet.nrows):
+                    row = sheet.row_values(i)
+                    th_lead_code = str(row[0])
+                    th_class = str(row[11])
+                    th_class_detail = str(row[9])
+                    th_student_code = str(row[8]).split('.')[0]
+                    # try:
+                    #     th_student_code_check = float(str(row[1]))
+                    #     if th_student_code_check:
+                    #         th_student_code = int(th_student_code_check)
+                    # except ValueError:
+                    #     pass
+
+                    # if row[11] and row[12]:
+                    #     email = str(row[11])
+                    #     phone_str = str(row[12])
+                    #     phone = phone_str.split('.')[0]
+                    #     partner = self.env['res.partner'].search(['|', '|',
+                    #                                               ('phone', '=',phone),
+                    #                                               ('th_phone2', '=', phone),
+                    #                                               ('email', '=', email)], limit=1)
+                    # elif row[11] and not row[12]:
+                    #     email = str(row[11])
+                    #     partner = self.env['res.partner'].search([('email', '=', email)], limit=1)
+                    # elif not row[11] and row[12]:
+                    #     phone_str = str(row[12])
+                    #     phone = phone_str.split('.')[0]
+                    #     partner = self.env['res.partner'].search(
+                    #         ['|', ('phone', '=', phone), ('th_phone2', '=', phone)], limit=1)
+                    # elif not row[11] and not row[12]:
+                    #     continue
+                    crm_lead_id = self.env['crm.lead'].sudo().search(
+                        [('name_id_sequence', '=', th_lead_code), ('th_origin_id', '=', rec.th_origin_id.id),
+                         ('th_check_admission', '=', True), ('th_admission_list_id', 'in', rec.th_admission_list_id.ids)])
+                    if crm_lead_id:
+                        for lead in crm_lead_id:
+                            lead.sudo().write({'th_admission_decision': True,
+                                       'th_decision_id': rec.id,
+                                        'th_student_code': th_student_code if th_student_code else False,
+                                        'th_class': th_class if th_class else False,
+                                        'th_class_detail': th_class_detail if th_class_detail else False,
+                                        'th_acceptance': rec.name if rec.name else False})
+                            # if lead.th_student_profile_id:
+                            #     lead.th_student_profile_id.sudo().write({'th_decision_name': rec.name,
+                            #                'th_decision_date': rec.th_decision_date,
+                            #                'th_student_code': row[8] if row[8] else False,})
+                th_admission_list_id = self.env['th.admission.list'].search([('id', 'in', rec.th_admission_list_id.ids)])
+                for rec1 in th_admission_list_id:
+                    rec1.sudo().write({'th_settlement': True})
+            rec.state = 'complete'
 
     def action_open_crm_lead(self):
         action = self.env['ir.actions.act_window']._for_xml_id('th_crm.crm_lead_view_act')

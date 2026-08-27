@@ -1,0 +1,19 @@
+<odoo>
+    <record id="th_tuition_period_wizard_view_form" model="ir.ui.view">
+        <field name="name">th.tuition.period.wizard.view.form</field>
+        <field name="model">th.tuition.period.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Học Phí">
+                <group>
+                    <field name="file" filename="file_name" string="Excel file"/>
+                    <field name="file_name" invisible="1"/>
+                    <button name="get_tuition_fee_template" type="object" class="btn btn-secondary fa fa-download o_list_export_xlsx" title="Lấy thông tin mẫu học phí"/>
+                </group>
+                <footer>
+                    <button string="Import" type="object" name="action_import_student_list" class="btn-primary"/>
+                    <button string="Hủy" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

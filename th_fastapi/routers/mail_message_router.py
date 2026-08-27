@@ -24,6 +24,7 @@ def _th_build_mail_message_vals(values: dict, env) -> dict:
     model_name = values.get("model")
     relation_th_uuid = values.get("relation_th_uuid")
     author_th_uuid = values.get("author_th_uuid")
+    author_email = values.get("author_email")
     subtype_xmlid = values.get("subtype_xmlid") or "mail.mt_note"
     message_type = values.get("message_type") or "comment"
 
@@ -83,7 +84,7 @@ def _th_build_mail_message_vals(values: dict, env) -> dict:
 
     author_partner = False
     if author_th_uuid:
-        author_partner = env["res.partner"].search([("th_uuid", "=", author_th_uuid)], limit=1)
+        author_partner = env["res.partner"].search(['|', ("th_uuid", "=", author_th_uuid), ("email", "=", author_email)], limit=1)
         if not author_partner:
             values["th_warning_message"] = f"Không tìm thấy author với th_uuid={author_th_uuid}"
 
@@ -95,6 +96,7 @@ def _th_build_mail_message_vals(values: dict, env) -> dict:
     values.pop("relation_th_uuid", None)
     values.pop("author_th_uuid", None)
     values.pop("subtype_xmlid", None)
+    values.pop("author_email", None)
 
     return values
 

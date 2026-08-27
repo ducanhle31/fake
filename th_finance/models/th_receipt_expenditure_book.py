@@ -76,7 +76,8 @@ class ThReceiptExpenditureBook(models.Model):
                                     default=lambda self: self.env.company.id,
                                     string="Công ty")
     th_payment_method = fields.Selection([('bank', 'Thủ công'),
-                                          ('onepay', 'Onepay'), ('vnpay', 'VNpay'), ('momo', 'Momo')],
+                                          ('onepay', 'Onepay'), ('vnpay', 'VNpay'), ('momo', 'Momo'),
+                                          ('cod', 'COD')],
                                          string="Phương thức thanh toán")
 
     @api.model

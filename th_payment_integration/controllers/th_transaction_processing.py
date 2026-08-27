@@ -2,13 +2,65 @@ import json
 import logging
 import re
 from unidecode import unidecode
-from datetime import date
+from datetime import date, datetime
 
 from odoo import http, fields
 from odoo.http import request
 _logger = logging.getLogger(__name__)
 
 class ThTransactionProcessing(http.Controller):
+    @staticmethod
+    def _get_nested(data, *keys):
+        current = data
+        for key in keys:
+            if not isinstance(current, dict):
+                return None
+            current = current.get(key)
+        return current
+
+    @staticmethod
+    def _parse_gateway_payment_date(value):
+        if not value:
+            return False
+
+        if isinstance(value, datetime):
+            return value.date()
+
+        if isinstance(value, date):
+            return value
+
+        raw = str(value).strip()
+        if not raw:
+            return False
+
+        for fmt in (
+            "%Y-%m-%d %H:%M:%S",
+            "%d-%m-%Y %H:%M:%S",
+            "%Y-%m-%d",
+            "%d-%m-%Y",
+        ):
+            try:
+                return datetime.strptime(raw, fmt).date()
+            except ValueError:
+                continue
+
+        _logger.warning("Cannot parse gateway payment date: %s", raw)
+        return False
+
+    def _get_gateway_payment_date(self, env, data_dict):
+        raw_data = data_dict.get("raw_data") or {}
+        candidates = [
+            data_dict.get("payment_date"),
+            self._get_nested(raw_data, "create_time"),
+            self._get_nested(raw_data, "context", "requestDateTime"),
+        ]
+
+        for candidate in candidates:
+            payment_date = self._parse_gateway_payment_date(candidate)
+            if payment_date:
+                return payment_date
+
+        return fields.Date.context_today(env.user)
 
     @staticmethod
     def _sanitize_payment_partner_name(name):
@@ -40,6 +92,7 @@ class ThTransactionProcessing(http.Controller):
         """Hàm job tạo phiếu thu cho đơn hàng hoặc hóa đơn từ tất cả cổng thanh toán (VCB, OnePay...)."""
         data_dict = data.dict() if hasattr(data, "dict") else data
         gateway = data_dict.get("payment_gateway", "unknown").upper()
+        payment_date = self._get_gateway_payment_date(env, data_dict)
         try:
             # Kiểm tra xem là đơn hàng hay hoá đơn
             if is_order:
@@ -56,8 +109,8 @@ class ThTransactionProcessing(http.Controller):
                 receipt_vals = {
                     'th_account_move_id': account_move.id,
                     'th_reference_invoice': account_move.th_reference_invoice,
-                    'th_bill_date': date.today(),
-                    'th_accounting_date': date.today(),
+                    'th_bill_date': payment_date,
+                    'th_accounting_date': payment_date,
                     'th_amount': data_dict.get('amount', 0),
                     'th_payment_type': 'inbound' if account_move.move_type in (
                     'out_invoice', 'out_refund', 'out_receipt') else 'outbound',
@@ -81,7 +134,7 @@ class ThTransactionProcessing(http.Controller):
 
         vals = {
             "th_account_journal_id": account_journal.id,
-            "th_payment_date": fields.Date.today(),
+            "th_payment_date": self._get_gateway_payment_date(env, data),
             "th_amount": float(data.get("amount") or 0.0),
             "th_description": data.get("message")
                               or f"ONEPAY: Giao dịch không thành công (stage={data.get('stage')})",

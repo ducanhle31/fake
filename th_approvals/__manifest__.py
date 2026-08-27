@@ -3,10 +3,9 @@
     'name': 'ABS Approvals',
     'author': "TH Company",
     'summary': 'ABS Approvals',
-    "version": "16.0.0.1.31122024",
+    'version': '16.0.25062026',
     'category': 'AUM Business System/ Approvals',
     'website': 'https://aum.edu.vn/',
-    'description': "",
     'license': 'LGPL-3',
     'depends': ['approvals'],
     'data': [

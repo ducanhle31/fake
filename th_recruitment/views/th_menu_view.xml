@@ -47,26 +47,6 @@
               action="th_recruitment_report_wizard_action"
               groups="hr_recruitment.group_hr_recruitment_user"
               sequence="0"/>
-    <menuitem id="hr_recruitment.hr_applicant_report_menu"
-              parent="hr_recruitment.report_hr_recruitment"
-              action="hr_recruitment_reports.recruitment_report_action"
-              sequence="1"
-              groups="base.group_no_one"/>
-    <menuitem id="hr_recruitment.hr_applicant_report_source_menu"
-              parent="hr_recruitment.report_hr_recruitment"
-              action="hr_recruitment_reports.recruitment_report_source_action"
-              sequence="2"
-              groups="base.group_no_one"/>
-    <menuitem id="hr_recruitment.hr_applicant_stage_report_menu"
-              parent="hr_recruitment.report_hr_recruitment"
-              action="hr_recruitment_reports.recruitment_stage_report_action"
-              sequence="3"
-              groups="base.group_no_one"/>
-    <menuitem id="hr_recruitment.hr_applicant_report_team_menu"
-              parent="hr_recruitment.report_hr_recruitment"
-              action="hr_recruitment_reports.recruitment_report_team_action"
-              sequence="4"
-              groups="base.group_no_one"/>
 
     <menuitem id="th_area_menu"
               name="Khu vực"

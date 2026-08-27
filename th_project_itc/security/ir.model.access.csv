@@ -35,7 +35,10 @@ access_th_project_update_user,project.update.user,model_th_project_update,base.g
 access_th_project_update_portal,project.update.portal,model_th_project_update,base.group_portal,0,0,0,0
 access_th_project_update_project_user,project.update.project.user,model_th_project_update,th_project_itc.th_group_project_user,1,1,1,1
 access_th_project_update_project_manager,project.update.project.manager,model_th_project_update,th_project_itc.th_group_project_manager,1,1,1,1
-
+access_th_project_milestone_user,project.milestone.user,model_th_project_milestone,base.group_user,1,0,0,0
+access_th_project_milestone_portal,project.milestone.portal,model_th_project_milestone,base.group_portal,0,0,0,0
+access_th_project_milestone_project_user,project.milestone.project.user,model_th_project_milestone,th_project_itc.th_group_project_user,1,1,1,1
+access_th_project_milestone_project_manager,project.milestone.project.manager,model_th_project_milestone,th_project_itc.th_group_project_manager,1,1,1,1
 access_th_project_collaborator_manager,project.collaborator.manager,model_th_project_collaborator,th_project_itc.th_group_project_manager,1,1,1,1
 access_th_project_collaborator_user,project.collaborator.user,model_th_project_collaborator,th_project_itc.th_group_project_user,1,0,0,0
 access_th_project_collaborator_portal,project.collaborator.portal,model_th_project_collaborator,base.group_portal,1,0,0,0
@@ -51,15 +54,9 @@ access_th_date_deadline,th.date.deadline,model_th_date_deadline,th_project_itc.t
 access_th_date_deadline_manager,th.date.deadline,model_th_date_deadline,th_project_itc.th_group_project_user,1,1,1,1
 access_th_difficulty_level,th.difficulty.level,model_th_difficulty_level,,1,1,1,1
 
-access_th_testcase,th.testcase,model_th_testcase,th_project_itc.th_group_project_user,1,0,0,0
+access_th_testcase_customer,th.testcase,model_th_testcase,th_project_itc.th_group_project_user_customer,1,0,0,0
 access_th_testcase_manager,th.testcase,model_th_testcase,th_project_itc.th_group_project_testcase_manager,1,1,1,1
 
 access_th_testcase_report_user,report.th.testcase.report,model_report_th_testcase_report,,1,1,1,1
 access_th_testcase_report_detail,report.th.testcase.report.detail,model_report_th_testcase_report_detail,,1,1,1,1
 
-access_th_testcase_customer,th.testcase,model_th_testcase,th_project_itc.th_group_project_user_customer,1,0,0,0
-
-access_th_project_pull_request_user,th_project_pull_request_user,model_th_project_pull_request,th_project_itc.th_group_project_user,1,1,1,1
-access_th_project_pull_request_customer,th_project_pull_request_user,model_th_project_pull_request,th_project_itc.th_group_project_user_customer,1,0,0,0
-access_th_project_update_plan_user,access_th_project_update_plan_user,model_th_project_update_plan,th_project_itc.th_group_project_user,1,1,1,1
-access_th_project_update_plan_rollback_wizard,th.project.update.plan.rollback.wizard,model_th_project_update_plan_rollback_wizard,,1,1,1,1

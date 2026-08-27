@@ -9,6 +9,7 @@ import time
 router = APIRouter(tags=["apm"])
 
 
+
 def _write_log(self, *, duration_ms: float, function_name: str, state: str, request_data: dict = None, message: str = None):
     # mask data nhạy cảm
     def th_sanitize_for_log(data: dict) -> dict:
@@ -33,13 +34,14 @@ def _write_log(self, *, duration_ms: float, function_name: str, state: str, requ
 
 @router.post("/api/apmleads")
 def create_lead_formio(
-        data: dict,
-        fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
-        background_tasks: BackgroundTasks
+    data: dict,
+    fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
+    background_tasks: BackgroundTasks
 ):
     start = time.perf_counter()
     try:
         if fastapi:
+            # Khởi tạo các biến
             vals = data
             th_origin = False
             th_source_group_id = False
@@ -49,13 +51,13 @@ def create_lead_formio(
                 [('th_code', '=', vals.get('context').get('th_ownership_code'))], limit=1
             )
             check_module = fastapi.env['ir.config_parameter'].sudo().get_param('th_check_partner_module')
-
+            
             # Xử lý th_origin từ th_warehouse_code
             if vals.get('th_warehouse_code', False):
                 th_origin = fastapi.env['th.origin'].search(
                     [('th_code', '=', vals.get('th_warehouse_code'))], limit=1
                 )
-
+            
             # Xử lý th_source_group_id từ th_utm_source
             if vals.get('th_utm_source', False):
                 th_source_group = fastapi.env['th.source.group'].search(
@@ -82,19 +84,17 @@ def create_lead_formio(
                     domain = [('email', '=', vals.get('th_email'))]
             if check_module:
                 domain.append(('th_module_ids', 'in', fastapi.env.ref('th_setup_parameters.th_apm_module').ids))
-
+            
             partner_aff = False
             if domain:
                 partner_aff = fastapi.env['res.partner'].search(domain, limit=1)
-
+                
                 if partner_aff:
-                    if partner_aff.phone and not partner_aff.th_phone2 and vals.get('th_phone',
-                                                                                    False) and partner_aff.phone != vals.get(
-                            'th_phone', False):
+                    if partner_aff.phone and not partner_aff.th_phone2 and vals.get('th_phone', False) and partner_aff.phone != vals.get('th_phone', False):
                         partner_aff.write({'th_phone2': vals.get('th_phone')})
                     elif not partner_aff.phone and vals.get('th_phone', False):
                         partner_aff.write({'phone': vals.get('th_phone')})
-                    elif (partner_aff.th_phone2 and partner_aff.phone and vals.get('th_phone', False)
+                    elif (partner_aff.th_phone2 and partner_aff.phone and vals.get('th_phone', False) 
                           and vals.get('th_phone', False) not in [partner_aff.th_phone2, partner_aff.phone]):
                         from markupsafe import Markup
                         partner_aff.write({
@@ -134,7 +134,7 @@ def create_lead_formio(
                 'th_source_group_id': th_source_group_id,
                 'th_channel_id': th_channel_id,
             }
-
+            
             if vals.get("context").get('th_form_id') and vals.get("context").get('aff_apm_lead'):
                 th_formio_pro_id = fastapi.env['th.formio.builder.field.aff.default'].search(
                     [('th_uuid', '=', vals.get("context").get('th_form_id'))], limit=1
@@ -147,14 +147,15 @@ def create_lead_formio(
 
             # Tạo APM lead
             apm_lead = fastapi.env['th.apm'].sudo().create(new_opportunity)
-
+            
             result = {}
             if vals.get('id', False) and apm_lead:
                 result = {
-                    'apm_id': apm_lead.id,
+                    'apm_id': apm_lead.id, 
                     'duplicate': False,
                 }
             result['th_processing_time'] = round(time.perf_counter() - start, 4) * 1000
+
 
             _write_log(
                 fastapi,
@@ -166,7 +167,6 @@ def create_lead_formio(
             )
 
             return result
-
             
     except Exception as e:
         duration_ms = round(time.perf_counter() - start, 4) * 1000

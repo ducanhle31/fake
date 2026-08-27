@@ -59,20 +59,24 @@ class ThStudentProfile(models.Model):
         return True
 
     def return_handover_status(self):
-        for rec in self:
-            if rec.th_handover_status == 'handed_over':
-                rec.th_handover_status = 'handing_over'
-                rec.th_date_of_delivery = False
-                rec.th_check_handover = False
+        handed_over_profiles = self.filtered(
+            lambda profile: profile.th_handover_status == 'handed_over'
+        )
+        if handed_over_profiles:
+            handed_over_profiles.write({
+                'th_handover_status': 'handing_over',
+                'th_date_of_delivery': False,
+                'th_check_handover': False,
+            })
 
     def th_action_select_profile_handover(self):
-        for rec in self:
-            rec.th_selected_handover = True
+        self.write({'th_selected_handover': True})
 
     def th_action_cancel_select_profile_handover(self):
-        for rec in self:
-            rec.th_selected_handover = False
-            rec.th_handover_list_id = False
+        self.write({
+            'th_selected_handover': False,
+            'th_handover_list_id': False,
+        })
 
     @api.model
     def get_selection_label(self, selection_value):
@@ -92,14 +96,18 @@ class ThStudentProfile(models.Model):
     def onchange_th_date_of_delivery(self):
         for rec in self:
             if rec.th_handover_status == 'handed_over':
-                rec.th_date_of_delivery = date.today()
-                rec.th_check_handover = True
-                rec.th_selected_handover = True
+                rec.update({
+                    'th_date_of_delivery': date.today(),
+                    'th_check_handover': True,
+                    'th_selected_handover': True,
+                })
             else:
-                rec.th_date_of_delivery = False
-                rec.th_check_handover = False
-                rec.th_selected_handover = False
-                rec.th_handover_list_id = False
+                rec.update({
+                    'th_date_of_delivery': False,
+                    'th_check_handover': False,
+                    'th_selected_handover': False,
+                    'th_handover_list_id': False,
+                })
 
     @api.depends('th_handover_list_id')
     def get_handover_session_name(self):

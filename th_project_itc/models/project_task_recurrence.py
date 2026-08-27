@@ -244,12 +244,12 @@ class ProjectTaskRecurrence(models.Model):
                 children.append(child_values)
         self.env['th.project.task'].sudo().create(children)
 
-    # def _create_next_task(self):
-    #     for recurrence in self:
-    #         task = recurrence.sudo().th_task_ids[-1]
-    #         create_values = recurrence._new_task_values(task)
-    #         new_task = self.env['th.project.task'].sudo().create(create_values)
-    #         recurrence._create_subtasks(task, new_task, depth=3)
+    def _create_next_task(self):
+        for recurrence in self:
+            task = recurrence.sudo().th_task_ids[-1]
+            create_values = recurrence._new_task_values(task)
+            new_task = self.env['th.project.task'].sudo().create(create_values)
+            recurrence._create_subtasks(task, new_task, depth=3)
 
     def _set_next_recurrence_date(self):
         today = fields.Date.today()

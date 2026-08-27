@@ -32,18 +32,18 @@ class CheckCondition(models.Model):
             rec.name = name
 
 # Đặt ràng buộc khoảng ngày cho ma trận
-    @api.constrains('th_date_from', 'th_date_to')
-    def constrains_th_date_to(self):
-        for rec in self:
-            if rec.th_date_from != 0 and rec.th_date_from > rec.th_date_to and rec.th_date_to != 0:
-                raise ValidationError(_("Đến ngày không thể bé hơn từ ngày"))
-            if not rec.th_date_from and not rec.th_date_to:
-                raise ValidationError(_("Cần thiết lập đến ngày"))
-            elif rec.th_date_from and rec.th_date_to and self.search([('th_status_detail_id', '=', rec.th_status_detail_id.id),
-                                                  ('th_crm_level_id', '=', rec.th_crm_level_id.id),
-                                                  ('id', '!=', rec.id), ('th_date_to', '>=', rec.th_date_from),
-                                                  ('th_date_from', '<=', rec.th_date_to)]):
-                raise ValidationError(_("Khoảng thời gian đã bị trùng lặp. Vui lòng kiểm tra lại!"))
+#     @api.constrains('th_date_from', 'th_date_to')
+#     def constrains_th_date_to(self):
+#         for rec in self:
+#             if rec.th_date_from != 0 and rec.th_date_from > rec.th_date_to and rec.th_date_to != 0:
+#                 raise ValidationError(_("Đến ngày không thể bé hơn từ ngày"))
+#             if not rec.th_date_from and not rec.th_date_to:
+#                 raise ValidationError(_("Cần thiết lập đến ngày"))
+#             elif rec.th_date_from and rec.th_date_to and self.search([('th_status_detail_id', '=', rec.th_status_detail_id.id),
+#                                                   ('th_crm_level_id', '=', rec.th_crm_level_id.id),
+#                                                   ('id', '!=', rec.id), ('th_date_to', '>=', rec.th_date_from),
+#                                                   ('th_date_from', '<=', rec.th_date_to)]):
+#                 raise ValidationError(_("Khoảng thời gian đã bị trùng lặp. Vui lòng kiểm tra lại!"))
 
 
 

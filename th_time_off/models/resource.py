@@ -11,7 +11,6 @@ class CalendarLeaves(models.Model):
     name = fields.Char('Tên ngày lễ', translate=True)
     th_work_for_leave_state = fields.Boolean(string="Make up for the day off", default=False, help='make up for the day off')
     th_calendar_wfl_ids = fields.One2many('th.work.for.leave', 'th_calendar_leave_id')
-    work_entry_type_id = fields.Many2one(string="Loại công việc", domain=[('th_is_resource_calendar_leave', '=', True)])
 
     def check_used_offset_date(self, id_resource=[], date=False):
         list_leaves = self.env['th.used.time.off'].sudo().search([('th_date_from', '!=', False)]).mapped('th_date')

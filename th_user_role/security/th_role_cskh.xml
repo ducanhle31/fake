@@ -14,7 +14,7 @@
 <!--        <field name="sequence">10</field>-->
 <!--    </record>-->
 
-     <record id="th_role_cskh_collaborator" model="res.groups">
+    <record id="th_role_cskh_collaborator" model="res.groups">
         <field name="name">Cộng tác viên CSKH</field>
         <field name="th_group_type">aum</field>
         <field name="implied_ids" eval="[

@@ -4,7 +4,7 @@ from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError, UserError
 from datetime import datetime
 import re
-from uuid import uuid4
+
 try:
     import qrcode
 except ImportError:
@@ -19,7 +19,6 @@ from io import BytesIO
 class ApmSaleOrder(models.Model):
     _inherit = "sale.order"
 
-    th_uuid = fields.Char(string="UUID", copy=False, index=True)
     th_apm_id = fields.Many2one('th.apm', string='Cơ hội APM', copy=False)
     th_introducer_id = fields.Many2one(comodel_name="res.partner", string="Người giới thiệu",
                                        related='th_apm_id.th_partner_reference_id', store=True)
@@ -71,10 +70,11 @@ class ApmSaleOrder(models.Model):
         string="Đơn hàng được tạo từ trang")
     th_username = fields.Char("Username")
     th_is_a_simple_lesson = fields.Boolean(string="Là đơn học thử")
-    th_cohort_id = fields.Many2one('th.cohort', string="Khóa tuyển sinh", ondelete='set null')
+    th_cohort_id = fields.Many2one('th.cohort', string="Khóa tuyển sinh")
     th_is_sale_vstep = fields.Boolean( string='Là đơn hàng vstep',default=False)
     th_payment_method = fields.Selection([('bank', 'Thủ công'),
-                                          ('onepay', 'Onepay'), ('vnpay', 'VNpay'),('momo', 'Momo')],
+                                          ('onepay', 'Onepay'), ('vnpay', 'VNpay'),
+                                          ('momo', 'Momo'), ('cod', 'COD')],
                                          string="Phương thức thanh toán")
 
     th_mail_invoice = fields.Boolean("Gửi email kế toán")
@@ -111,6 +111,7 @@ class ApmSaleOrder(models.Model):
             'domain': [('sale_order_id', '=', self.id)],
             'context': {'default_sale_order_id': self.id, 'create': True}
         }
+
 
     @api.onchange('th_origin_id')
     def _onchange_th_is_sale_vstep(self):
@@ -218,9 +219,6 @@ class ApmSaleOrder(models.Model):
 
     @api.model_create_multi
     def create(self, values):
-        for vals in values:
-            if not vals.get('th_uuid'):
-                vals['th_uuid'] = str(uuid4())
         if self._context.get('sale_order_from_srm', False):
             sale_order = super(ApmSaleOrder, self).create(values)
         else:
@@ -701,25 +699,6 @@ class ApmSaleOrder(models.Model):
         for rec in self:
             rec.th_cohort_class_id = False
 
-    def action_open_reward_wizard(self):
-        self.ensure_one()
-        self._update_programs_and_rewards()
-        claimable_rewards = self._get_claimable_rewards()
-        if len(claimable_rewards) == 1:
-            coupon = next(iter(claimable_rewards))
-            if len(claimable_rewards[coupon]) == 1:
-                self._apply_program_reward(claimable_rewards[coupon], coupon)
-                return True
-        elif not claimable_rewards:
-            return True
-        order_type = "vmc" if self.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vmc').id else "vstep"
-
-        res = self.env['ir.actions.actions']._for_xml_id('sale_loyalty.sale_loyalty_reward_wizard_action')
-        res['context'] = {
-            'promotion': 'True',
-            'default_order_type': order_type,
-        }
-        return res
 
     @api.depends('th_cohort_id')
     def _compute_th_cohort_id_domain(self):

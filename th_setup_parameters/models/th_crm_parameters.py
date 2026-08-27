@@ -49,66 +49,66 @@ class ThOrigin(models.Model):
             if not values.get('th_uuid'):
                 values['th_uuid'] = str(uuid4())
         res = super(ThOrigin, self).create(values_list)
-        if not self._context.get('th_test_import', False):
-            for rec in res:
-                self.update_th_warehouse(rec, state='create')
+        # if not self._context.get('th_test_import', False):
+        #     for rec in res:
+                # self.update_th_warehouse(rec, state='create')
                 # self.th_action_sync_b2b_origin(rec, state='create')
         return res
 
     def write(self, values):
         res = super(ThOrigin, self).write(values)
-        if not self._context.get('th_test_import', False) and values.get('aff_warehouse_id', '') == '' and any(values.get(f'{field}', False) for field in ['name', 'th_code', 'th_description', 'th_module_ids',]):
-            self.update_th_warehouse(self, state='write')
+        # if not self._context.get('th_test_import', False) and values.get('aff_warehouse_id', '') == '' and any(values.get(f'{field}', False) for field in ['name', 'th_code', 'th_description', 'th_module_ids',]):
+            # self.update_th_warehouse(self, state='write')
         return res
 
     def unlink(self):
         for rec in self:
-            self.update_th_warehouse(rec, state='unlink')
+            # self.update_th_warehouse(rec, state='unlink')
             if not rec.th_api_state:
                 rec.write({'active': False})
                 return False
         return super().unlink()
 
-    def update_th_warehouse(self, res=None, state=None):
-        val = {}
-        server_api = self.env['th.api.server'].search([('state', '=', 'deploy'), ('th_type', '=', 'aff')], limit=1, order='id desc')
-        try:
-            if not server_api:
-                raise ValidationError('Không tìm thấy server!')
-            result_apis = xmlrpc.client.ServerProxy('{}/xmlrpc/2/object'.format(server_api.th_url_api))
-            db = server_api.th_db_api
-            uid_api = server_api.th_uid_api
-            password = server_api.th_password
-
-            if not res:
-                res = self.search([])
-
-            for rec in res:
-                val = {
-                    'name': rec.name,
-                    'th_code': rec.th_code,
-                    'th_description': rec.th_description,
-                }
-
-                if state in ['create', 'write'] and not rec.aff_warehouse_id:
-                    warehouse_id = result_apis.execute_kw(db, uid_api, password, 'th.warehouse', 'create', [val],
-                                                          {'context': {'module': rec.th_module_ids.mapped('name')}})
-                    rec.write({'aff_warehouse_id': warehouse_id})
-                if state == 'write' and rec.aff_warehouse_id:
-                    result_apis.execute_kw(db, uid_api, password, 'th.warehouse', 'write',
-                                           [int(rec.aff_warehouse_id), val],
-                                           {'context': {'module': rec.th_module_ids.mapped('name')}})
-        except Exception as e:
-            print(e)
-            self.env['th.log.api'].create({
-                'state': 'error',
-                'th_model': str(self._name),
-                'th_description': str(e),
-                'th_record_id': str(res.ids),
-                'th_input_data': str(val),
-                'th_function_call': str('update_th_warehouse'),
-            })
-        return True
+    # def update_th_warehouse(self, res=None, state=None):
+    #     val = {}
+    #     server_api = self.env['th.api.server'].search([('state', '=', 'deploy'), ('th_type', '=', 'aff')], limit=1, order='id desc')
+    #     try:
+    #         if not server_api:
+    #             raise ValidationError('Không tìm thấy server!')
+    #         result_apis = xmlrpc.client.ServerProxy('{}/xmlrpc/2/object'.format(server_api.th_url_api))
+    #         db = server_api.th_db_api
+    #         uid_api = server_api.th_uid_api
+    #         password = server_api.th_password
+    #
+    #         if not res:
+    #             res = self.search([])
+    #
+    #         for rec in res:
+    #             val = {
+    #                 'name': rec.name,
+    #                 'th_code': rec.th_code,
+    #                 'th_description': rec.th_description,
+    #             }
+    #
+    #             if state in ['create', 'write'] and not rec.aff_warehouse_id:
+    #                 warehouse_id = result_apis.execute_kw(db, uid_api, password, 'th.warehouse', 'create', [val],
+    #                                                       {'context': {'module': rec.th_module_ids.mapped('name')}})
+    #                 rec.write({'aff_warehouse_id': warehouse_id})
+    #             if state == 'write' and rec.aff_warehouse_id:
+    #                 result_apis.execute_kw(db, uid_api, password, 'th.warehouse', 'write',
+    #                                        [int(rec.aff_warehouse_id), val],
+    #                                        {'context': {'module': rec.th_module_ids.mapped('name')}})
+    #     except Exception as e:
+    #         print(e)
+    #         self.env['th.log.api'].create({
+    #             'state': 'error',
+    #             'th_model': str(self._name),
+    #             'th_description': str(e),
+    #             'th_record_id': str(res.ids),
+    #             'th_input_data': str(val),
+    #             'th_function_call': str('update_th_warehouse'),
+    #         })
+    #     return True
 
     @api.constrains('th_code')
     def _constraint_th_code_origin(self):

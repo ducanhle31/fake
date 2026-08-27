@@ -115,7 +115,7 @@
         <field name="res_model">th.status.category</field>
          <field name="domain">[('th_type','=','srm')]</field>
         <field name="context">{'default_th_type': 'srm'}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'tree', 'view_id': ref('th_setup_parameters.th_call_status_category_view_tree')}),
             (0, 0, {'view_mode': 'form', 'view_id': ref('th_status_category_view_form_srm')})]"/>

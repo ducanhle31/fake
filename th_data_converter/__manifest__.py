@@ -3,7 +3,7 @@
     'name': 'ABS Data Converter',
     'author': 'TH Company',
     'summary': 'Chuyển đổi dữ liệu',
-    'version': '16.0.11062026',
+    'version': '16.0.10072026',
     'category': 'AUM Business System',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',

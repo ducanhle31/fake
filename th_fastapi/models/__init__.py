@@ -4,12 +4,10 @@ from . import th_b2b_sync_mixin
 from . import th_b2b_cron_sync_mixin
 from . import th_b2b_sync_outbox
 from . import mail_message
+from . import th_access_url
 from . import th_apm
 from . import th_log_api
 from . import th_student
-from . import th_apm_affiliate
-from . import th_crm_affiliate
-from . import th_saleorder
 from . import th_sale_order_sync
 from . import th_sale_order_line
 from . import th_status_sync

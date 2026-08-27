@@ -21,7 +21,7 @@
                         <group>
                             <field name="th_employee_id" attrs="{'readonly': [('th_status', 'not in', 'draft')]}"/>
                             <field name="th_type" attrs="{'readonly': [('th_status', '!=', 'draft')], 'invisible': [('th_attendance_type', '=', 'excess_work')], 'required': [('th_attendance_type', 'in', ('compensation', 'home_request'))]}"/>
-                            <field name="th_time" widget="float_time" attrs="{'readonly': ['|', ('th_status', 'not in', 'draft'),('th_attendance_type', '=', 'home_request')], 'invisible': [('th_attendance_type', '=', 'excess_work')]}"/>
+                            <field name="th_time" widget="float_time" force_save="1" attrs="{'readonly': ['|', ('th_status', 'not in', 'draft'),('th_attendance_type', '=', 'home_request')], 'invisible': [('th_attendance_type', '=', 'excess_work')]}"/>
                             <field name="th_reason" attrs="{'invisible': [('th_status', '!=', 'refuse')], 'readonly': [('th_status', '=', 'refuse')]}"/>
                         </group>
                         <group invisible="1">

@@ -75,55 +75,54 @@ class ResPartner(models.Model):
         return res
 
     @api.model
-    def _action_process_check_module(self, batch_size=1000):
+    def _action_process_check_module(self):
         crm_module = self.env.ref('th_setup_parameters.th_crm_module', raise_if_not_found=False)
         srm_module = self.env.ref('th_setup_parameters.th_srm_module', raise_if_not_found=False)
 
         if not crm_module or not srm_module:
             return
 
-        # Đếm tổng partner cần xử lý
-        self.env.cr.execute("SELECT COUNT(id) FROM res_partner WHERE th_check_module = TRUE")
-        total = self.env.cr.fetchone()[0]
-        offset = 0
+        # Lấy partner và thông tin về các liên kết module
+        query = """
+            SELECT p.id, crm.id AS crm_lead_id, crm.active AS crm_active,
+                         srm.id AS srm_lead_id
+            FROM res_partner p
+            LEFT JOIN crm_lead crm ON crm.partner_id = p.id
+            LEFT JOIN th_student srm ON srm.th_partner_id = p.id
+            WHERE p.th_check_module = TRUE
+        """
+        self.env.cr.execute(query)
+        result = self.env.cr.fetchall()
 
-        while offset < total:
-            # Lấy partner và thông tin về các liên kết module
-            query = """
-                SELECT p.id, crm.id AS crm_lead_id, crm.active AS crm_active, srm.id AS srm_lead_id
-                FROM res_partner p
-                LEFT JOIN crm_lead crm ON crm.partner_id = p.id
-                LEFT JOIN th_student srm ON srm.th_partner_id = p.id
-                WHERE p.th_check_module = TRUE
-            """
-            self.env.cr.execute(query, (batch_size, offset))
-            result = self.env.cr.fetchall()
-            offset += batch_size
+        crm_with_opportunity, crm_without_opportunity = set(), set()
+        srm_with_opportunity, srm_without_opportunity = set(), set()
 
-            crm_with, crm_without, srm_with, srm_without = [], [], [], []
-            for partner_id, crm_lead_id, crm_active, srm_lead_id in result:
-                # CRM
-                if crm_lead_id and crm_active:
-                    crm_with.append(partner_id)
-                else:
-                    crm_without.append(partner_id)
-                # SRM
-                if srm_lead_id:
-                    srm_with.append(partner_id)
-                else:
-                    srm_without.append(partner_id)
+        for partner_id, crm_lead_id, crm_active, srm_lead_id in result:
+            # CRM module
+            if crm_lead_id and crm_active:
+                crm_with_opportunity.add(partner_id)
+            else:
+                crm_without_opportunity.add(partner_id)
 
-            partner_obj = self.env['res.partner'].sudo()
+            # SRM module
+            if srm_lead_id:
+                srm_with_opportunity.add(partner_id)
+            else:
+                srm_without_opportunity.add(partner_id)
 
-            # Batch write tối ưu
-            if crm_with:
-                partner_obj.browse(crm_with).write({'th_module_ids': [(4, crm_module.id)]})
-            if crm_without:
-                partner_obj.browse(crm_without).write({'th_module_ids': [(3, crm_module.id)]})
-            if srm_with:
-                partner_obj.browse(srm_with).write({'th_module_ids': [(4, srm_module.id)]})
-            if srm_without:
-                partner_obj.browse(srm_without).write({'th_module_ids': [(3, srm_module.id)]})
+        partner = self.env['res.partner']
+
+        # Cập nhật module CRM
+        if crm_with_opportunity:
+            partner.browse(crm_with_opportunity).sudo().write({'th_module_ids': [(4, crm_module.id)]})
+        if crm_without_opportunity:
+            partner.browse(crm_without_opportunity).sudo().write({'th_module_ids': [(3, crm_module.id)]})
+
+        # Cập nhật module SRM
+        if srm_with_opportunity:
+            partner.browse(srm_with_opportunity).sudo().write({'th_module_ids': [(4, srm_module.id)]})
+        if srm_without_opportunity:
+            partner.browse(srm_without_opportunity).sudo().write({'th_module_ids': [(3, srm_module.id)]})
 
     def th_get_name_module_partner(self):
         partner = self.search([('th_module_ids', '!=', False), ('th_module_name', '!=', True)], order="id")

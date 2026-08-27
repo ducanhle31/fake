@@ -15,7 +15,6 @@ class ProductTemplate(models.Model):
     video = fields.Char(string='Link youtube', store=True)
     combo_list = fields.One2many('product.combo', 'product_template_id', string="combo List")
     preorder = fields.Datetime("Preorder")
-    th_code = fields.Char(string="Mã sản phẩm", readonly=True, copy=False)
     th_e2_product_temp_id = fields.Integer("ID sản phẩm e2",copy=False)
 
     def _group_expand_states(self, states, domain, order):

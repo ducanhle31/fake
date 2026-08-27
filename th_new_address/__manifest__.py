@@ -4,7 +4,7 @@
     'summary': 'ABS New Address',
     'category': 'AUM Business System/',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.01',
+    'version': '16.1.07072026',
     'license': 'LGPL-3',
     'depends': [
         'base',
@@ -13,10 +13,9 @@
         'th_crm',
         'th_prm',
         'th_trm',
-        'th_srm',
         'th_cfs',
         'th_pms_interfer_crm',
-        'th_setup_parameters',
+        'th_srm',
         'th_srm_b2b',
     ],
     'data': [

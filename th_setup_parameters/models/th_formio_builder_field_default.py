@@ -31,16 +31,7 @@ class ThFormioBuilderFieldFefault(models.Model):
         if any(self.search([('id', '!=', rec.id), ('th_uuid', '=', rec.th_uuid)]) for rec in self):
             raise ValidationError(_("Mã UUID đã tồn tại. Vui lòng kiểm tra lại!"))
 
-    @api.onchange('th_module')
-    def _th_onchange_module(self):
-        domain = []
-        for rec in self:
-            if rec.th_module == 'prm':
-                domain = [
-                    ('groups_id', '=', rec.env.ref('th_prm.group_prm_user').id)
-                ]
-        return {
-            'domain': {
-                'th_caregiver_ids': domain
-            }
-        }
+
+
+
+

@@ -6,7 +6,7 @@
     'description': """Functional group recruiting lecturers""",
     'author': "ABS",
     'website': "http://www.yourcompany.com",
-    'version': '16.0.250225',
+    'version': '16.1.15042026',
     'application': True,
     'depends': [
         'base',

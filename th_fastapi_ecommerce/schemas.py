@@ -65,6 +65,33 @@ class DemoExceptionType(str, Enum):
     http_exception = "HTTPException"
     bare_exception = "BareException"
 
+
+class OrderLine(BaseModel):
+    product_id: Union[int] | None = None
+    product_uom_qty: Union[float] | None = None
+    discount: Union[float] | None = None
+    price_unit: Union[float] | None = None
+    is_reward_line: Union[bool] | None = None
+    reward_id_sam: Union[int] | None = None
+
+
+class ResPartnerDatas(BaseModel):
+    name: Union[str, bool] | None = None
+    phone: Union[str, bool] | None = None
+    email: Union[str, bool] | None = None
+
+class SaleOrderDatas(BaseModel):
+    name: Union[str, bool] | None = None
+    partner_id: Union[int] | None = None
+    th_status: Union[str, bool] | None = None
+    ecm_type: Union[str, bool] | None = None
+    th_order_ecm_id: Union[int, bool] | None = None
+    th_utm_source: Union[str, bool] | None = None
+    state: Union[str, bool] | None = None
+    order_lines: Union[List[OrderLine]] | None = None
+    th_sale_order: Union[str, bool] | None = None
+    partner_info: Union[ResPartnerDatas] | None = None
+
 class SambalaOrderUpdate(BaseModel):
     th_order_ecm_id: Union[int, str]
     payment_method: Union[str, None]

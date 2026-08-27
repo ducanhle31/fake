@@ -1,9 +1,5 @@
 from odoo import models, fields, api
-from odoo.tools.translate import _
-from odoo.exceptions import UserError, ValidationError
-
 from odoo.exceptions import ValidationError
-
 
 
 class ThSplitReceiptBook(models.TransientModel):
@@ -18,7 +14,6 @@ class ThSplitReceiptBook(models.TransientModel):
         readonly=True
     )
     th_amount_split = fields.Monetary("Số tiền tách", required=True)
-
     th_account_move_id = fields.Many2one("account.move", string="Hóa đơn")
 
 # Ràng buộc số tiền tách
@@ -48,11 +43,6 @@ class ThSplitReceiptBook(models.TransientModel):
         # Cập nhật lại tiền cho 2 phiếu sau khi tách
         new_book_id.sudo().write(val_new)
         split_id.sudo().write(val_old)
-
-        # Xóa toàn bộ bút toán của cả 2 phiếu
-        split_id.th_account_move_line_ids.sudo().unlink()
-        new_book_id.th_account_move_line_ids.sudo().unlink()
-
         # lognote trên phiếu
         new_book_id.sudo().message_post(body=f"Phiếu thu đã tách ra: {new_book_id.name} với số tiền {self.th_amount_split}")
         split_id.sudo().message_post(body=f"Phiếu thu đã tách ra: {new_book_id.name} với số tiền {self.th_amount_split}")
@@ -60,4 +50,3 @@ class ThSplitReceiptBook(models.TransientModel):
         split_id.sudo().th_account_move_id.message_post(body=f"Phiếu thu đã tách ra: {new_book_id.name} với số tiền {self.th_amount_split}")
         self.th_account_move_id.message_post(body=f"Phiếu thu đã tách ra: {new_book_id.name} với số tiền {self.th_amount_split}")
         return True
-

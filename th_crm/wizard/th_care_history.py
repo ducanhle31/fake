@@ -58,9 +58,7 @@ class ThCareHistory(models.TransientModel):
                         if track.field_type in ["many2one", "many2many", "char", "selection"]:
                             add_mes += f"{track.field_desc}: {track.old_value_char if track.old_value_char else 'Không'} --> {track.new_value_char if track.new_value_char else 'Không'}<br/>"
                         elif track.field_type in ["date", "datetime"]:
-                            old_val = track.old_value_datetime.astimezone(timezone(self.env.user.tz or 'Asia/Ho_Chi_Minh')).strftime("%Y-%m-%d %H:%M:%S") if track.old_value_datetime else "Không"
-                            new_val = track.new_value_datetime.astimezone(timezone(self.env.user.tz or 'Asia/Ho_Chi_Minh')).strftime("%Y-%m-%d %H:%M:%S") if track.new_value_datetime else "Không"
-                            add_mes += f"{track.field_desc}: {old_val} --> {new_val}<br/>"
+                            add_mes += f"{track.field_desc}: {track.old_value_datetime if track.old_value_datetime else 'Không'} --> {track.new_value_datetime if track.new_value_datetime else 'Không'}<br/>"
                         elif track.field_type in ["float"]:
                             add_mes += f"{track.field_desc}: {track.old_value_float if track.old_value_float else 'Không'} --> {track.new_value_float if track.new_value_float else 'Không'}<br/>"
                         elif track.field_type in ["integer"]:

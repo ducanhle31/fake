@@ -1,0 +1,20 @@
+<odoo>
+    <record id="th_update_work_entries_wizard" model="ir.ui.view">
+        <field name="name">th.update.work.entries.wizard</field>
+        <field name="model">th.update.work.entries</field>
+        <field name="arch" type="xml">
+            <form string="Update work entries">
+                <sheet>
+                    <group>
+                        <field name="th_month"/>
+                        <field name="th_year" widget="year_picker"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Update" name="update_work_entries" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Mac dinh tat dong bo B2C tu dong, admin bat len khi can -->
+        <record id="th_b2c_realtime_mode_all" model="ir.config_parameter">
+            <field name="key">th.b2c.realtime.mode.all</field>
+            <field name="value">0</field>
+        </record>
+        <record id="th_b2c_time_out" model="ir.config_parameter">
+            <field name="key">th.b2c.time.out</field>
+            <field name="value">10</field>
+        </record>
+    </data>
+</odoo>

@@ -209,6 +209,7 @@ def create_crm_lead(
         return result
 
     except Exception as e:
+
         duration_ms = round(time.perf_counter() - start, 4) * 1000
 
         _write_log(
@@ -221,3 +222,4 @@ def create_crm_lead(
         )
         fastapi.env.cr.commit()
         raise HTTPException(status_code=400, detail=str(e))
+

@@ -27,7 +27,7 @@
                     <button
                         string="Cancel"
                         type="object"
-                        states="1_draft,0_sent"
+                        states="1_draft,0_sent,2_signed"
                         name="cancel"
                         confirm="You will cancel the request and all the accesses. Are you sure about it?"
                         groups="sign_oca.sign_oca_group_user"
@@ -212,7 +212,7 @@
             <tree>
                 <field name="name" />
                 <field name="state" />
-                <field name="signer_ids" widget="signer_status" string="Signers" />
+                <field name="signer_ids" widget="many2many_tags" string="Signers" />
                 <field name="user_id" />
                 <field name="create_date" />
                 <field name="write_date" />
@@ -295,12 +295,7 @@
                                 </div>
                             </div>
                             <div class="o_kanban_record_body">
-                                <div class="o_sign_oca_kanban_signers">
-                                    <field
-                                        name="signer_ids"
-                                        widget="signer_status"
-                                    />
-                                </div>
+                                <field name="signer_ids" widget="many2many_tags" />
                             </div>
                             <div class="o_kanban_record_bottom">
                                 <div class="oe_kanban_bottom_left">

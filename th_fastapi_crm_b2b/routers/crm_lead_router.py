@@ -20,6 +20,43 @@ _logger = logging.getLogger(__name__)
 router = APIRouter(tags=["CRM Cơ hội"])
 _th_sync_mixin = ThSyncRouterMixin()
 _th_partner_mixin = ThPartnerRouterMixin()
+_HANDOVER_ENDPOINT_PATH = '/api/crm_leads/{th_uuid}/handover'
+
+
+def _th_build_handover_response(
+    fastapi,
+    crm_data,
+    th_uuid,
+    start_time,
+    status,
+    message,
+    data=None,
+):
+    """Tạo response và ghi log thống nhất cho kết quả bàn giao."""
+    response = ResponseEndpoint(
+        status=status,
+        message=message,
+        data=data,
+    )
+    total_time_ms = _th_sync_mixin._th_duration_ms(start_time)
+    payload = crm_data.model_dump(exclude_none=True, exclude_unset=True)
+    payload['th_uuid'] = th_uuid
+    _th_sync_mixin._th_log_api(
+        fastapi,
+        payload,
+        status,
+        total_time_ms,
+        'crm.lead',
+        'th_handover_crm',
+        message,
+        method='PUT',
+        endpoint_path=_HANDOVER_ENDPOINT_PATH,
+        status_code=200,
+        processing_time_ms=total_time_ms,
+        error_details=message if status == 'error' else None,
+        response_data=response.model_dump(exclude_none=True),
+    )
+    return response
 
 
 def _th_build_crm_vals(values: dict, env) -> dict:
@@ -207,6 +244,7 @@ def th_handover_crm(
     crm_data: ThCrmData = None,
 ):
     """PUT: Xử lý bàn giao cơ hội (BCM -> Sambala), gán vòng chia và user."""
+    start_time = time.perf_counter()
     try:
         if not crm_data:
             raise HTTPException(
@@ -222,68 +260,82 @@ def th_handover_crm(
 
         _logger.info(f"th_handover_crm: Bắt đầu bàn giao {th_uuid} với dividing_ring {crm_data.th_dividing_ring_id}")
 
-        # Cập nhật vòng chia trước tiên
-        _th_sync_mixin._th_execute_update(
-            fastapi, th_uuid,
-            {'th_dividing_ring_id': crm_data.th_dividing_ring_id},
-            'crm.lead',
-            'th_handover_crm', "cơ hội", time.perf_counter(),
-            '/api/crm_leads/{th_uuid}/handover',
-            build_vals_fn=_th_build_crm_vals,
-        )
-
-        crm_lead = fastapi.env['crm.lead'].search([('th_uuid', '=', th_uuid)], limit=1)
+        env = fastapi.env
+        crm_lead = env['crm.lead'].search([('th_uuid', '=', th_uuid)], limit=1)
         if not crm_lead:
             raise HTTPException(status_code=404, detail="Không tìm thấy cơ hội trên Sambala.")
 
-        crm_lead = crm_lead.with_context(th_sync=True)
-
-        assigned_user = None
-        if crm_lead.th_dividing_ring_id:
-            try:
-                assigned_user = crm_lead.with_context(th_sync=True).th_dividing_ring_id.action_assign_leads_dividing_ring()
-                _logger.info(f"th_handover_crm: Kết quả assigned_user={assigned_user}")
-            except AttributeError as e:
-                _logger.warning(f"th_handover_crm: action_assign_leads_dividing_ring không tồn tại: {str(e)}")
-            except Exception as e:
-                _logger.error(f"th_handover_crm: Lỗi assignment: {str(e)}", exc_info=True)
-
-        # Lưu trạng thái và ngày giao
-        update_vals = {
-            'state': 'transfer',
-            'th_delivery_date': datetime.now(),
+        empty_assignment_data = {
+            'assigned_user_th_uuid': None,
+            'assigned_user_name': None,
         }
-        assigned_user_obj = None
-        if assigned_user:
-            if isinstance(assigned_user, int):
-                assigned_user_obj = fastapi.env['res.users'].browse(assigned_user)
-            else:
-                assigned_user_obj = assigned_user
-
-            if assigned_user_obj and assigned_user_obj.exists():
-                update_vals['user_id'] = assigned_user_obj.id
-            else:
-                assigned_user_obj = None
-
-        crm_lead.with_context(th_sync=True).write(update_vals)
-
-        result_data = {
-            'assigned_user_th_uuid': assigned_user_obj.th_uuid if assigned_user_obj else None,
-            'assigned_user_name': assigned_user_obj.name if assigned_user_obj else None,
-        }
-
-        # Nếu không assign được user -> trả kết quả để B2B thông báo / xử lý lại
-        if not assigned_user_obj:
-            return ResponseEndpoint(
+        dividing_ring = env['th.dividing.ring'].search(
+            [('th_uuid', '=', crm_data.th_dividing_ring_id)],
+            limit=1,
+        )
+        if not dividing_ring:
+            return _th_build_handover_response(
+                fastapi,
+                crm_data,
+                th_uuid,
+                start_time,
                 status='error',
-                message='Đã bàn giao nhưng chưa phân công được nhân viên phụ trách trên Sambala. Vui lòng kiểm tra lại vòng chia hoặc cấu hình nhân viên.',
-                data=result_data,
+                message='Chưa bàn giao vì không tìm thấy vòng chia trên Sambala.',
+                data=empty_assignment_data,
             )
 
+        # Phải xác định được nhân viên trước khi ghi nhận bàn giao để tránh
+        # trường hợp API trả lỗi nhưng cơ hội vẫn chuyển sang trạng thái bàn giao.
+        assigned_user_id = dividing_ring.with_context(
+            th_sync=True,
+        ).action_assign_leads_dividing_ring()
+        assigned_user = env['res.users'].browse(assigned_user_id).exists()
+        if not assigned_user:
+            return _th_build_handover_response(
+                fastapi,
+                crm_data,
+                th_uuid,
+                start_time,
+                status='error',
+                message=(
+                    'Chưa bàn giao vì không phân công được nhân viên phụ trách trên Sambala. '
+                    'Vui lòng kiểm tra lại vòng chia hoặc cấu hình nhân viên.'
+                ),
+                data=empty_assignment_data,
+            )
+
+        _logger.info(
+            "th_handover_crm: Phân công user_id=%s từ vòng chia %s",
+            assigned_user.id,
+            dividing_ring.id,
+        )
+
+        crm_lead = crm_lead.with_context(th_sync=True)
+
+        # Ghi vòng chia và nhân viên cùng lúc để crm.lead.write không tự chạy
+        # vòng chia thêm một lần. Trạng thái bàn giao được ghi ở lần write sau
+        # vì logic crm.lead sẽ tự chia lại nếu state và vòng chia cùng xuất hiện.
+        crm_lead.write({
+            'th_dividing_ring_id': dividing_ring.id,
+            'user_id': assigned_user.id,
+        })
+        crm_lead.write({
+            'state': 'transfer',
+            'th_delivery_date': datetime.now(),
+        })
+
+        result_data = {
+            'assigned_user_th_uuid': assigned_user.th_uuid,
+            'assigned_user_name': assigned_user.name,
+        }
 
         _logger.info(f"th_handover_crm: Hoàn thành bàn giao {th_uuid}")
 
-        return ResponseEndpoint(
+        return _th_build_handover_response(
+            fastapi,
+            crm_data,
+            th_uuid,
+            start_time,
             status='success',
             message='Bàn giao trên Sambala hoàn thành',
             data=result_data,

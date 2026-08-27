@@ -145,7 +145,6 @@
                                force_save="1"
                                context="{'default_company_id': company_id}"
                                attrs="{'readonly': [('th_equipment_update_ids', '!=', [])]}"/>
-                        />
                         <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"
                                invisible="1"/>
                         <field name="equipment_assign_to" string="Được dùng bởi" widget="radio"
@@ -159,9 +158,10 @@
                         <field name="department_id" string="Phòng ban sử dụng" options="{'no_create': True, 'no_open': True}"
                                attrs="{'invisible': [('equipment_assign_to', '=', False)],
                                        'readonly': [('equipment_assign_to', '=', 'employee')]}"/>
+                        <field name="th_report_template" invisible="1"/>
 <!--                        <field name="th_sim_state_selection" />-->
                         <field name="th_equipment_state_selection"
-                               attrs="{'readonly': [('th_equipment_states', 'in', ['disposed', 'pending_disposal'])]}"/>
+                               attrs="{'invisible': [('th_report_template', '!=', 'sim')], 'readonly': [('th_equipment_states', 'in', ['disposed', 'pending_disposal'])]}"/>
                         <field name="th_used_room"
                                attrs="{'invisible': [('th_equipment_states', '=', 'stock')]}"/>
                     </group>
@@ -417,5 +417,7 @@
                 </xpath>
             </field>
         </record>
+
+
     </data>
 </odoo>

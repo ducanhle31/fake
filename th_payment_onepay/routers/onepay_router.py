@@ -65,6 +65,7 @@ async def onepay_ipn(
             "stage": (payload.get("state", "") or "").lower(),
             "amount": payload.get("amount", ""),
             "bank_txn_ref": payload.get("bank_txn_ref", ""),
+            "payment_date": payload.get("create_time", ""),
             "reference_id": (payload.get("user", {}).get("reference", "") if payload.get("user") else ""),
             "message": payload.get("remark", ""),
             "raw_data": payload,

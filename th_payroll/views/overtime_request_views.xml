@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="overtime_request_view_tree" model="ir.ui.view">
+            <field name="name">Overtime Request Tree</field>
+            <field name="model">th.overtime.request</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="requested_by"/>
+                    <field name="overtime_from"/>
+                    <field name="overtime_to"/>
+                    <field name="duration" widget="float_time"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="overtime_request_view_form" model="ir.ui.view">
+            <field name="name">Overtime Request Form</field>
+            <field name="model">th.overtime.request</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <field name="is_invisilbe_wait_supervisor" invisible="1"/>
+                        <field name="is_invisilbe_wait_fiance_dept" invisible="1"/>
+                        <field name="is_invisible_request_approval" invisible="1"/>
+                        <button name="action_send_ot_request" string="Request Approval" type="object"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('is_invisible_request_approval', '=', True)]}"/>
+                        <button name="action_supervisor_approve" string="Approve" type="object"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('is_invisilbe_wait_supervisor', '=', True)]}"/>
+                        <button name="action_back_to_draft" string="Back to draft" type="object"
+                                    class="btn-secondary"
+                                    attrs="{'invisible': [('state', '!=', 'rejected')]}"/>
+                        <button name="action_done" string="Approve" type="object"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('is_invisilbe_wait_fiance_dept', '=', True)]}"/>
+                        <button name="action_reject1" string="Reject" type="object"
+                                    class="btn-secondary"
+                                    attrs="{'invisible': [('is_invisilbe_wait_fiance_dept', '=', True)]}"/>
+                        <button name="action_reject2" string="Reject" type="object"
+                                    class="btn-secondary"
+                                    attrs="{'invisible': [('is_invisilbe_wait_supervisor', '=', True)]}"/>
+
+                        <field name="state" widget="statusbar"
+                        statusbar_visible="draft,wait_supervisor_approve,wait_finance_approve,done"/>
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" text="Done" bg_color="bg-success"
+                                attrs="{'invisible': [('state', '!=', 'done')]}"/>
+                        <div role="alert" class="alert alert-warning text-center" attrs="{'invisible': [('state', '!=', 'rejected')]}">
+                        <div><label for="reject_reason" string="Reject reason: "/><field name="reject_reason" nolabel="1" readonly="1"/></div>
+                        </div>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="True"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group name="group_info_1">
+                                <field name="requested_by" required="True"
+                                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="department_id"/>
+                            </group>
+                            <group name="group_info_2">
+                                <field name="overtime_from" required="True"
+                                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="overtime_to" required="True"
+                                       attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                                <field name="duration" widget="float_time"/>
+                            </group>
+                            <field name="description" placeholder="Write description here"
+                                   attrs="{'readonly': [('state', '!=', 'draft')]}"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="reject_overtime_request_view_form" model="ir.ui.view">
+            <field name="name">Reject Overtime Request</field>
+            <field name="model">th.overtime.request</field>
+            <field name="priority">1000</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="reject_reason"/>
+                        </group>
+                        <footer>
+                            <button name="action_reject" type="object" string="Reject" class="btn-primary"/>
+                            <button string="Cancel" class="btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_draft_overtime_request" model="ir.actions.server">
+        <field name="name">Draft</field>
+        <field name="model_id" ref="th_payroll.model_th_overtime_request"/>
+        <field name="binding_model_id" ref="th_payroll.model_th_overtime_request"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_draft_selected_records()</field>
+    </record>
+
+
+        <record id="overtime_request_action" model="ir.actions.act_window">
+            <field name="name">Overtime Request</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">th.overtime.request</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

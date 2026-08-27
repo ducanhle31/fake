@@ -63,7 +63,6 @@
                                    invisible="1"/>
                             <field name="th_ballot_type" attrs="{'readonly': [('th_status', '!=', 'draft')]}"
                                    invisible="1"/>
-                            <field name="th_fee_period_type"/>
                         </group>
                         <group>
                             <label for="th_start_date" string="Ngày chăm sóc"
@@ -254,7 +253,6 @@
                             <field name="th_manager_of_user_id" invisible="1"/>
                         </group>
                         <group>
-                            <field name="th_fee_period_type"/>
                             <field name="th_identifier_code"
                                    attrs="{'readonly': [('th_status_payment', '=', True)]}"/>
                             <field name="th_product_id"

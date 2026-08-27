@@ -9,11 +9,7 @@
             sequence="70"/>
 
         <menuitem id="th_menu_project_config" name="Cấu hình" parent="th_menu_main_pm"
-            sequence="110" groups="th_project_itc.th_group_project_manager"/>
-
-        <!--Menu quy trình theo dõi update hệ thống-->
-        <menuitem id="th_menu_project_manager" name="Quy trình" parent="th_project_itc.th_menu_main_pm"
-            sequence="100" groups="th_project_itc.th_group_project_user"/>
+            sequence="100" groups="th_project_itc.th_group_project_manager"/>
 
         <record id="th_view_task_search_form" model="ir.ui.view">
             <field name="name">project.task.search.form</field>
@@ -25,7 +21,7 @@
                     <field name="user_ids" string="Người thực hiện" filter_domain="[('user_ids.name', 'ilike', self), ('user_ids.active', 'in', [True, False])]"/>
                     <field name="th_user_test_ids" string="Người kiểm thử" filter_domain="[('th_user_test_ids.name', 'ilike', self), ('th_user_test_ids.active', 'in', [True, False])]"/>
                     <field name="create_uid" string="Người tạo" filter_domain="[('create_uid.name', 'ilike', self), ('create_uid.active', 'in', [True, False])]"/>
-<!--                    <field name="milestone_id" groups="th_project_itc.th_group_project_milestone"/>-->
+                    <field name="milestone_id" groups="th_project_itc.th_group_project_milestone"/>
                     <field name="ancestor_id" groups="th_project_itc.th_group_subtask_project"/>
                     <field name="stage_id"/>
                     <field name="partner_id" operator="child_of"/>
@@ -51,7 +47,7 @@
                     <filter string="Blocking" name="blocking" domain="[('is_closed', '=', False), ('dependent_ids', '!=', False)]" groups="th_project_itc.th_group_project_task_dependencies"/>
                     <filter string="Not Blocking" name="not_blocking" domain="['|', ('is_closed', '=', True), ('dependent_ids', '=', False), ('is_private', '=', False)]" groups="th_project_itc.th_group_project_task_dependencies"/>
                     <separator groups="th_project_itc.th_group_project_task_dependencies"/>
-<!--                    <filter string="Late Milestones" name="late_milestone" domain="[('is_closed', '=', False), ('has_late_and_unreached_milestone', '=', True)]" groups="th_project_itc.th_group_project_milestone"/>-->
+                    <filter string="Late Milestones" name="late_milestone" domain="[('is_closed', '=', False), ('has_late_and_unreached_milestone', '=', True)]" groups="th_project_itc.th_group_project_milestone"/>
 <!--                    <filter string="Late Tasks" name="late" domain="[('date_deadline', '&lt;', context_today().strftime('%Y-%m-%d')), ('is_closed', '=', False)]"/>-->
 <!--                    <filter string="Tasks Due Today" name="tasks_due_today" domain="[('date_deadline', '=', context_today().strftime('%Y-%m-%d'))]"/>-->
 <!--                    <filter string="Stalling for 30 Days+" name="stall_last_30_days" domain="[('is_closed', '=', False), ('date_last_stage_update', '&lt;=', datetime.datetime.now() - relativedelta(days=30))]"/>-->
@@ -83,7 +79,7 @@
                         <filter string="Người thực hiện" name="user" context="{'group_by': 'user_ids'}"/>
                         <filter string="Người kiểm thử" name="user_test" context="{'group_by': 'th_user_test_ids'}"/>
                         <filter string="Ancestor Task" name="groupby_ancestor_task" context="{'group_by': 'ancestor_id'}" groups="th_project_itc.th_group_subtask_project"/>
-<!--                        <filter string="Milestone" name="milestone" context="{'group_by': 'milestone_id'}" groups="th_project_itc.th_group_project_milestone"/>-->
+                        <filter string="Milestone" name="milestone" context="{'group_by': 'milestone_id'}" groups="th_project_itc.th_group_project_milestone"/>
                         <filter string="Customer" name="customer" context="{'group_by': 'partner_id'}"/>
                         <filter string="Ngày thực hiện" name="th_date_run_task_ex_group" context="{'group_by': 'th_date_run_task_ex'}"/>
                         <filter string="Ngày bắt đầu lập trình" name="th_date_program_group" context="{'group_by': 'th_date_program'}"/>
@@ -260,8 +256,6 @@
                                 <field name="th_project_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                                 <field name="th_record_start_time" string="Ghi nhận thời gian bắt đầu"/>
                                 <field name="th_is_complete_stage" string="Là giai đoạn hoàn thành"/>
-                                <field name="th_is_done_plan" string="Là giai đoạn hoàn thành update"/>
-                                <field name="th_is_close_plan" string="Là giai đoạn đóng update"/>
                             </group>
                         </group>
                         <group string="Stage Description and Tooltips">
@@ -463,7 +457,7 @@
             <field name="arch" type="xml">
                 <form string="Project" class="o_form_project_project" js_class="th_project_form">
                     <field name="company_id" invisible="1"/>
-<!--                    <field name="analytic_account_id" invisible="1"/>-->
+                    <field name="analytic_account_id" invisible="1"/>
                     <header>
                         <button name="%(th_project_itc.th_project_share_wizard_action)d" string="Share Readonly" type="action" class="oe_highlight" groups="th_project_itc.th_group_project_manager"
                         attrs="{'invisible': [('privacy_visibility', '!=', 'portal')]}" context="{'default_access_mode': 'read'}" data-hotkey="r"/>
@@ -537,7 +531,7 @@
                         <page name="settings" string="Cấu hình">
                             <group>
                                 <group>
-<!--                                    <field name="analytic_account_id" domain="['|', ('company_id', '=', company_id), ('company_id', '=', False)]" context="{'default_partner_id': partner_id}" groups="analytic.group_analytic_accounting"/>-->
+                                    <field name="analytic_account_id" domain="['|', ('company_id', '=', company_id), ('company_id', '=', False)]" context="{'default_partner_id': partner_id}" groups="analytic.group_analytic_accounting"/>
                                     <field name="privacy_visibility" widget="radio"/>
                                     <span colspan="2" class="text-muted" attrs="{'invisible':[('access_instruction_message', '=', '')]}">
                                         <i class="fa fa-lightbulb-o"/>&amp;nbsp;<field class="d-inline" name="access_instruction_message" nolabel="1"/>
@@ -601,17 +595,17 @@
                                                 </div>
                                             </div>
                                         </div>
-<!--                                        <div class="o_setting_box mt-4" id="project_milestone_setting" groups="th_project_itc.th_group_project_milestone">-->
-<!--                                            <div class="o_setting_left_pane">-->
-<!--                                                <field name="allow_milestones"/>-->
-<!--                                            </div>-->
-<!--                                            <div class="o_setting_right_pane">-->
-<!--                                                <label for="allow_milestones"/>-->
-<!--                                                <div class="text-muted">-->
-<!--                                                    Track major progress points that must be reached to achieve success-->
-<!--                                                </div>-->
-<!--                                            </div>-->
-<!--                                        </div>-->
+                                        <div class="o_setting_box mt-4" id="project_milestone_setting" groups="th_project_itc.th_group_project_milestone">
+                                            <div class="o_setting_left_pane">
+                                                <field name="allow_milestones"/>
+                                            </div>
+                                            <div class="o_setting_right_pane">
+                                                <label for="allow_milestones"/>
+                                                <div class="text-muted">
+                                                    Track major progress points that must be reached to achieve success
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </group>
                                 <group name="group_time_managment" string="Time Management" invisible="1" col="1" class="row mt16 o_settings_container"/>
@@ -665,15 +659,15 @@
                     <field name="tag_ids"/>
                     <field name="user_id" string="Project Manager"/>
                     <field name="partner_id" string="Customer" filter_domain="[('partner_id', 'child_of', self)]"/>
-<!--                    <field name="analytic_account_id"/>-->
+                    <field name="analytic_account_id"/>
                     <field name="stage_id" groups="th_project_itc.th_group_project_stages"/>
                     <filter string="My Projects" name="own_projects" domain="[('user_id', '=', uid)]"/>
                     <filter string="My Favorites" name="my_projects" domain="[('favorite_user_ids', 'in', uid)]"/>
                     <filter string="Followed" name="followed_by_me" domain="[('message_is_follower', '=', True)]"/>
                     <filter string="Unassigned" name="unassigned_projects" domain="[('user_id', '=', False)]"/>
                     <separator/>
-<!--                    <filter string="Late Milestones" name="late_milestones" domain="[('is_milestone_exceeded', '=', True)]" groups="th_project_itc.th_group_project_milestone"/>-->
-<!--                    <separator/>-->
+                    <filter string="Late Milestones" name="late_milestones" domain="[('is_milestone_exceeded', '=', True)]" groups="th_project_itc.th_group_project_milestone"/>
+                    <separator/>
                     <filter string="Open" name="open_project" domain="[('stage_id.fold', '=', False)]" groups="th_project_itc.th_group_project_stages"/>
                     <filter string="Closed" name="closed_project" domain="[('stage_id.fold', '=', True)]" groups="th_project_itc.th_group_project_stages"/>
                     <separator/>
@@ -718,7 +712,7 @@
                     <field name="privacy_visibility" optional="hide"/>
                     <field name="company_id" optional="show"  groups="base.group_multi_company" options="{'no_create': True, 'no_create': True}"/>
                     <field name="company_id" invisible="1"/>
-<!--                    <field name="analytic_account_id" optional="hide" groups="analytic.group_analytic_accounting"/>-->
+                    <field name="analytic_account_id" optional="hide" groups="analytic.group_analytic_accounting"/>
                     <field name="date_start" string="Start Date" widget="daterange" options="{'related_end_date': 'date'}"/>
                     <field name="date" string="End Date" widget="daterange" options="{'related_start_date': 'date_start'}"/>
                     <field name="user_id" optional="show" string="Project Manager" options="{'no_open':True, 'no_create': True, 'no_create_edit': True}"/>
@@ -830,10 +824,10 @@
                     <field name="color"/>
                     <field name="th_task_count"/>
                     <field name="th_task_completed_count"/>
-<!--                    <field name="milestone_count_reached"/>-->
-<!--                    <field name="milestone_count"/>-->
+                    <field name="milestone_count_reached"/>
+                    <field name="milestone_count"/>
 <!--                    <field name="th_difficulty_point_total"/>-->
-<!--                    <field name="allow_milestones"/>-->
+                    <field name="allow_milestones"/>
                     <field name="label_tasks"/>
                     <field name="alias_id"/>
                     <field name="alias_name"/>
@@ -843,7 +837,7 @@
                     <field name="rating_avg"/>
                     <field name="rating_status"/>
                     <field name="rating_active" />
-<!--                    <field name="analytic_account_id"/>-->
+                    <field name="analytic_account_id"/>
                     <field name="date"/>
                     <field name="privacy_visibility"/>
                     <field name="last_update_color"/>
@@ -892,9 +886,9 @@
                                                 <div role="menuitem">
                                                     <a name="action_view_tasks" type="object">Nhiệm vụ</a>
                                                 </div>
-<!--                                                <div role="menuitem" groups="th_project_itc.th_group_project_milestone" t-if="record.allow_milestones.raw_value">-->
-<!--                                                    <a name="action_get_list_view" type="object">Milestones</a>-->
-<!--                                                </div>-->
+                                                <div role="menuitem" groups="th_project_itc.th_group_project_milestone" t-if="record.allow_milestones.raw_value">
+                                                    <a name="action_get_list_view" type="object">Milestones</a>
+                                                </div>
                                             </div>
                                             <div class="col-6 o_kanban_card_manage_section o_kanban_manage_reporting">
                                                 <div role="menuitem" class="o_kanban_card_manage_title" groups="th_project_itc.th_group_project_user">
@@ -939,15 +933,15 @@
                                                     <span class="o_label ms-1"><t t-esc="record.label_tasks.value"/></span>
                                                 </div>
                                             </a>
-<!--                                            <a groups='th_project_itc.th_group_project_milestone' t-if="record.allow_milestones and record.allow_milestones.raw_value and record.milestone_count.value &gt; 0"-->
-<!--                                                class="o_kanban_inline_block text-muted small"-->
-<!--                                                name="action_get_list_view"-->
-<!--                                                type="object"-->
-<!--                                                t-attf-title="#{record.milestone_count_reached.value} Milestones reached out of #{record.milestone_count.value}"-->
-<!--                                            >-->
-<!--                                                <span class="fa fa-check-square-o me-1"/>-->
-<!--                                                <t t-out="record.milestone_count_reached.value"/>/<t t-out="record.milestone_count.value"/>-->
-<!--                                            </a>-->
+                                            <a groups='th_project_itc.th_group_project_milestone' t-if="record.allow_milestones and record.allow_milestones.raw_value and record.milestone_count.value &gt; 0"
+                                                class="o_kanban_inline_block text-muted small"
+                                                name="action_get_list_view"
+                                                type="object"
+                                                t-attf-title="#{record.milestone_count_reached.value} Milestones reached out of #{record.milestone_count.value}"
+                                            >
+                                                <span class="fa fa-check-square-o me-1"/>
+                                                <t t-out="record.milestone_count_reached.value"/>/<t t-out="record.milestone_count.value"/>
+                                            </a>
                                         </div>
                                         <field name="activity_ids" widget="kanban_activity"/>
                                         <div class="o_project_kanban_box d-flex align-items-baseline">
@@ -1111,11 +1105,11 @@
                     <field name="repeat_show_day" invisible="1" />
                     <field name="repeat_show_week" invisible="1" />
                     <field name="repeat_show_month" invisible="1" />
-<!--                    <field name="recurrence_id" invisible="1" />-->
+                    <field name="recurrence_id" invisible="1" />
                     <field name="allow_task_dependencies" invisible="1" />
                     <field name="rating_last_value" invisible="1"/>
                     <field name="rating_count" invisible="1"/>
-<!--                    <field name="allow_milestones" invisible="1" />-->
+                    <field name="allow_milestones" invisible="1" />
                     <field name="parent_id" invisible="1"/>
                     <field name="company_id" invisible="1"/>
                     <header>
@@ -1133,10 +1127,10 @@
                         <field name="th_is_bug" invisible="1"/>
                         <field name="personal_stage_type_id" widget="statusbar" options="{'clickable': '1', 'fold_field': 'fold'}" attrs="{'invisible': ['|',('project_id', '!=', False),('th_is_other_tasks', '=', True)]}" domain="[('user_id', '=', uid)]"/>
                     </header>
-<!--                    <div class="alert alert-info oe_edit_only mb-0" role="status" attrs="{'invisible': ['|', ('recurring_task', '=', False), ('recurrence_id', '=', False)]}" groups="th_project_itc.th_group_project_recurring_tasks">-->
-<!--                        <p>Edit recurring task</p>-->
-<!--                        <field name="recurrence_update" widget="radio"/>-->
-<!--                    </div>-->
+                    <div class="alert alert-info oe_edit_only mb-0" role="status" attrs="{'invisible': ['|', ('recurring_task', '=', False), ('recurrence_id', '=', False)]}" groups="th_project_itc.th_group_project_recurring_tasks">
+                        <p>Edit recurring task</p>
+                        <field name="recurrence_update" widget="radio"/>
+                    </div>
                     <sheet string="Task">
                         <div class="oe_button_box" name="button_box">
                             <!-- Dummy tag for organizing buttons, using position='replace' when inheriting -->
@@ -1169,17 +1163,17 @@
                                     string="Parent Task"
                                     attrs="{'invisible': ['|', ('allow_subtasks', '=', False), ('parent_id', '=', False)]}"
                                     groups="th_project_itc.th_group_subtask_project"/>
-<!--                            <button name="action_recurring_tasks" type="object"-->
-<!--                                    attrs="{'invisible': [('recurrence_id', '=', False)]}" class="oe_stat_button"-->
-<!--                                    icon="fa-repeat" groups="th_project_itc.th_group_project_recurring_tasks">-->
-<!--                                <div class="o_field_widget o_stat_info">-->
-<!--                                    <span class="o_stat_value">-->
-<!--                                        <field name="recurring_count" widget="statinfo" nolabel="1"/>-->
-<!--                                        Nhiệm vụ-->
-<!--                                    </span>-->
-<!--                                    <span class="o_stat_text">in Recurrence</span>-->
-<!--                                </div>-->
-<!--                            </button>-->
+                            <button name="action_recurring_tasks" type="object"
+                                    attrs="{'invisible': [('recurrence_id', '=', False)]}" class="oe_stat_button"
+                                    icon="fa-repeat" groups="th_project_itc.th_group_project_recurring_tasks">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="recurring_count" widget="statinfo" nolabel="1"/>
+                                        Nhiệm vụ
+                                    </span>
+                                    <span class="o_stat_text">in Recurrence</span>
+                                </div>
+                            </button>
                             <button class="oe_stat_button" string="Nhiệm vụ gốc" type="object" name="action_view_main_task"
                                 icon="fa-beer"
                                 attrs="{'invisible': [('th_id_task_main', '=', 0)]}">
@@ -1265,11 +1259,11 @@
                                 <field name="display_project_id" string="Project"
                                        attrs="{'invisible': [('parent_id', '=', False)]}"
                                        domain="[('active', '=', True), ('company_id', '=', company_id)]"/>
-<!--                                <field name="milestone_id"-->
-<!--                                       placeholder="e.g. Product Launch"-->
-<!--                                       context="{'default_project_id': project_id if not parent_id or not display_project_id else display_project_id}"-->
-<!--                                       attrs="{'invisible': ['|', ('project_id', '=', False), ('allow_milestones', '=', False)]}"-->
-<!--                                />-->
+                                <field name="milestone_id"
+                                       placeholder="e.g. Product Launch"
+                                       context="{'default_project_id': project_id if not parent_id or not display_project_id else display_project_id}"
+                                       attrs="{'invisible': ['|', ('project_id', '=', False), ('allow_milestones', '=', False)]}"
+                                />
                                 <field name="create_uid" string="Người tạo nhiệm vụ"/>
                                 <field name="user_ids" class="o_task_user_field" widget="many2many_tags"
                                        options="{'no_open': True, 'no_quick_create': True}"
@@ -1291,7 +1285,6 @@
                                 <field name="active" invisible="1"/>
                                 <field name="partner_id" widget="res_partner_many2one" class="o_task_customer_field"
                                        string="Khách hàng"/>
-                                <field name="th_deploy_state" string="Triển khai" attrs="{'readonly': [('th_deploy_state', '!=', False)]}"/>
                                 <field name="partner_phone" widget="phone" attrs="{'invisible': True}"/>
                                 <field name="date_deadline" attrs="{'invisible': [('is_closed', '=', True)]}" string="Hạn chót công việc"/>
                                 <field name="date_deadline_comp" readonly="1" invisible="1"/>
@@ -1413,7 +1406,7 @@
                                   attrs="{'invisible': [('allow_subtasks', '=', False)]}">
                                 <field name="child_ids"
                                        context="{'search_view_ref' : 'th_project_itc.th_view_task_search_form_extended', 'default_project_id': project_id if not parent_id or not display_project_id else display_project_id, 'default_user_ids': user_ids, 'default_parent_id': id,
-                                    'default_partner_id': partner_id, 'search_default_display_project_id': project_id }"
+                                    'default_partner_id': partner_id, 'default_milestone_id': allow_milestones and milestone_id, 'search_default_display_project_id': project_id }"
                                        widget="many2many"
                                        domain="['!', ('id', 'parent_of', id)]">
                                     <tree editable="bottom" decoration-muted="is_closed == True">
@@ -1422,7 +1415,7 @@
                                         <field name="legend_blocked" invisible="1"/>
                                         <field name="project_id" invisible="1"/>
                                         <field name="is_closed" invisible="1"/>
-<!--                                        <field name="allow_milestones" invisible="1"/>-->
+                                        <field name="allow_milestones" invisible="1"/>
                                         <field name="sequence" widget="handle"/>
                                         <field name="priority" widget="priority" optional="show" nolabel="1"/>
                                         <field name="id" optional="hide"/>
@@ -1431,11 +1424,11 @@
                                         <field name="name" widget="th_name_with_subtask_count"/>
                                         <field name="display_project_id" string="Project" optional="hide"
                                                options="{'no_open': 1}"/>
-<!--                                        <field name="milestone_id"-->
-<!--                                               optional="hide"-->
-<!--                                               context="{'default_project_id': display_project_id or project_id}"-->
-<!--                                               attrs="{'invisible': [('allow_milestones', '=', False)], 'column_invisible': [('parent.allow_milestones', '=', False)]}"-->
-<!--                                        />-->
+                                        <field name="milestone_id"
+                                               optional="hide"
+                                               context="{'default_project_id': display_project_id or project_id}"
+                                               attrs="{'invisible': [('allow_milestones', '=', False)], 'column_invisible': [('parent.allow_milestones', '=', False)]}"
+                                        />
                                         <field name="partner_id" optional="hide"/>
                                         <field name="user_ids" optional="show" widget="many2many_tags"
                                                domain="[('share', '=', False), ('active', '=', True)]"/>
@@ -1467,7 +1460,7 @@
                                   groups="th_project_itc.th_group_project_task_dependencies">
                                 <field name="depend_on_ids" nolabel="1" context="{'default_project_id' : project_id}">
                                     <tree editable="bottom" decoration-muted="is_closed == True">
-<!--                                        <field name="allow_milestones" invisible="1"/>-->
+                                        <field name="allow_milestones" invisible="1"/>
                                         <field name="parent_id" invisible="1"/>
                                         <field name="display_project_id" invisible="1"/>
                                         <field name="is_closed" invisible="1"/>
@@ -1477,11 +1470,11 @@
                                         <field name="name" widget="th_name_with_subtask_count"/>
                                         <field name="id" optional="hide"/>
                                         <field name="project_id" optional="hide" options="{'no_open': 1}"/>
-<!--                                        <field name="milestone_id"-->
-<!--                                               optional="hide"-->
-<!--                                               context="{'default_project_id': project_id if not parent_id or not display_project_id else display_project_id}"-->
-<!--                                               attrs="{'invisible': [('allow_milestones', '=', False)], 'column_invisible': [('parent.allow_milestones', '=', False)]}"-->
-<!--                                        />-->
+                                        <field name="milestone_id"
+                                               optional="hide"
+                                               context="{'default_project_id': project_id if not parent_id or not display_project_id else display_project_id}"
+                                               attrs="{'invisible': [('allow_milestones', '=', False)], 'column_invisible': [('parent.allow_milestones', '=', False)]}"
+                                        />
                                         <field name="partner_id" optional="hide"/>
                                         <field name="parent_id" optional="hide"
                                                attrs="{'invisible': [('allow_subtasks', '=', False)]}"
@@ -1513,32 +1506,14 @@
                                     </tree>
                                 </field>
                             </page>
-                            <page string="Pull Request">
-                                <field name="th_is_close" readonly="1" invisible="1"/>
-                                <field name="th_is_staging" readonly="1" invisible="1"/>
-                                <field name="th_is_done" invisible="1"/>
-                                <field name="th_pr_ids">
-                                    <tree editable="bottom">
-                                        <field name="name" readonly="1"/>
-                                        <field name="th_link_pr"/>
-                                        <field name="th_id_pull_request"/>
-                                        <field name="th_description" optional="hide"/>
-                                        <field name="th_tags_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
-                                        <field name="th_person_create_id" optional="hide"/>
-                                        <field name="state"/>
-                                        <field name="create_date" string="Ngày tạo" optional="hide"/>
-                                        <button name="th_open_pull_request_form" type="object" string="Mở Form" icon="fa-external-link" context="{'default_task_id': active_id}" />
-                                    </tree>
-                                </field>
-                            </page>
                             <page name="extra_info" string="Thông tin thêm" groups="base.group_no_one">
                                 <group>
                                     <group>
-<!--                                        <field name="is_analytic_account_id_changed" invisible="1"/>-->
+                                        <field name="is_analytic_account_id_changed" invisible="1"/>
                                         <field name="parent_id" attrs="{'invisible': [('allow_subtasks', '=', False)]}"
                                                groups="base.group_no_one" string="Nhiệm vụ cha"/>
-<!--                                        <field name="analytic_account_id" groups="analytic.group_analytic_accounting"-->
-<!--                                               context="{'default_partner_id': partner_id}"/>-->
+                                        <field name="analytic_account_id" groups="analytic.group_analytic_accounting"
+                                               context="{'default_partner_id': partner_id}"/>
                                         <field name="company_id" groups="base.group_multi_company"
                                                options="{'no_create': True}"/>
                                         <field name="sequence" groups="base.group_no_one" string="Trình tự"/>
@@ -1678,8 +1653,8 @@
                     <field name="th_check_create_user"/>
                     <field name="th_is_working"/>
                     <field name="rating_active"/>
-<!--                    <field name="has_late_and_unreached_milestone" />-->
-<!--                    <field name="allow_milestones" />-->
+                    <field name="has_late_and_unreached_milestone" />
+                    <field name="allow_milestones" />
                     <field name="th_user_test_ids"/>
                     <field name="th_date_program"/>
                     <field name="th_progress"/>
@@ -1698,10 +1673,10 @@
                                             <t t-else=""><field name="name" widget="th_name_with_subtask_count"/></t>
                                         </strong>
                                         <span invisible="context.get('default_project_id', False)"><br/><field name="project_id" widget="th_project_private_task" options="{'no_open': True}"/></span>
-<!--                                        <span t-if="record.allow_milestones.raw_value and record.milestone_id.raw_value" t-attf-class="{{record.has_late_and_unreached_milestone.raw_value ? 'text-danger' : ''}}">-->
-<!--                                            <br/>-->
-<!--                                            <field name="milestone_id" options="{'no_open': True}" />-->
-<!--                                        </span>-->
+                                        <span t-if="record.allow_milestones.raw_value and record.milestone_id.raw_value" t-attf-class="{{record.has_late_and_unreached_milestone.raw_value ? 'text-danger' : ''}}">
+                                            <br/>
+                                            <field name="milestone_id" options="{'no_open': True}" />
+                                        </span>
                                         <br />
 <!--                                        <t t-if="record.partner_id.value">-->
 <!--                                            <span t-if="!record.partner_is_company.raw_value">-->
@@ -1795,21 +1770,20 @@
                     <field name="message_needaction" invisible="1" readonly="1"/>
                     <field name="is_closed" invisible="1" />
                     <field name="sequence" invisible="1" readonly="1"/>
-<!--                    <field name="allow_milestones" invisible="1"/>-->
+                    <field name="allow_milestones" invisible="1"/>
                     <field name="priority" widget="priority" optional="show" nolabel="1"/>
 <!--                    <field name="id" optional="hide"/>-->
                     <field name="child_text" invisible="1"/>
                     <field name="allow_subtasks" invisible="1"/>
                     <field name="project_id" widget="th_project_private_task" optional="show" readonly="1" options="{'no_open': 1}"/>
                     <field name="name" widget="th_name_with_subtask_count"/>
-<!--                    <field name="milestone_id" attrs="{'invisible': [('allow_milestones', '=', False)]}" context="{'default_project_id': project_id}" groups="th_project_itc.th_group_project_milestone"/>-->
+                    <field name="milestone_id" attrs="{'invisible': [('allow_milestones', '=', False)]}" context="{'default_project_id': project_id}" groups="th_project_itc.th_group_project_milestone"/>
                     <field name="partner_id" optional="hide"/>
                     <field name="parent_id" optional="hide" attrs="{'invisible': [('allow_subtasks', '=', False)]}" groups="base.group_no_one"/>
                     <field name="user_ids" string="Người thực hiện" widget="many2many_tags" optional="show" domain="[('share', '=', False), ('active', '=', True)]" options='{"no_quick_create": True}'/>
                     <field name="stage_id" invisible="context.get('set_visible',False)" optional="show" readonly="not context.get('default_project_id')"/>
                     <field name="company_id" groups="base.group_multi_company" optional="show" readonly="True"/>
                     <field name="company_id" invisible="1"/>
-                    <field name="th_deploy_state" optional="show"/>
                     <field name="th_planned_hours" optional="show"/>
                     <field name="th_effective_hours" optional="show"/>
                     <field name="th_date_program" optional="show"/>
@@ -1875,9 +1849,9 @@
                           event_open_popup="true" quick_add="false" show_unusual_days="True"
                           js_class="th_project_calendar"
                           scales="month,year">
-<!--                    <field name="allow_milestones" invisible="1" />-->
+                    <field name="allow_milestones" invisible="1" />
                     <field name="project_id" widget="th_project_private_task"/>
-<!--                    <field name="milestone_id" attrs="{'invisible': [('allow_milestones', '=', False)]}"/>-->
+                    <field name="milestone_id" attrs="{'invisible': [('allow_milestones', '=', False)]}"/>
                     <field name="user_ids" widget="many2many_tags"/>
                     <field name="partner_id" attrs="{'invisible': [('partner_id', '=', False)]}"/>
                     <field name="priority" widget="priority"/>
@@ -2049,23 +2023,23 @@
             <field name="context">{'project_id':active_id}</field>
         </record>
 
-<!--        <record id="th_action_view_task_from_milestone" model="ir.actions.act_window">-->
-<!--            <field name="name">Tasks</field>-->
-<!--            <field name="res_model">th.project.task</field>-->
-<!--            <field name="view_mode">kanban,tree,calendar,pivot,graph,activity,form</field>-->
-<!--            <field name="context">{'default_milestone_id': active_id}</field>-->
-<!--            <field name="domain">[('milestone_id', '=', active_id)]</field>-->
-<!--            <field name="search_view_id" ref="th_view_task_search_form"/>-->
-<!--            <field name="help" type="html">-->
-<!--                <p class="o_view_nocontent_smiling_face">-->
-<!--                    No tasks found. Let's create one!-->
-<!--                </p>-->
-<!--                <p>-->
-<!--                    Keep track of the progress of your tasks from creation to completion.<br/>-->
-<!--                    Collaborate efficiently by chatting in real-time or via email.-->
-<!--                </p>-->
-<!--            </field>-->
-<!--        </record>-->
+        <record id="th_action_view_task_from_milestone" model="ir.actions.act_window">
+            <field name="name">Tasks</field>
+            <field name="res_model">th.project.task</field>
+            <field name="view_mode">kanban,tree,calendar,pivot,graph,activity,form</field>
+            <field name="context">{'default_milestone_id': active_id}</field>
+            <field name="domain">[('milestone_id', '=', active_id)]</field>
+            <field name="search_view_id" ref="th_view_task_search_form"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No tasks found. Let's create one!
+                </p>
+                <p>
+                    Keep track of the progress of your tasks from creation to completion.<br/>
+                    Collaborate efficiently by chatting in real-time or via email.
+                </p>
+            </field>
+        </record>
 
         <!-- Menu item for project -->
         <menuitem id="th_menu_tasks_config" name="GTD" parent="th_menu_project_config" sequence="2"/>

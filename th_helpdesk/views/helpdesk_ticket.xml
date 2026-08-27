@@ -65,6 +65,11 @@
 <!--            </xpath>-->
             <xpath expr="//button[@name='assign_ticket_to_self']" position="after">
                 <field name="th_requests_id" invisible="1"/>
+                <button name="th_helpdesk.action_open_transit_to_maintenance_wizard"
+                        string="Chuyển sang sửa chữa"
+                        type="action"
+                        class="oe_highlight"
+                        attrs="{'invisible': [('th_is_maintenance', '!=', True)]}"/>
                 <field name="th_ticket_stage" invisible="1"/>
                 <field name="th_is_maintenance" invisible="1"/>
                 <field name="th_is_user_ticket" invisible="1"/>

@@ -21,5 +21,3 @@ from . import th_apm
 from . import th_apm_team
 from . import th_apm_sale_order
 from . import th_product_pricelist
-from . import res_partner_title
-from . import crm_tag

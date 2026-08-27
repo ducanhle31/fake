@@ -136,6 +136,6 @@
         <field name="name">Đội chăm sóc</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.apm.team</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
     </record>
 </odoo>

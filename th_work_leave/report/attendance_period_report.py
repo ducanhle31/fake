@@ -2,8 +2,24 @@
 from odoo import models, fields, api, _
 from datetime import timedelta, datetime, date
 from dateutil.relativedelta import relativedelta
-from odoo.addons.resource.models.resource import float_to_time
+from datetime import time
 from decimal import Decimal, ROUND_HALF_UP
+
+
+def safe_float_to_time(hours):
+    if hours is None or hours is False:
+        return ""
+    try:
+        h = int(hours)
+        m = round((hours - h) * 60)
+        if m >= 60:
+            h += 1
+            m = 0
+        if 0 <= h < 24 and 0 <= m < 60:
+            return time(h, m, 0)
+    except Exception:
+        pass
+    return ""
 
 
 class AttendancePeriodWizard(models.TransientModel):
@@ -15,19 +31,10 @@ class AttendancePeriodWizard(models.TransientModel):
     date_from = fields.Date('Date from', required=True)
     date_to = fields.Date('Date to', required=True)
 
-    # @api.model
-    # def create(self, vals):
-    #     self.sudo().env.ref("th_work_leave.ir_cron_th_attendance_auto_vacuum_invalid_attendance").method_direct_trigger()
-    #     return super(AttendancePeriodWizard, self).create(vals)
-
-    # @api.model_create_multi
-    # def create(self, values_list):
-    #     # Gọi cron job một lần trước khi tạo bản ghi
-    #     self.sudo().env.ref(
-    #         "th_work_leave.ir_cron_th_attendance_auto_vacuum_invalid_attendance").method_direct_trigger()
-    #
-    #     # Tạo tất cả bản ghi cùng lúc
-    #     return super().create(values_list)
+    @api.model
+    def create(self, vals):
+        self.sudo().env.ref("th_work_leave.ir_cron_th_attendance_auto_vacuum_invalid_attendance").method_direct_trigger()
+        return super(AttendancePeriodWizard, self).create(vals)
 
     def name_get(self):
         res = []
@@ -155,35 +162,22 @@ class AttendancePeriodWizard(models.TransientModel):
 
             th_date_accept = partners.sudo().employee_id.th_date_accept
             th_rounding_end_date = partners.sudo().employee_id.th_rounding_end_date
-            late_time = partners.sudo().employee_id.th_spec_att_id.th_time_is_late if partners.sudo().employee_id.th_spec_att_id else False
             add_time = partners.sudo().employee_id.th_spec_att_id.th_time if partners.sudo().employee_id.th_spec_att_id else False
 
-            if work_day > 0:
-                check_time_late = float(Decimal(((late_time if late_time else add_time) / (480 if max_day != 0.5 else 960))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) + work_day
-                # Cho phép làm tròn công đối với chế độ thai sản khi chấm online (WFH)
-                if (attendance_ids.filtered(lambda record: record.th_att_code != 'WFH') or partners.employee_id.th_spec_att_id.th_type == 'maternity') and th_date_accept and th_date_accept <= th_date and (not th_rounding_end_date or th_date <= th_rounding_end_date):
-                    if max_day == 0.5:
-                        work_day = work_day + float(Decimal(add_time / 960).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) if check_time_late >= 0.5 else work_day
-                        work_day = work_day if work_day < 0.5 else 0.5
-                    else:
-                        work_day = work_day + float(Decimal(add_time / 480).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)) if check_time_late >= 1 else work_day
-                        work_day = work_day if work_day < 1 else 1.0
+            # Giới hạn công tối đa theo ngày (0.5 cho thứ 7 hoặc 1.0 cho ngày thường)
+            work_day = min(work_day, max_day)
+
+            # Ghi thông tin thời gian làm tròn và công đã làm tròn
+            is_rounding_day = bool(attendance_ids and add_time and th_date_accept and th_date_accept <= th_date and (not th_rounding_end_date or th_date <= th_rounding_end_date))
+            display_add_time = add_time if is_rounding_day else ""
 
             if len(attendance_ids) > 1:
-                # Cho phép làm tròn công đối với chế độ thai sản khi chấm online (WFH)
-                if (attendance_ids.filtered(lambda record: record.th_att_code != 'WFH') or partners.employee_id.th_spec_att_id.th_type == 'maternity') and th_date_accept and th_date_accept <= th_date and (not th_rounding_end_date or th_date <= th_rounding_end_date):
-                    worksheet.merge_range(row_marge, 6, (row_marge + len(attendance_ids) - 1) if len(attendance_ids) > 1 else row_marge, 6, add_time, normal_format)
-                else:
-                    worksheet.merge_range(row_marge, 6, (row_marge + len(attendance_ids) - 1) if len(attendance_ids) > 1 else row_marge, 6, "", normal_format)
-                worksheet.merge_range(row_marge, 7, (row_marge + len(attendance_ids) - 1) if len(attendance_ids) > 1 else row_marge, 7, round(work_day, 2), normal_format)
-            else:
-                if attendance_ids.filtered(lambda record: th_date_accept and th_date_accept <= th_date and (not th_rounding_end_date or th_date <= th_rounding_end_date)):
-                    worksheet.write(start_row_index - 1, 6, add_time, normal_format)
-                else:
-                    worksheet.write(start_row_index - 1, 6, "", normal_format)
+                worksheet.merge_range(row_marge, 6, row_marge + len(attendance_ids) - 1, 6, display_add_time, normal_format)
+                worksheet.merge_range(row_marge, 7, row_marge + len(attendance_ids) - 1, 7, float(Decimal(work_day).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)), normal_format)
+            elif len(attendance_ids) == 1:
+                worksheet.write(row_marge, 6, display_add_time, normal_format)
                 worksheet.write(row_marge, 7, float(Decimal(work_day).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)), normal_format)
 
-            # row_marge = start_row_index
             round_total += float(Decimal(work_day).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))
             th_date = th_date + relativedelta(days=1)
 
@@ -340,7 +334,7 @@ class AttendancePeriodWizard(models.TransientModel):
             worksheet.write(start_row_index, 1, adjustment_type.get(request.th_attendance_type) if adjustment_type.get(request.th_attendance_type) else "", normal_format)
             worksheet.write(start_row_index, 2, request_type.get(request.th_type) if request_type.get(request.th_type) else "", normal_format)
             worksheet.write(start_row_index, 3, request.th_date_req if request.th_date_req else "", date_format)
-            worksheet.write(start_row_index, 4, float_to_time(request.th_time) if float_to_time(request.th_time) and request.th_attendance_type == 'compensation' else "", time_format)
+            worksheet.write(start_row_index, 4, safe_float_to_time(request.th_time) if request.th_attendance_type == 'compensation' else "", time_format)
             worksheet.write(start_row_index, 5, "Duyệt" if request.th_status == "confirm" else "", normal_format)
             start_row_index += 1
 

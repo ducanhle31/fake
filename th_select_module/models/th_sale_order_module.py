@@ -74,7 +74,9 @@ class SaleModule(models.Model):
     th_final_payment_date = fields.Date(string='Ngày thanh toán hóa đơn',
                                         related='invoice_ids.th_final_payment_date',
                                         store=True)
-    th_reference_invoice = fields.Char(string="Mã tham chiếu hóa đơn", copy=False, readonly=True, related='invoice_ids.th_reference_invoice')
+
+    th_reference_invoice = fields.Char(string="Mã tham chiếu hóa đơn", copy=False, readonly=True,
+                                       related='invoice_ids.th_reference_invoice')
     th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
 
     @api.model_create_multi
@@ -83,14 +85,6 @@ class SaleModule(models.Model):
             if not values.get('th_uuid'):
                 values['th_uuid'] = str(uuid4())
         return super().create(values_list)
-
-    def write(self, values):
-        if not values.get('th_customer_code_aum'):
-            for record in self:
-                if record.partner_id:
-                    values['th_customer_code_aum'] = record.partner_id.th_customer_code
-        res = super(SaleModule, self).write(values)
-        return res
 
     @api.depends('invoice_ids')
     def _compute_th_paid_order(self):
@@ -107,6 +101,14 @@ class SaleModule(models.Model):
                 rec.th_need_refund = True
             if any(rec.invoice_ids.filtered(lambda d: d.th_payment_status in ['partial', 'paid', 'over_payment'])):
                 rec.th_no_cancel_order = True
+
+    def write(self, values):
+        if not values.get('th_customer_code_aum'):
+            for record in self:
+                if record.partner_id:
+                    values['th_customer_code_aum'] = record.partner_id.th_customer_code
+        res = super(SaleModule, self).write(values)
+        return res
 
     def action_confirm(self):
         res = super().action_confirm()

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates>
+    <t t-extend="ContractListView.index_button">
+        <t t-jquery="button" t-operation="attributes">
+            <attribute name="t-att-style" value="'display: none'"/>
+        </t>
+    </t>
+</templates>

@@ -94,6 +94,8 @@
                     <button name="action_cancel" string="Hủy" type="object" attrs="{'invisible':['|',('th_request_status','in',['new','cancel']),'&amp;',('th_user_status','=',False),('th_has_access_to_request','=',False)]}" data-hotkey="z"/>
                     <widget name="attach_document" string="Đính kèm tài liệu" action="message_post" attrs="{'invisible': [('th_attachment_number', '&lt;', 1)]}"/>
                     <widget name="attach_document" string="Đính kèm tài liệu" action="message_post" highlight="1" attrs="{'invisible': [('th_attachment_number', '&gt;=', 1)]}"/>
+                    <button name="action_download_template" type="object" string="Tải mẫu"
+                            attrs="{'invisible': ['|','|',('th_template_name', '=', False), ('th_request_status', '=', 'approved'), ('th_request_status', '=', 'refused')]}"/>
                     <field name="th_request_status" widget="statusbar"/>
                 </header>
                 <sheet>

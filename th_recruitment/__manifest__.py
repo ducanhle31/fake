@@ -4,6 +4,7 @@
     'author': "TH Company",
     'summary': 'ABS Recruitment',
     'category': 'AUM Business System/ Maintenance',
+    'version': '16.1.28052026',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
     'depends': [

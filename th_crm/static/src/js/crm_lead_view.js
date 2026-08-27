@@ -160,7 +160,6 @@ export class CrmListReuseController extends ListController {
                     target: 'new',
                     view_mode: 'form',
                     context: {'default_th_create_reuse': true,
-                                'reuse_ccs': true,
                               'active_ids': activeIds,},
                     });
                 // this.dialogService.add(ConfirmationDialog, {

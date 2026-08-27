@@ -5,7 +5,7 @@
     'summary': 'ABS APM B2B',
     'category': 'AUM Business System/ APM B2B',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.140325',
+    'version': '16.0.261025',
     'license': 'LGPL-3',
     'depends': ['th_apm', 'form_readonly'],
     'data': [

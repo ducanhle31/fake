@@ -6,7 +6,7 @@ class ThApprovalSector(models.Model):
     _order = 'sequence, id'
 
     name = fields.Char(string='Tên', required=True)
-    th_description = fields.Text(string="Mô tả", required=True)
+    th_description = fields.Text(string="Mô tả", require=True)
     sequence = fields.Integer(string="Sequence")
 
     def th_action_view_category_to_request(self):

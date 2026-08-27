@@ -31,5 +31,23 @@
         <record id="th_asset_type2" model="th.asset.type">
             <field name="name">Hữu hình</field>
         </record>
+
+        <!-- Danh mục thiết bị -->
+        <record id="th_equipment_category_computer" model="maintenance.equipment.category">
+            <field name="name">Cây máy tính</field>
+            <field name="th_report_template">computer</field>
+        </record>
+        <record id="th_equipment_category_monitor" model="maintenance.equipment.category">
+            <field name="name">Màn hình máy tính</field>
+            <field name="th_report_template">computer</field>
+        </record>
+        <record id="th_equipment_category_phone" model="maintenance.equipment.category">
+            <field name="name">Điện thoại</field>
+            <field name="th_report_template">computer</field>
+        </record>
+        <record id="th_equipment_category_sim" model="maintenance.equipment.category">
+            <field name="name">Sim thẻ</field>
+            <field name="th_report_template">sim</field>
+        </record>
     </data>
 </odoo>

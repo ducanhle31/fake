@@ -2,7 +2,7 @@ import json
 
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
-from odoo.http import request, _logger
+from odoo.http import request
 from uuid import uuid4
 
 READONLY_STATES = {
@@ -219,32 +219,11 @@ class ThApmCampaign(models.Model):
             raise ValidationError("Số lượng cần tạo không được lớn hơn số lượng liên hệ tìm đuợc")
         data = res_partner.ids
         self.state = 'approve'
-
-        if len(data) > 100:
-            _logger.info("Số lượng lớn, chia batch chạy queue")
-            batch_size = 100
-            for i in range(0, len(data), batch_size):
-                batch_ids = data[i:i + batch_size]
-                self.with_delay(priority=20)._job_create_apm_records(batch_ids)
-            new = len(data)
-        else:
-            _logger.info("Dưới 100 bản ghi -> tạo ngay")
-            new = self._create_apm_records(data)
-
-        return self.th_notifications(new)
-
-    def _job_create_apm_records(self, partner_ids):
-        """Job chạy trong queue"""
-        return self._create_apm_records(partner_ids)
-
-    def _create_apm_records(self, partner_ids):
-        """Xử lý tạo APM"""
+        list_dividing_ring = self.th_apm_divide_ring_ids.sorted('id')
         new = 0
-        if partner_ids:
-            list_dividing_ring = self.th_apm_divide_ring_ids.sorted('id')
+        if data:
             ring_count = len(list_dividing_ring)
-
-            for idx, rec in enumerate(partner_ids):
+            for idx, rec in enumerate(data):
                 vals = {
                     'th_partner_id': rec,
                     'th_campaign_id': self.id,
@@ -263,8 +242,8 @@ class ThApmCampaign(models.Model):
                     lead = self.env['th.apm'].sudo().create(vals)
                     lead.th_user_id = ring.action_assign_leads_dividing_ring()
                 new += 1
-        return new
 
+        return self.th_notifications(new)
 
     def th_notifications(self, e):
         message = "Thành công: %s cơ hội được tạo " % e

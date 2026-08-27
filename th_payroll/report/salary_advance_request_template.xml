@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="th_salary_advance_request_wait_template" model="mail.template">
+        <field name="name">Salary Advance: Need your action</field>
+        <field name="model_id" ref="th_payroll.model_th_salary_advance_request"/>
+        <field name="email_from">request_alert@sambala.net</field>
+        <field name="email_to">{{ ctx.get('email_to', '') }}</field>
+        <field name="lang">{{ object.requested_by.user_id.lang }}</field>
+        <field name="subject">Salary advance request need your action</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <table border="0" cellpadding="0" cellspacing="0" style="background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+            <tbody>
+                <tr>
+                    <td align="center" style="min-width: 590px;">
+                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                            <td style="text-align : left">
+                            </td>
+                            <tr><td valign="top" style="font-size: 13px;">
+                                <div>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Dear <t t-out="ctx.get('receive_name')"/></span>,<br/> <br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">You have an salary advance request (<t t-out="object.name"/>) need your action. Process it via ERP system or the link below:</span>
+                                    <br/>
+                                    <div style="margin: 16px 0px 16px 0px;text-align:center;">
+                                        <a t-attf-href="{{ctx.get('url')}}"
+                                            style="text-align:center;display:inline-block;font-size:13.5px;">
+                                            See request
+                                        </a>
+                                </div>
+                                    <br /><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Thanks,</span><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Finance Department</span><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">AUM</span><br/><br/><br/>
+
+                                </div>
+                            </td></tr>
+                            <tr><td style="text-align:center;">
+                              <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                            </td></tr>
+                            <tr><td style="text-align:right;">
+                                <span style="font-size:8px;margin:0px 0px 0px 0px;">This is a system generated email on behalf of Aum Business System.</span>
+                            </td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+            </table>
+            </td></tr>
+            </table>
+        </field>
+    </record>
+
+        <record id="th_salary_advance_request_reject_template" model="mail.template">
+        <field name="name">Salary Advance Request: Rejected</field>
+        <field name="model_id" ref="th_payroll.model_th_salary_advance_request"/>
+        <field name="email_from">request_alert@sambala.net</field>
+        <field name="email_to">{{ object.requested_by.user_id.partner_id.email }}</field>
+        <field name="lang">{{ object.requested_by.user_id.lang }}</field>
+        <field name="subject">Your salary advance request was rejected</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <table border="0" cellpadding="0" cellspacing="0" style="background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+            <tbody>
+                <tr>
+                    <td align="center" style="min-width: 590px;">
+                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                            <td style="text-align : left">
+                            </td>
+                            <tr><td valign="top" style="font-size: 13px;">
+                                <div>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Dear <t t-out="ctx.get('receive_name')"/></span>,<br/> <br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Your salary advance request ( <t t-out="object.name"/> ) was rejected. Check it via ERP system or the link below:</span>
+                                    <br/>
+                                    <div style="margin: 16px 0px 16px 0px;text-align:center;">
+                                        <a t-attf-href="{{ctx.get('url')}}"
+                                            style="text-align:center;display:inline-block;font-size:13.5px;">
+                                            See request
+                                        </a>
+                                </div>
+                                    <br /><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Thanks,</span><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Finance Department</span><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">AUM</span><br/><br/><br/>
+
+                                </div>
+                            </td></tr>
+                            <tr><td style="text-align:center;">
+                              <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                            </td></tr>
+                            <tr><td style="text-align:right;">
+                                <span style="font-size:8px;margin:0px 0px 0px 0px;">This is a system generated email on behalf of Aum Business System.</span>
+                            </td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+            </table>
+            </td></tr>
+            </table>
+        </field>
+    </record>
+
+        <record id="th_salary_advance_request_done_template" model="mail.template">
+        <field name="name">Salary Advance Request: Done</field>
+        <field name="model_id" ref="th_payroll.model_th_salary_advance_request"/>
+        <field name="email_from">request_alert@sambala.net</field>
+        <field name="email_to">{{ object.requested_by.user_id.partner_id.email }}</field>
+        <field name="lang">{{ object.requested_by.user_id.lang }}</field>
+        <field name="subject">Your salary advance request was approved</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+            <table border="0" cellpadding="0" cellspacing="0" style="background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;"><tr><td align="center">
+            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+            <tbody>
+                <tr>
+                    <td align="center" style="min-width: 590px;">
+                        <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                            <td style="text-align : left">
+                            </td>
+                            <tr><td valign="top" style="font-size: 13px;">
+                                <div>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Dear <t t-out="ctx.get('receive_name')"/></span>,<br/> <br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Your salary advance request (<t t-out="object.name"/>) was successfully accepted. Check it via ERP system or the link below:</span>
+                                    <br/>
+                                    <div style="margin: 16px 0px 16px 0px;text-align:center;">
+                                        <a t-attf-href="{{ctx.get('url')}}"
+                                            style="text-align:center;display:inline-block;font-size:13.5px;">
+                                            See request
+                                        </a>
+                                </div>
+                                    <br /><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Thanks,</span><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">Finance Department</span><br/>
+                                    <span style="margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;">AUM</span><br/><br/><br/>
+
+                                </div>
+                            </td></tr>
+                            <tr><td style="text-align:center;">
+                              <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                            </td></tr>
+                             <tr><td style="text-align:right;">
+                                <span style="font-size:8px;margin:0px 0px 0px 0px;">This is a system generated email on behalf of Aum Business System.</span>
+                            </td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+            </table>
+            </td></tr>
+            </table>
+        </field>
+    </record>
+
+
+    </data>
+</odoo>

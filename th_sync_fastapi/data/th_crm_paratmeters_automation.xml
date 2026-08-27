@@ -185,7 +185,7 @@ if not env.context.get('th_sync'):
         <field name="name">Base Automation: Delete Status Category</field>
         <field name="model_id" ref="model_th_status_category"/>
         <field name="state">code</field>
-        <field name="code">if not env.context.get('th_sync'): record.th_create_or_update_status_category(record,'delete')</field>
+        <field name="code">if not env.context.get('th_sync'): record.th_create_or_update_status_category(record)</field>
         <field name="trigger">on_unlink</field>
         <field name="active">1</field>
     </record>
@@ -313,4 +313,31 @@ if not env.context.get('th_sync'):
         <field name="active">1</field>
     </record>
 
+    <record id="th_odoo_trigger_admissions_region_update" model="base.automation">
+        <field name="name">Base Automation: Create or Write Admissions Region</field>
+        <field name="model_id" ref="model_th_admissions_region"/>
+        <field name="state">code</field>
+        <field name="code">
+if not env.context.get('th_sync'):
+    record.th_trigger_admissions_region(record, 'create_or_update')
+        </field>
+        <field name="trigger_field_ids" eval="[(6, 0, [
+            ref('th_setup_parameters.field_th_admissions_region__name'),
+            ref('th_setup_parameters.field_th_admissions_region__th_description'),
+        ])]" />
+        <field name="trigger">on_create_or_write</field>
+        <field name="active">1</field>
+    </record>
+
+    <record id="th_odoo_trigger_admissions_region_delete" model="base.automation">
+        <field name="name">Base Automation: Delete Admissions Region</field>
+        <field name="model_id" ref="model_th_admissions_region"/>
+        <field name="state">code</field>
+        <field name="code">
+if not env.context.get('th_sync'):
+    record.th_trigger_admissions_region(record, 'delete')
+        </field>
+        <field name="trigger">on_unlink</field>
+        <field name="active">1</field>
+    </record>
 </odoo>

@@ -6,7 +6,7 @@
     'category': 'AUM Business System/ Appraisals',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
-    'version': '16.0.28022025',
+    'version': '16.1.060126',
     'depends': ['hr_appraisal', 'form_readonly'],
     'data': [
         'security/ir.model.access.csv',

@@ -60,7 +60,7 @@
         <field name="name">Lịch sử kiểm tra trùng</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.duplicate.check.history</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="help" type="html">
           <p class="oe_view_nocontent_create">
             <!-- Add Text Here -->

@@ -1,4 +1,124 @@
+#. module: th_contract
+#: model:mail.template,body_html:th_contract.th_contract_expired_remind_template
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <td style=\"text-align : left\">\n"
+"                            </td>\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"font-family:Arial;font-size:13.5px;\">Dear <t t-out=\"object.hr_responsible_id.name\"/></span>,<br/> <br/>\n"
+"                                    <span style=\"font-family:Arial;font-size:13.5px;\">Contract of <t t-out=\"object.employee_id.name\"/> will be expired in <t t-out=\"object.date_end.strftime('%d/%m/%Y')\"/>. Check it via ERP system or the link below:</span>\n"
+"                                    <br/>\n"
+"                                    <div style=\"margin: 16px 0px 16px 0px;text-align:center;\">\n"
+"                                        <a t-attf-href=\"{{ctx.get('url')}}\" style=\"text-align:center;display:inline-block;font-size:13.5px;\">\n"
+"                                            See contract\n"
+"                                        </a>\n"
+"                                </div>\n"
+"                                    <br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Thanks,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Human Resource Department</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                             <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">This is a system generated email on behalf of Aum Business System.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"            "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <td style=\"text-align : left\">\n"
+"                            </td>\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"font-family:Arial;font-size:13.5px;\">Chào <t t-out=\"object.hr_responsible_id.name\"/></span>,<br/> <br/>\n"
+"                                    <span style=\"font-family:Arial;font-size:13.5px;\">Hợp đồng lao động của <t t-out=\"object.employee_id.name\"/> sẽ hết hạn vào ngày <t t-out=\"object.date_end.strftime('%d/%m/%Y')\"/>. Vui lòng kiểm tra nó thông qua hệ thống ERP hoặc theo đường link dưới đây:</span>\n"
+"                                    <br/>\n"
+"                                    <div style=\"margin: 16px 0px 16px 0px;text-align:center;\">\n"
+"                                        <a t-attf-href=\"{{ctx.get('url')}}\" style=\"text-align:center;display:inline-block;font-size:13.5px;\">\n"
+"                                            Xem hợp đồng\n"
+"                                        </a>\n"
+"                                </div>\n"
+"                                    <br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Xin cảm ơn,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Bộ phận nhân sự</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                             <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">Đây là thư được gửi từ hệ thống, thay mặt cho bộ phận nhân sự.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"            "
+
+#. module: th_contract
+#: model:mail.template,subject:th_contract.th_contract_expired_remind_template
+msgid "Contract of {{object.employee_id.name}} will be expired soon."
+msgstr "Hợp đồng lao động của {{object.employee_id.name}} sẽ sớm hết hạn."
+
+#. module: th_contract
+#: model:ir.actions.act_window,name:th_contract.th_view_contract_type_act
+#: model:ir.model,name:th_contract.model_hr_contract_type
+#: model:ir.ui.menu,name:th_contract.th_view_contract_type_menu_act
+msgid "Contract Type"
+msgstr "Kiểu hợp đồng"
+
+#. module: th_contract
+#: model:ir.model.fields,field_description:th_contract.field_hr_contract_type__code
+msgid "Code"
+msgstr "Mã"
+
 #. module: hr_contract
-#: model:res.groups,name:hr_contract.group_hr_contract_employee_manager
-msgid "Employee Manager"
-msgstr "Quản lý hợp đồng"
+#: model:ir.model.fields,field_description:hr_contract.field_hr_contract__first_contract_date
+#: model:ir.model.fields,field_description:hr_contract.field_hr_employee__first_contract_date
+#: model:ir.model.fields,field_description:hr_contract.field_hr_employee_public__first_contract_date
+msgid "First Contract Date"
+msgstr "Ngày ký hợp đồng"
+
+#. module: hr_contract
+#: model_terms:ir.ui.view,arch_db:hr_contract.hr_contract_view_form
+#: model_terms:ir.ui.view,arch_db:hr_contract.hr_departure_wizard_view_form
+msgid "Contract End Date"
+msgstr "Ngày kết thúc hợp đồng"
+
+#. module: th_contract
+#: model:ir.model.fields,field_description:th_contract.field_hr_contract__number_of_dependant
+msgid "Number of dependant"
+msgstr "Số người phụ thuộc"
+
+#. module: th_contract
+#: model:ir.model.fields,field_description:th_contract.field_hr_contract__deduction_family_circumstances
+msgid "Total deduction for family circumstances"
+msgstr "Tổng mức giảm trừ gia cảnh"
+
+

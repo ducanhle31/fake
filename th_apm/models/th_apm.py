@@ -17,7 +17,6 @@ class APMLead(models.Model):
     _name = "th.apm"
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = "Cơ hội"
-    _mailing_enabled = True
 
     # def _domain_th_origin(self):
     #     rec = self.env.ref('th_setup_parameters.th_apm_module')
@@ -175,7 +174,6 @@ class APMLead(models.Model):
         string='Lịch sử tái sử dụng',
         readonly=True
     )
-    th_is_web_order = fields.Boolean(string="Đơn hàng từ web", default=False)
     th_institution = fields.Char(string='Đơn vị')
     th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
     th_c0_date = fields.Date("Ngày lên C0")
@@ -194,6 +192,7 @@ class APMLead(models.Model):
             if rec.env.user.has_group('th_apm.group_apm_user') and rec.th_campaign_id.th_campaign_member_ids in rec.env.user and rec.create_uid != rec.env.user and rec.th_user_id != rec.env.user:
                 rec.th_readonly_domain = json.dumps([])
             elif not rec.env.user.has_group('th_apm.group_apm_leader') and not rec.env.user.has_group('th_apm.group_apm_administrator') and rec.env.user == rec.create_uid and rec.th_user_id and rec.env.user != rec.th_user_id:
+
                 rec.th_readonly_domain = json.dumps([])
             elif rec.th_is_close_lead:
                 rec.th_readonly_domain = json.dumps([('th_is_close_lead', '=', True)])
@@ -388,7 +387,6 @@ class APMLead(models.Model):
     @api.depends('th_after_sales_care', 'th_origin_id')
     def _compute_th_stage_id_domain(self):
         for record in self:
-
             domain = []
             if record.th_origin_id:
                 domain.append(('th_origin_ids', 'in', [record.th_origin_id.id]))
@@ -765,7 +763,7 @@ class APMLead(models.Model):
                         }
         if 'th_is_short_pricelist' in self.env['product.pricelist']._fields:
             if self.env['product.pricelist'].sudo().search([('th_is_short_pricelist', '=', True)]):
-                context['default_pricelist_id'] = self.env['product.pricelist'].sudo().search([('th_is_short_pricelist', '=', 'True'),('th_origin_id', '=', self.th_origin_id.id)]).id
+                context['default_pricelist_id'] = self.env['product.pricelist'].sudo().search([('th_is_short_pricelist', '=', 'True')]).id
 
         return {
             'name': _('Đơn hàng'),
@@ -832,8 +830,8 @@ class APMLead(models.Model):
 
         # Kiểm tra cơ hội trùng khi thay đổi khách hàng, dòng sản phẩm, mối quan hệ hoặc trạng thái chi tiết
         # Khi thay đổi th_stage_id hoặc th_status_detail_id, cần kiểm tra lại vì các điều kiện kiểm tra trùng
-        # Kiểm tra cơ hội trùng khi bỏ lưu trữ cơ hội (khi active = True)
         duplicate_leads = {}
+
         if ((values.get('th_partner_id') or values.get('th_origin_id') or values.get('th_stage_id') or values.get('th_status_detail_id') or values.get('active'))
                 and not self._context.get('th_after_sales_care', False) and not self._context.get('apm_create', False)):
             for rec in self:

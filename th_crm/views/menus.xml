@@ -55,6 +55,7 @@
     <menuitem id="th_university_view_kanban_action_main_menu" action="th_university_view_kanban_action_main" sequence="0" parent="crm.crm_menu_sales" name="Trường học"/>
     <menuitem id="crm_sale_orders_action_main_menu" action="th_crm_sale_orders_action" sequence="2" parent="crm.crm_menu_sales" name="Đơn Hàng"/>
 
+
 <!--    <menuitem id="th_ccs_menu_all" sequence="3" parent="crm.crm_menu_root" name="Chăm sóc khách hàng" groups="th_crm.th_group_crm_cskh">-->
 <!--        <menuitem id="th_ccs_lead_of_origin_menu" name="Chăm sóc khách hàng" action="th_university_of_ccs_view_kanban_action" sequence="1" groups="th_crm.th_group_crm_cskh"/>-->
 <!--        <menuitem id="th_ccs_lead_menu_all" name="Kho CSKH tổng" action="th_all_ccs_lead_action" sequence="2" groups="th_crm.th_group_crm_cskh"/>-->
@@ -64,7 +65,6 @@
     <menuitem id="th_crm_lead_action_archives_menu" sequence="4" parent="crm.crm_menu_root" name="Kho lưu trữ">
         <menuitem id="th_crm_lead_archives_action" name="Kho lưu trữ" action="th_university_view_kanban_action_archives" sequence="0" groups="th_crm.th_group_user_crm"/>
         <menuitem id="th_crm_lead_all_archives_action" name="Kho tổng" action="th_crm_lead_action_all_archives" sequence="1" groups="th_crm.th_group_user_crm"/>
-        <menuitem id="th_crm_proposal_reuse_menu" name="Kho đề xuất" action="th_crm_proposal_reuse_action" sequence="5" groups="th_crm.th_group_admin_crm"/>
     </menuitem>
 
     <menuitem id="th_crm_th_action_partner_form" name="Liên hệ tiềm năng" parent="crm.crm_menu_root" action="th_action_partner_crm" sequence="4" groups="th_crm.th_group_admin_crm"/>
@@ -74,6 +74,7 @@
         <menuitem id="th_admission_list_views" name="Danh sách xét tuyển" action="th_admission_list_view_action" sequence="0" groups="th_crm.th_group_crm_tvts"/>
         <menuitem id="th_admission_decision_menu_root" action="th_admission_decision_view_action" sequence="2" groups="th_crm.th_group_crm_tvts"/>
         <menuitem id="th_enrollment_list_menu_root" action="th_enrollment_list_view_action" sequence="3" groups="th_crm.th_group_admin_crm"/>
+<!--        <menuitem id="th_profile_handover_session_menu" name="Đợt bàn giao hồ sơ" action="th_profile_handover_session_action" sequence="4" groups="th_crm.th_group_crm_ttdl"/>-->
     </menuitem>
 
     <menuitem id="th_crm_duplicate_lead_menu" name="Cơ hội đang trùng" parent="crm.crm_menu_sales" action="th_crm_duplicate_lead" sequence="6" groups="th_crm.th_group_leader_crm,th_crm.th_group_crm_can_create"/>
@@ -83,11 +84,11 @@
     </menuitem>
     <menuitem id="th_level_condition_view_menu" action="th_level_condition_view_act" sequence="26" parent="th_crm.th_condition_menu_root" name="Điều kiện chuyển tự động mối quan hệ"/>
     <menuitem id="th_call_status_view_menu_crm" name="Nhóm tình trạng cơ hội" parent="crm.crm_menu_config" action="th_status_category_view_crm_act" sequence="9"/>
+<!--    <menuitem id="th_calling_status_view_menu_crm" name="Tình trạng gọi hồ sơ" parent="crm.crm_menu_config" action="th_calling_status_view_act" sequence="10"/>-->
     <menuitem id="th_status_detail_view_ccs_menu" name="Tình trạng gọi CSKH" parent="crm.crm_menu_config" action="th_status_detail_view_ssc_act" sequence="11"/>
     <menuitem id="th_customer_attitude_view_menu" name="Phân loại thái độ khách hàng" parent="crm.crm_menu_config" action="th_customer_attitude_view_act" sequence="12"/>
     <menuitem id="th_dividing_ring_view_menu" name="Vòng chia" parent="crm.crm_menu_config" action="th_dividing_ring_view_act" sequence="7"/>
     <menuitem id="th_training_system_view_menu" name="Hệ đào tạo" parent="crm.crm_menu_config" action="th_training_system_view_act" sequence="13"/>
-    <menuitem id="th_recheck_reason_view_menu" name="Lý do xét lại" parent="crm.crm_menu_config" action="th_recheck_reason_view_act" sequence="14"/>
 
     <menuitem id="th_duplicate_check_history_menu_root" name="Lịch sử kiểm tra trùng" parent="crm.crm_menu_root" action="th_duplicate_check_history_view_act" sequence="100" groups="base.group_no_one"/>
     <menuitem id="th_duplicate_crm_menu_root" name="Trùng cơ hội" parent="crm.crm_menu_root" action="th_action_duplicate_crm" sequence="24" groups="th_crm.th_group_admin_crm"/>

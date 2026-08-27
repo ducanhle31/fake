@@ -1,6 +1,6 @@
 {
     'name': 'ABS ZNS Interfer SRM',
-    'version': '0.1',
+    'version': '16.0.01042026',
     'category': 'AUM Business System/ ZNS Interfer SRM',
     'summary': 'ZNS Interfer SRM',
     'author': 'AUM Company',

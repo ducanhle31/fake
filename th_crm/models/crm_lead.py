@@ -4,8 +4,8 @@ from odoo import fields, models, api, _
 import json
 from odoo.addons.queue_job.delay import group, chain
 from odoo.exceptions import ValidationError, AccessError
-from pytz import timezone, UTC
 import xmlrpc.client
+from pytz import timezone, UTC
 from datetime import datetime,timedelta
 from markupsafe import Markup
 from odoo.exceptions import UserError
@@ -63,7 +63,7 @@ class CrmLead(models.Model):
     #     crm_origin_ids = self.env.ref('th_setup_parameters.th_crm_module')
     #     return [('th_module_ids', 'in', crm_origin_ids.ids)]
 
-    name_id_sequence = fields.Char(string="Mã cơ hội", index=True)
+    name_id_sequence = fields.Char(string="Mã cơ hội")
     email_from = fields.Char(readonly=True, tracking=True)
     phone = fields.Char(readonly=True, tracking=True)
     name = fields.Char(required=False, default="MỚI", copy=False)
@@ -78,7 +78,6 @@ class CrmLead(models.Model):
     function = fields.Char(store=False, tracking=True, readonly=True)
     contact_name = fields.Char(store=True)
     stage_id = fields.Many2one(string="Mối quan hệ", domain="[('th_type', '=', 'crm'),('th_auto', '=', False)]", group_expand="", ondelete='set null')
-    th_is_stage_won = fields.Boolean(compute='_compute_th_is_stage_won', store=True)
     user_id = fields.Many2one(string="Người chăm sóc", domain="th_domain_user_id", default=False, tracking=True)
     team_id = fields.Many2one(string="Đội tư vấn",
                               domain="[('use_opportunities', '=', True),('th_origin_id', '=', th_origin_id)]", tracking=True)
@@ -237,16 +236,15 @@ class CrmLead(models.Model):
     th_first_create_day = fields.Date(string="Ngày tạo đầu tiên")
     th_dup_need_admin = fields.Boolean(string="Đánh dấu các cơ hội bị đúp nhưng không vào ma trận")
     th_customer_code_aum = fields.Char(string='Mã khách hàng')
-    th_can_be_lead = fields.Boolean(string='Là trạng thái đánh dấu cơ hội có nhu cầu', related="th_status_detail_id.th_can_be_lead", store=True)
+    th_can_be_lead = fields.Boolean(string='Là trạng thái đánh dấu cơ hội có nhu cầu',related="th_status_detail_id.th_can_be_lead", store=True)
     th_is_apply_lead = fields.Boolean(string="Là cơ hội được admin duyệt tạo mới")
     th_date_lead_again = fields.Date(string="Ngày sau cùng vào hệ thống")
     th_confirm_self_lead = fields.Boolean(string="Đối soát cơ hội tự chốt", tracking=True)
     th_check_admin_crm = fields.Boolean(string="Check tài khoản admin CRM", compute="_compute_th_check_admin_crm")
-    # th_check_tvts_crm = fields.Boolean(string="Check nhân viên TVTS", compute="_compute_th_check_tvts_crm")
-    date = fields.Date(string="date")
-    active = fields.Boolean('Active', default=True)
+    th_check_tvts_crm = fields.Boolean(string="Check nhân viên TVTS", compute="_compute_th_check_tvts_crm")
     th_user_complaints = fields.Many2one('res.users', string="Người khiếu nại")
     th_student_profile_archived = fields.Boolean(string="Hồ sơ đã được lưu trữ", default=False)
+    th_check_waiting_lead = fields.Boolean("Cơ hội đang trong hàng chờ xử lý")
     th_ccs_status_detail_id = fields.Many2one(comodel_name="th.status.detail",
                                               string="Tình trạng gọi CSKH")
     th_ccs_customer_attitude_id = fields.Many2one(comodel_name="th.customer.attitude",
@@ -255,25 +253,16 @@ class CrmLead(models.Model):
                                                string="Trường từng TSD")
     th_ccs_source_code_ccs = fields.Char(string="Mã nguồn CSKH")
     th_ccs_source_code_reused = fields.Char(string="Mã nguồn CSKH từng TSD")
-    th_check_unlink_record = fields.Boolean("Cơ hội cần xóa khi tái kho")
-    th_check_waiting_lead = fields.Boolean("Cơ hội đang trong hàng chờ xử lý")
+    th_check_unlink_record = fields.Boolean("Đánh dấu lead cần xóa khi tái kho")
     activity_user_id = fields.Many2one('res.users', string='Người phụ trách(bỏ)')
-    th_recheck_reason = fields.Many2one(comodel_name="th.recheck.reason", string="Lý do xét lại")
     th_local = fields.Selection(string="Đối tượng", related="partner_id.th_local", store=True)
     th_admission_status = fields.Selection(string='Trạng thái xét tuyển', selection=[('fail', 'Trượt xét'), ('reserve', 'Bảo lưu'), ('resubmit', 'Xét lại')])
     th_team_crm_user_ids = fields.Many2many('crm.team',relation='th_model_crm_team_rel',string='Đội nhóm')
     th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
-    th_is_invalid_phone = fields.Boolean(string='Số điện thoại không hợp lệ', default=False)
     th_developer_source = fields.Char(string="Nguồn người phát triển")
     th_c0_date = fields.Date(string="Ngày lên C0")
-    th_proposal_reuse = fields.Boolean(string="Đề xuất tái kho", copy=False, default=False,
-                                       help="Đánh dấu cơ hội được đề xuất tái kho từ đối tác")
-    th_proposal_state = fields.Selection(
-        selection=[('pending', 'Chờ duyệt'), ('approved', 'Đã duyệt'), ('rejected', 'Từ chối')],
-        string="Trạng thái đề xuất",
-        copy=False,
-        default='pending'
-    )
+
+    th_is_invalid_phone = fields.Boolean(string='Số điện thoại không hợp lệ', default=False)
 
     def _check_invalid_phone(self, phone):
         # Kiểm tra số điện thoại có chứa ký tự khác ngoài số hoặc < 10 ký tự không
@@ -290,11 +279,6 @@ class CrmLead(models.Model):
                 raise ValidationError(
                     _("Bạn chưa được gán Đơn vị sở hữu, không thể tạo Cơ hội, liên hệ admin.")
                 )
-
-    @api.depends('stage_id')
-    def _compute_th_is_stage_won(self):
-        for rec in self:
-            rec.th_is_stage_won = rec.stage_id.is_won if rec.stage_id else False
 
     @api.model
     def _cron_delete_marked_leads(self):
@@ -314,7 +298,7 @@ class CrmLead(models.Model):
             batch_size = 100
             for i in range(0, len(leads), batch_size):
                 batch_ids = leads[i:i + batch_size].ids
-                self.env['crm.lead'].sudo().with_delay(priority=20, channel='root.maintenance').bulk_delete_leads_job(batch_ids)
+                self.env['crm.lead'].sudo().with_delay(priority=20).bulk_delete_leads_job(batch_ids)
         else:
             _logger.info("Dưới 100 bản ghi -> Xóa ngay")
             leads._bulk_delete_leads()
@@ -334,23 +318,6 @@ class CrmLead(models.Model):
             except Exception as e:
                 _logger.exception(f"Xóa thất bại ID={lead.id}")
 
-    # @api.depends('order_ids')
-    # def _compute_th_status_payment_CRM(self):
-    #     for rec in self:
-    #         if rec.order_ids:
-    #             if rec.order_ids.invoice_ids.mapped('payment_state') != [] \
-    #                     and 'not_paid' not in rec.order_ids.invoice_ids.mapped('payment_state'):
-    #                 rec.th_date_of_payment = fields.Date.today()
-    #             else:
-    #                 rec.th_date_of_payment = False
-    #         else:
-    #             rec.th_date_of_payment = False
-    # def _compute_readonly_domain(self):
-    #     for rec in self:
-    #         rec.readonly_domain = False
-    #         if rec.th_is_close_lead:
-    #             rec.readonly_domain = json.dumps([])
-
     def _compute_th_check_admin_crm(self):
         for rec in self:
             rec = rec.with_context(crm_create=True)
@@ -358,18 +325,17 @@ class CrmLead(models.Model):
             if self.env.user.has_group('th_crm.th_group_admin_crm'):
                 rec.th_check_admin_crm = True
 
-    # def _compute_th_check_tvts_crm(self):
-    #     for rec in self:
-    #         rec.th_check_tvts_crm = self.env.user.has_group('th_crm.th_group_crm_tvts')
-    #         if self.env.user.has_group('th_crm.th_group_leader_crm') or self.env.user.has_group(
-    #                 'th_crm.th_group_admin_crm'):
-    #             rec.th_check_tvts_crm = False
+    def _compute_th_check_tvts_crm(self):
+        for rec in self:
+            rec.th_check_tvts_crm = self.env.user.has_group('th_crm.th_group_crm_tvts')
+            if self.env.user.has_group('th_crm.th_group_leader_crm') or self.env.user.has_group(
+                    'th_crm.th_group_admin_crm'):
+                rec.th_check_tvts_crm = False
 
     @api.depends('th_origin_id')
     def _compute_major_id_domain(self):
         for rec in self:
             domain = []
-            # rec.with_user(self.env.ref('base.user_root')).action_refresh_level()
             if rec.th_origin_id:
                 th_origin = self.env['th.university.major'].search([('th_origin_id', '=', rec.th_origin_id.id)]).mapped(
                     'th_major_id').ids
@@ -491,133 +457,121 @@ class CrmLead(models.Model):
 
     def action_lead_reuse(self):
         view_id = self.env.ref('th_crm.lead_reuse_view_form').id
-        active_ids = self.env['crm.lead'].browse(self._context.get('active_ids', []))
-        has_partner_proposal = any(lead.th_proposal_reuse and lead.th_proposal_state == 'pending' for lead in active_ids)
-        is_proposal_reuse_menu = self._context.get('proposal_reuse_menu')
-        context = {
-            'action_assign': True,
-            'reuse_lead': True,
-        }
-        if has_partner_proposal or is_proposal_reuse_menu:
-            context['default_th_is_partner_proposal'] = True
-        if is_proposal_reuse_menu:
-            context['default_th_care_type'] = 'advisor'
         return {
             'name': 'Tái cơ hội',
             'view_mode': 'form',
             'res_model': 'crm.lead.reuse',
             'type': 'ir.actions.act_window',
             'views': [[view_id, 'form']],
-            'context': context,
+            'context': {'action_assign': True, 'reuse_lead': True},
             'target': 'new',
         }
 
-# tái kho lên cskh từ kho
-#     def th_create_ccs_lead(self, active_ids, value_reuse):
-#         index = 0
-#         user_ids = False
-#         th_ring_id = self.env['th.dividing.ring'].browse(value_reuse.get('ring_id', False))
-#         th_origin = value_reuse.get('id_origin', False)
-#         stage_ccs_id = self.env.ref('th_crm.th_stage_lead24').id
-#         th_source_code_css = value_reuse.get('th_source_code_css', False) if value_reuse.get('th_source_code_css', False) else False
-#         th_type_divide = value_reuse.get('th_type', False)
-#         opportunity_count = 0
-#         lst_reuse_id = []
-#         val_list = []
-#         # active_ids = self.env['crm.lead'].sudo().search([('id', 'in', active_ids)])
-#         active_ids.sudo().write({"th_check_unlink_record": True})
-#         for rec in active_ids:
-#             if th_type_divide == 'ring':
-#                 user_ids = th_ring_id.action_assign_leads_dividing_ring()
-#             elif th_type_divide == 'user':
-#                 user_ids = value_reuse.get('user_reuse_id', False)[index]
-#             query = """
-#                 SELECT id,th_lead_id,th_opportunity_ready_count,th_origin_id FROM ccs_lead
-#                 WHERE (th_phone = %(phone)s AND th_phone IS NOT NULL)
-#                    OR (th_phone2 = %(phone2)s AND th_phone2 IS NOT NULL)
-#                    AND th_origin_id = %(id_origin)s
-#                 ORDER BY th_opportunity_ready_count DESC
-#                 LIMIT 1;
-#             """
-#
-#             params = {
-#                 'phone': rec.phone if rec.phone else None,
-#                 'phone2': rec.th_phone2 if rec.th_phone2 else None,
-#                 'id_origin': value_reuse.get('id_origin', None)
-#             }
-#
-#             self.env.cr.execute(query, params)
-#             opportunity_count_max = self.env.cr.fetchone()
-#
-#             if opportunity_count_max:
-#                 if opportunity_count_max[1] != None:
-#                     continue
-#                 if opportunity_count_max:
-#                     opportunity_count = 0 if not opportunity_count_max[2] else opportunity_count_max[2]
-#                     opportunity_count = opportunity_count + 1
-#                 else:
-#                     opportunity_count = 1
-#                 if opportunity_count_max[3] == th_origin and opportunity_count_max[0] != None:
-#                     self.env['ccs.lead'].sudo().browse(opportunity_count_max[0]).update({
-#                         'th_opportunity_ready_count': opportunity_count,
-#                         'th_block_css': False,
-#                         'th_opportunity_ready': False,
-#                         'th_stage_id': stage_ccs_id,
-#                     })
-#                 lst_reuse_id.append(rec.id)
-#             else:
-#                 val = {
-#                     'th_reuse_source': value_reuse.get('name_reuse', False),
-#                     'th_lead_id': rec.id,
-#                     'name': rec.partner_id.name,
-#                     'th_partner_id': rec.partner_id.id,
-#                     'th_phone': rec.phone,
-#                     'th_phone2': rec.th_phone2,
-#                     'th_email': rec.email_from,
-#                     'th_admissions_region_id': rec.th_admissions_region_id.id,
-#                     'th_admissions_station_id': rec.th_admissions_station_id.id,
-#                     'th_major_ids': rec.th_major_ids.ids,
-#                     'th_major_id': rec.th_major_id.id,
-#                     'th_team_id': rec.team_id.id,
-#                     'th_dividing_ring_id': th_ring_id.id if th_ring_id else False,
-#                     'th_ownership_id': rec.th_ownership_id.id,
-#                     'th_reuse_origin_ids': [(6, 0, rec.th_ccs_reuse_origin_ids.ids)],
-#                     'th_source_name': rec.th_source_name,
-#                     'th_source_code_ccs': th_source_code_css,
-#                     'th_source_code_reused': rec.th_ccs_source_code_reused,
-#                     'th_user_id': user_ids,
-#                     'th_partner_referred_id': rec.th_partner_referred_id.id if rec.th_partner_referred_id else False,
-#                     'th_origin_id': th_origin if th_origin else rec.th_origin_id.id,
-#                     'th_channel_id': rec.th_channel_id.id,
-#                     'th_source_group_id': rec.th_source_group_id.id,
-#                     'th_gender': rec.th_gender,
-#                     'th_title_id': rec.title.id,
-#                     'th_function': rec.function,
-#                     'th_place_of_birth_id': rec.th_place_of_birth_id.id,
-#                     'th_ethnicity_id': rec.th_ethnicity_id.id,
-#                     'th_birthday': rec.th_birthday,
-#                     'th_religion_id': rec.th_religion_id.id,
-#                     'th_street': rec.street,
-#                     'th_ward_id': rec.th_ward_id.id,
-#                     'th_district_id': rec.th_district_id.id,
-#                     'th_state_id': rec.th_state_id.id,
-#                     'th_country_id': rec.country_id.id,
-#                     'th_street_permanent': rec.th_street,
-#                     'th_ward_permanent_id': rec.th_ward_permanent_id.id,
-#                     'th_district_permanent_id': rec.th_district_permanent_id.id,
-#                     'th_state_permanent_id': rec.th_state_id.id,
-#                     'th_country_permanent_id': rec.th_country_id.id,
-#                     'th_opportunity_ready_count': opportunity_count,
-#                     'th_opportunity_ready': False,
-#                     'th_first_university_id': rec.th_origin_id.id if rec.th_origin_id else False,
-#                 }
-#                 val_list.append(val)
-#                 lst_reuse_id.append(rec.id)
-#             index = (index + 1) % len(value_reuse.get('user_reuse_id',False)) if th_type_divide == 'user' else 0
-#         new_css_lead = rec.env["ccs.lead"].sudo().with_context(crm_reuse=True).create(val_list)
-#         if lst_reuse_id:
-#             rec.env["crm.lead"].sudo().browse(lst_reuse_id).unlink()
-
+    # tái kho lên cskh từ kho
+    #     def th_create_ccs_lead(self, active_ids, value_reuse):
+    #         index = 0
+    #         user_ids = False
+    #         th_ring_id = self.env['th.dividing.ring'].browse(value_reuse.get('ring_id', False))
+    #         th_origin = value_reuse.get('id_origin', False)
+    #         stage_ccs_id = self.env.ref('th_crm.th_stage_lead24').id
+    #         th_source_code_css = value_reuse.get('th_source_code_css', False) if value_reuse.get('th_source_code_css', False) else False
+    #         th_type_divide = value_reuse.get('th_type', False)
+    #         opportunity_count = 0
+    #         lst_reuse_id = []
+    #         val_list = []
+    #         # active_ids = self.env['crm.lead'].sudo().search([('id', 'in', active_ids)])
+    #         active_ids.sudo().write({"th_check_unlink_record": True})
+    #         for rec in active_ids:
+    #             if th_type_divide == 'ring':
+    #                 user_ids = th_ring_id.action_assign_leads_dividing_ring()
+    #             elif th_type_divide == 'user':
+    #                 user_ids = value_reuse.get('user_reuse_id', False)[index]
+    #             query = """
+    #                 SELECT id,th_lead_id,th_opportunity_ready_count,th_origin_id FROM ccs_lead
+    #                 WHERE (th_phone = %(phone)s AND th_phone IS NOT NULL)
+    #                    OR (th_phone2 = %(phone2)s AND th_phone2 IS NOT NULL)
+    #                    AND th_origin_id = %(id_origin)s
+    #                 ORDER BY th_opportunity_ready_count DESC
+    #                 LIMIT 1;
+    #             """
+    #
+    #             params = {
+    #                 'phone': rec.phone if rec.phone else None,
+    #                 'phone2': rec.th_phone2 if rec.th_phone2 else None,
+    #                 'id_origin': value_reuse.get('id_origin', None)
+    #             }
+    #
+    #             self.env.cr.execute(query, params)
+    #             opportunity_count_max = self.env.cr.fetchone()
+    #
+    #             if opportunity_count_max:
+    #                 if opportunity_count_max[1] != None:
+    #                     continue
+    #                 if opportunity_count_max:
+    #                     opportunity_count = 0 if not opportunity_count_max[2] else opportunity_count_max[2]
+    #                     opportunity_count = opportunity_count + 1
+    #                 else:
+    #                     opportunity_count = 1
+    #                 if opportunity_count_max[3] == th_origin and opportunity_count_max[0] != None:
+    #                     self.env['ccs.lead'].sudo().browse(opportunity_count_max[0]).update({
+    #                         'th_opportunity_ready_count': opportunity_count,
+    #                         'th_block_css': False,
+    #                         'th_opportunity_ready': False,
+    #                         'th_stage_id': stage_ccs_id,
+    #                     })
+    #                 lst_reuse_id.append(rec.id)
+    #             else:
+    #                 val = {
+    #                     'th_reuse_source': value_reuse.get('name_reuse', False),
+    #                     'th_lead_id': rec.id,
+    #                     'name': rec.partner_id.name,
+    #                     'th_partner_id': rec.partner_id.id,
+    #                     'th_phone': rec.phone,
+    #                     'th_phone2': rec.th_phone2,
+    #                     'th_email': rec.email_from,
+    #                     'th_admissions_region_id': rec.th_admissions_region_id.id,
+    #                     'th_admissions_station_id': rec.th_admissions_station_id.id,
+    #                     'th_major_ids': rec.th_major_ids.ids,
+    #                     'th_major_id': rec.th_major_id.id,
+    #                     'th_team_id': rec.team_id.id,
+    #                     'th_dividing_ring_id': th_ring_id.id if th_ring_id else False,
+    #                     'th_ownership_id': rec.th_ownership_id.id,
+    #                     'th_reuse_origin_ids': [(6, 0, rec.th_ccs_reuse_origin_ids.ids)],
+    #                     'th_source_name': rec.th_source_name,
+    #                     'th_source_code_ccs': th_source_code_css,
+    #                     'th_source_code_reused': rec.th_ccs_source_code_reused,
+    #                     'th_user_id': user_ids,
+    #                     'th_partner_referred_id': rec.th_partner_referred_id.id if rec.th_partner_referred_id else False,
+    #                     'th_origin_id': th_origin if th_origin else rec.th_origin_id.id,
+    #                     'th_channel_id': rec.th_channel_id.id,
+    #                     'th_source_group_id': rec.th_source_group_id.id,
+    #                     'th_gender': rec.th_gender,
+    #                     'th_title_id': rec.title.id,
+    #                     'th_function': rec.function,
+    #                     'th_place_of_birth_id': rec.th_place_of_birth_id.id,
+    #                     'th_ethnicity_id': rec.th_ethnicity_id.id,
+    #                     'th_birthday': rec.th_birthday,
+    #                     'th_religion_id': rec.th_religion_id.id,
+    #                     'th_street': rec.street,
+    #                     'th_ward_id': rec.th_ward_id.id,
+    #                     'th_district_id': rec.th_district_id.id,
+    #                     'th_state_id': rec.th_state_id.id,
+    #                     'th_country_id': rec.country_id.id,
+    #                     'th_street_permanent': rec.th_street,
+    #                     'th_ward_permanent_id': rec.th_ward_permanent_id.id,
+    #                     'th_district_permanent_id': rec.th_district_permanent_id.id,
+    #                     'th_state_permanent_id': rec.th_state_id.id,
+    #                     'th_country_permanent_id': rec.th_country_id.id,
+    #                     'th_opportunity_ready_count': opportunity_count,
+    #                     'th_opportunity_ready': False,
+    #                     'th_first_university_id': rec.th_origin_id.id if rec.th_origin_id else False,
+    #                 }
+    #                 val_list.append(val)
+    #                 lst_reuse_id.append(rec.id)
+    #             index = (index + 1) % len(value_reuse.get('user_reuse_id',False)) if th_type_divide == 'user' else 0
+    #         new_css_lead = rec.env["ccs.lead"].sudo().with_context(crm_reuse=True).create(val_list)
+    #         if lst_reuse_id:
+    #             rec.env["crm.lead"].sudo().browse(lst_reuse_id).unlink()
 
     # def action_withdraw_profile(self):
     #     if self.th_withdraw_profile_id:
@@ -690,7 +644,7 @@ class CrmLead(models.Model):
         for i in range(0, all_lead_count, 100):
             lead_list.append(all_leads[i:i + 100])
         for data in lead_list:
-            data.with_delay(channel='root.operation').th_set_team()
+            data.with_delay().th_set_team()
 
 # cập nhật đội trong cơ hội
     def th_set_team(self):
@@ -704,50 +658,6 @@ class CrmLead(models.Model):
     # env['crm.lead'].th_refresh_sale_team(id user)
     def th_refresh_sale_team(self, user_id):
         user_leads = self.env['crm.lead'].search([('user_id','=',user_id)]).th_update_sale_team()
-
-    @api.model
-    def th_get_crm_team_ids_by_user(self, user):
-        """Lấy đội CRM của user, gồm:
-        - Team user là thành viên
-        - Team user là trưởng nhóm
-        """
-        if not user:
-            return []
-        # Lấy danh sách team của người phụ trách và trưởng nhóm
-        member_team_ids = user.crm_team_ids
-        leader_team_ids = self.env['crm.team'].sudo().search([
-            ('user_id', '=', user.id)
-        ])
-        # Trả về danh sách team người phụ trách và trưởng nhóm không bị trùng
-        return (member_team_ids | leader_team_ids).ids
-
-    @api.model
-    def th_sync_team_crm_user_ids_by_users(self, user_ids):
-        """Hàm đồng bộ lại đội nhóm trên Lead khi thay đổi thành viên trong Đội tư vấn"""
-        user_ids = list(set(user_ids or []))
-        if not user_ids:
-            return True
-        # Tìm danh sách user
-        users = self.env['res.users'].sudo().browse(user_ids).exists()
-        # Lấy ra lead để tìm kiếm
-        lead = self.env['crm.lead'].sudo().with_context(
-            th_test_import=True,
-            crm_create=True,
-        )
-
-        for user in users:
-            # Tìm danh sách cơ hội theo người phụ trách để cập nhật đội nhóm
-            leads = lead.search([
-                ('user_id', '=', user.id)
-            ])
-            # Nếu tìm thấy danh sách cơ hội thỏa mãn thì cập nhật lại đội nhóm mới tương ứng cho user phụ trách
-            if leads:
-                team_ids = self.th_get_crm_team_ids_by_user(user)
-                leads.write({
-                    'th_team_crm_user_ids': [(6, 0, team_ids)]
-                })
-
-        return True
 
 
     # @api.onchange('th_origin_id')
@@ -784,17 +694,24 @@ class CrmLead(models.Model):
     @api.onchange('user_id')
     def onchange_user_id(self):
         if self.user_id and self.user_id.id in self.env['th.dividing.ring'].search([]).mapped('th_user_ids').ids:
-            rings = self.env['th.dividing.ring'].search(
+            count = self.env['th.dividing.ring'].search_count(
                 [('th_user_ids', '=', self.user_id.id), ('th_origin_id', '=', self.th_origin_id.id),
                  ('th_is_crm_lead_dividing', '=', True)])
-            if len(rings) == 1:
-                self.th_dividing_ring_id = rings[0].id
-                return {'domain': {'th_dividing_ring_id': [('id', 'in', rings.ids)]}}
-            elif len(rings) > 1:
+            if count == 1:
+                self.th_dividing_ring_id = self.env['th.dividing.ring'].search(
+                    [('th_user_ids', '=', self.user_id.id), ('th_origin_id', '=', self.th_origin_id.id),
+                     ('th_is_crm_lead_dividing', '=', True)])
+                return {'domain': {'th_dividing_ring_id': [('id', 'in', self.env['th.dividing.ring'].search(
+                    [('th_user_ids', '=', self.user_id.id), ('th_origin_id', '=', self.th_origin_id.id),
+                     ('th_is_crm_lead_dividing', '=', True)]).ids)]}}
+            elif count > 1:
                 if not self.th_dividing_ring_id:
-                    self.th_dividing_ring_id = rings[0].id
-                    return {'domain': {'th_dividing_ring_id': [('id', 'in', rings[0].ids)]}}
-
+                    self.th_dividing_ring_id = self.env['th.dividing.ring'].search(
+                        [('th_user_ids', '=', self.user_id.id), ('th_origin_id', '=', self.th_origin_id.id),
+                         ('th_is_crm_lead_dividing', '=', True)], limit=1)
+                return {'domain': {'th_dividing_ring_id': [('id', 'in', self.env['th.dividing.ring'].search(
+                    [('th_user_ids', '=', self.user_id.id), ('th_origin_id', '=', self.th_origin_id.id),
+                     ('th_is_crm_lead_dividing', '=', True)]).ids)]}}
         else:
             self.th_dividing_ring_id = False
             self.team_id = False
@@ -897,7 +814,7 @@ class CrmLead(models.Model):
         is_crm_create = self.env.user.has_group('th_crm.th_group_crm_can_create') and not self.env.user.has_group('th_crm.th_group_admin_crm')
         if is_crm_create:
             values.pop('th_last_check', None)
-        # res = super(CrmLead, self).write(values)
+        res = super(CrmLead, self).write(values)
 
         if values.get('date_action_last', False) and len(values.keys()) == 1:
             return
@@ -916,11 +833,8 @@ class CrmLead(models.Model):
         #     for rec in self:
         #         self.env['th.student.profile'].browse(values.get('th_student_profile_id', False)).th_lead_id = rec.id
         if self._context.get('manual') and self._context.get('uid') not in [1,2]:
-            if values.get('date_action_last', False) and len(values.keys())==1:
-                pass
-            else:
-                for rec in self:
-                    values['th_duplicate_type'] = 'manual'
+            for rec in self:
+                values['th_duplicate_type'] = 'manual'
         if (not self._context.get('th_test_import', False) and not self._context.get('import_file', False)
             and ('description' in values and values.get('description') or 'th_status_detail_id' in values and values.get('th_status_detail_id'))):
             for rec in self:
@@ -933,21 +847,11 @@ class CrmLead(models.Model):
             need_user_id = True if (values.get('th_is_a_duplicate_opportunity') == False and rec.th_dividing_ring_id and not rec.user_id) else False
             # if rec.th_is_close_lead and not 'stage_id' in values:
             #     raise ValidationError("Cơ hội đã đóng! Vui lòng không chỉnh sửa")
-
-        # Khi xóa Người chăm sóc thì xóa luôn Đội nhóm
-        if 'user_id' in values and not values.get('user_id'):
-            values['th_team_crm_user_ids'] = [(5, 0, 0)]
-
         res = super(CrmLead, self.with_context(mail_create_nosubscribe=True, mail_post_autofollow=False)).write(values)
         if 'partner_id' in values:
             values['th_check_module'] = True
         if (values.get('th_dividing_ring_id') and not self.user_id) or (values.get('state') == 'transfer' and values.get('th_dividing_ring_id')):
-            user = self.env["res.users"].sudo().browse(self.th_dividing_ring_id.action_assign_leads_dividing_ring()).exists()
-            if user:
-                self.with_context(th_test_import=True).write({
-                    "user_id": user,
-                    "th_team_crm_user_ids": [(6, 0, self.th_get_crm_team_ids_by_user(user))]
-                })
+            self.with_context(th_test_import=True).user_id = self.th_dividing_ring_id.action_assign_leads_dividing_ring()
         # if 'user_id' in values:
         #     values['th_team_crm_user_ids'] = [(6, 0, self.env.user.crm_team_ids.ids)]
         for rec in self:
@@ -958,7 +862,8 @@ class CrmLead(models.Model):
                 # if values.get('th_tuition_handed') or values.get('th_fees') or values.get('th_admission_decision') or values.get('th_student_profile_id') or values.get('th_enrollment_list'):
                 #     if rec.th_auto_next_level().th_crm_level:
                 #         rec.with_context(th_test_import=True).stage_id = rec.th_auto_next_level().th_crm_level.id
-                list_get = ['th_tuition_handed', 'th_admission_decision', 'th_fees', 'th_student_profile_id', 'th_enrollment_list', 'th_check_admission']
+                list_get = ['th_tuition_handed', 'th_admission_decision', 'th_fees', 'th_student_profile_id',
+                            'th_enrollment_list']
                 # if values.get('th_tuition_handed') or values.get('th_fees') or values.get('th_admission_decision') or values.get('th_student_profile_id') or values.get('th_enrollment_list'):
                 if any(values.get(k) for k in list_get):
                     next_level = rec.th_auto_next_level().th_crm_level
@@ -968,34 +873,32 @@ class CrmLead(models.Model):
                     exist_lead = self.env['crm.lead'].sudo().search(
                         [('id', '!=', rec.id), ('th_origin_id', '=', rec.th_origin_id.id),
                          ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False)])
-                    if len(exist_lead)>1:
-                        exist_lead_filtered = exist_lead.filtered(lambda l: not l.th_is_close_lead)[:1]
-                        # exist_lead = self.env['crm.lead'].sudo().search(
-                        #     [('id', '!=', rec.id), ('th_origin_id', '=', rec.th_origin_id.id),
-                        #      ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False), ('th_is_close_lead', '=', False)])
-                        if not exist_lead_filtered:
-                            exist_lead_filtered = exist_lead[:1]
-                            # exist_lead = self.env['crm.lead'].sudo().search(
-                            #     [('id', '!=', rec.id), ('th_origin_id', '=', rec.th_origin_id.id),
-                            #      ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False)],limit=1)
-                        exist_lead = exist_lead_filtered
+                    if len(exist_lead) > 1:
+                        exist_lead = self.env['crm.lead'].sudo().search(
+                            [('id', '!=', rec.id), ('th_origin_id', '=', rec.th_origin_id.id),
+                             ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False),
+                             ('th_is_close_lead', '=', False)])
+                        if not exist_lead:
+                            exist_lead = self.env['crm.lead'].sudo().search(
+                                [('id', '!=', rec.id), ('th_origin_id', '=', rec.th_origin_id.id),
+                                 ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False)],
+                                limit=1)
                     if exist_lead:
                         msg = (" Cơ hội này đã trùng với cơ hội %s Số điện thoại: %s" % (exist_lead.name, exist_lead.partner_id.phone))
-                        # rec.message_post(body=msg)
+                        rec.message_post(body=msg)
                         # rec.with_context(th_test_import=True).th_is_a_duplicate_opportunity = True
-                        rec.th_check_condition_lead(exist_lead, rec)
-                        self.env['bus.bus'].sudo()._sendone(
+                        self.env['bus.bus']._sendone(
                             self.env.user.partner_id,
                             "simple_notification",
                             {
                                 "title": "Warning",
                                 "message": msg,
                                 'sticky': True,
-                                "warning": True
+                                "warning": False
                             }
                         )
                 if values.get('user_id', ''):
-                    rec.th_team_crm_user_ids = [(6, 0, self.th_get_crm_team_ids_by_user(rec.user_id))]
+                    rec.th_team_crm_user_ids = [(6, 0, rec.user_id.crm_team_ids.ids)]
                 if values.get('th_partner_referred_id', ''):
                     rec.th_check_partner_referred = True
                 # keys = [
@@ -1022,16 +925,12 @@ class CrmLead(models.Model):
     #         'res_id': self.th_student_profile_id.id,
     #         'domain': [('id', '=', self.th_student_profile_id.id)],
     #     }
-
     def change_admission(self):
         for rec in self:
             rec.th_check_admission = True
-            next_level = rec.th_auto_next_level()
-            if next_level and next_level.th_crm_level:
-                rec.stage_id = next_level.th_crm_level.id
+            if rec.th_auto_next_level():
+                rec.stage_id = rec.th_auto_next_level().th_crm_level.id
         return True
-
-
 
     def _get_lead_sale_order_domain(self):
         return [('state', 'not in', ('sent', 'cancel'))]
@@ -1083,7 +982,6 @@ class CrmLead(models.Model):
     #                     },
     #     }
 
-
     # Thu hồi về kho
     def th_archive_lead(self, data):
         # val = {
@@ -1113,8 +1011,8 @@ class CrmLead(models.Model):
         for i in range(0, len(self.ids), 100):
             lead_crm.append(self[i:i + 100])
         for data in lead_crm:
-            group_divide_action = (self.sudo().delayable(channel='root.maintenance').th_archive_lead(data))
-            group_done = (self.delayable(channel='root.operation').th_finish_divide_lead())
+            group_divide_action = (self.sudo().delayable().with_delay().th_archive_lead(data))
+            group_done = (self.delayable().th_finish_divide_lead())
             chain(group_divide_action, group_done).delay()
             # self.sudo().with_delay().th_archive_lead(data)
         return {
@@ -1159,7 +1057,6 @@ class CrmLead(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-
             # Sinh UUID cho bản ghi mới nếu chưa có
             if not vals.get('th_uuid'):
                 vals['th_uuid'] = str(uuid4())
@@ -1227,7 +1124,7 @@ class CrmLead(models.Model):
             #     vals['user_id'] = person_in_charge
             if not vals.get('th_dividing_ring_id', False) and not vals.get('user_id', False):
                 vals['user_id'] = self.env.user.id
-                vals['th_team_crm_user_ids'] = [(6, 0, self.th_get_crm_team_ids_by_user(self.env.user))]
+                vals['th_team_crm_user_ids'] = [(6, 0, self.env.user.crm_team_ids.ids)]
 
             if self._context.get('import_file'):
                 vals['th_ownership_id'] = self.env.user.th_ownership_id.id
@@ -1248,6 +1145,8 @@ class CrmLead(models.Model):
             for rec in res:
                 if self._context.get('th_test_import', False):
                     return res
+                # if rec.th_ownership_id.th_is_sync and not self._context.get('aff_crm_lead', False):
+                #     rec.setup_data_crm(res)
                 if rec.th_origin_id:
                     exist_lead_ccs = self.env['ccs.lead'].sudo().search(
                         [('th_origin_id', '=', rec.th_origin_id.id), ('th_lead_id', '!=', rec.id),('th_lead_id', '=', False),
@@ -1259,35 +1158,50 @@ class CrmLead(models.Model):
                         exist_lead_ccs = exist_lead_ccs - create_ccs
                     if exist_lead_ccs:
                         for record in exist_lead_ccs:
-                            record.unlink()
+                            record.th_block_css = True
+                            msg = ("Cơ hội này đã bị block vì đã có cơ hội mới %s" % rec.name)
+                            record.message_post(body=msg)
+                    # won_stage_id = self.env['crm.stage'].search([('is_won', '=', True)], limit=1).id
                     exist_lead = self.env['crm.lead'].sudo().search(
                         [('id', '!=', rec.id), ('th_origin_id', '=', rec.th_origin_id.id),
-                         ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False)])
-                    if len(exist_lead)>1:
-                        exist_lead_filtered = exist_lead.filtered(lambda l: not l.stage_id.is_won)[:1]
-                        if not exist_lead_filtered:
-                            exist_lead_filtered = exist_lead.filtered(lambda l: not l.th_is_close_lead)[:1]
-                        if not exist_lead_filtered:
-                            exist_lead_filtered = exist_lead[:1]
-                        exist_lead = exist_lead_filtered
+                         ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False),
+                         ('stage_id.is_won', '=', False)], limit=1)
+                    if not exist_lead:
+                        exist_lead = self.env['crm.lead'].sudo().search(
+                            [('id', '!=', rec.id), ('th_origin_id', '=', rec.th_origin_id.id),
+                             ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False),
+                             ('th_is_close_lead', '=', False)], limit=1)
+                    if len(exist_lead) > 1:
+                        exist_lead = self.env['crm.lead'].sudo().search(
+                            [('id', '!=', rec.id), ('th_origin_id', '=', rec.th_origin_id.id),
+                             ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False),
+                             ('th_is_close_lead', '=', False)], limit=1)
+                        if not exist_lead:
+                            exist_lead = self.env['crm.lead'].sudo().search(
+                                [('id', '!=', rec.id), ('th_origin_id', '=', rec.th_origin_id.id),
+                                 ('partner_id', '=', rec.partner_id.id), ('th_is_a_duplicate_opportunity', '=', False)],
+                                limit=1)
                     if exist_lead:
                         msg = (" Cơ hội này đã trùng với cơ hội %s, \n\n Số điện thoại: %s" % (exist_lead.name, exist_lead.partner_id.phone))
-                        # rec.message_post(body=msg)
+                        rec.message_post(body=msg)
                         rec.th_duplicate_description = msg
-                        rec.th_check_condition_lead(exist_lead, rec)
-                        self.env['bus.bus'].sudo()._sendone(
-                            (self._cr.dbname, 'res.partner', self.env.user.partner_id.id),
-                            'simple_notification',
+                        # rec.with_context(th_test_import=True).th_is_a_duplicate_opportunity = True
+                        self.env['bus.bus']._sendone(
+                            self.env.user.partner_id,
+                            "simple_notification",
                             {
-
-                                'title': 'Kiểm tra kết nối thành công!',
-                                'message': msg,
+                                "title": "Warning",
+                                "message": msg,
                                 'sticky': True,
-                                'warning': False
-                            })
+                                "warning": False
+                            }
+                        )
+                        rec.th_check_condition_lead(exist_lead, rec)
                     if not exist_lead and rec.th_dividing_ring_id and not rec.user_id:
                         rec.user_id = rec.th_dividing_ring_id.action_assign_leads_dividing_ring()
-                        rec.th_team_crm_user_ids = [(6, 0, self.th_get_crm_team_ids_by_user(rec.user_id))]
+
+                        rec.th_team_crm_user_ids = [(6, 0, rec.user_id.crm_team_ids.ids)]
+
         except Exception as e:
             print(e)
 
@@ -1532,20 +1446,6 @@ class CrmLead(models.Model):
     #         })
     #         return True
 
-    # def action_refresh_level(self):
-    #     for res in self:
-    #         if res.order_ids:
-    #             for rec in res.order_ids:
-    #                 if rec.opportunity_id and rec.opportunity_id.th_auto_next_level():
-    #                     rec.with_user(self.env.ref('base.user_root')).opportunity_id.sudo().stage_id = rec.opportunity_id.th_auto_next_level().th_crm_level.id
-    #                 for inv in rec.invoice_ids:
-    #                     if inv.th_payment_status in ['partial', 'paid', 'over_payment'] and not inv.th_receive_amount and inv.move_type == 'out_invoice':
-    #                         inv.th_receive_amount = inv.amount_total
-    #                     elif inv.th_payment_status in ['partial', 'paid', 'over_payment'] and not inv.th_refund_amount and inv.move_type == 'out_refund':
-    #                         inv.th_refund_amount = inv.amount_total
-    #         if res.th_student_profile_id and res.th_auto_next_level():
-    #             res.with_user(self.env.ref('base.user_root')).sudo().stage_id = res.th_auto_next_level().th_crm_level.id
-
 # tạo mới đơn hàng từ form cơ hội CRM,mặc định tạo đơn sẽ là đơn tổng hợp, có thể tạo nhiều đơn hàng
     def action_sale_quotations_new(self):
         domain = json.dumps([('categ_id', 'in', self.env['product.category'].search(
@@ -1609,10 +1509,8 @@ class CrmLead(models.Model):
             accounts = accounts.sudo()
             sale_order = self.env['sale.order'].sudo().search([('opportunity_id', '=', self.id)])
             level = self.env['th.level.condition']
-
             if rec.sudo().stage_id.is_won:
                 return level
-
             th_type_condition = self._get_invoice_condition(accounts, sale_order)
             if th_type_condition is None:  # nghĩa là cần dừng
                 return level
@@ -1653,9 +1551,9 @@ class CrmLead(models.Model):
                 if has_tuition_order and has_fee_order:
                     if accounts and len(all_paid) == len(accounts):
                         th_type_condition = 'handed_over_full'
-                    elif some_paid:
+                    elif any(accounts.filtered(lambda d: d.th_payment_status in ('partial', 'paid', 'over_payment'))):
                         th_type_condition = 'handed_over_partial_tuition'
-                    elif all_unpaid:
+                    elif all(accounts.filtered(lambda d: d.th_payment_status in ['not_paid', False] and d.move_type == 'out_invoice')):
                         th_type_condition = 'no_order'
                 # Khi chưa đủ đơn học phí + lệ phí
                 else:
@@ -1664,6 +1562,7 @@ class CrmLead(models.Model):
                     elif all_unpaid:
                         th_type_condition = 'no_order'
         return th_type_condition
+
 
     # Kiểm tra hồ sơ
     def _get_profile_condition(self, rec):
@@ -1730,7 +1629,7 @@ class CrmLead(models.Model):
                     # old_lead.sudo().with_context(crm_create=True).th_student_profile_id.sudo().active = False
                     if old_lead.th_storage:
                         old_lead.sudo().with_context(crm_create=True).th_storage = False
-                    old_note_ids = old_lead.sudo().message_ids.sorted(key = lambda x: x.id, reverse=False)
+                    old_note_ids = old_lead.sudo().message_ids
                     # lognote cũ thêm vào con mới thắng
                     for note in old_note_ids:
                         note_new = note.copy()
@@ -1743,18 +1642,6 @@ class CrmLead(models.Model):
                                 new_track_value = tracking.copy()
                                 track_list.append(new_track_value.id)
                         note_new.sudo().tracking_value_ids = [(6, 0, track_list)]
-                    # Xóa Lognote "Lead/Cơ hội được tạo" cuối cùng
-                    last_log_message = self.env['mail.message'].sudo().search([
-                        ('model', '=', new_lead._name),
-                        ('res_id', '=', new_lead.id),
-                    ], order="id asc", limit=1)
-                    if last_log_message:
-                        last_log_message.unlink()
-                    # Thêm Lognote "Lead/Cơ hội được tạo" thông báo cơ hội được tạo sau khi thêm lịch sử Lognote cũ
-                    new_lead.message_post(body="Lead/Cơ hội được tạo")
-                    # Lognote thông báo cơ hội trùng
-                    msg = (" Cơ hội này đã trùng với cơ hội %s Số điện thoại: %s" % (old_lead.name, old_lead.partner_id.phone))
-                    new_lead.message_post(body=msg)
                     msg1 = ("Cơ hội mới vào theo check trùng ma trận, cơ hội này đã bị xử thua!")
                     msg2 = ("Cơ hội mới vào theo check trùng ma trận - cơ hội được xử thắng!")
                     old_lead.with_context(th_test_import=True, crm_create=True).with_user(
@@ -1772,6 +1659,8 @@ class CrmLead(models.Model):
                     #             'th_crm_lead_source_id': old_lead.id}
                     # vals_new = {'th_dup_state': 'processed', 'th_selection_dup_result': 'keep',
                     #             'th_crm_lead_source_id': old_lead.id}
+                    if new_lead.th_description:
+                        des += Markup(f"\n Mô tả của cơ hội {new_lead.name}:\n" + new_lead.th_description)
                     # vals = {'th_major_ids': [(6, 0, new_lead.th_major_ids.ids)],
                     #         'stage_id': new_lead.stage_id.id,
                     #         'th_major_id': new_lead.th_major_id.id,
@@ -1794,8 +1683,6 @@ class CrmLead(models.Model):
                     #         'user_id': new_lead.user_id.id,
                     #         'th_self_lead': new_lead.th_self_lead,
                     #         }
-                    if new_lead.th_description:
-                        des += Markup(f"\n Mô tả của cơ hội {new_lead.name}:\n" + new_lead.th_description)
                     for old in old_lead:
                         vals_history = {'th_name_lead_lose': old.name,
                                         'th_ownership_id': old.th_ownership_id.id,
@@ -1825,7 +1712,7 @@ class CrmLead(models.Model):
                                         }
                 # data.append([new_lead.th_crm_lead_b2b_id, vals_new])
                 # data.append([old_lead.th_crm_lead_b2b_id, vals_old])
-                #
+
                 # vals['th_description'] = old_lead.th_description if not des else Markup(
                 #     old_lead.th_description or '') + des
                 # vals['th_ownership_id'] = ownership
@@ -1844,16 +1731,16 @@ class CrmLead(models.Model):
             else:
                 if old_lead.th_is_close_lead or old_lead.stage_id.is_won:
                     new_lead.with_context(th_test_import=True, crm_create=True).sudo().write({'th_dup_need_admin': True,
-                                                                                          'th_is_a_duplicate_opportunity':True,
+                                                                                          'th_is_a_duplicate_opportunity': True,
                                                                                           'th_duplicate_type': 'no_results'})
                 new_lead.with_context(th_test_import=True, crm_create=True).sudo().write({'th_is_a_duplicate_opportunity': True,
                                                                                           'th_duplicate_type': 'no_results'})
-                # new_lead.with_context(th_test_import=True, crm_create=True).sudo().write({'th_is_a_duplicate_opportunity':True})
+                # new_lead.with_context(th_test_import=True, crm_create=True).sudo().write({'th_is_a_duplicate_opportunity': True})
                 # new_lead.with_context(th_test_import=True, crm_create=True).sudo().write({'th_duplicate_type': 'no_results'})
-                # data.append(
-                #     [new_lead.th_crm_lead_b2b_id, {'th_dup_state': 'processing', 'th_crm_lead_source_id': old_lead.id}])
-                # data.append(
-                #     [old_lead.th_crm_lead_b2b_id, {'th_dup_state': 'processing', 'th_crm_lead_source_id': old_lead.id}])
+            # data.append(
+            #     [new_lead.th_crm_lead_b2b_id, {'th_dup_state': 'processing', 'th_crm_lead_source_id': old_lead.id}])
+            # data.append(
+            #     [old_lead.th_crm_lead_b2b_id, {'th_dup_state': 'processing', 'th_crm_lead_source_id': old_lead.id}])
             # if data and new_lead.th_ownership_id.th_is_sync:
             #     # return True
             #     server_api = self.env['th.api.server'].search([('state', '=', 'deploy'), ('th_type', '=', 'aff')], limit=1, order='id desc')
@@ -1863,6 +1750,7 @@ class CrmLead(models.Model):
             #     db = server_api.th_db_api
             #     uid_api = server_api.th_uid_api
             #     password = server_api.th_password
+            #
             #     lead_id = result_apis.execute_kw(db, uid_api, password, 'crm.lead', 'th_write_condition', [[], data])
                 return
         except Exception as e:
@@ -1928,7 +1816,8 @@ class CrmLead(models.Model):
     def _compute_readonly_domain(self):
         for rec in self:
             if not self._context.get('view_b2b', False):
-                rec.readonly_domain = json.dumps(['|', ('th_is_a_duplicate_opportunity', '=', True), ('th_is_close_lead', '=', True)])
+                rec.readonly_domain = json.dumps(
+                    ['|', ('th_is_a_duplicate_opportunity', '=', True), ('th_is_close_lead', '=', True)])
             else:
                 rec.readonly_domain = False
 
@@ -2160,7 +2049,7 @@ class CrmLead(models.Model):
             rec.th_duplicate_type = 'manual'
             log_note = _("Đã phân xử thành công")
             self.message_post(body=log_note)
-            self.env['bus.bus'].sudo()._sendone(
+            self.env['bus.bus']._sendone(
                 self.env.user.partner_id,
                 "simple_notification",
                 {

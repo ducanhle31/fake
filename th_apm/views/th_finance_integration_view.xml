@@ -25,7 +25,7 @@
                         </group>
                         <group>
                             <field name="th_company_name" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
-                            <field name="th_vat_number" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_vat_number" attrs="{'invisible': [('th_vat_type', '=', False)], 'required': [('th_vat_type', '=', 'company')]}"/>
                             <field name="th_budget_unit_code" attrs="{'invisible': [('th_vat_type', '!=', 'company')]}"/>
                             <field name="th_company_address" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
                             <field name="th_citizen_id" attrs="{'invisible': [('th_vat_type', '!=', 'personal')]}"/>
@@ -63,7 +63,7 @@
                         </group>
                         <group>
                             <field name="th_company_name" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
-                            <field name="th_vat_number" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_vat_number" attrs="{'invisible': [('th_vat_type', '=', False)], 'required': [('th_vat_type', '=', 'company')]}"/>
                             <field name="th_budget_unit_code" attrs="{'invisible': [('th_vat_type', '!=', 'company')]}"/>
                             <field name="th_company_address" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
                             <field name="th_citizen_id" attrs="{'invisible': [('th_vat_type', '!=', 'personal')]}"/>
@@ -102,7 +102,7 @@
                         </group>
                         <group>
                             <field name="th_company_name" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
-                            <field name="th_vat_number" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
+                            <field name="th_vat_number" attrs="{'invisible': [('th_vat_type', '=', False)], 'required': [('th_vat_type', '=', 'company')]}"/>
                             <field name="th_budget_unit_code" attrs="{'invisible': [('th_vat_type', '!=', 'company')]}"/>
                             <field name="th_company_address" attrs="{'invisible': [('th_vat_type', '!=', 'company')], 'required': [('th_vat_type', '=', 'company')]}"/>
                             <field name="th_citizen_id" attrs="{'invisible': [('th_vat_type', '!=', 'personal')]}"/>

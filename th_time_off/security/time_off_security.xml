@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <function name="write" model="ir.model.data">
-        <function name="search" model="ir.model.data">
-            <value eval="[('module', '=', 'hr_holidays'), ('name', '=', 'hr_leave_rule_user_read')]"/>
-        </function>
-        <value eval="{'noupdate': False}"/>
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'hr_holidays'), ('name', '=', 'hr_leave_rule_user_read')]"/>
+            </function>
+            <value eval="{'noupdate': False}"/>
     </function>
 
     <record id="hr_holidays.hr_leave_rule_user_read" model="ir.rule">
@@ -16,10 +16,10 @@
     </record>
 
     <function name="write" model="ir.model.data">
-        <function name="search" model="ir.model.data">
-            <value eval="[('module', '=', 'hr_holidays'), ('name', '=', 'hr_leave_rule_user_read')]"/>
-        </function>
-        <value eval="{'noupdate': True}"/>
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'hr_holidays'), ('name', '=', 'hr_leave_rule_user_read')]"/>
+            </function>
+            <value eval="{'noupdate': True}"/>
     </function>
 
     <data noupdate="0">

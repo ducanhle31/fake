@@ -13,7 +13,6 @@ from . import account_account
 from . import account_journal_group
 from . import th_print_payment
 from . import th_receipt_expenditure_book
-from . import res_config_settings
 from . import account_journal
 from . import res_partner
 from . import th_account_statement

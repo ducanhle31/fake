@@ -10,83 +10,47 @@ class AccountMove(models.Model):
         super()._compute_th_payment_status()
         for move in self:
             # Trigger đồng bộ ngày xuất Hóa đơn GTGT lên E2 khi:
-            # th_payment_status = 'paid'/'over_payment' VÀ th_vat_invoice_date có giá trị
-            if move.th_payment_status in ('paid', 'over_payment') and move.th_vat_invoice_date and not move.th_invoice_date_synced:
+            # th_payment_status = 'paid' VÀ th_vat_invoice_date có giá trị
+            if move.th_payment_status == 'paid' and move.th_vat_invoice_date and not move.th_invoice_date_synced:
                 move._th_trigger_sync_vat_invoice_to_e2()
 
-    def write(self, vals):
-        # Kiểm tra context để tránh vòng lặp vô tận
-        if self._context.get('th_sync_vat'):
-            return super(AccountMove, self).write(vals)
-
-        # Lưu giá trị cũ trước khi ghi đè
-        old_data = {move.id: {'date': move.th_vat_invoice_date, 'type': move.th_vat_invoice_type} for move in self}
-        res = super(AccountMove, self).write(vals)
-
-        for move in self:
-            # CHỈ ÁP DỤNG VỚI HÓA ĐƠN TỪ SÀN TMĐT (ecm_type có giá trị)
-            if not move.ecm_type:
-                continue
-
-            # Trường hợp 1: Nếu trường “Hóa đơn GTGT” có giá trị là “Từ chối” -> Ưu tiên đồng bộ trạng thái "Từ chối" và lý do
-            if 'th_vat_invoice_type' in vals and vals.get('th_vat_invoice_type') == 'rejected':
-                move.with_context(th_sync_vat=True).sudo().write({'th_invoice_date_synced': False})
-                move.invalidate_recordset(['th_invoice_date_synced'])
-                move._th_trigger_sync_vat_invoice_to_e2(status_override='rejected')
-            elif 'th_rejection_reason' in vals and move.th_vat_invoice_type == 'rejected':
-                move._th_trigger_sync_vat_invoice_to_e2(status_override='rejected')
-
-            # Trường hợp 2: Nếu sửa ngày thành rỗng (mà không phải đang từ chối) -> đồng bộ trạng thái “Nháp”
-            elif 'th_vat_invoice_date' in vals and not vals.get('th_vat_invoice_date') and old_data.get(move.id, {}).get('date'):
-                move.with_context(th_sync_vat=True).sudo().write({'th_invoice_date_synced': False})
-                move.invalidate_recordset(['th_invoice_date_synced'])
-                move._th_trigger_sync_vat_invoice_to_e2(status_override='draft')
-            
-            # Trường hợp 3: Chuyển sang "Điều chỉnh" (draft) -> đồng bộ trạng thái “Nháp” (draft)
-            elif 'th_vat_invoice_type' in vals and vals.get('th_vat_invoice_type') == 'draft':
-                move.with_context(th_sync_vat=True).sudo().write({'th_invoice_date_synced': False})
-                move.invalidate_recordset(['th_invoice_date_synced'])
-                move._th_trigger_sync_vat_invoice_to_e2(status_override='draft')
-
-            # Trường hợp 4: Chuyển sang "Đã phát hành" (completed) hoặc cập nhật ngày khi đang phát hành -> Đồng bộ completed
-            elif ('th_vat_invoice_type' in vals and vals.get('th_vat_invoice_type') == 'completed') or \
-                 ('th_vat_invoice_date' in vals and vals.get('th_vat_invoice_date') and move.th_vat_invoice_type == 'completed'):
-                move.with_context(th_sync_vat=True).sudo().write({'th_invoice_date_synced': False})
-                move.invalidate_recordset(['th_invoice_date_synced'])
-                if move.th_payment_status in ('paid', 'over_payment') and move.th_vat_invoice_date:
-                    move._th_trigger_sync_vat_invoice_to_e2()
-
-        return res
-
-    def _th_trigger_sync_vat_invoice_to_e2(self, status_override=None):
+    def _th_trigger_sync_vat_invoice_to_e2(self):
         """
-        Trigger đồng bộ ngày xuất hóa đơn GTGT lên E2.
-        status_override: Nếu có giá trị, sẽ dùng làm trạng thái gửi đi thay vì mặc định 'completed'.
+        Trigger đồng bộ ngày xuất hóa đơn GTGT lên E2 khi:
+        - th_payment_status = 'paid' (đã thanh toán đầy đủ)
+        - th_vat_invoice_date có giá trị (đã chọn ngày xuất HĐ GTGT)
+        - Chưa từng gọi API trước đó (th_invoice_date_synced = False)
+
+        Chỉ áp dụng với hóa đơn từ sàn TMĐT.
         """
         for move in self:
-            # Chỉ xử lý hóa đơn bán (out_invoice) và hóa đơn từ sàn TMĐT
-            if move.move_type != 'out_invoice' or not move.ecm_type:
+            # Chỉ xử lý hóa đơn bán (out_invoice)
+            if move.move_type != 'out_invoice':
                 continue
 
-            # Kiểm tra đơn hàng liên quan
+            # Chỉ xử lý khi chưa được đồng bộ
+            if move.th_invoice_date_synced:
+                continue
+
+            # Kiểm tra điều kiện: thanh toán đầy đủ + có ngày xuất HĐ GTGT
+            if move.th_payment_status != 'paid' or not move.th_vat_invoice_date:
+                continue
+
+            # Kiểm tra đơn hàng từ sàn TMĐT (ecm_type có giá trị)
             sale_order = self.env['sale.order'].search(
                 [('invoice_ids', 'in', move.ids)], limit=1
             )
-            if not sale_order or not sale_order.ecm_type or not sale_order.th_order_ecm_id:
+            if not sale_order or not sale_order.ecm_type:
                 continue
 
-            sync_status = status_override or "completed"
-            
-            if not status_override:
-                if move.th_payment_status not in ('paid', 'over_payment') or not move.th_vat_invoice_date or move.th_invoice_date_synced:
-                    continue
+            # Kiểm tra có ID trên E2 (th_order_vmc_id)
+            if not sale_order.th_order_vmc_id:
+                continue
 
             payload = {
                 "order_sambala_id": sale_order.id,
-                "status": sync_status
+                "status": "completed"
             }
-            if sync_status == 'rejected':
-                payload["reject_note"] = move.th_rejection_reason or ""
 
             # Gọi API đồng bộ lên E2
             self._th_call_api_sync_vat_invoice_to_e2(move, sale_order, payload)
@@ -117,22 +81,29 @@ class AccountMove(models.Model):
             headers = {
                 "api-key": th_api.th_api_key,
                 "username": th_api.th_user_api,
-                "Content-Type": "application/json",
-                "User-Agent": "PostmanRuntime/7.32.3"
+                "Content-Type": "application/json"
             }
 
-            url = f"{th_api.th_url_api}{th_api.th_api_root}/invoice/update_status"
+            url = f"{th_api.th_url_api}{th_api.th_api_root}/api/v1/invoice/update_status"
 
             response = requests.post(url, json=payload, headers=headers, timeout=30)
             response.raise_for_status()
 
-            res_json = None
-            try:
-                res_json = response.json()
-            except Exception:
-                pass
+            res_json = response.json()
+            if res_json.get('state') == 'success':
+                # Đánh dấu đã đồng bộ
+                move.sudo().write({'th_invoice_date_synced': True})
 
-            if isinstance(res_json, dict) and res_json.get('state') == 'error':
+                self.env['th.log.api'].create({
+                    'state': 'success',
+                    'th_model': 'account.move',
+                    'th_description': f'Đồng bộ ngày xuất hóa đơn lên E2 thành công. order_e2_id: {sale_order.th_order_vmc_id}',
+                    'th_input_data': str(payload),
+                    'th_function_call': '_th_call_api_sync_vat_invoice_to_e2',
+                    'th_record_id': move.id,
+                })
+                return True
+            else:
                 error_msg = res_json.get('message', 'Lỗi không xác định từ E2')
                 self.env['th.log.api'].create({
                     'state': 'error',
@@ -144,24 +115,16 @@ class AccountMove(models.Model):
                 })
                 return False
 
-            move.sudo().write({'th_invoice_date_synced': True})
-
-            self.env['th.log.api'].create({
-                'state': 'success',
-                'th_model': 'account.move',
-                'th_description': f'Đồng bộ ngày xuất hóa đơn lên E2 thành công. order_e2_id: {sale_order.th_order_vmc_id}',
-                'th_input_data': str(payload),
-                'th_function_call': '_th_call_api_sync_vat_invoice_to_e2',
-                'th_record_id': move.id,
-            })
-            return True
-
         except requests.exceptions.RequestException as e:
             self.env['th.log.api'].create({
                 'state': 'error',
                 'th_model': 'account.move',
                 'th_description': f'Lỗi gọi API đồng bộ ngày xuất hóa đơn lên E2: {str(e)}',
-                'th_input_data': str(payload),
+                'th_input_data': {
+                    'invoice_id': move.id,
+                    'order_id': sale_order.id,
+                    'th_order_vmc_id': sale_order.th_order_vmc_id,
+                },
                 'th_function_call': '_th_call_api_sync_vat_invoice_to_e2',
                 'th_record_id': move.id,
             })
@@ -171,7 +134,11 @@ class AccountMove(models.Model):
                 'state': 'error',
                 'th_model': 'account.move',
                 'th_description': f'Lỗi hệ thống khi đồng bộ ngày xuất hóa đơn lên E2: {str(e)}',
-                'th_input_data': str(payload),
+                'th_input_data': {
+                    'invoice_id': move.id,
+                    'order_id': sale_order.id,
+                    'th_order_vmc_id': sale_order.th_order_vmc_id,
+                },
                 'th_function_call': '_th_call_api_sync_vat_invoice_to_e2',
                 'th_record_id': move.id,
             })

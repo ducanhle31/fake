@@ -1,9 +1,9 @@
 import re
 from odoo import models, fields, api
 from odoo.exceptions import ValidationError
-# regex tìm chuỗi bắt đầu bằng INV theo sau là 9-13 ký tự số
+
 INVOICE_REGEX = re.compile(
-    r'INV(?:\D*\d){9,13}',
+    r'INV\d{4}\d+',
     re.IGNORECASE
 )
 
@@ -21,15 +21,7 @@ class ThAccountStatement(models.Model):
     th_reference_invoice = fields.Char(string="Mã tham chiếu hóa đơn", compute="_compute_th_reference_invoice", store=True, index=1, tracking=True)
     th_account_invoice_ids = fields.Many2many(comodel_name="account.move", string="Hóa đơn", tracking=True)
     th_note = fields.Text(string="Ghi chú", tracking=True)
-    th_receipt_number = fields.Char(string="Số phiếu thu", tracking=True)
-    # Đơn vị sử dụng - lấy theo sổ nhật ký để phân tách sao kê theo đơn vị trưởng
-    th_origin_id = fields.Many2one(
-        comodel_name='th.origin',
-        string='Đơn vị',
-        related='th_account_journal_id.th_origin_id',
-        store=True,
-        index=True,
-    )
+    th_receipt_number = fields.Integer(string="Số phiếu thu", default=0, tracking=True)
     state = fields.Selection(
         selection=[
             ("draft","Nháp"),
@@ -65,14 +57,10 @@ class ThAccountStatement(models.Model):
     def _compute_th_reference_invoice(self):
         for rec in self:
             rec.th_reference_invoice = False
-
             desc = rec.th_description or ''
             match = INVOICE_REGEX.search(desc)
-            # Nếu tìm thấy mã tham chiếu hóa đơn
             if match:
-                # loại bỏ ký tự không phải số
-                invoice = re.sub(r'\D', '', match.group(0))
-                rec.th_reference_invoice = f'INV{invoice}'
+                rec.th_reference_invoice = match.group(0)
 
     # Hàm đánh dấu hàng loạt trạng thái liên kết hóa đơn là chưa xác định
     def action_undefined_state_link_invoice(self):
@@ -82,7 +70,12 @@ class ThAccountStatement(models.Model):
         ).write({"th_state_link_invoice": "undefined", "th_link_status": False})
 
 
-
+    # Hàm kiểm tra số phiếu thu không được phép nhập < 0
+    @api.constrains("th_receipt_number")
+    def _constrains_th_receipt_number(self):
+        for rec in self:
+            if rec.th_receipt_number < 0:
+                raise ValidationError("Số phiếu thu không được < 0")
 
     # Sửa logic hàm create
     @api.model

@@ -81,6 +81,8 @@ class MaintenanceEquipment(models.Model):
     th_currency_id = fields.Many2one('res.currency', readonly=True, default=lambda x: x.env.company.currency_id)
     th_asset_type = fields.Many2one('th.asset.type', string="Loại tài sản", related='category_id.th_asset_type_id',
                                     store=True)
+    # Xử dụng check category là sim thẻ để hiển thị trạng thái thiết bị trên view
+    th_report_template = fields.Selection(related='category_id.th_report_template', string="Mẫu báo cáo kiểm kê", store=True)
     th_owner_equipment_id = fields.Many2one('th.owner.equipment', string="Quyền sở hữu", tracking=True)
     # th_department_owner_id = fields.Many2one('hr.department', 'Phòng ban sở hữu')
     th_employee_code = fields.Char(string='Mã nhân viên', compute="_compute_th_employee_code")
@@ -314,12 +316,11 @@ class MaintenanceEquipment(models.Model):
                 emp = self.env['hr.employee'].browse(emp_id)
                 if emp.exists() and emp.department_id:
                     vals['department_id'] = emp.department_id.id
-            # Cập nhật trạng thái tài sản theo thanh trạng thái thiết bị
-            if 'th_equipment_states' in vals:
-                new_state_selection = self.env['th.equipment.state'].search(
-                    [('th_equipment_states', '=', vals['th_equipment_states'])], limit=1)
-                if new_state_selection.exists():
-                    vals['th_equipment_state_selection'] = new_state_selection.id
+            # Cập nhật th_equipment_states theo th_equipment_state_selection
+            if 'th_equipment_state_selection' in vals and vals['th_equipment_state_selection']:
+                new_state = self.env['th.equipment.state'].browse(vals['th_equipment_state_selection'])
+                if new_state.exists() and new_state.th_equipment_states:
+                    vals['th_equipment_states'] = new_state.th_equipment_states
             # Xóa tầng sử dụng nếu tạo mới ở trạng thái tồn kho
             if 'th_equipment_states' in vals and vals['th_equipment_states'] == 'stock':
                 vals['th_used_room'] = False
@@ -327,16 +328,6 @@ class MaintenanceEquipment(models.Model):
         records = super(MaintenanceEquipment, self).create(vals_list)
         records._generate_specifications()
         return records
-
-    def _track_subtype(self, init_values):
-        """
-        override để custom tracking
-        nếu đổi employee_id hoặc department_id thì chỉ log note (mt_note), k gửi mail
-        các field khác thì để mặc định
-        """
-        if 'employee_id' in init_values or 'department_id' in init_values:
-            return self.env.ref('mail.mt_note')  # chỉ lognote k gửi mail
-        return super()._track_subtype(init_values)
 
     def write(self, vals):
         for rec in self:
@@ -357,11 +348,7 @@ class MaintenanceEquipment(models.Model):
                 messages += rec._log_equipment_update_change(vals)
 
             if messages:
-                rec.message_post(
-                    body="<br/>".join(messages),
-                    message_type='comment',
-                    subtype_xmlid="mail.mt_note"
-                )
+                rec.message_post(body="<br/>".join(messages))
 
         # --- Phần xử lý logic viết chung (giữ nguyên) ---
         if 'employee_id' in vals:
@@ -387,21 +374,11 @@ class MaintenanceEquipment(models.Model):
         #     if new_state_selection.exists():
         #         vals['th_sim_state_selection'] = new_state_selection.id
 
-        if 'th_equipment_states' in vals:
-            new_state_selection = self.env['th.equipment.state'].search(
-                [('th_equipment_states', '=', vals['th_equipment_states'])], limit=1)
-            if new_state_selection.exists():
-                vals['th_equipment_state_selection'] = new_state_selection.id
-
-        # if 'th_sim_state_selection' in vals:
-        #     new_state = self.env['th.sim.state'].browse(vals['th_sim_state_selection'])
-        #     if new_state.exists():
-        #         vals['th_sim_states'] = new_state.th_sim_states
-
         if 'th_equipment_state_selection' in vals:
-            new_state = self.env['th.equipment.state'].browse(vals['th_equipment_state_selection'])
-            if new_state.exists():
-                vals['th_equipment_states'] = new_state.th_equipment_states
+            if vals['th_equipment_state_selection']:
+                new_state = self.env['th.equipment.state'].browse(vals['th_equipment_state_selection'])
+                if new_state.exists() and new_state.th_equipment_states:
+                    vals['th_equipment_states'] = new_state.th_equipment_states
 
         # Khi về trạng thái tồn kho
         if 'th_equipment_states' in vals and vals['th_equipment_states'] == 'stock':
@@ -527,9 +504,11 @@ class MaintenanceEquipment(models.Model):
 
     @api.onchange('th_equipment_state_selection')
     def _onchange_th_equipment_state_selection(self):
-
-        if self.th_equipment_state_selection.th_equipment_states == 'disposed' or self.th_equipment_state_selection.th_equipment_states == 'pending_disposal':
-            raise UserError("Chuyển về tồn kho và sử dụng nút thanh lý")
+        if self.th_equipment_state_selection:
+            if self.th_equipment_state_selection.th_equipment_states in ['disposed', 'pending_disposal']:
+                raise UserError("Chuyển về tồn kho và sử dụng nút thanh lý")
+            if self.th_equipment_state_selection.th_equipment_states:
+                self.th_equipment_states = self.th_equipment_state_selection.th_equipment_states
 
     # @api.onchange('th_is_sim_asset')
     # def _onchange_th_is_sim_asset(self):

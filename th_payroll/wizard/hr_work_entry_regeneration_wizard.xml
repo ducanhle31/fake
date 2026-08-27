@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Inherit Form View to Modify it -->
+        <record id="hr_work_entry_regeneration_wizard_inherit" model="ir.ui.view">
+            <field name="name">hr_work_entry_regeneration_wizard_inherit</field>
+            <field name="model">hr.work.entry.regeneration.wizard</field>
+            <field name="inherit_id" ref="hr_work_entry_contract.hr_work_entry_regeneration_wizard"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='employee_ids']" position="attributes">
+                    <attribute name="groups">base.group_no_one</attribute>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

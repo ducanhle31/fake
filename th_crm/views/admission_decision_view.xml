@@ -71,7 +71,7 @@
     <record id="th_admission_decision_view_action" model="ir.actions.act_window">
         <field name="name">Quyết định trúng tuyển</field>
         <field name="res_model">th.admission.decision</field>
-        <field name="view_mode">tree,form,pivot,search</field>
+        <field name="view_mode">tree,form</field>
         <field name="target">current</field>
     </record>
 

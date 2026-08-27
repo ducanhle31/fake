@@ -42,6 +42,6 @@
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'tree', 'view_id': ref('th_status_detail_apm_view_tree')}),
             (0, 0, {'view_mode': 'form', 'view_id': ref('th_status_detail_view_form_apm')})]"/>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
     </record>
 </odoo>

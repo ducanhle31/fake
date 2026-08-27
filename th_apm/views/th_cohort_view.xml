@@ -48,6 +48,6 @@
         <field name="name">Khóa tuyển sinh</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.cohort</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
     </record>
 </odoo>

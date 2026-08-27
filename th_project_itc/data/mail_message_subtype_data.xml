@@ -43,13 +43,13 @@
         <field name="hidden" eval="True"/>
     </record>
     <!-- Update-related subtypes for messaging / Chatter -->
-<!--    <record id="th_mt_update_create" model="mail.message.subtype">-->
-<!--        <field name="name">Update Created</field>-->
-<!--        <field name="res_model">th.project.update</field>-->
-<!--        <field name="default" eval="False"/>-->
-<!--        <field name="description">Update Created</field>-->
-<!--        <field name="hidden" eval="True"/>-->
-<!--    </record>-->
+    <record id="th_mt_update_create" model="mail.message.subtype">
+        <field name="name">Update Created</field>
+        <field name="res_model">th.project.update</field>
+        <field name="default" eval="False"/>
+        <field name="description">Update Created</field>
+        <field name="hidden" eval="True"/>
+    </record>
     <!-- Project-related subtypes for messaging / Chatter -->
     <record id="th_mt_project_stage_change" model="mail.message.subtype">
         <field name="name">Project Stage Changed</field>
@@ -107,13 +107,13 @@
         <field name="relation_field">project_id</field>
         <field name="hidden" eval="True"/>
     </record>
-<!--    <record id="th_mt_project_update_create" model="mail.message.subtype">-->
-<!--        <field name="name">Update Created</field>-->
-<!--        <field name="sequence">16</field>-->
-<!--        <field name="res_model">th.project.project</field>-->
-<!--        <field name="default" eval="False"/>-->
-<!--        <field name="parent_id" ref="th_mt_update_create"/>-->
-<!--        <field name="relation_field">project_id</field>-->
-<!--        <field name="hidden" eval="True"/>-->
-<!--    </record>-->
+    <record id="th_mt_project_update_create" model="mail.message.subtype">
+        <field name="name">Update Created</field>
+        <field name="sequence">16</field>
+        <field name="res_model">th.project.project</field>
+        <field name="default" eval="False"/>
+        <field name="parent_id" ref="th_mt_update_create"/>
+        <field name="relation_field">project_id</field>
+        <field name="hidden" eval="True"/>
+    </record>
 </odoo>

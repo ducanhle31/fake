@@ -12,7 +12,7 @@
     'author': "TH",
     'website': "http://www.yourcompany.com",
     'license': 'LGPL-3',
-    'version': '16.0.260424',
+    'version': '16.1.20260827',
 
     # any module necessary for this one to work correctly
     'depends': [

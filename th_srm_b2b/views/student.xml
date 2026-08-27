@@ -1,5 +1,54 @@
 <odoo>
-
+<!--    Tree view cho danh sách sinh viên theo kanban-->
+    <record id="th_srm_b2b_student_view_tree" model="ir.ui.view">
+        <field name="name">th.srm.b2b.student.view.tree</field>
+        <field name="model">th.student</field>
+        <field name="arch" type="xml">
+            <tree string="Student Care" default_order="th_last_check desc" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="th_last_check" widget="remaining_days"/>
+                <field name="th_code" widget="tree_url" options="{'th_view_id': %(th_srm_b2b.th_srm_b2b_student_view_form)d, 'action_id': %(th_srm_b2b_action_menu_all_student_for_manager)d}"/>
+                <field name="th_customer_code_aum" invisible="1"/>
+                <field name="th_customer_code_gf" invisible="1"/>
+                <field name="th_partner_id"/>
+                <field name="name" optional="hide"/>
+                <field name="th_semester"/>
+                <field name="th_class"/>
+                <field name="th_origin_id" optional="hide" readonly="1"/>
+                <field name="th_major_id" domain="th_domain_major" options="{'no_quick_create': True, 'no_create_edit': True}" optional="hide"/>
+                <field name="th_domain_major" invisible="1"/>
+                <field name="th_specialization_class" optional="hide"/>
+                <field name="th_user_id" domain="th_domain_person_in_charge" optional="hide"/>
+                <field name="th_domain_person_in_charge" invisible="1"/>
+                <field name="th_student_code" optional="hide"/>
+                <field name="th_status" optional="hide"/>
+                <field name="th_status_category_id" optional="hide"/>
+                <field name="th_partner_phone" optional="hide"/>
+                <field name="th_partner_phone2" optional="hide"/>
+                <field name="th_partner_birthday" optional="hide"/>
+                <field name="th_partner_email" optional="hide"/>
+                <field name="th_group" optional="hide"/>
+                <field name="th_fee_status" optional="hide"/>
+                <field name="th_paid_address" optional="hide"/>
+                <field name="th_admission_num" optional="hide"/>
+                <field name="th_acceptance" optional="hide"/>
+                <field name="th_stop_learning_date" optional="hide"/>
+                <field name="th_exempted_sub" optional="hide"/>
+                <field name="th_internship_detail_id" optional="hide"/>
+                <field name="th_internship" optional="hide"/>
+                <field name="th_exempted_sub_detail_id" optional="hide"/>
+                <field name="th_learning_status_id" optional="hide"/>
+                <field name="th_status_detail_id" optional="hide"/>
+                <field name="th_next_check" optional="hide"/>
+                <field name="th_care_schedule_of_defer" optional="hide"/>
+                <field name="th_number_of_credits" optional="hide" force_save="1"/>
+                <field name="th_fee_status_particular" optional="hide" domain="th_domain_fee_status_particular"/>
+                <field name="th_domain_fee_status_particular" invisible="1"/>
+                <field name="th_student_status_particular" optional="hide" domain="th_domain_student_status_particular"/>
+                <field name="th_domain_student_status_particular" invisible="1"/>
+            </tree>
+        </field>
+    </record>
 
 <!--    Form view student dành cho SRM_B2B-->
     <record id="th_srm_b2b_student_view_form" model="ir.ui.view">
@@ -221,102 +270,13 @@
         <field name="arch" type="xml">
             <tree string="Student Care">
                 <field name="sequence" widget="handle"/>
+                <field name="th_code" widget="tree_url" options="{'th_view_id': %(th_srm_b2b.th_srm_b2b_student_view_form)d, 'action_id': %(th_srm_b2b_action_menu_all_student_for_manager)d}"/>
                 <field name="th_customer_code_aum" invisible="1"/>
                 <field name="th_customer_code_gf" invisible="1"/>
                 <field name="name"/>
                 <field name="th_semester"/>
                 <field name="th_class"/>
                 <field name="th_last_check" widget="remaining_days"/>
-            </tree>
-        </field>
-    </record>
-
-    <record id="th_srm_b2b_action_menu_student_warehouse" model="ir.actions.act_window">
-        <field name="name">Kho Tiếp Nhận</field>
-        <field name="type">ir.actions.act_window</field>
-        <field name="res_model">th.student</field>
-        <field name="view_mode">tree,form,pivot</field>
-        <field name="search_view_id" ref="th_srm.srm_warehouse_view_search" />
-        <field name="domain">[('th_semester', '=', False)]</field>
-        <field name="context">{'create':0}</field>
-         <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_srm_b2b_receiving_warehouse_student_view_tree')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('th_srm_b2b_student_view_form')}),
-            ]"/>
-    </record>
-
-    <record id="th_srm_b2b_action_menu_all_student_for_manager" model="ir.actions.act_window">
-        <field name="name">Danh sách tất cả sinh viên</field>
-        <field name="type">ir.actions.act_window</field>
-        <field name="res_model">th.student</field>
-        <field name="view_mode">tree,form,pivot</field>
-        <field name="search_view_id" ref="th_srm.srm_all_student_view_search_for_manager"/>
-        <field name="context">{'create':0, 'delete': 0}</field>
-        <field name="domain">[('th_semester', '!=', False)]</field>
-        <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_srm_b2b_view_tree_all_student_for_manager')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('th_srm_b2b_student_view_form')}),
-            ]"/>
-    </record>
-
-    <record id="th_srm_b2b_view_tree_all_student_for_manager_inherit" model="ir.ui.view">
-    <field name="name">th.srm.b2b.view.tree.all.student.for.manager.inherit</field>
-    <field name="model">th.student</field>
-    <field name="inherit_id" ref="th_srm_b2b_view_tree_all_student_for_manager"/>
-    <field name="arch" type="xml">
-        <xpath expr="//tree/field[@name='sequence']" position="after">
-            <field name="th_code" widget="tree_url" options="{'th_view_id': %(th_srm_b2b.th_srm_b2b_student_view_form)d, 'action_id': %(th_srm_b2b_action_menu_all_student_for_manager)d}"/>
-        </xpath>
-    </field>
-    </record>
-
-    <!--    Tree view cho danh sách sinh viên theo kanban-->
-    <record id="th_srm_b2b_student_view_tree" model="ir.ui.view">
-        <field name="name">th.srm.b2b.student.view.tree</field>
-        <field name="model">th.student</field>
-        <field name="arch" type="xml">
-            <tree string="Student Care" default_order="th_last_check desc" multi_edit="1">
-                <field name="sequence" widget="handle"/>
-                <field name="th_last_check" widget="remaining_days"/>
-                <field name="th_code" widget="tree_url" options="{'th_view_id': %(th_srm_b2b.th_srm_b2b_student_view_form)d, 'action_id': %(th_srm_b2b_action_menu_all_student_for_manager)d}"/>
-                <field name="th_customer_code_aum" invisible="1"/>
-                <field name="th_customer_code_gf" invisible="1"/>
-                <field name="th_partner_id"/>
-                <field name="name" optional="hide"/>
-                <field name="th_semester"/>
-                <field name="th_class"/>
-                <field name="th_origin_id" optional="hide" readonly="1"/>
-                <field name="th_major_id" domain="th_domain_major" options="{'no_quick_create': True, 'no_create_edit': True}" optional="hide"/>
-                <field name="th_domain_major" invisible="1"/>
-                <field name="th_specialization_class" optional="hide"/>
-                <field name="th_user_id" domain="th_domain_person_in_charge" optional="hide"/>
-                <field name="th_domain_person_in_charge" invisible="1"/>
-                <field name="th_student_code" optional="hide"/>
-                <field name="th_status" optional="hide"/>
-                <field name="th_status_category_id" optional="hide"/>
-                <field name="th_partner_phone" optional="hide"/>
-                <field name="th_partner_phone2" optional="hide"/>
-                <field name="th_partner_birthday" optional="hide"/>
-                <field name="th_partner_email" optional="hide"/>
-                <field name="th_group" optional="hide"/>
-                <field name="th_fee_status" optional="hide"/>
-                <field name="th_paid_address" optional="hide"/>
-                <field name="th_admission_num" optional="hide"/>
-                <field name="th_acceptance" optional="hide"/>
-                <field name="th_stop_learning_date" optional="hide"/>
-                <field name="th_exempted_sub" optional="hide"/>
-                <field name="th_internship_detail_id" optional="hide"/>
-                <field name="th_internship" optional="hide"/>
-                <field name="th_exempted_sub_detail_id" optional="hide"/>
-                <field name="th_learning_status_id" optional="hide"/>
-                <field name="th_status_detail_id" optional="hide"/>
-                <field name="th_next_check" optional="hide"/>
-                <field name="th_care_schedule_of_defer" optional="hide"/>
-                <field name="th_number_of_credits" optional="hide" force_save="1"/>
-                <field name="th_fee_status_particular" optional="hide" domain="th_domain_fee_status_particular"/>
-                <field name="th_domain_fee_status_particular" invisible="1"/>
-                <field name="th_student_status_particular" optional="hide" domain="th_domain_student_status_particular"/>
-                <field name="th_domain_student_status_particular" invisible="1"/>
             </tree>
         </field>
     </record>
@@ -331,6 +291,34 @@
         <field name="context">{'default_th_origin_id': active_id, 'delete': 0}</field>
         <field name="view_ids" eval="[(5, 0, 0),
             (0, 0, {'view_mode': 'tree', 'view_id': ref('th_srm_b2b_student_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_srm_b2b_student_view_form')}),
+            ]"/>
+    </record>
+
+    <record id="th_srm_b2b_action_menu_student_warehouse" model="ir.actions.act_window">
+        <field name="name">Kho Tiếp Nhận</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="th_srm.srm_warehouse_view_search" />
+        <field name="domain">[('th_semester', '=', False)]</field>
+        <field name="context">{'create':0}</field>
+         <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_srm_b2b_receiving_warehouse_student_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('th_srm_b2b_student_view_form')}),
+            ]"/>
+    </record>
+
+    <record id="th_srm_b2b_action_menu_all_student_for_manager" model="ir.actions.act_window">
+        <field name="name">Danh sách tất cả sinh viên</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.student</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="th_srm.srm_all_student_view_search_for_manager"/>
+        <field name="context">{'create':0, 'delete': 0}</field>
+        <field name="domain">[('th_semester', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_srm_b2b_view_tree_all_student_for_manager')}),
             (0, 0, {'view_mode': 'form', 'view_id': ref('th_srm_b2b_student_view_form')}),
             ]"/>
     </record>

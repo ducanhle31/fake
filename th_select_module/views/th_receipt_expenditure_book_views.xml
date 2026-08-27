@@ -77,7 +77,7 @@
         <field name="name">Sổ thu CRM</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.receipt.expenditure.book</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_module', '=', 'crm'), ('th_payment_type', '=', 'inbound')]</field>
         <field name="context">{'default_th_module': 'crm', 'default_th_payment_type': 'inbound'}</field>
         <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
@@ -87,7 +87,7 @@
         <field name="name">Sổ thu APM</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.receipt.expenditure.book</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_module', '=', 'apm'), ('th_payment_type', '=', 'inbound')]</field>
         <field name="context">{'default_th_module': 'apm', 'default_th_payment_type': 'inbound'}</field>
         <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
@@ -97,7 +97,7 @@
         <field name="name">Sổ thu SRM</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.receipt.expenditure.book</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_module', '=', 'srm'), ('th_payment_type', '=', 'inbound')]</field>
         <field name="context">{'default_th_module': 'srm', 'default_th_payment_type': 'inbound'}</field>
         <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
@@ -107,7 +107,7 @@
         <field name="name">Sổ thu khác</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.receipt.expenditure.book</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_is_internal', '=', False), ('th_module', '=', None),
             ('th_payment_type', '=', 'inbound'), ('th_no_invoice', '=', True)]
         </field>
@@ -121,7 +121,7 @@
         <field name="name">Sổ chi CRM</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.receipt.expenditure.book</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_module', '=', 'crm'), ('th_payment_type', '=', 'outbound')]</field>
         <field name="context">{'default_th_module': 'crm', 'default_th_payment_type': 'outbound'}</field>
         <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
@@ -131,7 +131,7 @@
         <field name="name">Sổ chi APM</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.receipt.expenditure.book</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_module', '=', 'apm'), ('th_payment_type', '=', 'outbound')]</field>
         <field name="context">{'default_th_module': 'apm', 'default_th_payment_type': 'outbound'}</field>
         <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
@@ -141,7 +141,7 @@
         <field name="name">Sổ chi SRM</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.receipt.expenditure.book</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_module', '=', 'srm'), ('th_payment_type', '=', 'outbound')]</field>
         <field name="context">{'default_th_module': 'srm', 'default_th_payment_type': 'outbound'}</field>
         <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
@@ -151,7 +151,7 @@
         <field name="name">Sổ chi khác</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.receipt.expenditure.book</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_is_internal', '=', False), ('th_module', '=', None),
             ('th_payment_type', '=', 'outbound'), ('th_no_invoice', '=', True)]
         </field>
@@ -160,6 +160,7 @@
         </field>
         <field name="search_view_id" ref="th_finance.th_receipt_expenditure_book_search_view"/>
     </record>
+
 
     <record id="th_action_generate_receipt_multi" model="ir.actions.server">
         <field name="name">Xuất biên lai</field>
@@ -182,6 +183,7 @@
 action = records.th_multiple_create_entry_action()
     </field>
 </record>
+
 
     <record id="th_action_server_open_split_book" model="ir.actions.server">
         <field name="name">Tách phiếu</field>

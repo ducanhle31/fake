@@ -127,7 +127,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">sale.order</field>
         <field name="context">{'create':0, 'edit':0, 'invisible_button': True, 'view_apm': True, 'th_is_apm_b2b': True}</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('th_apm_id', '!=', False),('th_apm_id.th_ownership_unit_id.th_type', '=', 'other')]</field>
         <field name="search_view_id" ref="th_apm.th_view_orders_search"/>
         <field name="view_ids" eval="[(5, 0, 0),

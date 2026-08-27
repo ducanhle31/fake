@@ -45,11 +45,11 @@ class ThStudentProfile(models.Model):
     @api.depends('th_lead_id')
     def _compute_profile_th_origin_id(self):
         for rec in self:
-            rec.th_origin_id = False
-            rec.th_origin_id_compute = False
-            if rec.th_lead_id:
-                rec.th_origin_id = rec.th_lead_id.th_origin_id.id
-                rec.th_origin_id_compute = rec.th_lead_id.th_origin_id.id
+            origin_id = rec.th_lead_id.th_origin_id.id if rec.th_lead_id else False
+            rec.update({
+                'th_origin_id': origin_id,
+                'th_origin_id_compute': origin_id,
+            })
 
     def action_view_crm_lead(self):
         self.ensure_one()
@@ -84,9 +84,7 @@ class ThStudentProfile(models.Model):
             check_dup_rec = self.env['th.student.profile'].sudo().search(
                 [('th_partner_id', '=', rec.th_partner_id.id), ('th_origin_id', '=', rec.th_origin_id.id)])
             if len(check_dup_rec) > 1:
-                for record in check_dup_rec:
-                    record = record.sudo()
-                    record.th_check_dup_profile = True
+                check_dup_rec.write({'th_check_dup_profile': True})
 
     @api.depends('th_partner_id')
     def _compute_partner_address_values(self):
@@ -140,23 +138,29 @@ class ThStudentProfile(models.Model):
                 rec.th_date_of_receipt = False
 
     def return_handover_status(self):
-        for rec in self:
-            if rec.th_handover_status == 'handed_over':
-                rec.th_handover_status = 'handing_over'
-                rec.th_date_of_delivery = False
-                rec.th_check_handover = False
+        handed_over_profiles = self.filtered(
+            lambda profile: profile.th_handover_status == 'handed_over'
+        )
+        if handed_over_profiles:
+            handed_over_profiles.write({
+                'th_handover_status': 'handing_over',
+                'th_date_of_delivery': False,
+                'th_check_handover': False,
+            })
 
 
     def th_action_select_profile_exist(self):
-        for rec in self:
-            rec.th_selected_exist = True
-            rec.th_missing_file = self.env.context.get("name_session")
+        self.write({
+            'th_selected_exist': True,
+            'th_missing_file': self.env.context.get("name_session"),
+        })
 
     def th_action_cancel_select_profile_exist(self):
-        for rec in self:
-            rec.th_selected_exist = False
-            rec.th_exist_list_id = False
-            rec.th_missing_file = False
+        self.write({
+            'th_selected_exist': False,
+            'th_exist_list_id': False,
+            'th_missing_file': False,
+        })
 
     @api.model
     def get_selection_label(self, selection_value):
@@ -176,14 +180,18 @@ class ThStudentProfile(models.Model):
     def onchange_th_date_of_delivery(self):
         for rec in self:
             if rec.th_handover_status == 'handed_over':
-                rec.th_date_of_delivery = date.today()
-                rec.th_check_handover = True
-                rec.th_selected_handover = True
+                rec.update({
+                    'th_date_of_delivery': date.today(),
+                    'th_check_handover': True,
+                    'th_selected_handover': True,
+                })
             else:
-                rec.th_date_of_delivery = False
-                rec.th_check_handover = False
-                rec.th_selected_handover = False
-                rec.th_handover_list_id = False
+                rec.update({
+                    'th_date_of_delivery': False,
+                    'th_check_handover': False,
+                    'th_selected_handover': False,
+                    'th_handover_list_id': False,
+                })
 
     @api.depends('th_handover_list_id')
     def get_handover_session_name(self):

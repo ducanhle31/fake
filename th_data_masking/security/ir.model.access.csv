@@ -1,8 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_data_masking_rule,access_th.data.masking.rule,th_data_masking.model_th_data_masking_rule,base.group_user,1,1,1,1
-access_data_masking_rule_line,access_th.data.masking.rule.line,th_data_masking.model_th_data_masking_rule_line,base.group_user,1,1,1,1
-access_data_masking_strategy,access_th.data.masking.strategy,th_data_masking.model_th_data_masking_strategy,base.group_user,1,1,1,1
-access_database_masked_backup,access_th.database.masked.backup,th_data_masking.model_th_database_masked_backup,base.group_user,1,1,1,1
-access_masked_backup_wizard,access_th.masked.backup.wizard,th_data_masking.model_th_masked_backup_wizard,base.group_user,1,1,1,1
-access_data_masking_export_history,access_th.data.masking.export.history,th_data_masking.model_th_data_masking_export_history,base.group_user,1,1,1,1
-access_database_mask_confirm_wizard,access_th.database.mask.confirm.wizard,th_data_masking.model_th_database_mask_confirm_wizard,base.group_user,1,1,1,1

@@ -133,12 +133,12 @@
                                     <span t-field="tasks[0].sudo().project_id.name"/>
                                 </div>
                             </th>
-<!--                            <th t-if="groupby == 'milestone'" t-attf-colspan="{{grouped_tasks_colspan}}">-->
-<!--                                <span t-if="tasks[0].sudo().milestone_id and tasks[0].sudo().allow_milestones"-->
-<!--                                      class="text-truncate"-->
-<!--                                      t-field="tasks[0].sudo().milestone_id.name"/>-->
-<!--                                <span t-else="">No Milestone</span>-->
-<!--                            </th>-->
+                            <th t-if="groupby == 'milestone'" t-attf-colspan="{{grouped_tasks_colspan}}">
+                                <span t-if="tasks[0].sudo().milestone_id and tasks[0].sudo().allow_milestones"
+                                      class="text-truncate"
+                                      t-field="tasks[0].sudo().milestone_id.name"/>
+                                <span t-else="">No Milestone</span>
+                            </th>
                             <th t-if="groupby == 'stage'" t-attf-colspan="{{grouped_tasks_colspan}}">
                                 <span class="text-truncate" t-field="tasks[0].sudo().stage_id.name"/></th>
                             <th t-if="groupby == 'priority'" t-attf-colspan="{{grouped_tasks_colspan}}">
@@ -168,11 +168,11 @@
                                         <span t-out="'%s%s' % (assignees[:1].name, ' + %s others' % len(assignees[1:]) if len(assignees.user_ids) > 1 else '')" t-att-title="'\n'.join(assignees[1:].mapped('name'))"/>
                                     </div>
                                 </td>
-<!--                                <td t-if="groupby != 'milestone' and allow_milestone" name="project_portal_milestones">-->
-<!--                                    <t t-if="task.milestone_id and task.allow_milestones">-->
-<!--                                        <span t-esc="task.milestone_id.name" />-->
-<!--                                    </t>-->
-<!--                                </td>-->
+                                <td t-if="groupby != 'milestone' and allow_milestone" name="project_portal_milestones">
+                                    <t t-if="task.milestone_id and task.allow_milestones">
+                                        <span t-esc="task.milestone_id.name" />
+                                    </t>
+                                </td>
                                 <td t-if="groupby != 'status'" align="right">
                                     <t t-call="project.portal_my_tasks_state_widget_template">
                                         <t t-set="path" t-value="'tasks'"/>
@@ -311,7 +311,7 @@
                                     <div t-if="project_accessible"><strong>Project:</strong> <a t-attf-href="/my/projects/#{task.project_id.id}" t-field="task.project_id"/></div>
                                     <div t-else=""><strong>Project:</strong> <a t-field="task.project_id"/></div>
                                     <div t-if="task.date_deadline"><strong>Deadline:</strong> <span t-field="task.date_deadline" t-options='{"widget": "date"}'/></div>
-<!--                                    <div t-if="task.milestone_id and task.allow_milestones"><strong>Milestone:</strong> <span t-field="task.milestone_id"/></div>-->
+                                    <div t-if="task.milestone_id and task.allow_milestones"><strong>Milestone:</strong> <span t-field="task.milestone_id"/></div>
                                     <div name="portal_my_task_planned_hours">
                                         <t t-call="project.portal_my_task_planned_hours_template"/>
                                     </div>

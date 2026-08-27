@@ -15,5 +15,5 @@ class PRMCollaborativeProducts(models.Model):
     @api.constrains('name')
     def _check_name_uniq(self):
         for rec in self:
-            if self.name and self.search([('name', '=', rec.name), ('id', '!=', rec.id)], ltmit=1):
+            if self.search_count([('name', '=', rec.name), ('id', '!=', rec.id)]) > 0:
                 raise exceptions.ValidationError("Tên %s đã tồn tại." %rec.name)

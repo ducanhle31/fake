@@ -16,32 +16,8 @@ class ProductPricelist(models.Model):
 
     @api.constrains('th_is_short_pricelist')
     def constaint_check_th_is_short_pricelist(self):
-        vstep_origin = self.env.ref('th_setup_parameters.th_origin_vstep')
-        vmc_origin = self.env.ref('th_setup_parameters.th_origin_vmc')
-
-        for rec in self:
-            if rec.th_is_short_pricelist:
-                # Check VSTEP
-                if rec.th_origin_id.id == vstep_origin.id:
-                    exists = self.search([
-                        ('th_is_short_pricelist', '=', True),
-                        ('th_origin_id', '=', vstep_origin.id),
-                        ('id', '!=', rec.id),
-                    ], limit=1)
-                    if exists:
-                        raise ValidationError(_('Đã tồn tại bảng giá VSTEP ngắn hạn. Không thể tạo thêm bảng giá.'))
-
-                # Check VMC
-                if rec.th_origin_id.id == vmc_origin.id:
-                    exists = self.search([
-                        ('th_is_short_pricelist', '=', True),
-                        ('th_origin_id', '=', vmc_origin.id),
-                        ('id', '!=', rec.id),
-                    ], limit=1)
-                    if exists:
-                        raise ValidationError(_('Đã tồn tại bảng giá VMC ngắn hạn. Không thể tạo thêm bảng giá.'))
-
-
+        if any(self.search([('th_is_short_pricelist', '=', True), ('id', '!=', rec.id)]) for rec in self):
+            raise ValidationError(_('Đã tồn tại bảng giá ngắn hạn. Không thể tạo thêm bảng giá.'))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -49,7 +25,7 @@ class ProductPricelist(models.Model):
         for rec in res:
             if rec.th_is_short_pricelist and not self._context.get('th_test_import', False):
                 rec.th_get_data_product_pricelist_apm()
-                # rec.item_ids.with_context(no_update=True).write({'th_synchronized': True})
+                rec.item_ids.with_context(no_update=True).write({'th_synchronized': True})
         return res
 
     def write(self, vals):
@@ -57,7 +33,7 @@ class ProductPricelist(models.Model):
         for rec in self:
             if (rec.th_is_short_pricelist and vals.get('item_ids', False) or vals.get('th_is_short_pricelist')) and not self._context.get('th_test_import', False):
                 rec.th_get_data_product_pricelist_apm()
-                # rec.item_ids.with_context(no_update=True).write({'th_synchronized': True})
+                rec.item_ids.with_context(no_update=True).write({'th_synchronized': True})
         return res
 
     def synchronized_data_of_apm_product_price_list(self):
@@ -135,6 +111,8 @@ class ProductPricelistItem(models.Model):
 
     def write(self, values):
         # Add code here
+        if not self._context.get('no_update'):
+            values['th_synchronized'] = False
         res = super(ProductPricelistItem, self).write(values)
         for rec in self:
             if rec.th_e2_product_pricelist_item_id:
@@ -214,3 +192,4 @@ class ProductPricelistItem(models.Model):
             #     'th_input_data': str(combo_list_exist),
             #     'th_function_call': str('th_synchronized_product_item_list'),
             # })
+

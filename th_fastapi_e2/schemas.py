@@ -158,6 +158,7 @@ class Queuedlq(BaseModel):
     id_log: Optional[int] = None
     data: Optional[Union[List[Any], Dict[str, Any]]] = None
 
+
 class OrderLine(BaseModel):
     product_id: Union[int] | None = None
     product_uom_qty: Union[float] | None = None
@@ -171,6 +172,7 @@ class ResPartnerDatas(BaseModel):
     name: Union[str, bool] | None = None
     phone: Union[str, bool] | None = None
     email: Union[str, bool] | None = None
+
 
 class InvoiceInfo(BaseModel):
     vat_type: Union[str, bool] | None = None

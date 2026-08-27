@@ -10,16 +10,16 @@
                     <field name="currency_id" invisible="1"/>
                     <field name="th_amount_split"/>
                 </group>
-                <group>
-                    <field name="th_account_move_id" options="{'no_open': True, 'no_quick_create': True, 'no_create': True}"/>
-                </group>
 
+                <group>
+                    <field name="th_account_move_id" />
+                </group>
 
                 <footer>
                     <button string="Tách phiếu"
                             type="object"
                             name="action_split_receipt"
-                            class="btn-primary"/>
+                            class="btn-primary" options="{'no_open': True, 'no_quick_create': True, 'no_create': True}"/>
 
                     <button string="Hủy" special="cancel"/>
                 </footer>

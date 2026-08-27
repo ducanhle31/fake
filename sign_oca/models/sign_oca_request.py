@@ -101,49 +101,6 @@ class SignOcaRequest(models.Model):
     next_item_id = fields.Integer(compute="_compute_next_item_id")
     ask_location = fields.Boolean()
 
-    def _is_sign_administrator(self):
-        return self.env.su or self.env.user.has_group(
-            "sign_oca.sign_oca_group_admin"
-        )
-
-    def write(self, vals):
-        if not self._is_sign_administrator():
-            if (
-                "user_id" in vals
-                and not self.env.user.has_group("sign_oca.sign_oca_group_manager")
-                and any(record.user_id.id != vals["user_id"] for record in self)
-            ):
-                raise ValidationError(
-                    _("Only a Sign Manager can change the responsible user.")
-                )
-            if "state" in vals and not self.env.context.get(
-                "sign_oca_allow_state_transition"
-            ):
-                raise ValidationError(
-                    _("The request state can only be changed by a workflow action.")
-                )
-            protected_fields = {
-                "ask_location",
-                "company_id",
-                "current_hash",
-                "data",
-                "filename",
-                "name",
-                "record_ref",
-                "signatory_data",
-                "signed",
-                "signer_ids",
-                "template_id",
-                "user_id",
-            }
-            if protected_fields.intersection(vals) and any(
-                record.state != "1_draft" for record in self
-            ):
-                raise ValidationError(
-                    _("Sent, signed, or cancelled requests cannot be edited.")
-                )
-        return super().write(vals)
-
     @api.depends("signer_ids")
     @api.depends_context("uid")
     def _compute_signer_id(self):
@@ -275,18 +232,8 @@ class SignOcaRequest(models.Model):
         return signatory_data[item_id]
 
     def cancel(self):
-        for record in self:
-            if (
-                record.state not in ("1_draft", "0_sent")
-                and not record._is_sign_administrator()
-            ):
-                raise ValidationError(
-                    _("Only draft or sent requests can be cancelled.")
-                )
-            record.with_context(sign_oca_allow_state_transition=True).write(
-                {"state": "3_cancel"}
-            )
-            record._set_action_log("cancel")
+        self.write({"state": "3_cancel"})
+        self._set_action_log("cancel")
 
     @api.depends("signer_ids")
     def _compute_signer_count(self):
@@ -306,13 +253,9 @@ class SignOcaRequest(models.Model):
         if self.state != "1_draft":
             return
         self._set_action_log("validate")
-        self.with_context(sign_oca_allow_state_transition=True).write(
-            {"state": "0_sent"}
-        )
+        self.state = "0_sent"
         for signer in self.signer_ids:
-            signer.with_context(
-                sign_oca_allow_signer_system_write=True
-            )._portal_ensure_token()
+            signer._portal_ensure_token()
             if sign_now and signer.partner_id == self.env.user.partner_id:
                 continue
             render_result = self.env["ir.qweb"]._render(
@@ -369,9 +312,7 @@ class SignOcaRequest(models.Model):
         if self.state != "0_sent":
             return
         if all(self.mapped("signer_ids.signed_on")):
-            self.with_context(sign_oca_allow_state_transition=True).write(
-                {"state": "2_signed"}
-            )
+            self.state = "2_signed"
             self._signed_hook()
 
     def _signed_hook(self):
@@ -382,9 +323,6 @@ class SignOcaRequest(models.Model):
 
     def _set_action_log_vals(self, action, **kwargs):
         vals = kwargs.copy()
-        # A portal token is a bearer credential and must never be persisted in
-        # an audit log that business users can read.
-        vals.pop("access_token", None)
         vals.update(
             {"action": action, "request_id": self.id, "ip": self._get_action_log_ip()}
         )
@@ -444,45 +382,6 @@ class SignOcaRequestSigner(models.Model):
     altered_hash = fields.Boolean(compute="_compute_altered_hash")
     latitude = fields.Float()
     longitude = fields.Float()
-
-    def _is_sign_administrator(self):
-        return self.env.su or self.env.user.has_group(
-            "sign_oca.sign_oca_group_admin"
-        )
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        if not self._is_sign_administrator():
-            requests = self.env["sign.oca.request"].browse(
-                [vals.get("request_id") for vals in vals_list if vals.get("request_id")]
-            )
-            if any(request.state != "1_draft" for request in requests):
-                raise ValidationError(_("Signers can only be added to draft requests."))
-        return super().create(vals_list)
-
-    def write(self, vals):
-        if not self._is_sign_administrator() and not self.env.context.get(
-            "sign_oca_allow_signer_system_write"
-        ):
-            if "request_id" in vals:
-                raise ValidationError(_("A signer cannot be moved to another request."))
-            if any(signer.request_id.state != "1_draft" for signer in self):
-                raise ValidationError(
-                    _(
-                        "Signers on sent, signed, or cancelled requests "
-                        "cannot be edited."
-                    )
-                )
-        return super().write(vals)
-
-    def unlink(self):
-        if not self._is_sign_administrator() and any(
-            signer.request_id.state != "1_draft" for signer in self
-        ):
-            raise ValidationError(
-                _("Signers can only be removed from draft requests.")
-            )
-        return super().unlink()
 
     @api.depends("request_id.record_ref")
     def _compute_model(self):
@@ -805,7 +704,5 @@ class SignRequestLog(models.Model):
         required=True,
         readonly=True,
     )
-    access_token = fields.Char(
-        readonly=True, groups="sign_oca.sign_oca_group_admin"
-    )
+    access_token = fields.Char(readonly=True)
     ip = fields.Char(readonly=True)

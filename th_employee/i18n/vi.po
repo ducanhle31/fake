@@ -415,7 +415,7 @@ msgid "Created by"
 msgstr "Được tạo bởi"
 
 #. module: th_employee
-#: model:ir.model.fields,field_description:th_employee.field_th_salary_range_code__create_datemsgid
+#: model:ir.model.fields,field_description:th_employee.field_th_salary_range_code__create_date
 msgid "Created on"
 msgstr "Được tạo vào"
 

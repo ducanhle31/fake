@@ -1,6 +1,6 @@
 {
     'name': 'ABS ZNS Interfer Approvals',
-    'version': '0.1',
+    'version': '16.0.10072026',
     'category': 'AUM Business System/ ZNS Interfer Approvals',
     'summary': 'ZNS Interfer Approvals',
     'author': 'AUM Company',

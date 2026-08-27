@@ -1,0 +1,22 @@
+<odoo>
+    <record id="th_payroll_employee_rule" model="ir.rule">
+        <field name="name">Payroll employee rule</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'hr_payroll'), ('name', '=', 'group_hr_payroll_user')]"/>
+            </function>
+            <value eval="{'noupdate': False}"/>
+    </function>
+
+    <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'hr_payroll'), ('name', '=', 'group_hr_payroll_employee_manager')]"/>
+            </function>
+            <value eval="{'noupdate': False}"/>
+    </function>
+</odoo>

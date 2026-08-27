@@ -14,24 +14,10 @@ class AccountMove(models.Model):
     th_customer_code_aum = fields.Char(string='Mã khách hàng')
     th_invoice_phone = fields.Char(string="Số điện thoại", related="partner_id.phone")
     th_invoice_phone2 = fields.Char(string="Số điện thoại 2", related="partner_id.th_phone2")
-    th_invoice_email = fields.Char(string="Email nhận hóa đơn")
+    th_invoice_email = fields.Char(string="Email", related="partner_id.email")
     th_customer_code = fields.Char(string="Mã khách hàng", related="partner_id.th_customer_code")
     th_invoice_birthday = fields.Date(string="Ngày sinh", related="partner_id.th_birthday")
     th_place_of_birth_id = fields.Many2one(string="Nơi sinh", related="partner_id.th_place_of_birth_id")
-    th_invoice_type = fields.Selection(
-        selection=[
-            ("personal_invoice", "Hóa đơn thuộc cá nhân"),
-            ("company_invoice", "Hóa đơn thuộc công ty"),
-        ],
-        string="Loại hóa đơn",
-        store=True
-    )
-    th_personal_cccd = fields.Char(string="Căn cước công dân", help="Trường căn cước công dân của yêu cầu hóa đơn VAT nếu học viên muốn xuất hóa đơn cá nhân")
-    th_personal_address = fields.Char(string="Địa chỉ của khách", help="Trường địa chỉ của yêu cầu hóa đơn VAT nếu học viên muốn xuất hóa đơn cá nhân")
-    th_company_name = fields.Char(string="Tên công ty", help="Trường tên công ty của yêu cầu hóa đơn VAT nếu khách muốn xuất hóa đơn về công ty/đơn vị công tác")
-    th_company_address = fields.Char(string="Địa chỉ công ty", help="Trường tên công ty của yêu cầu hóa đơn VAT nếu khách muốn xuất hóa đơn về công ty/đơn vị công tác")
-    th_company_tax = fields.Char(string="Mã thuế công ty", help="Trường mã thuế công ty của yêu cầu hóa đơn VAT nếu khách muốn xuất hóa đơn về công ty/đơn vị công tác")
-    th_is_invoice_exported = fields.Boolean(string="Đã xuất hóa đơn", default=False, store=True)
 
     def th_action_register_receipt_expenditure(self):
         self.ensure_one()

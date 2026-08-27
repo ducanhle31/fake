@@ -4,10 +4,14 @@
         <field name="name">Base Automation: Create or Write APM Trait</field>
         <field name="model_id" ref="model_th_apm_trait"/>
         <field name="state">code</field>
-        <field name="code">if not env.context.get('th_sync'): record.th_trigger_apm_trait(record, 'create_or_update')</field>
+        <field name="code">
+if not env.context.get('th_sync'):
+    record.th_trigger_apm_trait(record, 'create_or_update')
+        </field>
         <field name="trigger_field_ids" eval="[(6, 0, [
             ref('th_apm.field_th_apm_trait__name'),
             ref('th_apm.field_th_apm_trait__th_origin_id'),
+            ref('th_apm.field_th_apm_trait__th_apm_trait_value_ids'),
         ])]" />
         <field name="trigger">on_create_or_write</field>
         <field name="active">1</field>
@@ -17,30 +21,9 @@
         <field name="name">Base Automation: Delete APM Trait</field>
         <field name="model_id" ref="model_th_apm_trait"/>
         <field name="state">code</field>
-        <field name="code">if not env.context.get('th_sync'): record.th_trigger_apm_trait(record, 'delete')</field>
-        <field name="trigger">on_unlink</field>
-        <field name="active">1</field>
-    </record>
-
-    <record id="th_odoo_trigger_apm_trait_value_update" model="base.automation">
-        <field name="name">Base Automation: Create or Write APM Trait Value</field>
-        <field name="model_id" ref="model_th_apm_trait_value"/>
-        <field name="state">code</field>
-        <field name="code">if not env.context.get('th_sync'): record.th_trigger_apm_trait_value(record, 'create_or_update')</field>
-        <field name="trigger_field_ids" eval="[(6, 0, [
-            ref('th_apm.field_th_apm_trait_value__name'),
-        ])]" />
-        <field name="trigger">on_create_or_write</field>
-        <field name="active">1</field>
-    </record>
-
-    <record id="th_odoo_trigger_apm_trait_value_delete" model="base.automation">
-        <field name="name">Base Automation: Delete APM Trait Value</field>
-        <field name="model_id" ref="model_th_apm_trait_value"/>
-        <field name="state">code</field>
         <field name="code">
 if not env.context.get('th_sync'):
-    record.th_trigger_apm_trait_value(record, 'delete')
+    record.th_trigger_apm_trait(record, 'delete')
         </field>
         <field name="trigger">on_unlink</field>
         <field name="active">1</field>

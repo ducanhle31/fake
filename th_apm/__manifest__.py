@@ -6,7 +6,7 @@
     'description': """Functional group""",
     'author': "ABS",
     'website': "http://www.yourcompany.com",
-    'version': '16.0.10032026',
+    "version": "16.0.20260827",
     'application': True,
     'depends': [
         'base',
@@ -14,15 +14,14 @@
         'th_contact',
         'product',
         'account',
-        'combo_product',
         'sale_management',
         'th_setup_parameters',
         'web_domain_field',
         'th_select_module',
+        'combo_product',
         'sale_loyalty',
         'form_readonly',
         'queue_job',
-        'loyalty'
     ],
     'data': [
 
@@ -67,8 +66,6 @@
         'views/th_apm_complaint_duplicate_view.xml',
         'views/th_apm_origin_view.xml',
         'views/th_apm_reuse_view.xml',
-        'views/promotional_event.xml',
-        'views/th_product_pricelist_views.xml',
         'views/th_apm_company_view.xml',
         'views/th_change_ticket_view.xml',
         'views/th_finance_integration_view.xml',

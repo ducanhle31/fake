@@ -1,10 +1,8 @@
 import json
 from typing import Annotated, List
-import base64
 from ..schemas import (
     ProductResponse, CategoryProductResponse, SaleOrderResponse, LoyaltyProgramRequest,
-    ReplyQueue, Queuedlq, SaleOrderDatas, InvoiceUpdateStatusRequest, SaleOrderStateRequest,
-    ChangeTicketRequest
+    ReplyQueue, Queuedlq, SaleOrderDatas, InvoiceUpdateStatusRequest
 )
 from fastapi.encoders import jsonable_encoder
 from odoo.api import Environment
@@ -285,18 +283,19 @@ def get_loyalty_programs(
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Lỗi khi lấy danh sách khuyến mãi: {str(e)}")
 
+
 def _update_logs(env, data_reply, message, record_id):
     """Cập nhật logs vào bảng th.log.api"""
     logs = env['th.log.api'].search([('id', '=', data_reply.id_log)])
     if logs:
         logs.write({
             'th_model': data_reply.model,
-            'th_description': message,
-            'th_input_data': str(data_reply),
-            'state': 'success',
-            'th_record_id': record_id
+            'th_description': data_reply.data_reply_categ[0].message if data_reply.model == "product.category" else  data_reply.data_reply_product[0].message,
+            'th_function_call': 'th_replyqueue_processing',
+            'th_input_data': data_reply,
         })
 
+    return {"status": "success", "message": "Đã xử lý reply queue"}
 
 
 def _update_product_record(record, product):
@@ -305,13 +304,7 @@ def _update_product_record(record, product):
     if record.th_e2_product_temp_id != product.th_product_id:
         changes["th_e2_product_temp_id"] = product.th_product_id
 
-    if record.product_variant_id and record.product_variant_id.th_e2_product_pro_id != product.th_product_pro_id:
-        record.product_variant_id.with_context(th_sync=True).write({
-            "th_e2_product_pro_id": product.th_product_pro_id
-        })
 
-    if changes:
-        record.with_context(th_sync=True).write(changes)
 
 
 def log_api(env, state, description, input_data, function_name):
@@ -323,7 +316,6 @@ def log_api(env, state, description, input_data, function_name):
         'th_function_call': function_name,
         'is_log_fast_api': True,
     })
-
 
 @router.post("/api/saleorders")
 def create_sale_orders_ecm(
@@ -342,29 +334,10 @@ def create_sale_orders_ecm(
         data = sale_order_data.model_dump(exclude_none=True, exclude_unset=True)
         partner_info = data.pop('partner_info', None)
         order_line_data = data.pop('order_lines', [])
+
         is_invoice = data.pop('invoice', None)
         invoice_info = data.pop('invoice_info', None)
         ecm_type = data.get('ecm_type')
-        ecm_state = data.pop('ecm_state', None)
-        valid_states = {
-            'pending_confirm', 'waiting_pickup', 'shipping', 'delivered',
-            'returned', 'cancelled', 'pending_payment', 'paid'
-        }
-
-        if ecm_state and ecm_state not in valid_states:
-            fastapi.env['th.log.api'].create({
-                'state': 'error',
-                'th_model': str(fastapi._name),
-                'th_description': "Trạng thái đơn hàng sàn TMĐT không hợp lệ",
-                'th_input_data': str(sale_order_data),
-                'th_function_call': "create_sale_orders_ecm",
-                'is_log_fast_api': True,
-                'th_fastapi_endpoint_id': fastapi.id,
-            })
-            return {
-                "status_code": 400,
-                "message": f"Trạng thái đơn hàng sàn TMĐT không hợp lệ."
-            }
         if ecm_type == 'ome' or ecm_type == 'ecm_ome':
             origin_id = env.ref('th_setup_parameters.th_origin_vmc').id 
         elif ecm_type == 'vstep':
@@ -385,14 +358,11 @@ def create_sale_orders_ecm(
                           'email': partner_info.get('email', ''),
                           'th_module_ids': [(4, env.ref('th_setup_parameters.th_apm_module').id)]
                       })
-        # Nếu khách hàng không có email sẽ lấy email trong data
-        if not res_partner.email:
-            res_partner.email = partner_info.get('email', '')
         data['partner_id'] = res_partner.id
         data['th_origin_id'] = origin_id
         data['th_is_sale_vstep'] = True if data['ecm_type'] in ['vstep','eielts','hsk','ejlpt'] else False
         data['th_username'] = partner_info['phone'] if data['ecm_type'] in ['ome', 'ecm_ome'] else False
-        data['th_ecm_state'] = ecm_state if data['ecm_type'] =='ecm_ome' else False
+        data['th_ecm_state'] = ecm_state if data['ecm_type'] == 'ecm_ome' else False
         # Tạo đơn hàng
         sale_order = env['sale.order'].sudo().with_context(th_sync=True).create(data)
         if data['th_order_ecm_id'] and data['ecm_type'] == 'ecm_ome':
@@ -420,8 +390,7 @@ def create_sale_orders_ecm(
             'th_model': str(fastapi._name),
             'th_description': "Tạo đơn hàng thành công",
             'is_log_fast_api': True,
-            'th_input_data': str(sale_order_data),
-            'th_fastapi_endpoint_id': fastapi.id,
+            'th_input_data': str(sale_order_data)
         })
         return {
             "status_code": 200,
@@ -438,6 +407,18 @@ def create_sale_orders_ecm(
             'th_description': f"Lỗi trong quá trình xử lý: {str(e)}",
             'th_input_data': str(sale_order_data),
             'th_function_call': str('create_sale_orders_ecm'),
+            'is_log_fast_api': True,
+        })
+        return {"status_code": 500, "message": f"Lỗi trong quá trình xử lý: {str(e)}"}
+    except Exception as e:
+        env.cr.rollback()
+        print(e)
+        fastapi.env['th.log.api'].create({
+            'state': 'error',
+            'th_model': str(fastapi._name),
+            'th_description': f"Lỗi trong quá trình xử lý: {str(e)}",
+            'th_input_data': str(sale_order_data),
+            'th_function_call': str('create_sale_orders'),
             'is_log_fast_api': True,
             'th_fastapi_endpoint_id': fastapi.id,
         })

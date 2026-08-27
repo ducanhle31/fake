@@ -33,6 +33,4 @@ from . import th_apm_duplicate_check_history
 from . import th_apm_origin
 from . import th_cohort_class
 from . import th_apm_reuse
-from . import promotional_event
-from . import th_product_price_list
 from . import th_change_ticket

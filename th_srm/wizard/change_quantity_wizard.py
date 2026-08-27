@@ -11,13 +11,8 @@ class ChangeFeeStatusWizard(models.TransientModel):
     def action_change_quantity(self):
         active_tuition_ticket_ids = self.env['th.tuition.ticket'].browse(self.env.context.get('active_ids'))
         user = self.env.user
-        is_srm_user = user.has_group('th_srm.group_srm_user')
-        is_manager_or_admin = user.has_group('th_srm.group_srm_manager') or user.has_group('th_srm.group_srm_admin')
-        if (
-            active_tuition_ticket_ids.filtered(lambda t: t.th_caregiver_SRM.id == user.id and t.th_user_id.id != user.id)
-            and is_srm_user
-            and not is_manager_or_admin
-        ):
+        if active_tuition_ticket_ids.filtered(lambda t: t.th_caregiver_SRM.id == user.id and t.th_user_id.id != user.id)\
+                and self.env.user.has_group('th_srm.group_srm_user'):
             raise ValidationError("Bạn không thể chỉnh sửa phiếu học phí không do bạn chăm sóc, vui lòng liên hệ quản trị viên.")
         else:
             for ticket in active_tuition_ticket_ids:

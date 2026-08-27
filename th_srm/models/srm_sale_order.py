@@ -2,7 +2,6 @@ from odoo import fields, models, api, _
 from odoo.exceptions import ValidationError
 
 
-
 class SRMSaleOrder(models.Model):
     _inherit = "sale.order"
 
@@ -24,21 +23,6 @@ class SRMSaleOrder(models.Model):
     th_crm_lead_name_srm = fields.Char(string="Mã cơ hội", compute="_compute_th_crm_lead_name_srm", store=True)
     th_tuition_completion_date_srm = fields.Date(string="Ngày hoàn thành học phí",
                                                  compute="_compute_th_tuition_completion_date_srm", store=True)
-    th_fee_period_type = fields.Selection(
-        selection=[
-            ('hp', 'SRM.HP'),
-            ('hpbsqt', 'SRM.HPBSQT'),
-            ('hptt', 'SRM.HPTT'),
-            ('hphl', 'SRM.HPHL'),
-            ('lpmm', 'SRM.LPMM'),
-            ('lptl', 'SRM.LPTL'),
-            ('hpqp', 'SRM.HPQP'),
-        ],
-        related='tuition_ticket_id.th_fee_period_type',
-        string='Loại đợt thu', store=True,
-    )
-
-
 
     @api.depends('th_srm_lead_id')
     def _compute_th_crm_lead_name_srm(self):

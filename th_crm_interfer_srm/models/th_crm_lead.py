@@ -12,7 +12,7 @@ class ThCrmLead(models.Model):
             srm_module = self.env.ref('th_setup_parameters.th_srm_module').id
             if not self.has_been_created_to_srm and not self._context.get('divide_caregivers'):
                 for rec in self:
-                    if rec.stage_id.is_won:
+                    if rec.stage_id.is_won == True:
                         val = {
                             'th_partner_id': rec.partner_id.id,
                             'th_code': rec.partner_id.th_customer_code,

@@ -6,12 +6,6 @@
         <field name="model">crm.lead</field>
         <field name="inherit_id" ref="crm.crm_lead_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//form" position="inside">
-                <field name="th_is_stage_won" invisible="1"/>
-            </xpath>
-            <xpath expr="(//widget[@name='web_ribbon'])[2]" position="attributes">
-                <attribute name="attrs">{'invisible': [('th_is_stage_won', '=', False)]}</attribute>
-            </xpath>
             <xpath expr="//label[@for='email_from']" position="attributes">
                 <attribute name="attrs">{'invisible': [('partner_id', '=', False)]}</attribute>
             </xpath>
@@ -96,7 +90,7 @@
                 <field name="th_domain_stage_id" invisible="1"/>
                 <field name="th_stage_auto" invisible="1"/>
                 <field name="stage_id" widget="th_statusbar" class="o_field_statusbar"
-                       attrs="{'invisible': ['|','|',('th_stage_auto', '=', False),('th_is_a_duplicate_opportunity', '=', True),('th_is_close_lead', '=', True)]}"
+                       attrs="{'invisible': ['|',('th_stage_auto', '=', False),('th_is_a_duplicate_opportunity', '=', True)]}"
                        domain="[('th_type', '=', 'crm'), ('id', 'in', th_domain_stage_id)]"/>
 <!--                <button name="action_create_profile" string="Tạo hồ sơ"-->
 <!--                        invisible="context.get('is_css_lead', False)"-->
@@ -125,7 +119,7 @@
                         groups="th_crm.th_group_admin_crm"/>
                 <field name="stage_id" widget="statusbar"
                        domain="[('th_type', '=', 'crm'), ('id', 'in', th_domain_stage_id)]"
-                       attrs="{'invisible': ['|', ('th_is_a_duplicate_opportunity', '!=', True),('th_is_close_lead', '=', True)]}"/>
+                       attrs="{'invisible': [('th_is_a_duplicate_opportunity', '!=', True)]}"/>
 <!--                <field name="stage_id" widget="statusbar"-->
 <!--                       domain="[('th_type', '=', 'crm'), ('id', 'in', th_domain_stage_id)]"-->
 <!--                       attrs="{'invisible': [('th_is_close_lead', '=', False)]}"/>-->
@@ -252,7 +246,6 @@
                 <field name="th_status_group_id" string="Nhóm tình trạng cơ hội*" options="{'no_create': True, 'no_open': True}" required="1"/>
                 <field name="th_status_detail_id" string="Trạng thái chi tiết *" required="1" attrs="{'invisible': [('th_status_group_id', '=', False)]}" domain="[('th_status_category_id', '=', th_status_group_id), ('th_crm_level_ids', 'in', stage_id)]" options="{'no_create': True, 'no_open': True}"/>
                 <field name="state" string="Kiểu chăm sóc" attrs="{'invisible': [('state', '=', False)],'readonly': [('th_check_admin_crm', '=', False)]}"/>
-                <field name="th_recheck_reason" string="Lý do xét lại" attrs="{'readonly': [('th_check_admin_crm', '=', False)]}" options="{'no_create': True, 'no_open': True}"/>
                 <field name="th_level_up_date" invisible="1"/>
                 <field name="th_date_of_payment" invisible="1"/>
                 <field name="th_settlement_date" readonly="1" attrs="{'invisible': [('th_settlement_date', '=', False)]}"/>
@@ -676,17 +669,6 @@
         </field>
     </record>
 
-    <record id="th_crm_team_view_tree" model="ir.ui.view">
-        <field name="name">crm.team.tree.inherit.crm</field>
-        <field name="model">crm.team</field>
-        <field name="inherit_id" ref="sales_team.crm_team_view_tree"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='user_id']" position="attributes">
-                <attribute name="widget"></attribute>
-            </xpath>
-        </field>
-    </record>
-
 <!--    crm_sms-->
     <record id="th_crm_sms_case_tree_view_oppor" model="ir.ui.view">
         <field name="name">th_crm_sms_case_tree_view_oppor</field>
@@ -701,6 +683,17 @@
                 <attribute name="invisible">1</attribute>
             </xpath>
 
+        </field>
+    </record>
+
+     <record id="th_crm_team_view_tree" model="ir.ui.view">
+        <field name="name">crm.team.tree.inherit.crm</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="widget"></attribute>
+            </xpath>
         </field>
     </record>
 
@@ -900,7 +893,6 @@
                     <filter string="Ngày đăng ký" name="date" date="th_registration_date"/>
                     <filter string="Trạng thái xét tuyển" name="th_admission_status" context="{'group_by':'th_admission_status'}"/>
 
-
                     <group expand="0">
                         <filter string="Đội chăm sóc" name="th_dividing_ring_id" context="{'group_by':'th_dividing_ring_id'}"/>
                     </group>
@@ -1032,21 +1024,21 @@
     </record>
 
 
-        <record model="ir.actions.act_window" id="crm.crm_lead_action_pipeline">
-            <field name="view_mode">tree,form,pivot</field>
-            <field name="context">{
-                'default_type': 'opportunity',
-                'search_default_assigned_to_me': 0,
-                'create': 0,
-                }
-            </field>
-            <field name="domain">[('type','=','opportunity'), ('th_storage', '=',
-                False),('th_is_a_duplicate_opportunity',
-                '=', False)]
-            </field>
-            <field name="view_ids" eval="[(5, 0, 0)]"/>
-        </record>
-
+    <record model="ir.actions.act_window" id="crm.crm_lead_action_pipeline">
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="context">{
+            'default_type': 'opportunity',
+            'search_default_assigned_to_me': 0,
+            'create': 0,
+            }
+        </field>
+        <field name="domain">[('type','=','opportunity'), ('th_storage', '=', False),('th_is_a_duplicate_opportunity',
+            '=', False)]
+        </field>
+        <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'tree', 'view_id': ref('crm.crm_case_tree_view_oppor')}),
+                (0, 0, {'view_mode': 'form', 'view_id': False})]"/>
+    </record>
 
     <record id="th_crm_lead_action_pipeline" model="ir.actions.act_window">
         <field name="name">Cơ hội của tôi</field>

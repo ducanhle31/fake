@@ -31,17 +31,6 @@
             <xpath expr="//button[@name='action_reverse']" position="attributes">
                 <attribute name="invisible">1</attribute>
             </xpath>
-            <xpath expr="//notebook//page[@id='other_tab']/group[@id='other_tab_group']" position="inside">
-                <group string="Xuất hóa đơn trên web" name="invoice_web_group" attrs="{'invisible': [('th_account_move', '!=', 'apm')]}">
-                    <field name="th_account_move" invisible="1"/>
-                    <field name="th_invoice_type" readonly="1" />
-                    <field name="th_personal_cccd" attrs="{'invisible':[('th_invoice_type', '!=', 'personal_invoice')]}" readonly="1" />
-                    <field name="th_personal_address" attrs="{'invisible':[('th_invoice_type', '!=', 'personal_invoice')]}" readonly="1" />
-                    <field name="th_company_name" attrs="{'invisible':[('th_invoice_type', '!=', 'company_invoice')]}" readonly="1" />
-                    <field name="th_company_address" attrs="{'invisible':[('th_invoice_type', '!=', 'company_invoice')]}" readonly="1" />
-                    <field name="th_company_tax" attrs="{'invisible':[('th_invoice_type', '!=', 'company_invoice')]}" readonly="1" />
-                </group>
-            </xpath>
         </field>
     </record>
 
@@ -82,9 +71,6 @@
                        filter_domain="['|', ('partner_id.phone', 'ilike', self), ('partner_id.th_phone2', 'ilike', self)]"/>
                 <field name="th_invoice_email"/>
                 <field name="th_invoice_birthday" type="date"/>
-                <!-- Tìm kiếm và nhóm theo "Loại hóa đơn" -->
-                <field name="th_invoice_type" string="Loại hóa đơn" />
-                <filter name="group_th_invoice_type" string="Loại hóa đơn" context="{'group_by': 'th_invoice_type'}" />
             </xpath>
             <xpath expr="//search/searchpanel" position="inside">
                 <field name="th_account_move" icon="fa-user-circle" enable_counters="1"/>

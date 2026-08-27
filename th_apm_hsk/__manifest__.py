@@ -5,7 +5,7 @@
     'summary': 'ABS APM HSK',
     'category': 'AUM Business System/ APM HSK',
     'website': 'https://aum.edu.vn/',
-    'version': '',
+    'version': '16.1.28052026',
     'license': 'LGPL-3',
     'depends': ['th_apm'],
     'application': True,

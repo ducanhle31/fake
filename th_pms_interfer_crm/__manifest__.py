@@ -5,7 +5,7 @@
     'summary': 'ABS PMS Interfer CRM',
     'category': 'AUM Business System/ ABS PMS Interfer CRM',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.140325',
+    'version': '16.1.07072026',
     'license': 'LGPL-3',
     'depends': [
             'th_pms',

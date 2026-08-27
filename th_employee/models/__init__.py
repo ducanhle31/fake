@@ -1,6 +1,7 @@
 from . import th_qualifications
 from . import hr_employee_base
 from . import hr_employee
+from . import res_partner
 from . import res_partner_bank
 from . import hr_work_location
 from . import hr_departure_reason

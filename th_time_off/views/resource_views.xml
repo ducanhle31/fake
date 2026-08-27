@@ -49,7 +49,7 @@
                                 <field name="date_to" class="oe_inline"/>
                             </div>
                         </div>
-                        <field name="work_entry_type_id" options="{'no_create': True, 'no_open': True}"/>
+
                         <label for="th_work_for_leave_state" string="Work for leave" id="label_work_for_leave"/>
                         <div name="th_work_for_leave_state">
                             <div class="o_row">

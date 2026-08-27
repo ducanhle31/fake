@@ -39,7 +39,7 @@
                         confirm="Xác nhận tạo mới cơ hội này?" groups="th_apm.group_apm_administrator"/>
             </xpath>
             <xpath expr="//widget[@name='web_ribbon']" position="after">
-                <!-- <widget name="web_ribbon" title="Đang khiếu nại" bg_color="bg-warning" invisible="not context.get('th_duplicate_type', False)"/> -->
+                <widget name="web_ribbon" title="Đang khiếu nại" bg_color="bg-warning" invisible="not context.get('th_duplicate_type', False)"/>
                 <widget name="web_ribbon" title="Đang khiếu nại" bg_color="bg-warning" attrs="{'invisible': ['|','|',('th_is_a_duplicate_opportunity', '=', False),('th_is_under_complaint', '=', False),('th_reason', '!=', False)]}"/>
                 <widget name="web_ribbon" title="Cơ hội trùng" bg_color="bg-danger" attrs="{'invisible': ['|','|',('th_is_a_duplicate_opportunity', '=', False),('th_is_under_complaint', '=', True),('th_reason', '!=', False)]}"/>
                 <widget name="web_ribbon" title="Cơ hội đóng" bg_color="bg-danger" attrs="{'invisible': [('th_is_close_lead', '=', False)]}"/>

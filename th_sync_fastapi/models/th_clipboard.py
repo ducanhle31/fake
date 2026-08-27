@@ -1,8 +1,7 @@
 import requests
 from odoo import api, models, fields, _
 from odoo.exceptions import ValidationError, UserError
-import time
-from datetime import datetime
+
 
 class ThClipboard(models.Model):
 
@@ -25,9 +24,6 @@ class ThClipboard(models.Model):
 
     @staticmethod
     def sync_fastapi(env, system, endpoint, method, data=None, record_id=None):
-        # Bắt đầu đo thời gian chuẩn bị request
-        th_start_prepare = time.perf_counter()
-        
         th_api = env['th.api.server'].search([('state', '=', 'deploy'), ('th_type', '=', system)], limit=1, order='id desc')
         if not th_api:
             raise UserError("No active API server configuration found for 'samp'.")
@@ -40,9 +36,6 @@ class ThClipboard(models.Model):
         url = f"{th_api.th_url_api}{th_api.th_api_root}/api/{endpoint}/{record_id or ''}"
         try:
             response = requests.request(method=method, url=url, json=data, headers=headers)
-            
-            th_time_response = time.perf_counter() - th_start_prepare
-            
             response.raise_for_status()
             if response.status_code in [200, 201]:
                 action_method_dict = {
@@ -61,155 +54,126 @@ class ThClipboard(models.Model):
                         "warning": False
                     }
                 )
-            
-            env['th.log.api'].create({
-                'state': 'success',
-                'th_model': endpoint,
-                'th_description': msg,
-                'th_input_data': str(data),
-                'th_function_call': 'sync_fastapi',
-                'is_log_fast_api': True,
-                'th_time_response': round(th_time_response, 2)
-            })
-            
             return response.json()
         except requests.HTTPError as e:
-            th_time_response = time.perf_counter() - th_start_prepare
             try:
                 error_content = response.json()
             except ValueError:
                 error_content = "No response content"
-            env['th.log.api'].create({
-                'state': 'error',
-                'th_model': endpoint,
-                'th_description': f"HTTP Error: {str(e)}",
-                'th_input_data': str(data),
-                'th_function_call': 'sync_fastapi',
-                'is_log_fast_api': True,
-                'th_time_response': round(th_time_response, 2)
-            })
             raise UserError(f"Failed to sync: {e}, Details: {error_content}")
 
     def get_config_router(self, model_name):
         model_config = {
             "crm.lead": {
-                "endpoint": "crmlead",
-                "endpoint_multi": "updatecrm",
+                "endpoint": "crmLead",
+                "endpoint_multi": "updateCrm",
                 "custom_response": self._process_crm_lead
             },
             "th.source.group": {
-                "endpoint": "sourcegroup",
+                "endpoint": "sourceGroup",
             },
             "th.graduation.system": {
-                "endpoint": "graduationsystem",
+                "endpoint": "graduationSystem",
             },
             "product.category": {
-                "endpoint": "productcategory",
+                "endpoint": "productCategory",
             },
             "th.info.channel": {
-                "endpoint": "infochannel",
+                "endpoint": "InfoChannel",
             },
             "th.country.district": {
-                "endpoint": "countrydistrict",
+                "endpoint": "CountryDistrict",
             },
             "th.country.ward": {
-                "endpoint": "countryward",
+                "endpoint": "CountryWard",
             },
             "th.major": {
                 "endpoint": "major",
             },
             "th.admissions.station": {
-                "endpoint": "admissionsstation",
+                "endpoint": "admissions_station",
             },
             "th.admissions.region": {
-                "endpoint": "admissionsregion",
+                "endpoint": "admissions_region",
             },
             "th.status.detail": {
-                "endpoint": "statusdetail",
+                "endpoint": "statusDetail",
             },
             "th.status.category": {
-                "endpoint": "statuscategory",
+                "endpoint": "statusCategory",
             },
             "th.ownership.unit": {
-                "endpoint": "ownershipunit",
+                "endpoint": "OwnershipUnit",
             },
             "th.origin": {
-                "endpoint": "origin",
+                "endpoint": "Origin",
             },
             "th.exempted.subject": {
-                "endpoint": "exemptedsubject",
+                "endpoint": "exemptedSubject",
             },
             "th.internship.conditions": {
-                "endpoint": "internshipconditions",
+                "endpoint": "internshipConditions",
             },
             "th.apm.level": {
-                "endpoint": "apmlevel",
+                "endpoint": "apmLevel",
             },
             "product.template": {
-                "endpoint": "producttemplate",
+                "endpoint": "productTemplate",
                 "custom_response": self._process_product_template
             },
             "th.status.student.particular": {
-                "endpoint": "statusstudentparticular",
+                "endpoint": "statusStudentParticular",
             },
             "th.fee.status.particular": {
-                "endpoint": "statusstudentfee",
+                "endpoint": "statusStudentFee",
             },
             "res.country.state": {
-                "endpoint": "countrystate",
+                "endpoint": "CountryState",
             },
             "th.student.profile": {
-                "endpoint": "studentprofile",
+                "endpoint": "studentProfile",
             },
             "mail.message": {
-                "endpoint": "mailmessage",
-                "endpoint_multi": "mailmessages",
+                "endpoint": "MailMessage",
+                "endpoint_multi": "MailMessages",
             },
             "th.dividing.ring": {
-                "endpoint": "dividingring",
+                "endpoint": "dividingRing",
             },
             "th.care.history": {
-                "endpoint": "carehistory",
+                "endpoint": "careHistory",
             },
             "crm.stage": {
-                "endpoint": "crmstage",
+                "endpoint": "crmStage",
             },
             "th.apm.campaign": {
-                "endpoint": "apmcampaign",
+                "endpoint": "apmCampaign",
             },
             "res.partner": {
-                "endpoint": "contact",
-                "endpoint_multi": "contact",
+                "endpoint": "Contact",
+                "endpoint_multi": "Contact",
             },
             "th.apm.trait": {
-                "endpoint": "thapmtrait",
-                "endpoint_multi": "thapmtrait",
-            },
-            "th.apm.trait.value": {
-                "endpoint": "thapmtraitvalue",
-                "endpoint_multi": "thapmtraitvalue",
-            },
-            "th.apm.contact.trait": {
-                "endpoint": "thapmcontacttrait",
-                "endpoint_multi": "thapmcontacttrait",
+                "endpoint": "ThApmTrait",
+                "endpoint_multi": "ThApmTrait",
             },
             "sale.order": {
-                "endpoint": "saleorder",
-                "endpoint_multi": "saleorders",
+                "endpoint": "SaleOrder",
+                "endpoint_multi": "saleOrders",
                 "custom_response": self._process_sale_order
             },
             "th.student": {
                 "endpoint": "student",
                 "endpoint_multi": "student",
-                "custom_response": self._process_th_student
+
             },
             "th.apm": {
-                "endpoint": "apmleads",
-                "endpoint_multi": "apmleads",
+                "endpoint": "ApmLead",
+                "endpoint_multi": "ApmLeads",
                 "custom_response": self._process_th_apm
             },
             "th.apm.team": {
-                "endpoint": "apmteam",
+                "endpoint": "ApmTeam",
             },
             'product.pricelist': {
                 'endpoint': 'pricelist',
@@ -217,23 +181,14 @@ class ThClipboard(models.Model):
                 "custom_response": self._process_pricelist
             },
             'product.pricelist.item': {
-                'endpoint': 'pricelistitem',
+                'endpoint': 'pricelistItem',
                 'root_path': '/stt'
             },
             "th.student.status.detail": {
-                "endpoint": "studentstatusdetail",
+                "endpoint": "studentStatusDetail",
             },
             "th.student.status": {
-                "endpoint": "studentstatus",
-            },
-            "res.partner.title": {
-                "endpoint": "respartnertitle",
-            },
-            "th.training.system": {
-                "endpoint": "trainingsystem",
-            },
-            "crm.tag": {
-                "endpoint": "crmstag",
+                "endpoint": "studentStatus",
             },
         }
         return model_config.get(model_name, None)
@@ -294,22 +249,17 @@ class ThClipboard(models.Model):
         if config.get('endpoint_multi', False):
             data = []
             for rec in self:
-                if th_model_name == 'sale.order':
+                if th_model_name == 'sale.order' and rec.th_data_send['th_sale_order'] =='apm':
                     rec.th_status = 'pending'
                     data.append({
                         'id_b2b': rec.th_mapping_id.th_external_id if rec.th_mapping_id.th_external_id else None,
                         'th_data_sale': rec.th_data_send,
                     })
                 elif th_model_name == 'crm.lead':
-                    # Kiểm tra nếu external_id tồn tại (record đã được đồng bộ)
-                    if rec.th_mapping_id.th_external_id:
-                        data.append({
-                            'id_b2b': rec.th_mapping_id.th_external_id,
-                            'th_data_crm': rec.th_data_send,
-                        })
-                    else:
-                        # Record mới chưa có external_id, đồng bộ ngay lập tức
-                        rec.sudo().call_api_sync(rec)
+                    data.append({
+                        'id_b2b': rec.th_mapping_id.th_external_id,
+                        'th_data_crm': rec.th_data_send,
+                    })
                 elif th_model_name == 'mail.message' :
                     data.append({
                         'id_b2b': rec.th_mapping_id.th_external_id if rec.th_mapping_id.th_external_id else None,
@@ -534,8 +484,6 @@ class ThClipboard(models.Model):
         """Xử lý logic riêng cho crm.lead."""
         if response.get('partner_id', None):
             partner_id = rec.th_data.get('partner_id')
-            if not partner_id:
-                partner_id = self.env["crm.lead"].browse(rec.th_internal_id).partner_id.id
             mapping_partner = self.env['th.mapping.id'].search([
                 ('th_model_name', '=', 'res.partner'),
                 ('th_internal_id', '=', partner_id)
@@ -548,22 +496,6 @@ class ThClipboard(models.Model):
                     'th_system': 'b2b'
                 })
             mapping_partner.th_external_id = response.get('partner_id')
-    def _process_th_student(self, rec, response):
-        """Xử lý logic riêng cho th.student"""
-        if response.get('th_partner_id', None):
-            partner_id = rec.th_data.get('th_partner_id')
-            mapping_partner = self.env['th.mapping.id'].search([
-                ('th_model_name', '=', 'res.partner'),
-                ('th_internal_id', '=', partner_id)
-            ], limit=1)
-            if not mapping_partner:
-                mapping_partner = self.env['th.mapping.id'].create({
-                    'name': rec.th_data.get('partner_info').get('name'),
-                    'th_model_name': 'res.partner',
-                    'th_internal_id': partner_id,
-                    'th_system': 'b2b'
-                })
-            mapping_partner.th_external_id = response.get('th_partner_id')
 
     def _process_product_template(self, rec, response):
         """Xử lý logic riêng cho product.template."""

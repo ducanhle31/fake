@@ -6,7 +6,7 @@
     'author': "AUM ITC",
     'category': 'AUM Business System/ Finance',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.260325',
+    'version': '16.0.13072026',
     'license': 'LGPL-3',
     'depends': [
         'account',
@@ -32,7 +32,6 @@
         'views/account_account_views.xml',
         'views/account_journal_group_views.xml',
         'views/account_journal_dashboard_view.xml',
-        'views/res_config_settings_views.xml',
         'views/account_journal_views.xml',
         'views/th_account_statement_views.xml',
         'views/sale_order_view.xml',

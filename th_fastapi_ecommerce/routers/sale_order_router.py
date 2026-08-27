@@ -1,12 +1,13 @@
-from typing import Annotated
-from ..schemas import SambalaOrderUpdate, VnpayResult, TemplateAccountCreationData
-from fastapi import APIRouter, Depends, BackgroundTasks, HTTPException
-from ..dependencies import authenticated_fastapi_endpoint
+from typing import Annotated, List
+from ..schemas import SaleOrderDatas, SambalaOrderUpdate, VnpayResult, TemplateAccountCreationData
+from odoo.api import Environment
+from fastapi import APIRouter, Depends, HTTPException, status, BackgroundTasks, HTTPException, Path, Query
+from ..dependencies import fastapi_endpoint, odoo_env, authenticated_fastapi_endpoint
 from odoo.addons.fastapi.models.fastapi_endpoint import FastapiEndpoint as ThFastapi
+from odoo.exceptions import UserError
 import logging
 import json
-from datetime import date, datetime, timedelta
-
+from datetime import date
 router = APIRouter(tags=["EC V1"])
 _logger = logging.getLogger(__name__)
 
@@ -34,6 +35,7 @@ def log_api(env, state, description, input_data, function_name):
         'is_log_fast_api': True,
     })
 
+
 @router.post("/api/saleorders/invoicerequest")
 def update_sambala_order(
         data: SambalaOrderUpdate,
@@ -44,16 +46,26 @@ def update_sambala_order(
         order = env['sale.order'].sudo().search(
             [('th_order_ecm_id', '=', data.th_order_ecm_id), ('ecm_type', '=', data.ecm_type)], limit=1)
         if not order:
-            log_api(env, 'fail', 'Không tìm thấy đơn hàng', data.dict(), 'update_sambala_order')
+            log_api(env, 'error', 'Không tìm thấy đơn hàng', data.dict(), 'update_sambala_order')
             return {"status_code": 404, "message": "Không tìm thấy đơn hàng"}
 
-        for rec in order.invoice_ids:
-            rec.write({
-                'th_payment_method': data.payment_method,
-                'th_mail_invoice': data.invoice,
-            })
-        if data.invoice:
-            rec.th_action_send_mail_invoice()
+        order.write({
+            'th_payment_method': data.payment_method,
+            'th_vat_payment_method': data.payment_method, 
+            'th_request_invoice': data.invoice,
+            'th_vat_type': 'company' if (data.tax or data.company) else 'personal',
+            'th_invoice_email': data.email,
+            'th_phone_number': data.phone,
+            'th_vat_number': data.tax,
+            'th_company_address': data.address,
+            'th_personal_address': data.address,
+            'th_company_name': data.company,
+            'th_buyer_name': data.name,
+            'th_mail_invoice': data.invoice,
+        })
+        if data.invoice and data.email:
+            for rec in order.invoice_ids:
+                rec.th_action_send_mail_invoice()
 
         partner = order.partner_id
         srm_module = env.ref('th_setup_parameters.th_srm_module')
@@ -83,7 +95,6 @@ def update_sambala_order(
     except Exception as e:
         log_api(env, 'error', f"Lỗi khi cập nhật đơn hàng: {str(e)}", data.dict(), 'update_sambala_order')
         return {"status_code": 500, "message": "Lỗi hệ thống khi cập nhật đơn hàng"}
-
 
 @router.post("/api/vnpay")
 def vnpay_result(

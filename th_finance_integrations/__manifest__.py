@@ -6,7 +6,7 @@
     'author': "AUM ITC",
     'category': 'AUM Business System/ Finance',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.241025',
+    'version': '16.0.30062026',
     'license': 'LGPL-3',
     'depends': [
         "th_finance",

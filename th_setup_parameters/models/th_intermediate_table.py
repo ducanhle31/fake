@@ -102,19 +102,18 @@ class ThIntermediateTable(models.Model):
                     th_data_send = data.get('th_data_send', {})
                     old_data = self._context.get('old_values', {})
                     list_key = set()
-                    if old_data:
-                        for record_id, fields_data in old_data.items():
-                            list_key.update(fields_data.keys())
-                        list_key = list(list_key)
-                        filtered_values = {key: th_data_send[key] for key in list_key if key in th_data_send}
-                        if filtered_values:
-                            clipboard = self.env['th.clipboard'].create({
-                                'th_mapping_id': mapping.id,
-                                'th_method': "PUT" if mapping.th_external_id else "POST",
-                                'th_type_sync': data.get('th_type_sync', 'ontime'),
-                                'th_data': data.get('th_data', {}),
-                                'th_data_send': filtered_values,
-                            })
+                    for record_id, fields_data in old_data.items():
+                        list_key.update(fields_data.keys())
+                    list_key = list(list_key)
+                    filtered_values = {key: th_data_send[key] for key in list_key if key in th_data_send}
+                    if filtered_values:
+                        clipboard = self.env['th.clipboard'].create({
+                            'th_mapping_id': mapping.id,
+                            'th_method': "PUT" if mapping.th_external_id else "POST",
+                            'th_type_sync': data.get('th_type_sync', 'ontime'),
+                            'th_data': data.get('th_data', {}),
+                            'th_data_send': filtered_values,
+                        })
             else:
                 mapping = self.env["th.mapping.id"].create({
                     'name': data.get('name', {}),

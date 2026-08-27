@@ -1,7 +1,7 @@
 {
     'name': 'CFS',
     'author': "TH Company",
-    'version': '16.0.070825',
+    'version': '16.1.10032026',
     'category': 'AUM Business System/ CRM',
     'license': 'LGPL-3',
     'depends': ['th_setup_parameters'],

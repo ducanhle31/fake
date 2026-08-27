@@ -1,6 +1,6 @@
 {
     'name': 'User Audit Log',
-    'version': '16.0.06.03.25',
+    'version': '16.0.04.04.25',
     'summary': 'Ghi nhận hoạt động người dùng',
     'author': 'Your Name',
     'category': 'Tools',

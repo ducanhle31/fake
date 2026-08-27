@@ -55,8 +55,7 @@ class ThOwnershipUnit(models.Model):
         return rec
     def unlink(self):
         for rec in self:
-            self.delete_ownership_unit(rec.id)
-            return super(ThOwnershipUnit, self).unlink()    
+                self.delete_ownership_unit(rec.id)
 
     def create_ownership_unit(self, data):
         """

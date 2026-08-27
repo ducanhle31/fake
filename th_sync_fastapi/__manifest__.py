@@ -5,8 +5,7 @@
     'summary': 'ABS widget',
     'category': 'AUM Business System/ Odoo SYNC FastAPI',
     "website": "",
-    'description': "",
-    "version": "16.0.0.1.19112024.1",
+    "version": "16.0.0.240725",
     'license': 'LGPL-3',
     'depends': [
         'th_fastapi',
@@ -17,7 +16,6 @@
         'mail'
     ],
     'data': [
-        "data/res_partner_title.xml",
         "data/ir_cron_mail_message.xml",
         "data/ir_cron_res_partner.xml",
         "data/ir_cron_sale_order.xml",

@@ -26,5 +26,4 @@ from . import th_ownership_unit
 from . import th_duplicate_check_history
 from . import th_training_system
 from . import th_summary_activities
-from . import th_recheck_reason
 from . import th_formio_builder_field_line

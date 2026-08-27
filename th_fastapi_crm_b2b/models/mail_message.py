@@ -20,6 +20,7 @@ class MailMessage(models.Model):
             "model": "crm.lead",
             "relation_th_uuid": getattr(lead, "th_uuid", None),
             "author_th_uuid": getattr(rec.author_id, "th_uuid", None) or None,
+            "author_email": getattr(rec.author_id, "email", None) or None,
             "message_type": "comment",
             "subtype_xmlid": "mail.mt_note",
             "body": rec.body or "",

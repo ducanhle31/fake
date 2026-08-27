@@ -9,7 +9,7 @@ from odoo import _, api, fields, models, tools
 from odoo.exceptions import ValidationError
 from ..dependencies import (odoo_env, fastapi_endpoint_impl, basic_auth_user)
 from fastapi import APIRouter, Depends, HTTPException, status, Request
-from ..routers import srm_b2c_router, crm_router, apm_router, auth_02, prm_router, partner_router,mail_message_router
+from ..routers import srm_b2c_router, crm_router, apm_router, partner_router,mail_message_router
 from .. import dependencies
 from ..middleware.th_fastapi_docs import OdooDocsAuthMiddleware
 
@@ -35,10 +35,8 @@ class FastapiEndpoint(models.Model):
 
     def _get_fastapi_routers(self) -> List[APIRouter]:
         # Trả về router đã định tuyến theo trường "app" được cấu hình
-        if self.app == 'auth':
-            return [auth_02]
         if self.app == 'v1':
-            return [srm_b2c_router, crm_router, apm_router, prm_router, partner_router,mail_message_router.router]
+            return [srm_b2c_router, crm_router, apm_router, partner_router,mail_message_router.router]
         return super()._get_fastapi_routers()
 
     @api.model

@@ -1,6 +1,6 @@
 {
     'name': 'ABS CRM Interfer SRM',
-    'version': '16.0.250724',
+    'version': '16.0.29025',
     'category': 'AUM Business System/ CRM Interfer SRM',
     'summary': 'CRM Interfer SRM',
     'author': 'AUM Company',

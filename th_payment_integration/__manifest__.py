@@ -5,7 +5,7 @@
     'category': 'AUM Business System/ Payment Gateway',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
-    'version': '16.0.18112025',
+    'version': '16.0.09072026',
     'depends': [
         'th_srm',
         'th_payment_gateway',

@@ -1,13 +1,7 @@
-import base64
-
-import openpyxl
-from io import BytesIO
-
 from odoo import models, fields, api, exceptions, _
 import json
 from datetime import date
 from uuid import uuid4
-from odoo.exceptions import UserError
 
 
 class LearningPeriod(models.Model):
@@ -22,7 +16,7 @@ class LearningPeriod(models.Model):
     th_user_team_id = fields.Many2one(comodel_name="th.srm.team", string="Đội nhóm người thực hiện",store=True)
     th_start_date = fields.Date('Ngày Bắt Đầu', required=True)
     th_end_date = fields.Date('Ngày Kết Thúc')
-    th_origin_id = fields.Many2one('th.origin', string='Trường')
+    th_origin_id = fields.Many2one('th.origin', string='Trường', required=True)
     th_major_id = fields.Many2many('th.major', string='Ngành')
     th_number_contact = fields.Integer('Số sinh viên tìm được', compute="_compute_th_number_contact", default=0)
     th_domain_major = fields.Char(compute="_compute_major_id_domain")
@@ -34,13 +28,6 @@ class LearningPeriod(models.Model):
     th_learning_ticket_ids = fields.One2many(comodel_name='th.learning.ticket',inverse_name='th_learning_period_id', string='Phiếu học tập')
     learning_ticket_count = fields.Integer(compute='_compute_learning_ticket_count')
     th_list_student_selected = fields.Many2many('th.student')
-    th_list_student_in_learning_period_ids = fields.One2many(
-        'th.list.student.in.learning.period',
-        'th_learning_period_id',
-        string='Danh sách sinh viên trong đợt học tập'
-    )
-    file = fields.Binary(string='Upload File')
-    file_name = fields.Char()
 
     @api.depends('th_list_student_selected')
     def _compute_th_number_contact(self):
@@ -60,15 +47,15 @@ class LearningPeriod(models.Model):
     #             else:
     #                 rec.th_user_team_id = False
 
-    # @api.depends('th_origin_id')
-    # def _compute_major_id_domain(self):
-    #     for rec in self:
-    #         domain = []
-    #         if rec.th_origin_id:
-    #             th_origin = self.env['th.university.major'].search([('th_origin_id', '=', rec.th_origin_id.id)]).mapped(
-    #                 'th_major_id').ids
-    #             domain.append(('id', 'in', th_origin))
-    #         rec.th_domain_major = json.dumps(domain)
+    @api.depends('th_origin_id')
+    def _compute_major_id_domain(self):
+        for rec in self:
+            domain = []
+            if rec.th_origin_id:
+                th_origin = self.env['th.university.major'].search([('th_origin_id', '=', rec.th_origin_id.id)]).mapped(
+                    'th_major_id').ids
+                domain.append(('id', 'in', th_origin))
+            rec.th_domain_major = json.dumps(domain)
 
     @api.onchange('th_team_user')
     def _onchange_team_or_user(self):
@@ -78,8 +65,15 @@ class LearningPeriod(models.Model):
             self.th_team_id = False
 
     def action_create_learning_ticket(self):
-        if self.th_list_student_in_learning_period_ids:
-            for rec in self.th_list_student_in_learning_period_ids.th_student_id:
+        # if self.th_major_id.ids:
+        #     exist_partner = self.env['th.student'].search([('th_origin_id', '=', self.th_origin_id.id),
+        #                                                   ('th_major_id', 'in', self.th_major_id.ids),
+        #                                                   ('th_semester', '!=', False)])
+        # else:
+        #     exist_partner = self.env['th.student'].search([('th_origin_id', '=', self.th_origin_id.id),
+        #                                                   ('th_semester', '!=', False)])
+        if self.th_list_student_selected:
+            for rec in self.th_list_student_selected:
                 val_list = {'th_learning_period_id': self.id,
                             'name': self.name,
                             'th_partner_id': rec.id,
@@ -132,26 +126,26 @@ class LearningPeriod(models.Model):
             if rec.th_end_date < date.today():
                 rec.th_status = 'complete'
 
-    # def action_view_details_students_find(self):
-    #     exist_partner = []
-    #     if self.th_origin_id:
-    #         exist_partner = self.env['th.student'].search(
-    #             [('th_origin_id', '=', self.th_origin_id.id), ('th_semester', '!=', False)])
-    #         if self.th_major_id:
-    #             exist_partner = self.env['th.student'].search(
-    #                 [('th_origin_id', '=', self.th_origin_id.id), ('th_major_id', 'in', self.th_major_id.ids),
-    #                  ('th_semester', '!=', 0)])
-    #         # domain = exist_partner
-    #     return {
-    #         'name': _('View details students find'),
-    #         'view_mode': 'tree',
-    #         'res_model': 'th.student',
-    #         'view_id': self.env.ref('th_srm.th_student_view_tree').id,
-    #         'type': 'ir.actions.act_window',
-    #         'context': {'from_learning_period': True,'create': False,},
-    #         'target': 'new',
-    #         'domain': [('id', 'in', exist_partner.ids)],
-    #     }
+    def action_view_details_students_find(self):
+        exist_partner = []
+        if self.th_origin_id:
+            exist_partner = self.env['th.student'].search(
+                [('th_origin_id', '=', self.th_origin_id.id), ('th_semester', '!=', False)])
+            if self.th_major_id:
+                exist_partner = self.env['th.student'].search(
+                    [('th_origin_id', '=', self.th_origin_id.id), ('th_major_id', 'in', self.th_major_id.ids),
+                     ('th_semester', '!=', 0)])
+            # domain = exist_partner
+        return {
+            'name': _('View details students find'),
+            'view_mode': 'tree',
+            'res_model': 'th.student',
+            'view_id': self.env.ref('th_srm.th_student_view_tree').id,
+            'type': 'ir.actions.act_window',
+            'context': {'from_learning_period': True,'create': False,},
+            'target': 'new',
+            'domain': [('id', 'in', exist_partner.ids)],
+        }
 
     def action_view_learning_ticket(self):
         self.ensure_one()
@@ -168,86 +162,10 @@ class LearningPeriod(models.Model):
         for rec in self:
             rec.learning_ticket_count = self.env['th.learning.ticket'].search_count([('th_learning_period_id', '=', rec.id)])
 
-    # @api.onchange('th_origin_id')
-    # def onchange_major_by_school(self):
-    #     if self.th_major_id:
-    #         self.th_major_id = False
-
-    def action_import_student_learning_list(self):
-        if not self.file:
-            raise UserError("Vui lòng tải lên tập tin !!!")
-
-        try:
-            decoded_data = base64.decodebytes(self.file)
-            workbook = openpyxl.load_workbook(BytesIO(decoded_data), data_only=True)
-        except Exception:
-            raise UserError('Chỉ hỗ trợ tập tin Excel !!!')
-
-        sheet = workbook.active
-        cr = self.env.cr
-        created_ids = []
-
-        for row_idx in range(2, sheet.max_row + 1):
-            row_values = [cell.value for cell in sheet[row_idx]]
-
-            # Lấy dữ liệu từ file (A-E)
-            code = row_values[0]  # Mã KH
-            full_name = row_values[1]  # Họ tên (Không dùng để xử lý)
-            student_code = row_values[2]
-            course = row_values[3]  # Khóa
-            class_name = row_values[4]  # Lớp
-
-            # Bỏ qua dòng trống
-            if not student_code:
-                continue
-
-            # Tìm sinh viên
-            cr.execute("SELECT id FROM th_student WHERE th_student_code = %s", (student_code,))
-            students = cr.fetchall()
-
-            if not students:
-                raise UserError("Không tìm thấy sinh viên mã %r." % student_code)
-
-            if len(students) > 1:
-                raise UserError("Mã sinh viên %r bị trùng." % student_code)
-
-            student_id = students[0][0]
-
-            # Tạo bản ghi
-            line = self.th_list_student_in_learning_period_ids.sudo().create({
-                'th_student_id': student_id,
-                'th_course': course,
-                'th_class': class_name,
-                'th_learning_period_id': self.id,
-            })
-
-            created_ids.append(line.id)
-
-        # Gán toàn bộ One2many
-        if created_ids:
-            self.sudo().write({
-                'th_list_student_in_learning_period_ids': [(6, 0, created_ids)]
-            })
-
-        return {
-            'type': 'ir.actions.client',
-            'tag': 'display_notification',
-            'params': {
-                'title': 'Thành công',
-                'message': 'Import danh sách sinh viên thành công!',
-                'type': 'success',
-                'sticky': False,
-                'next': {'type': 'ir.actions.act_window_close'}
-            }
-        }
-
-    def get_learning_period_template(self):
-        return {
-            'type': 'ir.actions.act_url',
-            'name': _('Student List In Learning Period'),
-            'url': 'th_srm/static/src/excel/Template_Đợt_học_tập_ver1.xlsx',
-            'target': 'new',
-        }
+    @api.onchange('th_origin_id')
+    def onchange_major_by_school(self):
+        if self.th_major_id:
+            self.th_major_id = False
 
 
 class LearningCare(models.Model):
@@ -305,32 +223,23 @@ class LearningCare(models.Model):
     th_status = fields.Selection(
         [('on_learning', 'Đang Học'), ('stop_learning', 'Ngưng Học'),
          ('graduated', 'Tốt Nghiệp'), ('defer', 'Bảo Lưu'),
-         ('close_station', 'Đóng trạm'), ('finish_course', 'Kết Thúc Khóa Học')], 
-        string='Tình Trạng Sinh Viên', 
-        related="th_partner_id.th_status",
-        tracking=True,
-        )
+         ('close_station', 'Đóng trạm'), ('finish_course', 'Kết Thúc Khóa Học')], string='Tình Trạng Sinh Viên', tracking=True)
     th_stop_learning_particular = fields.Selection([('stop_learning_decided', 'Ngưng Học Đã Có Quyết Định'),
                                                     ('stop_learning_undecided', 'Ngưng Học Chưa Có Quyết Định')],
-                                                   related="th_partner_id.th_stop_learning_particular",
                                                    string='Tình Trạng Ngưng Học Chi Tiết')
-    is_vstep = fields.Boolean(string="VSTEP", store=True, related="th_partner_id.is_vstep")
+    is_vstep = fields.Boolean(string="VSTEP", store=True)
     th_status_vstep = fields.Selection(
         [('on_learning', 'Đang Học'), ('stop_learning', 'Ngưng Học'), ('completed', 'Kết thúc khóa học')],
-        related="th_partner_id.th_status_vstep",
         string='Tình Trạng Sinh Viên Vstep', tracking=True)
     th_on_learning_vstep = fields.Selection([('learning_normal', 'Bình thường'),
                                              ('learning_risk', 'Nguy cơ')],
-                                            related="th_partner_id.th_on_learning_vstep",
                                             string='Tình Trạng Đang Học Chi Tiết')
     th_stop_learning_vstep = fields.Selection([('stop_learning_by_student', 'Ngưng Học Do Vấn Đề Học Viên'),
                                                ('stop_learning_by_system', 'Ngưng Học Do Hệ Thống, Học Liệu'),
                                                ('stop_learning_by_other', 'Ngưng Học Do Các Vấn Đề Hỗ Trợ')],
-                                              related="th_partner_id.th_stop_learning_vstep",
                                               string='Tình Trạng Ngưng Học Chi Tiết')
     th_completed_learning_vstep = fields.Selection([('completed_learning', 'Hoàn thành khóa học'),
                                                     ('uncompleted_learning', 'Chưa hoàn thành khóa học')],
-                                                   related="th_partner_id.th_completed_learning_vstep",
                                                    string='Tình Trạng Kết Thúc Khóa Học Chi Tiết')
     th_cc_vstep_status = fields.Selection(
         [
@@ -342,24 +251,18 @@ class LearningCare(models.Model):
         tracking=True
     )
     th_student_status_particular = fields.Many2one('th.status.student.particular',
-                                                   string='Tình trạng chi tiết sinh viên', 
-                                                   related="th_partner_id.th_student_status_particular",
-                                                   tracking=True)
+                                                   string='Tình trạng chi tiết sinh viên', tracking=True)
     th_status_category_id = fields.Many2one(string="Tình trạng gọi", comodel_name="th.status.category",
-                                            domain="[('th_type', '=?', 'srm')]", 
-                                            related="th_partner_id.th_status_category_id", tracking=True)
+                                            domain="[('th_type', '=?', 'srm')]", tracking=True)
     th_internship_detail_id = fields.Many2one('th.internship.conditions', string='Điều kiện thực tập chi tiết',
-                                              related="th_partner_id.th_internship_detail_id",
                                               tracking=True)
-    th_exempted_sub = fields.Char('Tình trạng miễn môn', related="th_partner_id.th_exempted_sub", tracking=True)
+    th_exempted_sub = fields.Char('Tình trạng miễn môn', tracking=True)
     th_exempted_sub_detail_id = fields.Many2one('th.exempted.subject', string='Tình trạng miễn môn chi tiết',
-                                                related="th_partner_id.th_exempted_sub_detail_id",
                                                 tracking=True)
     th_study_result_ids = fields.One2many('th.study.result', 'th_learning_ticket_id', string='Kết Quả Học Tập', tracking=True)
-    th_care_schedule_of_defer = fields.Many2one('th.care.schedule.of.defer', string='Lịch chăm sóc bảo lưu/ngừng học',
-                                                related="th_partner_id.th_care_schedule_of_defer")
-    th_reason_stop_learning = fields.Char('Lý do ngưng học', related="th_partner_id.th_reason_stop_learning")
-    th_stop_learning_date = fields.Date('Ngày Ngưng Học', tracking=True, related="th_partner_id.th_stop_learning_date")
+    th_care_schedule_of_defer = fields.Many2one('th.care.schedule.of.defer', string='Lịch chăm sóc bảo lưu/ngừng học')
+    th_reason_stop_learning = fields.Char('Lý do ngưng học')
+    th_stop_learning_date = fields.Date('Ngày Ngưng Học', tracking=True)
     th_domain_student_status_particular = fields.Char(compute="student_status_particular_domain")
     th_opportunity_code_crm = fields.Char(string='Mã cơ hội', related="th_partner_id.th_opportunity_code_crm",
                                           store=True)
@@ -374,7 +277,7 @@ class LearningCare(models.Model):
                                     ('7', 'L7'),
                                     ('8', 'L8'),
                                     ('9', 'L9')], related="th_partner_id.th_semester", store=True)
-    
+
     th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
 
     @api.onchange('th_ballot_type')
@@ -403,13 +306,6 @@ class LearningCare(models.Model):
 
                 # rec.th_manager_of_user_id_learning = parent_team_user_id.user_id.id
                 # rec.th_manager_of_create_period_learning = parent_team_create_period.user_id.id
-
-    # @api.model
-    # def create(self, vals_list):
-    #     vals_list['name_id_sequence'] = self.env['ir.sequence'].next_by_code('th.learning.ticket')
-    #     vals_list['name'] = "[SRM.HT" + vals_list['name_id_sequence'] + "]" + "-" + vals_list['name']
-    #     res = super(LearningCare, self).create(vals_list)
-    #     return res
 
     @api.model_create_multi
     def create(self, values_list):
@@ -447,7 +343,7 @@ class LearningCare(models.Model):
                 rec.sudo().th_partner_id.th_stop_learning_date = values.get('th_stop_learning_date')
         return super(LearningCare, self).write(values)
 
-    @api.depends('th_status','th_stop_learning_particular')
+    @api.depends('th_status', 'th_stop_learning_particular')
     def student_status_particular_domain(self):
         for rec in self:
             domain = []
@@ -459,16 +355,3 @@ class LearningCare(models.Model):
                     [('th_stop_learning_particular', '=', rec.th_stop_learning_particular)]).ids
                 domain.append(('id', 'in', student_status_particular))
             rec.th_domain_student_status_particular = json.dumps(domain)
-
-class ListStudentInLearningPeriod(models.Model):
-    _name = "th.list.student.in.learning.period"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _description = "Danh sách SV trong đợt học tập"
-
-    th_student_id = fields.Many2one('th.student', string='Sinh viên', required=True)
-    th_code = fields.Char('Mã KH', related="th_student_id.th_code", store=True)
-    th_student_code = fields.Char('Mã sinh viên', related="th_student_id.th_student_code", store=True)
-    th_class = fields.Char('Lớp')
-    th_course = fields.Char('Khóa')
-
-    th_learning_period_id = fields.Many2one('th.learning.period', string='Đợt học tập', required=True)

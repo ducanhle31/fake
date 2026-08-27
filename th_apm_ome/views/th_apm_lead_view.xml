@@ -25,8 +25,8 @@
                             class="oe_highlight" attrs="{'invisible': [('th_is_lead_TTVH', '=', False)]}"/>
                 </header>
                 <sheet>
-                    <field name="th_readonly_domain" invisible="0"/>
                     <div name="button_box" position="inside">
+                        <field name="th_readonly_domain" invisible="1"/>
                         <button class="oe_stat_button" string="Đơn hàng" type="object" name="action_view_sale_order"
                                 invisible="context.get('create')"
                                 icon="fa-pencil-square-o"

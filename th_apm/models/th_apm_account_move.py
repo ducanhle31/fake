@@ -17,7 +17,7 @@ class AccountMove(models.Model):
     th_apm_lead_name = fields.Char(string="Mã cơ hội APM", compute="_compute_th_apm_lead_name", store=True)
     th_is_a_simple_lesson = fields.Boolean(string="Là đơn học thử")
     th_apm_origin_name = fields.Char(string="Dòng sản phẩm")
-    th_is_web_order = fields.Boolean(related='th_apm_lead_id.th_is_web_order', string="Đơn hàng từ web", store=True)
+    th_is_web_order = fields.Boolean(related='th_apm_lead_id.th_ecommerce_platform', string="Đơn hàng từ web", store=True)
     ecm_type = fields.Selection(selection=[
             ('vmc', "VMC"),
             ('vstep', "VSTEP"),
@@ -25,7 +25,6 @@ class AccountMove(models.Model):
             ('eielts', "eIELTS"),
             ('hsk', "HSK"),
             ('ecm_ome', "Sàn TMĐT OM’E"),
-            ('ejlpt', 'EJLPT')
         ],
         string="Đơn hàng được tạo từ trang")
 
@@ -88,17 +87,21 @@ class AccountMove(models.Model):
         res = super(AccountMove, self)._compute_payment_state()
         if not self._context.get('account_move_from_srm', False):
             for account_move in self:
+                # Bỏ qua các bản ghi ảo (NewId) phát sinh từ giao diện onchange chưa được lưu DB
+                if not isinstance(account_move.id, int):
+                    continue
                 if account_move.move_type == 'out_invoice' and account_move.th_apm_lead_id:
                     sale_order_id = self.env['sale.order'].search([('invoice_ids', 'in', account_move.ids)], limit=1)
                     if account_move.th_payment_status in ('paid', 'over_payment'):
-                        vmc_order = self.env['sale.order'].search([('invoice_ids', '=', account_move.id)])
-                        if vmc_order and vmc_order.th_status != 'completed':
-                            vmc_order.write({'th_status': 'completed'})
-                        if vmc_order and account_move.move_type == 'out_refund':
-                            vmc_order.write({'th_status': 'refund', 'state': 'cancel'})
-                    if sale_order_id.th_apm_id and not any(sale_order_id.invoice_ids.filtered(
+                        vmc_orders = self.env['sale.order'].search([('invoice_ids', '=', account_move.id)])
+                        for vmc_order in vmc_orders:
+                            if vmc_order.th_status != 'completed':
+                                vmc_order.write({'th_status': 'completed'})
+                            if account_move.move_type == 'out_refund':
+                                vmc_order.write({'th_status': 'refund', 'state': 'cancel'})
+                    if sale_order_id and sale_order_id.th_apm_id and not any(sale_order_id.invoice_ids.filtered(
                             lambda d: d.th_payment_status in ['not_paid',
-                                                              'partial'])) and sale_order_id and sale_order_id.invoice_status == 'invoiced':
+                                                              'partial'])) and sale_order_id.invoice_status == 'invoiced':
                         if account_move.move_type == 'out_invoice' and not sale_order_id.th_is_a_simple_lesson:
                             sale_order_id.th_apm_id.th_partner_id.sudo().write({
                                 'th_is_order_apm': True,
@@ -113,7 +116,7 @@ class AccountMove(models.Model):
                                     message_type='notification',
                                     body='Khách hàng vừa mua thêm đơn hàng và đã được cập nhật vào lịch sử mua hàng',
                                 )
-                    if account_move.reversed_entry_id:
+                    if account_move.reversed_entry_id and sale_order_id:
                         sale_order_id.th_refunded_invoice_apm = True
                         sale_order_id.th_refund_invoice_apm = False
                         for rec in sale_order_id.invoice_ids:

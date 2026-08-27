@@ -1,19 +1,1546 @@
+#. module: th_payroll
+#: model:ir.actions.act_window,name:th_payroll.action_th_report_select_salary_payment_out_tcb
+#: model:ir.ui.menu,name:th_payroll.action_th_report_select_salary_payment_out_tcb_menu
+msgid "Non-TCB salary payment"
+msgstr "Trả lương ngoài TCB"
+
+#. module: th_payroll
+#: model:ir.actions.act_window,name:th_payroll.action_th_report_select_salary_payment_in_tcb
+#: model:ir.ui.menu,name:th_payroll.action_th_report_select_salary_payment_in_tcb_menu
+msgid "Payroll in TCB"
+msgstr "Trả lương trong TCB"
+
+#. module: th_payroll
+#: model:ir.ui.menu,name:th_payroll.transfer_money_report_menu_root
+msgid "Transfer money report"
+msgstr "Báo cáo chuyển tiền"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_report_selection__th_quarter
+msgid "Quarter"
+msgstr "Quý"
+
+#. module: th_payroll
+#: code:th_payroll/models/hr_payslip.py:0
+#, python-format
+msgid "Report for Payslip"
+msgstr "Báo cáo phiếu lương"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_report_selection__th_month
+msgid "Month"
+msgstr "Tháng"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_report_selection__year
+msgid "Year"
+msgstr "Năm"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__1
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__1
+msgid "January"
+msgstr "Một"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__2
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__2
+msgid "February"
+msgstr "Hai"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__3
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__3
+msgid "March"
+msgstr "Ba"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__4
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__4
+msgid "April"
+msgstr "Bốn"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__5
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__5
+msgid "May"
+msgstr "Năm"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__6
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__6
+msgid "June"
+msgstr "Sáu"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__7
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__7
+msgid "July"
+msgstr "Bảy"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__8
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__8
+msgid "August"
+msgstr "Tám"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__9
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__9
+msgid "September"
+msgstr "Chín"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__10
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__10
+msgid "October"
+msgstr "Mười"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__11
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__11
+msgid "November"
+msgstr "Mười Một"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_report_selection__th_month__12
+#: model:ir.model.fields.selection,name:th_payroll.selection__report_th_payroll_personal_tax_xlsx__th_month__12
+msgid "December"
+msgstr "Mười Hai"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.action_th_report_selection_form
+msgid "Export"
+msgstr "Xuất"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.action_th_report_selection_form
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/models/hr_payslip.py:0
+#: model:ir.model.fields,field_description:hr_payroll.field_hr_employee__salary_attachment_ids
+#: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__salary_attachment_ids
+#: model:ir.ui.menu,name:hr_payroll.hr_menu_salary_attachments
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_tree
+#: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_form
+#, python-format
+msgid "Salary Attachments"
+msgstr "Tệp đính kèm lương"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/models/hr_contract.py:0
+#: model:ir.actions.act_window,name:hr_payroll.hr_salary_attachment_action
+#: model:ir.actions.act_window,name:hr_payroll.hr_salary_attachment_action_view_employee
+#: model:ir.model,name:hr_payroll.model_hr_salary_attachment
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_view_form
+#, python-format
+msgid "Salary Attachment"
+msgstr "Tệp đính kèm lương"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_payslip__th_month_days
+msgid "Number of worked days"
+msgstr "Số ngày làm việc"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_payslip_worked_days__th_num_of_days
+msgid "Number of days"
+msgstr "Số ngày"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_payslip_worked_days__th_num_of_hours
+msgid "Number of hours"
+msgstr "Số giờ"
+
+#. module: hr_payroll
+#: model:ir.actions.server,name:hr_payroll.action_new_salary_attachment
+msgid "Create Salary Attachment"
+msgstr "Tạo Tệp đính kèm lương"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_report_calendar_view_search
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter_report
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_leave_allocation_filter
+msgid "My Department"
+msgstr "Phòng/ban của tôi"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.view_hr_holidays_filter
+msgid "Archived Time Off"
+msgstr "Nghỉ phép đã lưu"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_allocation_view_form
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_allocation_view_form_manager
+msgid "e.g. Time Off type (From validity start to validity end / no limit)"
+msgstr "VD: Loại nghỉ phép (Từ khi bắt đầu có hiệu lực đến khi kết thúc hiệu lực / không giới hạn)"
+
+#. module: hr_payroll
+#: model:ir.ui.menu,name:hr_payroll.menu_hr_work_entry_report
+msgid "Work Entry Analysis"
+msgstr "Phân tích công việc"
+
+#. module: hr_payroll
+#: model:ir.actions.act_window,name:hr_payroll.hr_work_entry_report_action
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_report_view_pivot
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_report_view_search
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_report_view_tree
+msgid "Work Entries Analysis"
+msgstr "Phân tích công việc"
+
+#. module: hr_payroll
+#: model:ir.actions.act_window,name:hr_payroll.hr_salary_attachment_report_action
+#: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_attachment_salary_report
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_attachment_report_view_pivot
+msgid "Salary Attachment Report"
+msgstr "Báo cáo đính kèm lương"
+
+#. module: hr_payroll
+#: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_attachment_report__assignment_amount
+msgid "Assigment of Salary"
+msgstr "Phân công tiền lương"
+
+#. module: hr_payroll
+#: model:ir.model.fields,field_description:hr_payroll.field_hr_payslip__has_negative_net_to_report
+msgid "Has Negative Net To Report"
+msgstr "Có báo cáo thu nhập ròng âm"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__th_employee
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__th_month
+msgid "Month (month/year)"
+msgstr "Tháng (tháng/năm)"
+
+#. module: th_payroll
+#: model:ir.actions.report,name:th_payroll.th_hr_payslip_report
+msgid "Report for Payslip"
+msgstr "Báo cáo phiếu lương"
+
+#. module: th_payroll
+#: model:ir.actions.report,print_report_name:th_payroll.th_hr_payslip_report
+msgid "'Report for Payslip - %s' % (object.name)"
+msgstr "'Báo cáo phiếu lương - %s' % (object.name)"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid ""
+"(If you have any questions about payslips, please feel free to contact "
+"Mr.Cuong - cuongnk@sambala.net)"
+msgstr "(Nếu bạn có bất kỳ câu hỏi nào về phiếu lương, vui lòng liên hệ "
+"Mr.Cuong - cuongnk@sambala.net)"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "<strong class=\"mr16\"> Net Salary: </strong>"
+msgstr "<strong class=\"mr16\"> Lương thực nhận: </strong>"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "<strong class=\"mr16\"> Total Deductions: </strong>"
+msgstr "<strong class=\"mr16\"> Tổng các khoản khấu trừ: </strong>"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "<strong class=\"mr16\"> Total Earnings: </strong>"
+msgstr "<strong class=\"mr16\"> Tổng Thu Nhập: </strong>"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Amount"
+msgstr "Số tiền"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Auto generated by Sambala"
+msgstr "Được tạo tự động bởi Sambala"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Deductions"
+msgstr "Các khoản khấu trừ"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Department:"
+msgstr "Phòng/Ban"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Earnings"
+msgstr "Thu nhập"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Employee name:"
+msgstr "Tên nhân viên"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "From date:"
+msgstr "Từ ngày"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Job position:"
+msgstr "Chức vụ"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Number of days in the month:"
+msgstr "Số ngày trong tháng"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__th_payslip_id
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Payslip"
+msgstr "Phiếu lương"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Registration number:"
+msgstr "Số đăng ký"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "To date:"
+msgstr "Đến ngày"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Worked Days:"
+msgstr "Ngày làm việc"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_report_payslip_document
+msgid "Your salary will be paid into your bank account:"
+msgstr "Lương của bạn sẽ được trả vào tài khoản ngân hàng của bạn"
+
+#. module: resource
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__week_type
+msgid "Week Number"
+msgstr "Số tuần"
+
+#. module: hr_holidays
+#: model_terms:ir.ui.view,arch_db:hr_holidays.resource_calendar_form_inherit
+msgid "Public Time Off"
+msgstr "Nghỉ phép công khai"
+
+#. module: hr_payroll
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_rule_form
+msgid "e.g. Net"
+msgstr "VD: Lợi nhuận ròng"
+
+#. module: hr_payroll
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_salary_rule_form
+msgid "e.g. Net Salary"
+msgstr "VD: Lương thực nhận"
+
+#. module: th_payroll
+#: model:ir.actions.client,name:th_payroll.personal_tax_report_action
+#: model:ir.ui.menu,name:th_payroll.personal_tax_report_menu_action
+msgid "Personal Tax"
+msgstr "Thuế cá nhân"
+
+#. module: th_payroll
+#: model:ir.actions.client,name:th_payroll.action_th_aum_payroll_report
+#: model:ir.actions.act_window,name:th_payroll.action_th_aum_payroll
+#: model:ir.ui.menu,name:th_payroll.action_th_aum_payroll_report_menu
+msgid "AUM payroll"
+msgstr "Bảng lương Aum"
+
+#. module: th_payroll
+#: model:ir.actions.server,name:th_payroll.action_send_email_to_employee
+msgid "Send email to employee"
+msgstr "Gửi email cho nhân viên"
+
+#. module: th_payroll
+#: model:ir.actions.server,name:th_payroll.action_salary_advance
+#: model:ir.ui.menu,name:th_payroll.th_salary_advance_request_menu
+msgid "Salary Advance"
+msgstr "Tạm ứng tiền lương"
+
+#. module: hr_payroll
+#: model:ir.model.fields,field_description:hr_payroll.field_hr_payroll_edit_payslip_worked_days_line__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_payroll.field_hr_work_entry_report__work_entry_type_id
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_work_entry_report_view_search
+msgid "Work Entry Type"
+msgstr "Loại mục nhập công việc"
+
+#. module: th_payroll
+#: model:ir.ui.menu,name:th_payroll.th_kpi_type_menu
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi_type__th_kpi_type
+msgid "KPI Type"
+msgstr "Loại KPI"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__th_kpi_type
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi_type__name
+msgid "Kpi Type"
+msgstr "Loại KPI"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__th_qty
+msgid "Quantity"
+msgstr "Số lượng"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__th_total
+msgid "Total"
+msgstr "Tổng"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__th_amount
+msgid "Amount"
+msgstr "Số tiền"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi_type__th_rule_id
+msgid "Rule in Payslip"
+msgstr "Quy tắc trong Phiếu lương"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.res_config_settings_view_form
+msgid "Earnings"
+msgstr "Thu nhập"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.res_config_settings_view_form
+msgid "Lunch allowance"
+msgstr "Phụ cấp ăn trưa"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.res_config_settings_view_form
+msgid "Salary Advance"
+msgstr "Tạm ứng tiền lương"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.res_config_settings_view_form
+msgid "Limit salary advance"
+msgstr "Hạn mức tạm ứng"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/th_salary_advance_request.py:0
+#, python-format
+msgid ""
+"Every month, you can only request total %s of your Basic Salary (%s) = %s.\n This month, you requested total %s, you can only request maximum %s"
+msgstr ""
+"Mỗi tháng, bạn chỉ có thể yêu cầu ứng lương tối đa %s của lương cơ bản của bạn (%s) = %s.\n Tháng này, bạn đã yêu cầu ứng tổng cộng %s, bạn chỉ còn có thể yêu cầu tối đa %s"
+
+#. module: hr_contract
+#: model_terms:ir.ui.view,arch_db:hr_contract.hr_contract_view_form
+msgid "Contract Reference"
+msgstr "Tên hợp đồng"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__th_factor
+msgid "Coefficients salary"
+msgstr "Hệ số lương"
+
+#. module: web_editor
+#. openerp-web
+#: code:addons/web_editor/static/lib/odoo-editor/src/OdooEditor.js:0
+#, python-format
+msgid "Type \"/\" for commands"
+msgstr "Gõ \"/\" để dùng các lệnh"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_hr_contract_view_form
+msgid "Personal Tax Information"
+msgstr "Thông tin thuế cá nhân"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_hr_contract_view_form
+msgid "Family circumstance-based deduction"
+msgstr "Giảm trừ gia cảnh"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__number_of_dependant
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_hr_contract_view_form
+msgid "Number of dependant"
+msgstr "Số người phụ thuộc"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_contract.py:0
+#, python-format
+msgid "Number of dependant cannot be negative"
+msgstr "Số người phụ thuộc không được âm"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_contract.py:0
+#, python-format
+msgid "Total deduction for family circumstances cannot be negative"
+msgstr "Tổng số tiền giảm trừ gia cảnh không được âm"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_hr_contract_view_form
+msgid "Deductions"
+msgstr "Các khoản khấu trừ"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__insurance_is_deducted
+msgid "Insurance amount is deducted"
+msgstr "Số tiền bảo hiểm được khấu trừ"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_contract.py:0
+#, python-format
+msgid "Insurance amount is deducted cannot be negative"
+msgstr "Số tiền bảo hiểm được khấu trừ không được âm"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_contract.py:0
+#, python-format
+msgid "Wage cannot be negative"
+msgstr "Lương không thể âm"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_contract.py:0
+#, python-format
+msgid "Coefficients salary must be between 0 and 100"
+msgstr "Hệ số lương phải nằm trong khoảng 0-100"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__name
+msgid "Contract Name"
+msgstr "Tên hợp đồng"
+
+#. module: base
+#. openerp-web
+#: code:addons/base/static/src/js/res_config_settings.js:0
+#, python-format
+msgid "Would you like to save your changes?"
+msgstr "Bạn có muốn lưu thay đổi?"
+
+#. module: base
+#. openerp-web
+#: code:addons/base/static/src/js/res_config_settings.js:0
+#, python-format
+msgid "Stay Here"
+msgstr "Ở lại"
+
+#. module: web_enterprise
+#. openerp-web
+#: code:addons/web_enterprise/static/src/legacy/xml/promote_studio.xml:0
+#, python-format
+msgid "Add Custom Field"
+msgstr "Thêm trường tùy chỉnh"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_contract.py:0
+#: model:ir.actions.server,name:th_payroll.import_contract_view_serversssss
+#, python-format
+msgid "Import records"
+msgstr "Nhập hồ sơ"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/th_kpi.py:0
+#, python-format
+msgid "Invalid Month format (mm/yyyy)"
+msgstr "Định dạng tháng không hợp lệ (mm/yyyy)"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/th_kpi.py:0
+#: code:addons/th_payroll/models/th_kpi.py:0
+#: code:addons/th_payroll/models/th_kpi.py:0
+#, python-format
+msgid "month/year format error"
+msgstr "Lỗi định dạng tháng/năm"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_contract.py:0
+#, python-format
+msgid ""
+"This employee already has a running contract, make sure an employee has only"
+" one running contract."
+msgstr ""
+"Nhân viên này đang thực hiện một hợp đồng khác, chắc chắn rằng một nhân viên chỉ có"
+"một hợp đồng đang thực hiện trong cùng thời điểm."
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_contract.py:0
+#, python-format
+msgid "Ended contract cannot change running status."
+msgstr "Hợp đồng đã kết thúc, không thể chuyển trạng thái đang thực hiện."
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_import_contract_wizard__create_uid
+#: model:ir.model.fields,field_description:th_payroll.field_report_th_payroll_personal_tax_xlsx__create_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__create_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi_type__create_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request__create_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_report_selection__create_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__create_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_update_work_entries__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_import_contract_wizard__create_date
+#: model:ir.model.fields,field_description:th_payroll.field_report_th_payroll_personal_tax_xlsx__create_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__create_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi_type__create_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request__create_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_report_selection__create_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__create_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_update_work_entries__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_import_contract_wizard____last_update
+#: model:ir.model.fields,field_description:th_payroll.field_report_th_payroll_personal_tax_xlsx____last_update
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi____last_update
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi_type____last_update
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request____last_update
+#: model:ir.model.fields,field_description:th_payroll.field_th_report_selection____last_update
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request____last_update
+#: model:ir.model.fields,field_description:th_payroll.field_th_update_work_entries____last_update
+msgid "Last Modified on"
+msgstr "Sửa lần cuối vào"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_import_contract_wizard__write_uid
+#: model:ir.model.fields,field_description:th_payroll.field_report_th_payroll_personal_tax_xlsx__write_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__write_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi_type__write_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request__write_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_report_selection__write_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__write_uid
+#: model:ir.model.fields,field_description:th_payroll.field_th_update_work_entries__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_import_contract_wizard__write_date
+#: model:ir.model.fields,field_description:th_payroll.field_report_th_payroll_personal_tax_xlsx__write_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__write_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi_type__write_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request__write_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_report_selection__write_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__write_date
+#: model:ir.model.fields,field_description:th_payroll.field_th_update_work_entries__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_kpi__th_registration_number
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__registration_number
+msgid "Registration Number of the Employee"
+msgstr "Mã nhân viên"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__pit_withheld
+msgid "Amount of PIT withheld"
+msgstr "Số thuế TNCN đã khấu trừ"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__charitable_deducted
+msgid "Charitable, humanitarian, education promotion deduction"
+msgstr "Khấu trừ từ thiện, nhân đạo, khuyến học"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_payroll_structure_type.py:0
+#, python-format
+msgid "Child Support"
+msgstr "Hỗ trợ trẻ em"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__superannuation_deducted
+msgid "Tax-deductible superannuation contributions"
+msgstr "Các khoản đóng góp hưu bổng được khấu trừ thuế"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__th_responsible_unit
+msgid "Responsible unit"
+msgstr "Đơn vị chịu trách nhiệm"
+
+#. module: th_payroll
+#: model:ir.actions.act_window,name:hr_contract.hr_contract_history_view_list_action
+msgid "Contracts History"
+msgstr "Lịch sử hợp đồng"
+
+#. module: th_payroll
+#: model:ir.ui.menu,name:hr_contract.hr_menu_contract_history
+#: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_contracts_configuration
+msgid "Contracts History"
+msgstr "Lịch sử hợp đồng"
+
+#. module: th_payroll
+#: model:ir.ui.menu,name:th_payroll.transfer_money_report_union_menu_root
+msgid "Union report"
+msgstr "Phí công đoàn"
+
+#. module: th_payroll
+#: model:ir.actions.client,name:th_payroll.bank_report_action
+#: model:ir.ui.menu,name:th_payroll.bank_report_menu
+#: model:ir.ui.menu,name:th_payroll.transfer_money_report_bank_menu_root
+msgid "Bank report"
+msgstr "Ngân hàng"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/hr_payslip.py:0
+#: model:ir.actions.act_window,name:th_payroll.report_th_trade_union_fees_must_be_paid_act
+#: model:ir.actions.report,name:th_payroll.action_report_th_trade_union_fees_must_be_paid
+#: model:ir.ui.menu,name:th_payroll.report_th_trade_union_fees_must_be_paid_menu
+#, python-format
+msgid "Union report"
+msgstr "Phí công đoàn"
+
+#. module: th_payroll
+#: model:ir.actions.act_window,name:th_payroll.th_personal_tax_report_action
+#: model:ir.ui.menu,name:th_payroll.th_personal_tax_categ
+#: model:ir.ui.menu,name:th_payroll.th_personal_tax_head_categ
+msgid "Personal Tax Report"
+msgstr "Thuế thu nhập cá nhân"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request__name
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__name
+msgid "Request no"
+msgstr "Mã phiếu"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request__requested_by
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__requested_by
+msgid "Requested by"
+msgstr "Yêu cầu bởi"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request__department_id
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__department_id
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__creation_date
+msgid "Creation date"
+msgstr "Ngày tạo"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__requested_value
+msgid "Requested value"
+msgstr "Số tiền ứng"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Limit salary advance per month"
+msgstr "Giới hạn ứng lương mỗi tháng"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "This month requested amount"
+msgstr "Các phiếu ứng lương tháng này"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Remaining amount in this month"
+msgstr "Số tiền còn có thể ứng"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Remainning"
+msgstr "Số tiền có thể ứng"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.overtime_request_view_form
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Request Approval"
+msgstr "Gửi yêu cầu"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.overtime_request_view_form
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Approve"
+msgstr "Phê duyệt"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.overtime_request_view_form
+#: model_terms:ir.ui.view,arch_db:th_payroll.reject_overtime_request_view_form
+#: model_terms:ir.ui.view,arch_db:th_payroll.reject_salary_advance_view_form
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Reject"
+msgstr "Từ chối"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/th_salary_advance_request.py:0
+#, python-format
+msgid "Reject Salary Advance Request"
+msgstr "Từ chối yêu cầu ứng lương"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request__reject_reason
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__rejected_reason
+msgid "Reject Reason"
+msgstr "Lý do từ chối"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__state__paid
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Paid"
+msgstr "Đã thanh toán"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Approval History"
+msgstr "Lịch sử phê duyệt"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_overtime_request__state
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__state
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: th_payroll
+#: model:ir.actions.server,name:th_payroll.action_draft_overtime_request
+#: model:ir.actions.server,name:th_payroll.action_draft_salary_advance_request
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_overtime_request__state__draft
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__state__draft
+msgid "Draft"
+msgstr "Bản thảo"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_overtime_request__state__wait_supervisor_approve
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__state__wait_supervisor_approve
+msgid "Waiting for supervisor Approve"
+msgstr "Đợi quản lý phê duyệt"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_overtime_request__state__wait_finance_approve
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__state__wait_finance_approve
+msgid "Waiting for Finance Dept Approve"
+msgstr "Đợi phòng tài chính phê duyệt"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__state__wait_paid
+msgid "Waiting for paid"
+msgstr "Đợi chi trả"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.overtime_request_view_form
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Back to draft"
+msgstr "Quay về bản thảo"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_overtime_request__state__rejected
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__state__rejected
+msgid "Rejected"
+msgstr "Đã từ chối"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid ""
+"<span class=\"oe_inline\">\n"
+"                                    Rejected by\n"
+"                                </span>"
+msgstr ""
+"<span class=\"oe_inline\">\n"
+"                                    Từ chối bởi\n"
+"                                </span>"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid ""
+"<span class=\"oe_inline\">\n"
+"                                    on\n"
+"                                </span>"
+msgstr ""
+"<span class=\"oe_inline\">\n"
+"                                    vào\n"
+"                                </span>"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid ""
+"<span class=\"oe_inline\">\n"
+"                                                Approved by\n"
+"                                            </span>"
+msgstr ""
+"<span class=\"oe_inline\">\n"
+"                                                Phê duyệt bởi\n"
+"                                            </span>"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid ""
+"<span class=\"oe_inline\">\n"
+"                                                on\n"
+"                                            </span>"
+msgstr ""
+"<span class=\"oe_inline\">\n"
+"                                                vào\n"
+"                                            </span>"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Supervisor"
+msgstr "Quản lý"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Finance Department"
+msgstr "Phòng tài chính"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_personal_tax_report_view_form
+msgid "Generate"
+msgstr "Xuất báo cáo"
+
+#. module: hr_payroll
+#: code:addons/hr_payroll/models/hr_payroll_structure.py:0
+#: model:ir.model.fields.selection,name:hr_payroll.selection__hr_salary_attachment__deduction_type__assignment
+#, python-format
+msgid "Assignment of Salary"
+msgstr "Ấn định lương"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.res_config_settings_view_form
+msgid "Contract"
+msgstr "Hợp đồng lao động"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.res_config_settings_view_form
+msgid "Remind manager"
+msgstr "Thông báo cho quản lý"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.res_config_settings_view_form
+msgid "days before contract is expired"
+msgstr "ngày trước khi hợp đồng hết hạn"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/settings.py:0
+#, python-format
+msgid "Salary advance limit must be positive value!"
+msgstr "Cấu hình thất bại, hạn mức tạm ứng phải là số dương!"
+
+#. module: th_payroll
+#: code:addons/th_payroll/models/settings.py:0
+#, python-format
+msgid "Lunch allowance must be positive value!"
+msgstr "Cấu hình thất bại, phụ cấp ăn trưa phải là số dương!"
+
+#. module: th_payroll
+#: model:mail.template,body_html:th_payroll.th_salary_advance_request_wait_template
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <td style=\"text-align : left\">\n"
+"                            </td>\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Dear <t t-out=\"ctx.get('receive_name')\"/></span>,<br/> <br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">You have an salary advance request (<t t-out=\"object.name\"/>) need your action. Process it via ERP system or the link below:</span>\n"
+"                                    <br/>\n"
+"                                    <div style=\"margin: 16px 0px 16px 0px;text-align:center;\">\n"
+"                                        <a t-attf-href=\"{{ctx.get('url')}}\" style=\"text-align:center;display:inline-block;font-size:13.5px;\">\n"
+"                                            See request\n"
+"                                        </a>\n"
+"                                </div>\n"
+"                                    <br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Thanks,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Finance Department</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">This is a system generated email on behalf of Aum Business System.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <td style=\"text-align : left\">\n"
+"                            </td>\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Chào <t t-out=\"ctx.get('receive_name')\"/></span>,<br/> <br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Có một yêu cầu ứng lương (<t t-out=\"object.name\"/>) cần bạn xử lý. Bạn có thể xử lý phiếu ứng lương thông qua hệ thống ERP hoặc theo đường link dưới đây:</span>\n"
+"                                    <br/>\n"
+"                                    <div style=\"margin: 16px 0px 16px 0px;text-align:center;\">\n"
+"                                        <a t-attf-href=\"{{ctx.get('url')}}\" style=\"text-align:center;display:inline-block;font-size:13.5px;\">\n"
+"                                            Xem phiếu ứng lương\n"
+"                                        </a>\n"
+"                                </div>\n"
+"                                    <br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Xin cảm ơn,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Bộ phận tài chính</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">Đây là thư được gửi từ hệ thống, thay mặt cho bộ phận tài chính.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+
+#. module: th_payroll
+#: model:mail.template,body_html:th_payroll.th_salary_advance_request_reject_template
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <td style=\"text-align : left\">\n"
+"                            </td>\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Dear <t t-out=\"ctx.get('receive_name')\"/></span>,<br/> <br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Your salary advance request ( <t t-out=\"object.name\"/> ) was rejected. Check it via ERP system or the link below:</span>\n"
+"                                    <br/>\n"
+"                                    <div style=\"margin: 16px 0px 16px 0px;text-align:center;\">\n"
+"                                        <a t-attf-href=\"{{ctx.get('url')}}\" style=\"text-align:center;display:inline-block;font-size:13.5px;\">\n"
+"                                            See request\n"
+"                                        </a>\n"
+"                                </div>\n"
+"                                    <br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Thanks,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Finance Department</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">This is a system generated email on behalf of Aum Business System.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <td style=\"text-align : left\">\n"
+"                            </td>\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Chào <t t-out=\"ctx.get('receive_name')\"/></span>,<br/> <br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Phiếu ứng lương của bạn ( <t t-out=\"object.name\"/> ) vừa bị từ chối. Bạn có thể kiểm tra lại phiếu ứng lương của bạn thông qua hệ thống ERP hoặc thông qua đường link dưới đây:</span>\n"
+"                                    <br/>\n"
+"                                    <div style=\"margin: 16px 0px 16px 0px;text-align:center;\">\n"
+"                                        <a t-attf-href=\"{{ctx.get('url')}}\" style=\"text-align:center;display:inline-block;font-size:13.5px;\">\n"
+"                                            Xem phiếu ứng lương\n"
+"                                        </a>\n"
+"                                </div>\n"
+"                                    <br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Xin cảm ơn,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Bộ phận tài chính</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">Đây là thư được gửi từ hệ thống, thay mặt cho bộ phận tài chính.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+
+#. module: th_payroll
+#: model:mail.template,body_html:th_payroll.th_salary_advance_request_done_template
+msgid ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <td style=\"text-align : left\">\n"
+"                            </td>\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Dear <t t-out=\"ctx.get('receive_name')\"/></span>,<br/> <br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Your salary advance request (<t t-out=\"object.name\"/>) was successfully accepted. Check it via ERP system or the link below:</span>\n"
+"                                    <br/>\n"
+"                                    <div style=\"margin: 16px 0px 16px 0px;text-align:center;\">\n"
+"                                        <a t-attf-href=\"{{ctx.get('url')}}\" style=\"text-align:center;display:inline-block;font-size:13.5px;\">\n"
+"                                            See request\n"
+"                                        </a>\n"
+"                                </div>\n"
+"                                    <br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Thanks,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Finance Department</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                             <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">This is a system generated email on behalf of Aum Business System.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+msgstr ""
+"<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;\"><tr><td align=\"center\">\n"
+"            <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"padding: 16px; background-color: white; color: #454748; border-collapse:separate;\">\n"
+"            <tbody>\n"
+"                <tr>\n"
+"                    <td align=\"center\" style=\"min-width: 590px;\">\n"
+"                        <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"590\" style=\"min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;\">\n"
+"                            <td style=\"text-align : left\">\n"
+"                            </td>\n"
+"                            <tr><td valign=\"top\" style=\"font-size: 13px;\">\n"
+"                                <div>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Chào <t t-out=\"ctx.get('receive_name')\"/></span>,<br/> <br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Phiếu ứng lương của bạn (<t t-out=\"object.name\"/>) đã được chấp thuận. Kiểm tra phiếu ứng lương của bạn thông qua hệ thống ERP hoặc theo đường link dưới đây:</span>\n"
+"                                    <br/>\n"
+"                                    <div style=\"margin: 16px 0px 16px 0px;text-align:center;\">\n"
+"                                        <a t-attf-href=\"{{ctx.get('url')}}\" style=\"text-align:center;display:inline-block;font-size:13.5px;\">\n"
+"                                            See request\n"
+"                                        </a>\n"
+"                                </div>\n"
+"                                    <br/><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Xin cảm ơn,</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">Bộ phận tài chính</span><br/>\n"
+"                                    <span style=\"margin:0px 0px 0px 0px;font-family:Arial;font-size:13.5px;\">AUM</span><br/><br/><br/>\n"
+"\n"
+"                                </div>\n"
+"                            </td></tr>\n"
+"                            <tr><td style=\"text-align:center;\">\n"
+"                              <hr width=\"100%\" style=\"background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;\"/>\n"
+"                            </td></tr>\n"
+"                             <tr><td style=\"text-align:right;\">\n"
+"                                <span style=\"font-size:8px;margin:0px 0px 0px 0px;\">Đây là thư được gửi từ hệ thống, thay mặt cho bộ phận tài chính.</span>\n"
+"                            </td></tr>\n"
+"                        </table>\n"
+"                    </td>\n"
+"                </tr>\n"
+"            </tbody>\n"
+"            </table>\n"
+"            </td></tr>\n"
+"            </table>\n"
+"        "
+
+#. module: th_payroll
+#: model:mail.template,subject:th_payroll.th_salary_advance_request_wait_template
+msgid "Salary advance request need your action"
+msgstr "Có yêu cầu ứng lương cần bạn xử lý"
+
+#. module: th_payroll
+#: model:mail.template,subject:th_payroll.th_salary_advance_request_reject_template
+msgid "Your salary advance request was rejected"
+msgstr "Yêu cầu ứng lương của bạn vừa bị từ chối"
+
+#. module: th_payroll
+#: model:mail.template,subject:th_payroll.th_salary_advance_request_done_template
+msgid "Your salary advance request was approved"
+msgstr "Yêu cầu ứng lương của bạn đã được chấp thuận"
+
+#. module: th_payroll
+#: code:addons/th_payroll/wizard/select_report.py:0
+#, python-format
+msgid "No matching payslip"
+msgstr "Không có phiếu lương phù hợp"
+
+#. module: th_payroll
+#: code:addons/th_payroll/wizard/select_report.py:0
+#, python-format
+msgid "Salary slip not found for "
+msgstr "Không tìm thấy phiếu lương cho "
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__request_type
+msgid "Type"
+msgstr "Loại"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__request_type__person
+msgid "Person"
+msgstr "Cá nhân"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__request_type__department
+msgid "Department"
+msgstr "Phòng ban"
+
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__company_id
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__request_type__company
+msgid "Company"
+msgstr "Công ty"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.salary_advance_request_view_form
+msgid "Employees"
+msgstr "Danh sách nhân viên"
+
+#. module: th_payroll
+#: model:ir.actions.act_window,name:th_payroll.salary_advance_request_action
+msgid "Salary Advance Request"
+msgstr "Tạm ứng tiền lương"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__money_type
+msgid "Money type"
+msgstr "Loại ứng tiền"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__money_type__fixed
+msgid "Fixed value"
+msgstr "Giá trị cố định"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_request__money_type__percentage
+msgid "Percentage"
+msgstr "Theo % LCB"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_request__percentage
+msgid "Percentage"
+msgstr "Phần trăm LCB"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_line__employee_id
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_line__department
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_line__wage
+msgid "Wage"
+msgstr "LCB"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_line__amount
+msgid "Amount"
+msgstr "Số tiền"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_th_salary_advance_line__state
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_line__state__0
+msgid "Pending"
+msgstr "Chờ duyệt"
+
+#. module: th_payroll
+#: model:ir.model.fields.selection,name:th_payroll.selection__th_salary_advance_line__state__1
+msgid "Paid"
+msgstr "Đã thanh toán"
+
+#. module: hr_payroll
+#: model:ir.model.fields,field_description:hr_payroll.field_hr_employee__registration_number
+msgid "Registration Number of the Employee"
+msgstr "Mã nhân viên"
+
+#. module: hr_work_entry_contract_enterprise
+#: model:ir.ui.menu,name:hr_work_entry_contract_enterprise.menu_hr_payroll_work_entries_root
+msgid "Work Entries"
+msgstr "Chốt công"
+
+#. module: hr_work_entry_contract_enterprise
+#: model:ir.ui.menu,name:hr_work_entry_contract_enterprise.menu_work_entry
+#: model_terms:ir.ui.view,arch_db:hr_work_entry_contract_enterprise.hr_work_entry_gantt
+msgid "Work Entries"
+msgstr "Lấy dữ liệu tổng hợp"
+
+#. module: hr_work_entry
+#: model:ir.actions.act_window,name:hr_work_entry.hr_work_entry_action
+#: model:ir.actions.act_window,name:hr_work_entry.hr_work_entry_action_conflict
+#: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_work_entry_view_calendar
+#: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_work_entry_view_form
+msgid "Work Entry"
+msgstr "Nhập công việc"
+
+#. module: hr_payroll
+#. odoo-javascript
+#: code:addons/hr_payroll/static/src/components/dashboard/payslip_batch/payslip_batch.xml:0
+#: model:ir.ui.menu,name:hr_payroll.menu_hr_payslip_run
+#, python-format
+msgid "Batches"
+msgstr "Xác nhận phiếu lương"
+
+#. module: hr_payroll
+#: model:ir.actions.act_window,name:hr_payroll.action_hr_payslip_run_tree
+msgid "Payslips Batches"
+msgstr "Xác nhận phiếu lương"
+
+#. module: hr_payroll
+#: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_by_employees
+msgid ""
+"Set a specific structure if you wish to make an extra payslip (eg: End of "
+"the year bonus). If you leave this field empty, a regular payslip will be "
+"generated for all the selected employees, based on their contracts "
+"configuration."
+msgstr "Đặt cấu trúc cụ thể nếu bạn muốn thực hiện thêm phiếu lương (ví dụ: Kết thúc "
+"tiền thưởng năm). Nếu bạn để trống trường này, phiếu lương thông thường sẽ là "
+"được tạo cho tất cả các nhân viên được chọn, dựa trên hợp đồng của họ"
+"cấu hình."
+
+#. module: hr_payroll
+#: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_by_employees
+msgid ""
+"Set a specific department if you wish to select all the employees from this "
+"department (and subdepartments) at once."
+msgstr "Đặt một bộ phận cụ thể nếu bạn muốn chọn tất cả nhân viên từ "
+"bộ phận (và các bộ phận con) cùng một lúc."
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_view_hr_payslip_by_employees
+msgid ""
+"This wizard will generate payslips for all selected employee(s) or all the "
+"employees from this department (and subdepartments) at once based on the "
+"dates and credit note specified on Payslips Run."
+msgstr ""
+"Trình hướng dẫn này sẽ tạo phiếu lương cho tất cả (những) nhân viên đã chọn hoặc tất cả "
+"nhân viên từ bộ phận này (và các bộ phận phụ) cùng một lúc dựa trên "
+"ngày và ghi chú tín dụng được chỉ định trên Đợt trả lương."
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_view_hr_payslip_by_employees
+msgid ""
+"<span style=\"color: red;\">Note:</span> If you do not set up both "
+"departments and employees, the default will be created for the whole company"
+" with employees with valid contracts."
+msgstr ""
+"<span style=\"color: red;\">Lưu ý:</span> Nếu bạn không thiết lập cả hai "
+"phòng ban và nhân viên, mặc định sẽ tạo cho toàn công ty"
+" với nhân viên có hợp đồng hợp lệ."
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_view_hr_payslip_by_employees
+msgid "Just set one of two values (department, employee)"
+msgstr "Chỉ cần đặt một trong hai giá trị (bộ phận, nhân viên)Chỉ cần đặt một trong hai giá trị (bộ phận, nhân viên)"
+
+
+#. module: hr_payroll
+#: model_terms:ir.ui.view,arch_db:hr_payroll.view_hr_payslip_by_employees
+msgid ""
+"<span nolabel=\"1\" colspan=\"2\">This wizard will generate payslips for all"
+" selected employee(s) based on the dates and credit note specified on "
+"Payslips Run.</span>"
+msgstr ""
+"<span nolabel=\"1\" colspan=\"2\">Trình hướng dẫn này sẽ tạo phiếu lương cho tất cả"
+" (những) nhân viên được chọn dựa trên ngày và ghi chú tín dụng được chỉ định trên "
+"Đợt trả lương.</span>"
+
 #. module: hr_payroll
 #: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_form
 msgid "Validate"
-msgstr "Phê duyệt"
+msgstr "Xác nhận phiếu lương"
+
+#. module: hr_payroll
+#: model:ir.ui.menu,name:hr_payroll.menu_hr_payroll_employee_payslips_to_pay
+msgid "To Pay"
+msgstr "Trả lương"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__th_code
+#: model:ir.model.fields,field_description:th_payroll.field_hr_payslip__th_code
+msgid "Salary range code"
+msgstr "Mã ngạch bậc"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__th_level
+msgid "Level of salary"
+msgstr "Mức lương"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_hr_contract__th_insurance_paid
+msgid "Paid for insurance"
+msgstr "Lương ngạch bậc"
+
+#. module: th_payroll
+#: model_terms:ir.ui.view,arch_db:th_payroll.th_hr_payslip_view_form
+msgid "Salary Computation"
+msgstr "Tính toán Lương"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_report_th_payroll_personal_tax_xlsx__th_month
+msgid "Month"
+msgstr "Tháng"
+
+#. module: th_payroll
+#: model:ir.model.fields,field_description:th_payroll.field_report_th_payroll_personal_tax_xlsx__th_year
+msgid "Year"
+msgstr "Năm"
+
+#. module: hr_payroll
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_payslip_run_tree
+msgid "Payslips Count"
+msgstr "Số phiếu lương"
+
+#. module: hr_payroll
+#: model:ir.ui.menu,name:hr_work_entry_contract_enterprise.menu_resource_calendar_view
+msgid "Working Times"
+msgstr "Thời gian làm việc"
 
 #. module: hr_work_entry
 #: model:ir.actions.act_window,name:hr_work_entry.hr_work_entry_type_action
 msgid "Work Entry Types"
-msgstr "Các loại mục công việc"
+msgstr "Các loại mục nhập công việc"
 
 #. module: hr_work_entry_contract_enterprise
 #: model:ir.ui.menu,name:hr_work_entry_contract_enterprise.menu_hr_work_entry_type_view
 msgid "Work Entry Types"
-msgstr "Các loại mục công việc"
+msgstr "Các loại mục nhập công việc"
+
+#. module: hr_payroll
+#: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_rule__appears_on_employee_cost_dashboard
+msgid "View on Employer Cost Dashboard"
+msgstr "Xem trên Bảng điều khiển chi phí của nhà tuyển dụng"
+
+#. module: hr_payroll
+#: model:ir.model.fields,field_description:hr_payroll.field_hr_salary_rule__appears_on_payroll_report
+msgid "View on Payroll Reporting"
+msgstr "Xem trên Báo cáo tiền lương"
+
+#. module: hr_payroll
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_rule_parameter_view_form
+msgid ""
+"<span class=\"bg-white opacity-75 w-100 h-100 o_salary_rule_overlay position-absolute top-0 end-0 w-100 h-100 text-center d-flex justify-content-center flex-column fs-3\">\n"
+"                            Save your Salary Rule in order to add Parameter Values.\n"
+"                        </span>"
+msgstr ""
+"<span class=\"bg-white opacity-75 w-100 h-100 o_salary_rule_overlay position-absolute top-0 end-0 w-100 h-100 text-center d-flex justify-content-center flex-column fs-3\">\n"
+"                            Lưu Quy tắc lương của bạn để thêm Giá trị tham số.\n"
+"                        </span>"
+
+#. module: hr_payroll
+#: model_terms:ir.ui.view,arch_db:hr_payroll.hr_rule_parameter_view_form
+msgid ""
+"Note a description of your parameter, when it's used, how is it computed, "
+"what's the source, ..."
+msgstr ""
+"Lưu ý mô tả tham số của bạn, khi nào nó được sử dụng, nó được tính như thế nào,"
+"nguồn là gì, ..."
+
+#. module: hr_work_entry
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_work_entry.field_resource_calendar_attendance__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_work_entry.field_resource_calendar_leaves__work_entry_type_id
+#: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_work_entry_type_view_form
+#: model_terms:ir.ui.view,arch_db:hr_work_entry.resource_calendar_leaves_view_search_inherit
+msgid "Work Entry Type"
+msgstr "Loại mục nhập công việc"
+
+#. module: hr_payroll
+#: model:ir.actions.server,name:hr_payroll.action_hr_payslip_run_generate
+msgid "Add payslips"
+msgstr "Thêm phiếu lương"
+
+#. module: hr_payroll
+#. odoo-javascript
+#: code:addons/hr_payroll/static/src/components/dashboard/todo_list/todo_list.js:0
+#, python-format
+msgid "Are you sure you want to delete this note?"
+msgstr "Bạn có chắc chắn muốn xóa ghi chú này không?"
+
+#. module: hr_work_entry
+#: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_work_entry_type_view_form
+msgid "Work Entry Type Name"
+msgstr "Tên loại mục nhập công việc"
+
+#. module: hr_work_entry
+#: model_terms:ir.ui.view,arch_db:hr_work_entry.hr_work_entry_view_search
+msgid "Conflicting"
+msgstr "Xung đột"
+
+#. module: hr_payroll_holidays
+#: model_terms:ir.actions.act_window,help:hr_payroll_holidays.hr_leave_work_entry_action
+msgid "Meet the time off dashboard."
+msgstr "Đáp ứng bảng điều khiển thời gian nghỉ."
+
+#. module: hr_payroll_holidays
+#: model_terms:ir.actions.act_window,help:hr_payroll_holidays.hr_leave_work_entry_action
+msgid ""
+"A great way to keep track on employee’s PTOs, sick days, and approval "
+"status."
+msgstr ""
+"Một cách tuyệt vời để theo dõi PTO của nhân viên, ngày nghỉ ốm và sự chấp thuận "
+"trạng thái."
+
+#. module: hr_payroll
+#: model:ir.actions.client,name:hr_payroll.hr_payroll_dashboard_open
+#: model:note.tag,name:hr_payroll.payroll_note_tag
+msgid "Payroll Dashboard"
+msgstr "Bảng điều khiển tiền lương"
+
+#. module: th_payroll
+#. odoo-python
+#: code:addons/th_payroll/models/hr_payslip.py:0
+#, python-format
+msgid "Cannot cancel a payslip that is paid."
+msgstr "Không thể huỷ phiếu lương mà đã thanh toán."
 
 #. module: hr_payroll
 #: model:res.groups,name:hr_payroll.group_hr_payroll_user
 msgid "Officer : Manage all contracts"
-msgstr "Kế toán lương"
+msgstr "Quản lý nhân sự"
+
+#. module: hr_payroll
+#: model:res.groups,name:hr_payroll.group_hr_payroll_employee_manager
+msgid "Manager"
+msgstr "Hành chính nhân sự"

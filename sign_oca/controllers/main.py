@@ -1,4 +1,5 @@
 from collections import OrderedDict
+from urllib import parse
 
 from odoo import _, http
 from odoo.exceptions import AccessError, MissingError
@@ -39,8 +40,6 @@ class PortalSign(CustomerPortal):
             )
         except (AccessError, MissingError):
             return request.redirect("/my")
-        if signer_sudo.request_id.state == "3_cancel":
-            return request.redirect("/my")
         if signer_sudo.signed_on:
             return request.render(
                 "sign_oca.portal_sign_document_signed",
@@ -64,7 +63,6 @@ class PortalSign(CustomerPortal):
         type="http",
         auth="public",
         website=True,
-        multilang=False,
     )
     def get_sign_oca_content_access(self, signer_id, access_token):
         try:
@@ -72,8 +70,6 @@ class PortalSign(CustomerPortal):
                 "sign.oca.request.signer", signer_id, access_token
             )
         except (AccessError, MissingError):
-            return request.redirect("/my")
-        if signer_sudo.request_id.state == "3_cancel":
             return request.redirect("/my")
         return http.Stream.from_binary_field(
             signer_sudo.request_id, "data"
@@ -91,8 +87,6 @@ class PortalSign(CustomerPortal):
                 "sign.oca.request.signer", signer_id, access_token
             )
         except (AccessError, MissingError):
-            return request.redirect("/my")
-        if signer_sudo.request_id.state == "3_cancel":
             return request.redirect("/my")
         return signer_sudo.get_info(access_token=access_token)
 
@@ -191,7 +185,7 @@ class PortalSign(CustomerPortal):
     @http.route(
         ["/my/sign_requests", "/my/sign_requests/page/<int:page>"],
         type="http",
-        auth="user",
+        auth="public",
         website=True,
     )
     def sign_requests(self, **kwargs):
@@ -205,39 +199,35 @@ class PortalSign(CustomerPortal):
         ["/my/sign/<int:request_id>/download"], type="http", auth="user", website=True
     )
     def portal_download_signed(self, request_id, **kw):
-        sign_request = request.env["sign.oca.request"].browse(request_id)
-        sign_request_sudo = sign_request.sudo().exists()
-        if not sign_request_sudo:
+        sign_request = request.env["sign.oca.request"].sudo().browse(request_id)
+        if not sign_request.exists():
             return request.not_found()
-
-        allowed = False
-        try:
-            sign_request.check_access_rights("read")
-            sign_request.check_access_rule("read")
-            allowed = True
-        except AccessError:
-            pass
-        if not allowed:
-            allowed = bool(
-                request.env["sign.oca.request.signer"]
-                .sudo()
-                .search_count(
-                    [
-                        ("request_id", "=", sign_request_sudo.id),
-                        ("partner_id", "=", request.env.user.partner_id.id),
-                    ],
-                    limit=1,
-                )
+        # find the signed document attachment
+        attachment = (
+            request.env["ir.attachment"]
+            .sudo()
+            .search(
+                [
+                    ("res_model", "=", "sign.oca.request"),
+                    ("res_id", "=", sign_request.id),
+                    ("res_field", "=", "data"),
+                ],
+                limit=1,
             )
-        if not allowed or sign_request_sudo.state == "3_cancel":
+        )
+        if not attachment:
             return request.not_found()
-
+        access_token = attachment.generate_access_token()[0]
         ascii_filename = "document.pdf"
-        filename = sign_request_sudo.name or ascii_filename
+        filename = sign_request.name or ascii_filename
         # Ensure .pdf extension
         if not filename.lower().endswith(".pdf"):
             filename = f"{filename}.pdf"
-        stream = http.Stream.from_binary_field(sign_request_sudo, "data")
-        stream.download_name = filename
-        stream.mimetype = "application/pdf"
-        return stream.get_response(as_attachment=True)
+        utf8_filename = parse.quote(filename)
+        params = {
+            "download": "true",
+            "filename": utf8_filename,
+            "access_token": access_token,
+        }
+        url = f"/web/content/{attachment.id}?{parse.urlencode(params)}"
+        return request.redirect(url)

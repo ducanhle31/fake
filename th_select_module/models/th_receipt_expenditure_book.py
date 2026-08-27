@@ -1,12 +1,7 @@
-import base64
-from io import BytesIO
-from zipfile import ZipFile
-from uuid import uuid4
-
 from odoo import fields, models, api, _
 from odoo.exceptions import UserError, ValidationError
-from mailmerge import MailMerge
 import os
+from uuid import uuid4
 
 
 class ThReceiptExpenditureBook(models.Model):
@@ -17,9 +12,9 @@ class ThReceiptExpenditureBook(models.Model):
                                             ('srm', 'SRM')],
                                  string="Module",
                                  tracking=True)
+    th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
     th_account_move_line_ids = fields.One2many('th.account.move.line','th_receipt_expenditure_book_id', string='Bút toán phiếu thu')
     th_exported = fields.Boolean(string='Đã xuất báo cáo')
-    th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -379,53 +374,12 @@ class ThReceiptExpenditureBook(models.Model):
             else:
                 record.th_module = False
 
-    def _generate_receipt_file(self):
-        self.ensure_one()
-
-        module_path = os.path.dirname(os.path.abspath(__file__))
-        template_path = os.path.join(
-            module_path, "..", "static", "src", "docs", "in_BL_TNUT.docx"
-        )
-        template_path = os.path.normpath(template_path)
-
-        if not os.path.exists(template_path):
-            raise UserError(f"Không tìm thấy template: {template_path}")
-
-        document = MailMerge(template_path)
-
-        merge_data = {
-            "F1": self.name or "",
-            "F4": "Student Test",
-            "F5": "12/09/1999",
-            "F6": "Hà Nội",
-            "F11": "TCCN",
-            "F12": "QTKD",
-            "F10": "Test ABC",
-            "F21": str(self.th_amount) or "",
-            "F22": "Tiền bằng chữ",
-            "F9": "Chữ ký",
-        }
-
-        document.merge(**merge_data)
-
-        tmp = BytesIO()
-        document.write(tmp)
-        return tmp.getvalue()
-
-    def generate_receipt(self):
-        self.ensure_one()
-
-        return {
-            "type": "ir.actions.act_url",
-            "url": f"/receipt/export/{self.id}",
-            "target": "self",
-        }
-
     # Mở bảng tách sổ thu chi
     def action_open_split_book(self):
         action = self.env["ir.actions.actions"]._for_xml_id("th_select_module.action_th_split_receipt_book")
         action['context'] = {'default_th_amount': self.th_amount}
         return action
+
 
     def action_generate_receipt_multi(self):
         if not self:

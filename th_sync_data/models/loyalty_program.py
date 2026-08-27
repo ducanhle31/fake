@@ -47,12 +47,7 @@ class SaleLoyaltyCouponWizard(models.TransientModel):
         # Chỉ lấy rewards từ chương trình promo_code
         all_rewards = self.env['loyalty.reward']
         for rewards in status.values():
-            filtered_rewards = rewards.filtered(
-                lambda r: r.program_id.program_type == 'promo_code'
-                          and r.program_id.th_origin_id
-                          and r.order_id.th_origin_id
-                          and r.program_id.th_origin_id == r.order_id.th_origin_id
-            )
+            filtered_rewards = rewards.filtered(lambda r: r.program_id.program_type == 'promo_code')
             all_rewards |= filtered_rewards
             
         action = self.env['ir.actions.actions']._for_xml_id('sale_loyalty.sale_loyalty_reward_wizard_action')
@@ -338,7 +333,6 @@ class SaleLoyaltyRewardWizard(models.TransientModel):
                     rewards_domain = [
                         ('id', 'in', wizard.reward_ids.ids),
                         ('id', 'in', active_rewards.ids),
-                        ('program_id.th_origin_id', '=', wizard.order_id.th_origin_id.id),
                         '|', ('program_id.start_date', '<=', now), ('program_id.start_date', '=', False),
                         '|', ('program_id.thc_date_to', '>=', now), ('program_id.thc_date_to', '=', False)
                     ]

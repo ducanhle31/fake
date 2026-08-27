@@ -1,0 +1,31 @@
+<odoo>
+    <!--  Nút Đồng bộ ở đợt học phí  -->
+    <record id="th_tuition_period_view_form_inherit" model="ir.ui.view">
+        <field name="name">th.tuition.period.view.form</field>
+        <field name="model">th.tuition.period</field>
+        <field name="inherit_id" ref="th_srm.th_tuition_period_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm button "Đồng bộ B2C" sau button "Tạo Phiếu Học Phí Thủ Công" -->
+            <xpath expr="//button[@name='action_create_manual_tuition_ticket']" position="after">
+                <button name="action_sync_b2c_from_period" string="Đồng Bộ B2C" type="object"
+                        class="btn-primary"
+                        attrs="{'invisible': [('th_status', '=', 'draft')]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--  Nút Đồng bộ ở phiếu học phí  -->
+    <record id="th_tuition_ticket_view_form_inherit" model="ir.ui.view">
+        <field name="name">th.tuition.ticket.view.form</field>
+        <field name="model">th.tuition.ticket</field>
+        <field name="inherit_id" ref="th_srm.th_tuition_ticket_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm button "Đồng Bộ B2C" vào đầu tiên trong header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_sync_b2c_from_ticket" string="Đồng Bộ B2C" type="object"
+                        class="btn-primary"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

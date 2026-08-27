@@ -1,11 +1,11 @@
 <odoo>
-    <!-- Tree view Kho lưu trữ -->
     <record id="th_crm_lead_action_archives_view_tree" model="ir.ui.view">
         <field name="name">th_crm_lead_action_archives_view_tree</field>
         <field name="model">crm.lead</field>
         <field name="inherit_id" ref="th_crm.th_crm_case_tree_view_oppor"/>
         <field name="mode">primary</field>
         <field name="arch" type="xml">
+
             <xpath expr="//tree" position="attributes">
                 <attribute name="js_class">crm_lead_list_reuse</attribute>
                 <attribute name="editable"></attribute>
@@ -15,33 +15,15 @@
                     <button string="Tái cơ hội" type="object" name="action_lead_reuse" class="btn-primary" groups="th_crm.th_group_admin_crm"/>
                 </header>
             </xpath>
+
         </field>
     </record>
 
-    <!-- Tree view Kho đề xuất -->
-    <record id="th_crm_lead_proposal_reuse_view_tree" model="ir.ui.view">
-        <field name="name">th_crm_lead_proposal_reuse_view_tree</field>
-        <field name="model">crm.lead</field>
-        <field name="inherit_id" ref="th_crm.th_crm_case_tree_view_oppor"/>
-        <field name="mode">primary</field>
-        <field name="arch" type="xml">
-            <xpath expr="//tree" position="attributes">
-                <attribute name="js_class">crm_lead_list_reuse</attribute>
-                <attribute name="editable"></attribute>
-            </xpath>
-            <xpath expr="//tree" position="inside">
-                <header>
-                    <button string="Tái cơ hội" type="object" name="action_lead_reuse" class="btn-primary" groups="th_crm.th_group_admin_crm"/>
-                </header>
-            </xpath>
-        </field>
-    </record>
 
-    <!-- Action Kho lưu trữ (theo trường học) -->
     <record id="th_crm_lead_action_archives" model="ir.actions.act_window">
         <field name="name">Kho lưu trữ</field>
         <field name="res_model">crm.lead</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('type','=','opportunity'), ('th_storage', '=', True), ('th_origin_id', '=', active_id)]</field>
         <field name="context">{ 'create':0, 'invisible_university': True, 'archives': True}</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -55,11 +37,10 @@
             </field>
     </record>
 
-    <!-- Action Kho tổng -->
     <record id="th_crm_lead_action_all_archives" model="ir.actions.act_window">
         <field name="name">Kho tổng</field>
         <field name="res_model">crm.lead</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="domain">[('type','=','opportunity'), ('th_storage', '=', True)]</field>
         <field name="context">{'default_th_storage': True, 'create': False, 'archives': True}</field>
         <field name="view_ids" eval="[(5, 0, 0),
@@ -72,27 +53,6 @@
                 </p>
             </field>
     </record>
-
-    <!-- Action Kho đề xuất -->
-    <record id="th_crm_proposal_reuse_action" model="ir.actions.act_window">
-        <field name="name">Kho đề xuất</field>
-        <field name="res_model">crm.lead</field>
-        <field name="view_mode">tree,form</field>
-        <field name="domain">[('type','=','opportunity'), ('th_proposal_reuse', '=', True),
-            ('th_proposal_state', '=', 'pending')]</field>
-        <field name="context">{'create': 0, 'edit': 0, 'proposal_reuse_menu': True}</field>
-        <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('th_crm_lead_proposal_reuse_view_tree')}),
-            (0, 0, {'view_mode': 'form', 'view_id': ref('crm.crm_lead_view_form')})]"/>
-        <field name="search_view_id" ref="crm.view_crm_case_opportunities_filter"/>
-        <field name="help" type="html">
-                <p class="o_view_nocontent_smiling_face">
-                    Chưa có dữ liệu
-                </p>
-            </field>
-    </record>
-
-    <!-- Action Kanban Kho (trường học) -->
     <record id="th_university_view_kanban_action_archives" model="ir.actions.act_window">
         <field name="name">Kho</field>
         <field name="res_model">th.origin</field>

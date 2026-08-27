@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'TH WebP Image Support',
-    'version': '16.0.1.1.0',
+    'version': '16.0.25062026',
     'category': 'AUM Business System/ Base',
     'summary': 'Hỗ trợ hiển thị và upload ảnh định dạng WebP trên giao diện backend và chatter',
     'description': '''

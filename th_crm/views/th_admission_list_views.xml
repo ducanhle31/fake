@@ -66,7 +66,7 @@
         <field name="name">Cơ hội</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">crm.lead</field>
-        <field name="view_mode">tree,form,search,pivot</field>
+        <field name="view_mode">tree,form,search</field>
         <field name="view_id" ref="crm.crm_case_tree_view_oppor"/>
     </record>
 
@@ -74,7 +74,7 @@
     <record id="th_admission_list_view_action" model="ir.actions.act_window">
         <field name="name">Danh sách xét tuyển</field>
         <field name="res_model">th.admission.list</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
         <field name="target">current</field>
     </record>
 

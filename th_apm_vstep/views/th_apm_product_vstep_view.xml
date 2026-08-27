@@ -20,9 +20,6 @@
                 <field name="th_study_time"  attrs="{'invisible': [('is_vstep_origin', '=', False)]}"/>
                 <field name="th_type_product_vstep"
                        attrs="{'invisible': [('is_vstep_origin', '=', False)], 'required': [('is_vstep_origin', '=',True)]}"/>
-                <field name="th_apm_company_ids" widget="many2many_tags"
-                       attrs="{'invisible': [('is_vstep_origin', '=', False)], 'required': [('is_vstep_origin', '=', True)]}"
-                       options="{'no_open': True,'no_create': True}"/>
             </xpath>
             <xpath expr="//field[@name='uom_po_id']" position="after">
                 <field name="th_introductory_courses_ids"

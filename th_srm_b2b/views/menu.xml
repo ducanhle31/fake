@@ -20,7 +20,6 @@
 <!--                          action="th_srm_b2b_action_learning_ticket" sequence="20"/>-->
 <!--            </menuitem>-->
             <menuitem id="srm_menu_sale_order_srm" name="Đơn hàng" action="th_srm_b2b_sale_orders_action" sequence="50"/>
-            <menuitem id="menu_th_receipt_expenditure_book_srm_b2b" name="Sổ thu chi SRM B2B" action="action_th_receipt_expenditure_book_srm_b2b" sequence="60"/>
         </menuitem>
     </data>
 </odoo>

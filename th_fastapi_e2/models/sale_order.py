@@ -51,6 +51,9 @@ class SaleOrder(models.Model):
                 'th_product_ids': product_ids,
                 'th_ownership_unit_id': ref('th_setup_parameters.th_aum_ownership_unit').id
             }
+            if is_invoice:
+                # Đánh dấu đơn hàng từ web
+                lead_vals["th_ecommerce_platform"] = True
             apm_lead = env['th.apm'].sudo().with_context(lead_auto=True).create(lead_vals)
             sale_order.th_apm_id = apm_lead.id
             sale_order.th_ownership_unit_id = apm_lead.th_ownership_unit_id
@@ -71,6 +74,7 @@ class SaleOrder(models.Model):
                 sale_order_vals.update({
                     'th_personal_address': invoice_info.get("personal_address"),
                     'th_citizen_id': invoice_info.get("citizen_id") or invoice_info.get("personal_cccd"),
+                    'th_vat_number': invoice_info.get("tax_code") or invoice_info.get("company_tax"),
                 })
             elif vat_type == "company":
                 sale_order_vals.update({
@@ -94,6 +98,7 @@ class SaleOrder(models.Model):
                     "th_invoice_email": invoice_info.get("invoice_email"),
                     "th_phone_number": invoice_info.get("phone_number"),
                     "th_vat_payment_method": invoice_info.get("payment_method"),
+                    "th_vat_number": invoice_info.get("tax_code") or invoice_info.get("company_tax"),
                 })
             elif vat_type == "company":
                 sale_order.invoice_ids.write({
@@ -109,100 +114,6 @@ class SaleOrder(models.Model):
                     "th_vat_payment_method": invoice_info.get("payment_method"),
                 })
         return {"lead_id": apm_lead.id if apm_lead else None}
-
-    def create_lead_account_move_with_invoice(sale_order, res_partner, product_ids, is_invoice, invoice_info, fastapi):
-        """
-        Tạo APM Lead và xác nhận đơn hàng.
-
-        :param sale_order: Đơn hàng vừa tạo (sale.order)
-        :param res_partner: Đối tác (res.partner)
-        :param product_ids: Danh sách ID sản phẩm trong đơn hàng
-        :param is_invoice: Xuất hóa đơn VAT
-        :param invoice_info: Thông tin người dùng nhập để xuất hóa đơn VAT
-        :param fastapi: Instance của FastAPI có chứa Odoo environment
-        """
-        env = fastapi.env
-        ref = env.ref
-        # Tạo APM Lead nếu có trạng thái hợp lệ
-        apm_state = env['th.apm.level'].search([('th_vstep_status', '=', True)], limit=1)
-        apm_lead = None
-
-        if apm_state:
-            apm_lead = env['th.apm'].sudo().with_context(lead_auto=True).create({
-                'th_stage_id': apm_state.id if apm_state else False,
-                'name': 'MỚI',
-                'th_partner_id': res_partner.id,
-                'th_source_group_id': ref('th_apm.e-commerce').id,
-                'th_campaign_id': ref('th_apm.campaign_lead_vstep').id if sale_order.ecm_type == 'vstep' else ref(
-                    'th_apm.campaign_lead_ome').id,
-                'th_origin_id': ref(
-                    'th_setup_parameters.th_origin_vstep').id if sale_order.ecm_type == 'vstep' else ref(
-                    'th_setup_parameters.th_origin_vmc').id,
-                'th_product_ids': product_ids,
-                'th_ownership_unit_id': ref('th_setup_parameters.th_aum_ownership_unit').id,
-                "th_is_web_order": True
-            })
-            sale_order.th_apm_id = apm_lead.id
-            sale_order.th_ownership_unit_id = apm_lead.th_ownership_unit_id
-            # Liên kết Lead với đơn hàng
-        # Ghi nhận thông tin hóa đơn vào Sale Order trước khi confirm để copy sang Invoice
-        if is_invoice and invoice_info:
-            vat_type = invoice_info.get("vat_type")
-            sale_order_vals = {
-                'th_request_invoice': True,
-                'th_mail_invoice': True,
-                'th_vat_type': vat_type,
-                'th_buyer_name': invoice_info.get("buyer_name"),
-                'th_invoice_email': invoice_info.get("invoice_email"),
-                'th_phone_number': invoice_info.get("phone_number"),
-                'th_vat_payment_method': invoice_info.get("payment_method"),
-            }
-            if vat_type == "personal":
-                sale_order_vals.update({
-                    'th_personal_address': invoice_info.get("personal_address"),
-                    'th_citizen_id': invoice_info.get("citizen_id") or invoice_info.get("personal_cccd"),
-                })
-            elif vat_type == "company":
-                sale_order_vals.update({
-                    'th_company_name': invoice_info.get("company_name"),
-                    'th_company_address': invoice_info.get("company_address"),
-                    'th_vat_number': invoice_info.get("tax_code") or invoice_info.get("company_tax"),
-                    'th_budget_unit_code': invoice_info.get("budget_relation_code"),
-                })
-            sale_order.write(sale_order_vals)
-
-        # Xác nhận đơn hàng
-        sale_order.action_confirm()
-
-        # Trường hợp có thông tin xuất hóa đơn
-        if is_invoice and invoice_info and sale_order.invoice_ids:
-            vat_type = invoice_info.get("vat_type")
-            if vat_type == "personal":
-                sale_order.invoice_ids.write({
-                    "th_invoice_type": "personal_invoice",
-                    "th_personal_cccd": invoice_info.get("citizen_id") or invoice_info.get("personal_cccd"),
-                    "th_personal_address": invoice_info.get("personal_address"),
-                    "th_buyer_name": invoice_info.get("buyer_name"),
-                    "th_invoice_email": invoice_info.get("invoice_email"),
-                    "th_phone_number": invoice_info.get("phone_number"),
-                    "th_vat_payment_method": invoice_info.get("payment_method"),
-                })
-            elif vat_type == "company":
-                sale_order.invoice_ids.write({
-                    "th_invoice_type": "company_invoice",
-                    "th_company_name": invoice_info.get("company_name"),
-                    "th_company_address": invoice_info.get("company_address"),
-                    "th_company_tax": invoice_info.get("tax_code") or invoice_info.get("company_tax"),
-                    "th_vat_number": invoice_info.get("tax_code") or invoice_info.get("company_tax"),
-                    "th_budget_unit_code": invoice_info.get("budget_relation_code"),
-                    "th_buyer_name": invoice_info.get("buyer_name"),
-                    "th_invoice_email": invoice_info.get("invoice_email"),
-                    "th_phone_number": invoice_info.get("phone_number"),
-                    "th_vat_payment_method": invoice_info.get("payment_method"),
-                })
-
-        return {"lead_id": apm_lead.id if apm_lead else None}
-
     def _log_api(self, state, description, input_data, function_name):
         self.env['th.log.api'].create({
             'state': state,
@@ -293,6 +204,7 @@ class SaleOrder(models.Model):
 
         url = f"{th_api.th_url_api}{th_api.th_api_root}/order"
 
+
         # Chuẩn bị dữ liệu order_type cho các dòng sản phẩm: vmc, vstep, eielts, hsk
         if rec.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vmc').id:
             order_type = "vmc"
@@ -342,18 +254,20 @@ class SaleOrder(models.Model):
                 "username": rec.th_username,
                 "crm_code": rec.partner_id.th_customer_code,
                 "email": rec.partner_id.email or "",
-                "dob": getattr(rec.partner_id, 'th_birthday', "").strftime('%Y-%m-%d') if rec.partner_id and rec.partner_id.th_birthday else ""
+                "dob": getattr(rec.partner_id, 'th_birthday', "").strftime('%Y-%m-%d') if rec.partner_id and rec.partner_id.th_birthday else "",
+                # "user_type" : "",
             },
             "order_detail": order_detail
         }
         if order_type == "vstep":
-            data["userinfo"]["company_code"] = company_sambala.th_company_code
+            data["userinfo"]["company_sambala_id"] = company_sambala.id
         
         # Thêm thông tin class_name và cohort_code cho VSTEP, eIELTS, HSK
         if order_type in ("vstep", "eielts", "hsk", "ejlpt") and rec.th_cohort_id:
             if rec.th_cohort_class_id:
                 data["userinfo"]["class_name"] = rec.th_cohort_class_id.th_class_code
             # data["userinfo"]["cohort_code"] = rec.th_cohort_id.th_cohort_code
+
             
         # Thêm student_code nếu có
         if rec.partner_id.th_student_code:
@@ -370,9 +284,9 @@ class SaleOrder(models.Model):
                 ('reward_ids', 'in', list(reward_ids)),
                 ('program_type', '=', 'promo_code')
             ]).mapped('rule_ids.code')
-            if discount_code_rules:
-                data["order_detail"]["discount_code"] = discount_code_rules[0] if isinstance(discount_code_rules, list) else discount_code_rules
-            data["order_detail"]["reward_id"] = next(iter(reward_ids), None)
+            data["order_detail"]["discount_code"] = discount_code_rules[0] if discount_code_rules else ''
+            data["order_detail"]["reward_sambala_id"] = next(iter(reward_ids), None)
+
 
         try:
             response = requests.post(url, headers=headers, data=json.dumps(data))
@@ -454,7 +368,7 @@ class SaleOrder(models.Model):
             }
             
             if rec.ecm_type == "ecm_ome":
-                data["th_status_ecm"] = rec.th_ecm_state
+                data["ecm_state"] = rec.th_ecm_state
 
             try:
                 response = requests.put(url, headers=headers, data=json.dumps(data))
@@ -471,7 +385,7 @@ class SaleOrder(models.Model):
                         "simple_notification",
                         {"title": "Thông báo", "message": msg, "sticky": False, "warning": False}
                     )
-                    self._log_api('success', msg, data, 'th_update_status_sale_order')
+                    self._log_api('success', msg, { "request": data, "response": response_data }, 'th_update_status_sale_order')
 
                     # Xử lý activation theo từng loại đơn hàng
                     if order_type == 'vmc':
@@ -565,6 +479,7 @@ class SaleOrder(models.Model):
                 status_account.message_post(body=full_msg)
                 rec.message_post(body=full_msg)
 
+
     def th_update_sale_order_state(self, state_data):
         """
             Cập nhật trạng thái đơn hàng từ E2 (ecm_state).
@@ -587,7 +502,7 @@ class SaleOrder(models.Model):
                 self.write(update_vals)
 
             # Logic tạo phiếu thu tự động
-            if state_data.payment_method and state_data.payment_method in ('momo', 'vnpay', 'onepay'):
+            if state_data.payment_method and state_data.payment_method in ('momo', 'vnpay', 'onepay', 'bank', 'cod'):
                 if not self.invoice_ids:
                     return {
                         "status_code": 400,
@@ -612,8 +527,7 @@ class SaleOrder(models.Model):
             self._log_api('success', msg, state_data, 'th_update_sale_order_state')
             return {
                 "status_code": 200,
-                "message": "✅ Cập nhật trạng thái đơn hàng và tạo phiếu thu thành công!" if state_data.payment_method in ('momo', 'vnpay', 'onepay') else "✅ Cập nhật trạng thái đơn hàng thành công!",
-            }
+                "message": "✅ Cập nhật trạng thái đơn hàng và tạo phiếu thu thành công!" if state_data.payment_method in ('momo', 'vnpay', 'onepay', 'bank', 'cod') else "✅ Cập nhật trạng thái đơn hàng thành công!",            }
 
         except Exception as e:
             error_msg = f"❌ Lỗi cập nhật trạng thái: {str(e)}"
@@ -622,6 +536,7 @@ class SaleOrder(models.Model):
                 "status_code": 500,
                 "message": error_msg
             }
+
 
     def create_e2_payment_receipt(self, data, account_journal_id):
         """

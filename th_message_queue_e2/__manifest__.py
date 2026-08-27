@@ -10,7 +10,7 @@
 
     'author': "AUM Việt Nam",
     'website': "http://www.aum.edu.vn",
-    'version': '20252711.00',
+    'version': '16.0.061225',
 
     'depends': ['th_message_queue'],
 

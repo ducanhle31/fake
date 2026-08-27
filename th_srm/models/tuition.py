@@ -15,7 +15,6 @@ class TuitionPeriod(models.Model):
     _name = "th.tuition.period"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = "Đợt Thu Học Phí"
-    _mailing_enabled = True
 
     name = fields.Char('Tên', required=1)
     th_status = fields.Selection([('draft', 'Nháp'), ('posted', 'Đã tạo phiếu học phí'), ('complete', 'Hoàn thành')],
@@ -42,24 +41,13 @@ class TuitionPeriod(models.Model):
     is_outside_working_hours = fields.Boolean(
         compute="_compute_is_outside_working_hours", store=False
     )
-    th_fee_period_type = fields.Selection(
-        selection=[
-            ('hp', 'SRM.HP'),
-            ('hpbsqt', 'SRM.HPBSQT'),
-            ('hptt', 'SRM.HPTT'),
-            ('hphl', 'SRM.HPHL'),
-            ('lpmm', 'SRM.LPMM'),
-            ('lptl', 'SRM.LPTL'),
-            ('hpqp', 'SRM.HPQP'),
-        ],
-        string='Loại đợt thu',
-    )
 
     def _compute_is_outside_working_hours(self):
         vn_tz = pytz.timezone("Asia/Ho_Chi_Minh")
         for record in self:
             current_hour = datetime.now(pytz.utc).astimezone(vn_tz).hour
             record.is_outside_working_hours = not (6 <= current_hour < 18)
+
     @api.onchange('th_team_user')
     def _onchange_team_or_user(self):
         if self.th_team_user == 'team':
@@ -180,7 +168,7 @@ class TuitionPeriod(models.Model):
                 tuition_ids |= self.env['th.tuition.ticket'].sudo().with_context(create_tuition_ticket_from_period=True).create(val_list)
             chunk_list = [tuition_ids[i:i + 100] for i in range(0, len(tuition_ids), 100)]
             for chunk in chunk_list:
-                self.with_delay(channel='root.transaction').action_create_sale_order(chunk)
+                self.with_delay().action_create_sale_order(chunk)
             self.sudo().write({'th_status': 'posted'})
             return {
                 'type': 'ir.actions.client',
@@ -450,22 +438,8 @@ class TuitionCare(models.Model):
     th_total_received = fields.Monetary(string='Số tiền thừa', related="sale_order_ids.th_total_received")
     th_total_received_excessive = fields.Monetary(string='Số tiền thực thu', related="sale_order_ids.th_total_received_excessive")
     th_total_missing = fields.Monetary(string='Số tiền thiếu', related="sale_order_ids.th_total_missing")
-    th_fee_period_type = fields.Selection(
-        selection=[
-            ('hp', 'SRM.HP'),
-            ('hpbsqt', 'SRM.HPBSQT'),
-            ('hptt', 'SRM.HPTT'),
-            ('hphl', 'SRM.HPHL'),
-            ('lpmm', 'SRM.LPMM'),
-            ('lptl', 'SRM.LPTL'),
-            ('hpqp', 'SRM.HPQP'),
-        ],
-        related='th_tuition_period_id.th_fee_period_type',
-        string='Loại đợt thu', store=True,
-    )
-
     th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
-    
+
     @api.constrains('th_quantity', 'th_amount')
     def _check_quantity_amount_positive(self):
         for rec in self:
@@ -476,17 +450,7 @@ class TuitionCare(models.Model):
 
     def _compute_readonly_domain(self):
         for rec in self:
-            is_srm_user = rec.env.user.has_group('th_srm.group_srm_user')
-            is_manager_or_admin = (
-                rec.env.user.has_group('th_srm.group_srm_manager')
-                or rec.env.user.has_group('th_srm.group_srm_admin')
-            )
-            if (
-                is_srm_user
-                and not is_manager_or_admin
-                and rec.sudo().th_partner_id.th_user_id == rec.env.user
-                and rec.sudo().th_user_id != rec.env.user
-            ):
+            if rec.env.user.has_group('th_srm.group_srm_user') and rec.sudo().th_partner_id.th_user_id == rec.env.user and rec.sudo().th_user_id != rec.env.user:
                 rec.readonly_domain = json.dumps([])
             else:
                 rec.readonly_domain = False

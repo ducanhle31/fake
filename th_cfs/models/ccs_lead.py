@@ -173,7 +173,7 @@ class CcsLead(models.Model):
         if self.th_state_id != self.th_district_id.th_state_id:
             self.th_district_id = False
 
-    @api.depends('th_email', 'th_phone', 'th_phone2', 'th_partner_id.phone', 'th_partner_id.th_phone2', 'th_partner_id.email')
+    @api.depends('th_email', 'th_phone', 'th_phone2', 'th_partner_id.phone','th_partner_id.th_phone2','th_partner_id.email')
     def _compute_th_partner_id(self):
         Partner = self.env['res.partner'].sudo()
 

@@ -1,0 +1,11 @@
+<odoo>
+    <record id="group_can_access_wage" model="res.groups">
+        <field name="name">Can access basic salary</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+<!--    <record id="group_use_hr_responsible" model="res.groups">-->
+<!--        <field name="name">HR Responsible</field>-->
+<!--        <field name="category_id" ref="base.module_category_hidden"/>-->
+<!--    </record>-->
+
+</odoo>

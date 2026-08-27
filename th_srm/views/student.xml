@@ -91,7 +91,6 @@
                             <field name="th_on_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'on_learning')]}"/>
                             <field name="th_stop_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'stop_learning')]}"/>
                             <field name="th_completed_learning_vstep" attrs="{'invisible': [('th_status_vstep', '!=', 'completed')]}"/>
-
                             <field name="th_student_status_particular" attrs="{'invisible': [('is_visible_student_status', '=', False)]}" domain="th_domain_student_status_particular" options="{'no_create': True, 'no_open': True}" />
                             <field name="th_domain_student_status_particular" invisible="1"/>
                             <field name="is_visible_student_status" invisible="1"/>

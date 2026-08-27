@@ -71,12 +71,11 @@ class ProductTemplate(models.Model):
             if image_data:
                 data["image"] = image_data
             if product_type in ['vstep', 'eielts', 'hsk', 'ejlpt']:
-                # Thêm slot & stage & đơn vị nếu là sản phẩm vstep, ielts, hsk, ejlpt
+                # Thêm slot & stage nếu là sản phẩm vstep, ielts, hsk, ejlpt
                 data.update({
                     "introductory_course_ids": res.th_introductory_courses_ids.ids if res.th_introductory_courses_ids else [],
                     "is_entrance_test": True if res.th_type_product_vstep == "test" else False,
                     "is_combo": True if res.th_type_product_vstep in ("combo", "test") else False,
-                    "company_code_ids": res.th_apm_company_ids.mapped("th_company_code")
                 })
                 if res.th_study_time:
                     data.update({
@@ -295,6 +294,7 @@ class ProductCategory(models.Model):
             if not self._context.get('th_test_import', False) and res.env.ref(
                     'th_setup_parameters.th_apm_module').id in res.th_module_ids.ids:
                 image_data = None
+
                 if res.th_image:
                     try:
                         # Encode hình ảnh sang base64
@@ -317,6 +317,7 @@ class ProductCategory(models.Model):
         rec =  super(ProductCategory, self).write(values)
         for res in self:
             image_data = None
+
             if res.th_image:
                 try:
                     # Encode hình ảnh sang base64
@@ -521,6 +522,7 @@ class ProductProduct(models.Model):
     def write(self, values):
         # Add code here
         rec = super(ProductProduct, self).write(values)
+        # Chuẩn bị dữ liệu order_type cho các dòng sản phẩm: vmc, vstep, eielts, hsk
         for res in self:
             # Xác định loại sản phẩm theo từng bản ghi để tránh lỗi singleton khi write nhiều dòng cùng lúc.
             if res.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vmc').id:

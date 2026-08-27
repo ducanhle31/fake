@@ -5,7 +5,7 @@
     'description': """Long description of module's purpose""",
     'author': "ABS",
     'website': "http://www.yourcompany.com",
-    'version': '16.0.11052026', # [2650525] Khi nào up lên version mới thì sửa version giống với pre-migrate.py
+    'version': '16.1.13072026',
     'depends': [
                 'th_contact',
                 'web_domain_field',

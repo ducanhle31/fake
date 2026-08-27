@@ -48,6 +48,6 @@
         <field name="name">Đặc điểm</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">th.apm.trait</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
     </record>
 </odoo>

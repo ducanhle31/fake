@@ -8,6 +8,31 @@ class ThStudentProfile(models.Model):
     th_new_state_id = fields.Many2one('res.country.state', string='Tỉnh/TP (Mới)',compute='_compute_partner_address_new_values', inverse='_inverse_th_new_state_id')
     th_new_ward_id = fields.Many2one('th.new.wardname', string='Phường/Xã (Mới)', compute='_compute_partner_address_new_values', inverse='_inverse_th_new_ward_id')
 
+    th_permanent_new_label_street = fields.Char(string='Hộ khẩu thường trú sau sáp nhập', tracking=True)
+    th_permanent_new_street = fields.Char('Hộ khẩu thường trú sau sáp nhập', tracking=True)
+    th_permanent_new_wardname_id = fields.Many2one(
+        'th.new.wardname',
+        string="Tên Xã/phường mới (Địa chỉ thường trú)",
+        compute='_compute_partner_address_new_values',
+        inverse='_inverse_th_permanent_new_wardname_id',
+        tracking=True
+    )
+    th_permanent_new_province_id = fields.Many2one(
+        'res.country.state',
+        string="Tỉnh (Địa chỉ thường trú)",
+        compute='_compute_partner_address_new_values',
+        domain="[('country_id', '=?', th_permanent_country_id)]",
+        inverse='_inverse_th_permanent_new_province_id',
+        tracking=True
+    )
+    th_permanent_country_id = fields.Many2one(
+        "res.country",
+        string="Quốc gia",
+        store=True,
+        readonly=False
+    )
+
+
 
     th_permanent_new_label_street = fields.Char(string='Hộ khẩu thường trú sau sáp nhập', tracking=True)
     th_permanent_new_street = fields.Char('Hộ khẩu thường trú sau sáp nhập', tracking=True)
@@ -15,6 +40,7 @@ class ThStudentProfile(models.Model):
         'th.new.wardname',
         string="Tên Xã/phường mới (Địa chỉ thường trú)",
         compute='_compute_partner_address_new_values',
+        domain = "[('th_new_province_id', '=', th_permanent_new_province_id)]",
         inverse='_inverse_th_permanent_new_wardname_id',
         tracking=True
     )
@@ -45,6 +71,7 @@ class ThStudentProfile(models.Model):
         for rec in self:
             rec.th_partner_id.th_new_wardname_id = rec.th_new_ward_id.id if rec.th_new_ward_id else False
 
+
     def _inverse_th_permanent_new_wardname_id(self):
         for rec in self:
             rec.th_partner_id.th_permanent_new_wardname_id = rec.th_permanent_new_wardname_id.id if rec.th_permanent_new_wardname_id else False
@@ -52,6 +79,16 @@ class ThStudentProfile(models.Model):
     def _inverse_th_permanent_new_province_id(self):
         for rec in self:
             rec.th_partner_id.th_permanent_new_province_id = rec.th_permanent_new_province_id.id if rec.th_permanent_new_province_id else False
+
+    def _inverse_th_permanent_new_wardname_id(self):
+        for rec in self:
+            if rec.th_permanent_new_wardname_id:
+                rec.th_partner_id.th_permanent_new_wardname_id = rec.th_permanent_new_wardname_id.id
+
+    def _inverse_th_permanent_new_province_id(self):
+        for rec in self:
+            if rec.th_permanent_new_province_id:
+                rec.th_partner_id.th_permanent_new_province_id = rec.th_permanent_new_province_id
 
     def _inverse_th_new_state_id(self):
         for rec in self:

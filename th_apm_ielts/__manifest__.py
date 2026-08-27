@@ -5,7 +5,7 @@
     'summary': 'ABS APM eIELTS',
     'category': 'AUM Business System/ APM eIELTS',
     'website': 'https://aum.edu.vn/',
-    'version': '',
+    'version': '16.1.28052026',
     'license': 'LGPL-3',
     'depends': ['base', 'th_apm'],
     'application': True,

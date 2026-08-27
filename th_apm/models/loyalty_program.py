@@ -4,17 +4,10 @@ from odoo.exceptions import ValidationError, UserError
 from datetime import datetime
 import xmlrpc.client
 
+
 class LoyaltyProgram(models.Model):
     _inherit = 'loyalty.program'
     _description = "Mã giảm giá"
-
-
-    start_date = fields.Datetime(string="Start Date")
-    date_to = fields.Date(string="Validity")
-    thc_date_to = fields.Datetime(string="Validity")
-    # program_type = fields.Selection(selection='_get_new_question_type', default='promotion', required=True)
-    is_preorder = fields.Boolean("Preorder", store=True)
-    th_2e_discount_loyalty_id = fields.Integer(string='ID mã giảm giá 2e')
     th_origin_id = fields.Many2one('th.origin', string="Dòng sản phẩm")
     ecommerce_ok = fields.Boolean("Available on Website", default=True)
 
@@ -24,24 +17,24 @@ class LoyaltyProgram(models.Model):
             if record.thc_date_to:
                 record.date_to = record.thc_date_to.date()
 
-    # @api.model
-    # def _get_new_question_type(self):
-    #     selection = [('promotion', 'Khuyến mại'), ('promo_code', 'Mã giảm giá'), ('buy_x_get_y', 'Mua X tặng Y')]
-    #     return selection
+    @api.model
+    def _get_new_question_type(self):
+        selection = [('promotion', 'Khuyến mại'), ('promo_code', 'Mã giảm giá'), ('buy_x_get_y', 'Mua X tặng Y')]
+        return selection
 
     def th_sync_loyalty_program(self):
         return self.env['loyalty.program'].search([]).ids
 
-    # @api.model
-    # def _program_type_default_values(self):
-    #     res = super()._program_type_default_values()
-    #     res['promo_code']['reward_ids'] = [(5, 0, 0), (0, 0, {
-    #         'reward_type': 'discount',
-    #         'discount_mode': 'percent',
-    #         'discount': 10,
-    #         'discount_applicability': 'order',
-    #     })]
-    #     return res
+    @api.model
+    def _program_type_default_values(self):
+        res = super()._program_type_default_values()
+        res['promo_code']['reward_ids'] = [(5, 0, 0), (0, 0, {
+            'reward_type': 'discount',
+            'discount_mode': 'percent',
+            'discount': 10,
+            'discount_applicability': 'order',
+        })]
+        return res
 
 
 class LoyaltyReward(models.Model):
@@ -56,12 +49,11 @@ class LoyaltyReward(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             program = self.env['loyalty.program'].browse(vals.get('program_id', []))
-            if (program and program.program_type not in ('buy_x_get_y', 'gift_card', 'ewallet') and vals.get('reward_type') == 'discount'
-                    and vals.get('discount_max_amount') == 0):
+            if program and program.program_type != 'buy_x_get_y' and vals.get('reward_type') == 'discount' and vals.get(
+                    'discount_max_amount') == 0:
                 raise UserError(
                     'Vui lòng không thiết lập giá trị Giảm giá tối đa bằng 0 cho Chiết khấu trong Phần thưởng !')
-            if (program and program.program_type not in ('buy_x_get_y', 'gift_card', 'ewallet') and
-                    not vals.get('condition_des')):
+            if not vals.get('condition_des'):
                 raise UserError('Vui lòng thêm Mô tả điều kiện trong Phần thưởng !')
         res = super().create(vals_list)
         res._create_missing_discount_line_products()

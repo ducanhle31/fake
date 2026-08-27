@@ -5,7 +5,7 @@
     'summary': 'ABS widget',
     'category': 'AUM Business System/ Odoo FastAPI',
     "website": "https://github.com/OCA/rest-framework",
-    "version": "16.0.0.1.260325.1",
+    "version": "16.0.0.1.060326",
     'license': 'LGPL-3',
     'depends': ['th_fastapi'],
     'data': [

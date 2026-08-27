@@ -8,15 +8,9 @@
             <xpath expr="//field[@name='date_to']" position="before">
                 <field name="th_origin_id" required="1"/>
             </xpath>
-            <xpath expr="//field[@name='date_to']" position="before">
-                <field name="start_date" string="Start Date"/>
-            </xpath>
-            <xpath expr="//field[@name='date_to']" position="replace">
-                <field name="thc_date_to" string="Validity"/>
-                <field name="is_preorder" string="Preorder"/>
-            </xpath>
         </field>
     </record>
+
     <record id="loyalty_reward_view_form_inherit" model="ir.ui.view">
         <field name="name">New view loyalty reward</field>
         <field name="model">loyalty.reward</field>
@@ -45,18 +39,19 @@
         </field>
     </record>
 
-<!--    <record id="loyalty_program_discount_loyalty_action_inherit" model="ir.actions.act_window">-->
-<!--        <field name="name">Discount &amp; Loyalty</field>-->
-<!--        <field name="res_model">loyalty.program</field>-->
-<!--        <field name="view_mode">tree,form</field>-->
-<!--        <field name="domain">[('program_type', 'not in', ('gift_card', 'ewallet'))]</field>-->
-<!--        <field name="help" type="html">-->
-<!--            <div class="o_loyalty_not_found container">-->
-<!--                <h1>No program found.</h1>-->
-<!--                <p class="lead">Create a new one from scratch, or use one of the templates below.</p>-->
-<!--            </div>-->
-<!--        </field>-->
-<!--    </record>-->
+    <record id="loyalty_program_discount_loyalty_action_inherit" model="ir.actions.act_window">
+        <field name="name">Discount &amp; Loyalty</field>
+        <field name="res_model">loyalty.program</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('program_type', 'not in', ('gift_card', 'ewallet'))]</field>
+
+        <field name="help" type="html">
+            <div class="o_loyalty_not_found container">
+                <h1>No program found.</h1>
+                <p class="lead">Create a new one from scratch, or use one of the templates below.</p>
+            </div>
+        </field>
+    </record>
 
     <record id="loyalty_program_view_search_inherit_rule_code" model="ir.ui.view">
         <field name="name">loyalty.program.view.search.inherit.rule.code</field>
@@ -69,13 +64,13 @@
         </field>
     </record>
 
-<!--    <menuitem-->
-<!--        id="sale_loyalty.menu_discount_loyalty_type_config_e2"-->
-<!--        action="loyalty_program_discount_loyalty_action_inherit"-->
-<!--        name="Discount &amp; Loyalty"-->
-<!--        parent="sale.product_menu_catalog"-->
-<!--        groups="sales_team.group_sale_manager"-->
-<!--        sequence="40"-->
-<!--        />-->
+    <menuitem
+        id="sale_loyalty.menu_discount_loyalty_type_config_e2"
+        action="loyalty_program_discount_loyalty_action_inherit"
+        name="Discount &amp; Loyalty"
+        parent="sale.product_menu_catalog"
+        groups="sales_team.group_sale_manager"
+        sequence="40"
+        />
 
 </odoo>

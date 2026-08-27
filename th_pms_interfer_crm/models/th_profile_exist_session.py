@@ -123,6 +123,7 @@ class ThProfileExistSession(models.Model):
                 if profile:
                     profile.th_selected_exist = True
                     profile.th_missing_file = rec.name
+                    profile.th_exist_list_id = rec.id
 
 # Xóa đợt sẽ xóa hết thông tin trường HS.thu thiếu
     def unlink(self):

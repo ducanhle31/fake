@@ -831,6 +831,7 @@ async def vcb_payment_transaction(
             "stage": "success",
             "amount": str(remaining_amount),
             "reference_id": th_reference_invoice,
+            "payment_date": requestDateTime,
             "message": billId,
             "raw_data": sanitize_for_log(data),
         }

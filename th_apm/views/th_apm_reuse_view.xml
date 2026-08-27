@@ -34,6 +34,6 @@
     <record id="th_apm_reuse_action" model="ir.actions.act_window">
         <field name="name">Cấu hình tái sử dụng</field>
         <field name="res_model">th.apm.reuse</field>
-        <field name="view_mode">tree,form,pivot</field>
+        <field name="view_mode">tree,form</field>
     </record>
 </odoo>

@@ -4,7 +4,7 @@
     'summary': 'ABS CRM',
     'category': 'AUM Business System/ CRM',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.090326',
+    'version': '16.1.16072026',
     'license': 'LGPL-3',
     'depends': [
         'base',
@@ -14,7 +14,6 @@
         'account',
         'th_setup_parameters',
         'th_select_module',
-        'th_queue_job'
     ],
     'data': [
         'data/crm_team_data.xml',
@@ -23,6 +22,7 @@
         'data/th_activity_type_crm.xml',
         'data/ir_cron.xml',
         'data/ir_sequence.xml',
+        'data/th_check_module.xml',
         'security/crm_security.xml',
         'security/ir.model.access.csv',
         'views/university_view_kanban.xml',
@@ -54,7 +54,6 @@
         'views/th_dividing_ring_view.xml',
         'views/th_training_system.xml',
         'views/th_customer_attitude_view.xml',
-        'views/th_recheck_reason_view.xml',
         'views/th_formio_builder_field_default_view.xml',
         'views/th_summary_activities_view.xml',
         'views/th_view_mail_activity.xml',

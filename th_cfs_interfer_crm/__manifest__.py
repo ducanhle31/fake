@@ -1,6 +1,6 @@
 {
     'name': 'ABS CFS Interfer CRM',
-    'version': '16.0.130825',
+    'version': '16.1.070426',
     'category': 'AUM Business System/ CFS Interfer CRM',
     'summary': 'CFS Interfer CRM',
     'author': 'AUM Company',

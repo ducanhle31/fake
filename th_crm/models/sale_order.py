@@ -38,8 +38,8 @@ class SalesOrder(models.Model):
     th_responsibly_crm = fields.Many2one(string="Người phụ trách cơ hội", related='opportunity_id.user_id')
     th_opportunity_name = fields.Char(string="Mã cơ hội CRM", compute="_compute_th_opportunity_name", store=True)
     th_type_order = fields.Selection([('tuition', 'Học phí'), ('fee', 'Lệ phí'), ('summary', 'Tổng hợp')], string="Loại đơn hàng",tracking=True)
-    th_recheck_reason = fields.Many2one('th.recheck.reason',string="Lý do xét lại", readonly=True)
     th_admission_status = fields.Selection(string='Trạng thái xét tuyển',related="opportunity_id.th_admission_status",store=True)
+
 
     @api.model_create_multi
     def create(self, values):
@@ -54,9 +54,8 @@ class SalesOrder(models.Model):
                 # if len(check_sale) > 0:
                 #     raise ValidationError("Đơn hàng đã có, vui lòng không tạo nữa!")
             res = super(SalesOrder, self).create(values)
-            if 'crm' in res.mapped('th_sale_order'):
+            if res.th_sale_order == 'crm':
                 res.name = 'CRM-' + res.name
-                res.th_recheck_reason = res.opportunity_id.th_recheck_reason
             # for record in res:
             #     if record.filtered(lambda d: not d.order_line):
             #         raise ValidationError(_("Tồn tại đơn hàng chưa có sản phẩm. Vui lòng kiểm tra lại"))
@@ -68,9 +67,8 @@ class SalesOrder(models.Model):
                     for invoice in rec.invoice_ids:
                         invoice = invoice.sudo()
                         invoice.th_crm_lead_id = rec.opportunity_id.id
-                        auto_next_level = invoice.th_crm_lead_id.th_auto_next_level()
-                        if auto_next_level:
-                            invoice.th_crm_lead_id.stage_id = auto_next_level.th_crm_level
+                        if invoice.th_crm_lead_id.th_auto_next_level():
+                            invoice.th_crm_lead_id.stage_id = invoice.th_crm_lead_id.th_auto_next_level().th_crm_level
                         invoice.th_account_move = 'crm'
         return res
 
@@ -165,5 +163,5 @@ class SalesOrder(models.Model):
         for i in range(0, len(self.ids), 100):
             orders_crm.append(self[i:i + 100])
         for rec in orders_crm:
-            rec.with_delay(channel='root.transaction').th_create_new_invoice(rec)
+            rec.with_delay().th_create_new_invoice(rec)
 

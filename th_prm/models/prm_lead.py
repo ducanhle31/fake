@@ -1,5 +1,3 @@
-import json
-
 from dateutil.relativedelta import relativedelta
 from markupsafe import Markup
 
@@ -14,7 +12,6 @@ class PRMLead(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = "Quản lý quan hệ đối tác"
     _order = 'th_last_check desc'
-    _mailing_enabled = True
 
     name = fields.Char(string='Tên cơ hội', store=True, default="MỚI")
     name_id_sequence = fields.Char()
@@ -587,7 +584,6 @@ class PRMLead(models.Model):
             val = {
                 'name': self.th_partner_id.name,
                 'email': self.th_partner_email,
-                'login': self.th_partner_email or "",
                 'phone': self.th_partner_phone,
                 'th_affiliate_code': self.th_partner_id.th_affiliate_code,
                 'th_customer_code': self.th_partner_id.th_customer_code,
@@ -622,36 +618,14 @@ class PRMLead(models.Model):
             self.th_partner_id.sudo().write({'th_api_state': False})
             print('Error API Pull', e)
 
-    def _log_api(self, state, description, input_data, function_name):
-        self.env['th.log.api'].create({
-            'state': state,
-            'th_model': self._name,
-            'th_description': description,
-            'th_input_data': str(input_data),
-            'th_function_call': function_name,
-            'is_log_fast_api': True,
-        })
-
-    @staticmethod
-    def _safe_json(resp):
-        """Parse JSON an toàn, trả về (data, err_text)."""
-        if not resp or not getattr(resp, "content", None) or not resp.content.strip():
-            return None, "No response content"
-        try:
-            return resp.json(), None
-        except (ValueError, json.JSONDecodeError):
-            txt = (getattr(resp, "text", "") or "").strip()
-            return None, (txt[:2000] if txt else "Invalid/Non-JSON response")
-
     def action_api_create_user_fast(self):
         if not self.th_partner_email:
             raise ValidationError('Vui lòng điền email để tạo tài khoản affiliate!')
-
-        th_api = self.env['th.api.server'].search(
-            [('state', '=', 'deploy'), ('th_type', '=', 'b2b')], limit=1, order='id desc'
-        )
+        # Retrieve the active API configuration
+        th_api = self.env['th.api.server'].search([('state', '=', 'deploy'), ('th_type', '=', 'aff')], limit=1,
+                                                  order='id desc')
         if not th_api:
-            raise UserError("No active API server configuration found .")
+            raise UserError("No active API server configuration found for 'samp'.")
 
         val = {
             'name': self.th_partner_id.name or "",
@@ -673,14 +647,14 @@ class PRMLead(models.Model):
 
         headers = {
             "api-key": th_api.th_api_key if th_api.th_api_key else "",
-            "Content-Type": "application/json",
+            "Content-Type": "application/json"
         }
 
         try:
-            url = f"{th_api.th_url_api}{th_api.th_api_root}/api/users"
-            response = requests.post(url, json=val, headers=headers)
+            response = requests.post(th_api.th_url_api + '/sc/api/v1/users', json=val, headers=headers)
             response.raise_for_status()
 
+            # If the request is successful
             if response.status_code == 200:
                 self.th_partner_id.sudo().write({'th_api_state': True})
                 self.th_check_aff = True
@@ -690,31 +664,16 @@ class PRMLead(models.Model):
                     self.env['bus.bus']._sendone(
                         self.env.user.partner_id,
                         "simple_notification",
-                        {"title": "Thông báo", "message": msg, "sticky": True, "warning": False}
+                        {
+                            "title": "Thông báo",
+                            "message": msg,
+                            "sticky": True,
+                            "warning": False
+                        }
                     )
-                    self._log_api('success', msg, val, 'action_api_create_user_fast')
-            else:
-                # ⇩ Giữ nguyên logic: xử lý status != 200 nhưng parse lỗi an toàn
-                data, err = self._safe_json(response)
-                error_content = data if err is None else err
-                self._log_api(
-                    'error',
-                    f"Failed to create user: {response.status_code}",
-                    {'url': url, 'payload': val, 'response': error_content},
-                    'action_api_create_user_fast'
-                )
-
         except requests.HTTPError as e:
-            # ⇩ Parse nội dung lỗi an toàn + log
-            resp = getattr(e, "response", None)
-            data, err = self._safe_json(resp)
-            error_content = data if err is None else err
-            self._log_api(
-                'error',
-                f"HTTPError when creating user: {getattr(resp, 'status_code', 'N/A')}",
-                {'url': url, 'payload': val, 'response': error_content},
-                'action_api_create_user_fast'
-            )
+            error_content = response.json() if response.content else "No response content"
+            raise UserError(f"Failed to create user: {e}, Details: {error_content}")
 
     @api.model
     def receive_data_from_module(self, data_to_send):

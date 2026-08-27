@@ -4,10 +4,9 @@
     'summary': """Báo cáo các module""",
     'description': """Báo cáo các module""",
     'author': "AUM ITC",
-    'version': '16.0.040425',
+    'version': '16.1.25062026',
     'category': 'AUM Business System/ Report',
     'website': "https://aum.edu.vn/",
-    'version': '1.0',
     'license': 'LGPL-3',
     'depends': [
         'th_apm', 'th_apm_b2b', 'th_apm_ome', 'th_apm_vstep', 'th_apm_ielts', 'th_apm_hsk', 'th_apm_jlpt'

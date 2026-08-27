@@ -4,8 +4,8 @@
     'summary': 'ABS Employee',
     'category': 'AUM Business System/ Employee',
     'website': 'https://aum.edu.vn/',
+    'version': '16.0.20260827',
     'license': 'LGPL-3',
-    'version': '16.0.270324',
     'depends': [
         'base',
         'hr',
@@ -16,6 +16,7 @@
         'security/ir.model.access.csv',
         'views/th_employee_position_views.xml',
         'views/hr_employee.xml',
+        # 'views/res_partner_view.xml',
         'views/res_partner_bank.xml',
         'views/hr_work_location.xml',
         'views/res_config_settings_views.xml',

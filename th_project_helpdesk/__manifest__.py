@@ -8,7 +8,7 @@
     'category': 'AUM Business System/ Project Helpdesk',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
-    'version': '16.0.250324',
+    "version": "16.0.16072026",
     'description': 'Bridge created to convert tickets to tasks and tasks to tickets',
     'depends': ['project', 'th_helpdesk_ce', 'th_project_itc'],
     'data': [

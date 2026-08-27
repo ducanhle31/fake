@@ -130,7 +130,8 @@ class AttendanceRequest(models.Model):
                 # Convert to naive datetime and add 7 hours for Vietnam timezone (UTC+7)
                 now_naive = fields.Datetime.to_datetime(now_utc)
                 now_local = now_naive + relativedelta(hours=7)
-                rec.th_time = now_local.hour + now_local.minute / 60.0 + now_local.second / 3600.0
+                # Chỉ lấy giờ và phút, không lấy giây để tránh sai số dấu phẩy động làm tròn lên 60 phút
+                rec.th_time = now_local.hour + now_local.minute / 60.0
             else:
                 default_time = {
                     'morning_in': 8,
@@ -200,14 +201,12 @@ class AttendanceRequest(models.Model):
             if not vals.get('name'):
                 date = datetime.strftime(fields.Datetime.to_datetime(vals.get('th_date_req')), '%d/%m/%Y')
                 vals['name'] = _("%s's Attendance Request on %s") % (self.env['hr.employee'].browse(vals.get('th_employee_id')).name, date)
-        rec = super().create(vals_list)
-        if rec.th_attendance_type == 'home_request':
-            now_utc = fields.Datetime.now()
-            # Convert to naive datetime and add 7 hours for Vietnam timezone (UTC+7)
-            now_naive = fields.Datetime.to_datetime(now_utc)
-            now_local = now_naive + relativedelta(hours=7)
-            rec.th_time = now_local.hour + now_local.minute / 60.0 + now_local.second / 3600.0
-        return rec
+            if vals.get('th_attendance_type') == 'home_request':
+                now_utc = fields.Datetime.now()
+                now_naive = fields.Datetime.to_datetime(now_utc)
+                now_local = now_naive + relativedelta(hours=7)
+                vals['th_time'] = now_local.hour + now_local.minute / 60.0
+        return super().create(vals_list)
 
     def action_send_to_approver(self):
         self.write({'th_status': 'waiting'})
@@ -484,6 +483,13 @@ class AttendanceRequest(models.Model):
             date = fields.Datetime.to_datetime(vals.get('th_date_req')) if vals.get('th_date_req') else self.th_date_req
             employee = self.env['hr.employee'].browse(vals.get('th_employee_id')).name if vals.get('th_employee_id') else self.th_employee_id.name
             vals['name'] = _("%s's Attendance Request on %s") % (employee, datetime.strftime(date, '%d/%m/%Y'))
+
+        if vals.get('th_attendance_type') == 'home_request' or ('th_attendance_type' not in vals and any(rec.th_attendance_type == 'home_request' for rec in self) and 'th_type' in vals):
+            now_utc = fields.Datetime.now()
+            now_naive = fields.Datetime.to_datetime(now_utc)
+            now_local = now_naive + relativedelta(hours=7)
+            vals['th_time'] = now_local.hour + now_local.minute / 60.0
+
         if vals.get('th_status') and vals.get('th_status') == 'confirm':
             for rec in self:
                 mail_name = f'Phiếu Điều chỉnh chấm công'
@@ -492,11 +498,6 @@ class AttendanceRequest(models.Model):
                     f'Phiếu điều chỉnh chấm công ngày {datetime.strftime(rec.th_date_req, "%d/%m/%Y")} '
                     f'đã được xác nhận bởi {self.env.user.employee_id.name}'
             )
-
-        # # cập nhật lại thời gian hiện tại nếu là điều chỉnh tại nhà
-        # if vals.get('th_attendance_type') == 'home_request':
-        #     now_utc = fields.Datetime.now()
-        #     vals['th_time'] = now_utc.hour + now_utc.minute / 60.0 + now_utc.second / 3600.0
 
         return super().write(vals)
 

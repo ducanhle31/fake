@@ -1,6 +1,6 @@
 {
     'name': 'ABS Quản lý sản xuất',
-    'version': '16.0.101224',
+    'version': '16.1.22072026',
     'category': 'AUM Business System/ LPM2',
     'summary': 'Quản lý sản xuất',
     'author': 'AUM Company',
