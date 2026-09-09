@@ -85,7 +85,7 @@ jobs:
 
       - name: Clone Odoo Core (if not cached)
         if: steps.cache-odoo.outputs.cache-hit != 'true'
-        run: git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git ./odoo-core
+        run: git clone --depth 1 --branch main https://github.com/ducanhle31/odoo16ce.git ./odoo-core
 
       - name: Install System & Python Dependencies
         run: |
@@ -196,7 +196,7 @@ jobs:
 
       - name: Clone Odoo Core (if not cached)
         if: steps.cache-odoo.outputs.cache-hit != 'true'
-        run: git clone --depth 1 --branch 16.0 https://github.com/odoo/odoo.git ./odoo-core
+        run: git clone --depth 1 --branch main https://github.com/ducanhle31/odoo16ce.git ./odoo-core
 
       - name: Install System & Python Dependencies
         run: |
