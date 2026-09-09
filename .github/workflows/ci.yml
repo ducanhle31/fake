@@ -110,7 +110,7 @@ jobs:
           PGUSER: odoo
           PGPASSWORD: odoo
         run: |
-          PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
+          PYTHONPATH=./odoo-core python ./odoo-core/odoo-bin \
             -c ${{ env.ODOO_CONF }} -d ${{ env.ODOO_DB }} \
             -i "${{ env.MODULES }}" \
             --stop-after-init --without-demo=all
@@ -121,7 +121,7 @@ jobs:
           PGUSER: odoo
           PGPASSWORD: odoo
         run: |
-          PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
+          PYTHONPATH=./odoo-core python ./odoo-core/odoo-bin \
             -c ${{ env.ODOO_CONF }} -d ${{ env.ODOO_DB }} \
             -u "${{ env.MODULES }}" \
             --stop-after-init --without-demo=all
@@ -193,7 +193,7 @@ jobs:
           PGUSER: odoo
           PGPASSWORD: odoo
         run: |
-          PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
+          PYTHONPATH=./odoo-core python ./odoo-core/odoo-bin \
             -c ${{ env.ODOO_CONF }} -d ${{ env.ODOO_DB }} \
             -i "${{ matrix.install_deps }}" \
             --stop-after-init --without-demo=all
@@ -204,7 +204,7 @@ jobs:
           PGUSER: odoo
           PGPASSWORD: odoo
         run: |
-          PYTHONPATH=$PYTHONPATH:./odoo-core python ./odoo-core/odoo-bin \
+          PYTHONPATH=./odoo-core python ./odoo-core/odoo-bin \
             -c ${{ env.ODOO_CONF }} -d ${{ env.ODOO_DB }} \
             -u "${{ matrix.module }}" \
             --test-enable \
