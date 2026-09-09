@@ -15,6 +15,16 @@ on:
       - master
       - production
       - dev
+  workflow_dispatch:
+    inputs:
+      modules:
+        description: "Danh sách module cần test (vd: th_apm,th_crm hoặc để trống để tự động detect)"
+        required: false
+        default: ""
+      run_unit_tests:
+        description: "Chạy Job 3 (Unit Tests)?"
+        type: boolean
+        default: true
 
 # Các bước dùng chung — tránh lặp code
 env:
@@ -100,8 +110,14 @@ jobs:
 
       - name: Detect Changed Modules
         run: |
-          MODULES=$(python .github/scripts/get_changed_modules.py)
-          echo "Changed modules: $MODULES"
+          MANUAL_MODULES="${{ github.event.inputs.modules }}"
+          if [ -n "$MANUAL_MODULES" ]; then
+            MODULES="$MANUAL_MODULES"
+            echo "Using manual input modules: $MODULES"
+          else
+            MODULES=$(python .github/scripts/get_changed_modules.py)
+            echo "Auto-detected changed modules: $MODULES"
+          fi
           echo "MODULES=$MODULES" >> $GITHUB_ENV
 
       - name: Install Modules (-i)
@@ -132,6 +148,7 @@ jobs:
   module-unit-tests:
     name: "🧪 ${{ matrix.module }}"
     needs: odoo-module-check
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.run_unit_tests != 'false' }}
     runs-on: ubuntu-latest
 
     strategy:
@@ -140,8 +157,8 @@ jobs:
         include:
           - module: th_project_itc
             install_deps: "th_project_itc"
-          # - module: th_apm
-          #   install_deps: "th_apm"
+          - module: th_fastapi_e2
+            install_deps: "th_fastapi_e2"
 
     services:
       postgres:
