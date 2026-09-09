@@ -11,9 +11,27 @@ import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+# Modules that are deprecated or depend on Odoo Enterprise (should not be installed in CE CI)
+IGNORED_MODULES = {
+    "th_appraisals",
+    "th_approvals",
+    "th_documents",
+    "th_documents_hr",
+    "th_documents_project_itc",
+    "th_helpdesk",
+    "th_hide_spreadsheet_export",
+    "th_payroll",
+    "th_payroll_account",
+    "th_voip",
+}
+
 def get_changed_files():
-    # Try git diff against target branch or previous commit
-    target_refs = ["origin/main", "origin/master", "HEAD~1"]
+    # Try git diff against PR base ref, target branch or previous commit
+    target_refs = []
+    base_ref = os.environ.get("GITHUB_BASE_REF")
+    if base_ref:
+        target_refs.extend([f"origin/{base_ref}", base_ref])
+    target_refs.extend(["origin/main", "origin/master", "origin/dev", "HEAD~1"])
     
     for ref in target_refs:
         try:
@@ -59,6 +77,9 @@ def get_changed_modules(root_dir):
         
         # Top-level directory candidate
         module_candidate = parts[0]
+        if module_candidate in IGNORED_MODULES:
+            continue
+
         manifest_path = os.path.join(root_dir, module_candidate, "__manifest__.py")
         if os.path.exists(manifest_path):
             modules.add(module_candidate)

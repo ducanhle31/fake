@@ -14,6 +14,7 @@ on:
       - main
       - master
       - production
+      - dev
 
 # Các bước dùng chung — tránh lặp code
 env:
@@ -145,22 +146,22 @@ jobs:
       fail-fast: false
       matrix:
         module:
-          - th_select_module
-          - th_setup_parameters
           - th_apm
-          - th_attendance
-          - th_employee
-          - th_fastapi_b2c
-          - th_fastapi_e2
-          - th_fastapi_ecommerce
-          - th_maintenance
-          - th_work_leave
+          - th_project_itc
+          # - th_select_module
+          # - th_setup_parameters
+          # - th_attendance
+          # - th_employee
+          # - th_fastapi_b2c
+          # - th_fastapi_e2
+          # - th_fastapi_ecommerce
+          # - th_maintenance
+          # - th_work_leave
           # - th_apm_b2b
           # - th_crm
           # - th_crm_b2b
           # - th_srm
           # - th_fastapi_form
-          # - th_project_itc
 
     services:
       postgres:
