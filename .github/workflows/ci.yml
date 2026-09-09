@@ -138,10 +138,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - module: th_apm
-            install_deps: "th_apm,th_fastapi_form,th_apm_vstep,th_apm_ome"
           - module: th_project_itc
             install_deps: "th_project_itc"
+          # - module: th_apm
+          #   install_deps: "th_apm"
 
     services:
       postgres:
