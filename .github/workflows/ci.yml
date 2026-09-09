@@ -96,7 +96,7 @@ jobs:
             postgresql-client
           pip install --upgrade pip
           pip install --no-cache-dir \
-            "setuptools<60.0.0" wheel psycopg2-binary lxml lxml_html_clean \
+            "setuptools<60.0.0" wheel psycopg2-binary "lxml<5.0.0" \
             Pillow pytz pyOpenSSL requests werkzeug==2.0.2 jinja2==3.0.3 \
             Babel decorator docutils gevent greenlet idna MarkupSafe \
             num2words passlib polib psutil pydantic PyPDF2 pypdf \
@@ -207,7 +207,7 @@ jobs:
             postgresql-client
           pip install --upgrade pip
           pip install --no-cache-dir \
-            "setuptools<60.0.0" wheel psycopg2-binary lxml lxml_html_clean \
+            "setuptools<60.0.0" wheel psycopg2-binary "lxml<5.0.0" \
             Pillow pytz pyOpenSSL requests werkzeug==2.0.2 jinja2==3.0.3 \
             Babel decorator docutils gevent greenlet idna MarkupSafe \
             num2words passlib polib psutil pydantic PyPDF2 pypdf \
