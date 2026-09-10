@@ -1,6 +1,5 @@
 from odoo import models, fields
 
-
 class ThApiServerInherit(models.Model):
     _inherit = 'th.api.server'
 
