@@ -22,7 +22,7 @@ class APMLevel(models.Model):
         'th_status_origin_rel',
         'status_category_id',
         'origin_id',
-        string="Dòng sản phẩm",
+        string="Dòng vvvvvvvvsản phẩm",
     )
     th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
 
