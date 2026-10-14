@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Giao diệnxccfghdhfgh fgh bxcvxcvxcvciew cho Chiến dịch JLPT -->
+    <!-- Giao diệnxccfghdhfgh fgh bxcvxcvxcvciewxcfvxcvxcvxcvxcvxcvxcvh JLPT -->
     <record id="th_apm_jlpt_campaign_tree_view" model="ir.ui.view">
         <field name="name">th.apm.jlpt.campaign.tree</field>
         <field name="model">th.apm.campaign</field>
