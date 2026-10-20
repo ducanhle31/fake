@@ -41,8 +41,8 @@ class ThApm(models.Model):
 
         }
         lead = self.sudo().with_user(create_uid).create(values)
-        if lead.th_apm_dividing_ring_id:
-            lead.th_user_id = lead.th_apm_dividing_ring_id.action_assign_leads_dividing_ring()
+        # if lead.th_apm_dividing_ring_id:
+        #     lead.th_user_id = lead.th_apm_dividing_ring_id.action_assign_leads_dividing_ring()
         return lead
 
 

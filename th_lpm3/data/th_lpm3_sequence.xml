@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_lpm3'), ('name', 'in', ['seq_th_lpm3_lecturer', 'seq_th_lpm3_warehouse_request'])]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <record id="seq_th_lpm3_lecturer" model="ir.sequence">
+        <field name="name">Mã khách hàng Kho Giảng viên</field>
+        <field name="code">th.lpm3.lecturer</field>
+        <field name="prefix">GV</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_th_lpm3_warehouse_request" model="ir.sequence">
+        <field name="name">Phiếu đề xuất cấp Kho Giảng viên</field>
+        <field name="code">th.lpm3.warehouse.request</field>
+        <field name="prefix">DXCK</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_lpm3'), ('name', 'in', ['seq_th_lpm3_lecturer', 'seq_th_lpm3_warehouse_request'])]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+</odoo>

@@ -226,6 +226,7 @@ class ThPartnerSync(BaseModel):
     phone: Optional[str] = None
     th_phone2: Optional[str] = None
     email: Optional[str] = None
+    th_customer_code: Optional[str] = None
     th_type_address: Optional[str] = None
     th_new_wardname_code: Optional[str] = None
     th_new_province_code: Optional[str] = None

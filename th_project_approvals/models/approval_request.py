@@ -1,7 +1,7 @@
 from odoo import  fields, models, api, _
 
 class ThApprovalRequest(models.Model):
-    _inherit = "th.custom.approval.request"
+    _inherit = "approval.request"
 
     th_task_ids = fields.Many2many(comodel_name="project.task", relation="th_project_approval_ref", string="Nhiệm vụ")
     th_task_itc_ids = fields.Many2many(comodel_name="th.project.task", relation="th_project_itc_approval_ref", string="Nhiệm vụ ITC")

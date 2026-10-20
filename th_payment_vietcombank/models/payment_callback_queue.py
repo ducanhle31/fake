@@ -1,5 +1,6 @@
 # Ví dụ: Trong một file Python của module Odoo đang xử lý
 from odoo import models, api
+from odoo.addons.th_payment_integration.utils import get_transaction_processing_url
 import requests
 import json
 import logging
@@ -17,17 +18,12 @@ class PaymentTransaction(models.TransientModel):
         """
         Gửi payload kết quả thanh toán đến Odoo.
         """
-        # Lưu ý: Các biến môi trường và cấu hình (web.base.url) nên được lấy bên trong hàm này
-        # để đảm bảo tính độc lập của Job.
-
         try:
-            # 1. Lấy URL của Odoo (tham số cấu hình hệ thống)
-            # Dùng self.env để truy cập các Model của Odoo
-            api_url = f"{self.env['ir.config_parameter'].sudo().get_param('web.base.url')}/transaction/processing"
+            api_url = get_transaction_processing_url(self.env)
 
             _logger.info("Bắt đầu gửi dữ liệu thanh toán đến Odoo API: %s", api_url)
 
-            # 2. Gửi dữ liệu đến Odoo
+            # Gửi dữ liệu đến Odoo.
             resp = requests.post(api_url, json=result_payload, timeout=60)
             resp.raise_for_status() # Báo lỗi nếu mã trạng thái là 4xx hoặc 5xx
 

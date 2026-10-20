@@ -10,6 +10,12 @@
             <xpath expr="//group[@name='group_standard_price']//field[@name='categ_id']" position="attributes">
                 <attribute name="domain">th_product_category_domain_1</attribute>
             </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="inside">
+                <label for="th_marketing_display_name" string="Tên hiển thị Marketing"/>
+                <div class="d-flex">
+                    <field class="text-break" name="th_marketing_display_name" placeholder="Tên hiển thị trên Website / LMS..."/>
+                </div>
+            </xpath>
             <xpath expr="//field[@name='product_tag_ids']" position="after">
                 <field name="th_origin_id" options="{'no_create': True, 'no_open': True}"/>
                 <field name="th_partner_id" options="{'no_create': True, 'no_open': True}"/>

@@ -1,0 +1,53 @@
+/* CCCD Preview Image styling */
+.th_cccd_image_container .o_field_image,
+.o_field_image[name="th_cccd_front_img"],
+.o_field_image[name="th_cccd_back_img"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.th_cccd_image_container .o_field_image > div,
+.o_field_image[name="th_cccd_front_img"] > div,
+.o_field_image[name="th_cccd_back_img"] > div {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.th_cccd_image_container .o_field_image img,
+.o_field_image[name="th_cccd_front_img"] img,
+.o_field_image[name="th_cccd_back_img"] img {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 280px !important;
+    min-height: 250px !important;
+    max-height: 520px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
+    border: 1px solid #d0d7de !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08) !important;
+    background-color: #f8f9fa !important;
+    padding: 6px !important;
+    cursor: zoom-in !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.th_cccd_image_container .o_field_image img:hover,
+.o_field_image[name="th_cccd_front_img"] img:hover,
+.o_field_image[name="th_cccd_back_img"] img:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* Tooltip zoom preview */
+.o_image_zoom img {
+    max-width: 70vw !important;
+    max-height: 70vh !important;
+    border-radius: 8px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}

@@ -1,5 +1,7 @@
 from odoo.tests.common import TransactionCase
+from odoo import fields
 from odoo.tests import tagged
+from odoo.exceptions import ValidationError
 import logging
 _logger = logging.getLogger(__name__)
 #
@@ -266,7 +268,7 @@ class TestApmLeadCreate(TransactionCase):
         failed_cases = []
 
         print("\n" + "=" * 90, flush=True)
-        print("  [START TEST] TC01: KIỂM TRA TẠO CƠ HỘI APM THỦ CÔNG", flush=True)
+        print("  [START TEST] TC01.1: KIỂM TRA TẠO CƠ HỘI APM THỦ CÔNG", flush=True)
         print(f"  Tổng số subcase cần chạy: {total_cases}", flush=True)
         print("=" * 90, flush=True)
 

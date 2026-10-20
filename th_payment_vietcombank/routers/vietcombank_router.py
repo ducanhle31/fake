@@ -35,7 +35,6 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from ..utils.logging import log_api_result
-from ..utils.va_number import get_th_reference_invoice
 from ..services.signature import rsa_sign, rsa_verify
 from ..utils.vcb_timeout import set_vcb_db_timeout, reset_db_after_timeout
 from ..utils.sanitize import sanitize_for_log
@@ -311,32 +310,13 @@ async def vcb_payment_inquiry(
 
         # Lấy mã tham chiếu hóa đơn từ mã định danh hóa đơn
         vcb_va_config = env["th.vcb.va.config"].sudo()
-        th_reference_invoice = get_th_reference_invoice(
-            va_number,
-            va_prefix=vcb_va_config._get_va_prefix(),
-        )
-        invoice = (
-            env["account.move"]
-            .sudo()
-            .search(
-                [("th_reference_invoice", "=", th_reference_invoice)],
-                limit=1,
-            )
-        )
+        invoice = vcb_va_config.find_invoice_by_va_number(va_number)
         if not invoice:
             return response_result(
                 err_code=17,
                 status="FAILURE",
                 partner_msg="INVALID_USER (Mã QR không hợp lệ/ không tồn tại)",
                 log_msg="Mã QR không hợp lệ/ không tồn tại",
-            )
-
-        if va_number != vcb_va_config.create_va_number_for_invoice(invoice):
-            return response_result(
-                err_code=17,
-                status="FAILURE",
-                partner_msg="INVALID_USER (Ma QR khong hop le/ khong ton tai)",
-                log_msg="Ma QR khong khop cau hinh VA cua truong",
             )
 
         if invoice.state in ("cancel", "draft"):
@@ -768,24 +748,7 @@ async def vcb_payment_transaction(
 
         # Lấy mã tham chiếu hóa đơn từ mã định danh hóa đơn
         vcb_va_config = env["th.vcb.va.config"].sudo()
-        th_reference_invoice = get_th_reference_invoice(
-            billId,
-            va_prefix=vcb_va_config._get_va_prefix(),
-        )
-        invoice = (
-            env["account.move"]
-            .sudo()
-            .search(
-                [("th_reference_invoice", "=", th_reference_invoice)],
-                limit=1,
-            )
-        )
-
-        # Kiểm tra hóa đơn có tồn tại
-        if invoice and billId != vcb_va_config.create_va_number_for_invoice(invoice):
-            return response_result_with_bill_type(
-                billErrCode="1", billErrDesc="INVALID_USER (Ma QR khong khop cau hinh VA cua truong)"
-            )
+        invoice = vcb_va_config.find_invoice_by_va_number(billId)
 
         if not invoice:
             return response_result_with_bill_type(
@@ -830,7 +793,7 @@ async def vcb_payment_transaction(
             "ecm_type": "invoice",
             "stage": "success",
             "amount": str(remaining_amount),
-            "reference_id": th_reference_invoice,
+            "reference_id": invoice.th_reference_invoice,
             "payment_date": requestDateTime,
             "message": billId,
             "raw_data": sanitize_for_log(data),

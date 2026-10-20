@@ -12,6 +12,14 @@ class ThDividingRingSync(models.Model):
     _TH_CRON_ENDPOINT = '/api/dividing_rings'
     _TH_CRON_BUILDER = '_th_build_dividing_ring_payload'
     _TH_SYNC_API_TYPE = 'bcm'
+    _TH_REALTIME_SYNC_FIELDS = {
+        'th_uuid',
+        'name',
+        'th_is_partner_dividing',
+        'th_is_css_dividing',
+        'th_is_crm_lead_dividing',
+        'th_origin_id',
+    }
 
     def _th_build_dividing_ring_payload(self, rec):
         """Xây dựng payload vòng chia để đồng bộ sang B2B"""
@@ -46,7 +54,8 @@ class ThDividingRingSync(models.Model):
             url = f"{th_api.th_url_api}{th_api.th_api_root}/api/dividing_rings"
 
             payload_list = []
-            for record in records:
+            # sudo() để đảm bảo build payload không phụ thuộc quyền của user vừa tạo bản ghi
+            for record in records.sudo():
                 if not record.th_uuid:
                     _logger.warning("Vòng chia %s không có th_uuid, bỏ qua đồng bộ", record.name)
                     continue
@@ -72,6 +81,11 @@ class ThDividingRingSync(models.Model):
     def write(self, vals):
         result = super().write(vals)
 
+        # th_flag chỉ lưu vị trí người tiếp theo trong vòng chia. Mỗi lần chia
+        # cơ hội đều cập nhật trường này nhưng payload B2B không sử dụng nó.
+        if not set(vals) & self._TH_REALTIME_SYNC_FIELDS:
+            return result
+
         if self.env.context.get('th_sync') or not self._th_is_realtime_mode():
             return result
 
@@ -91,7 +105,8 @@ class ThDividingRingSync(models.Model):
                 continue
 
             url = f"{th_api.th_url_api}{th_api.th_api_root}/api/dividing_rings/{record.th_uuid}"
-            data = self._th_build_dividing_ring_payload(record)
+            # sudo() để đảm bảo build payload không phụ thuộc quyền của user vừa cập nhật bản ghi
+            data = self._th_build_dividing_ring_payload(record.sudo())
             try:
                 self._th_call_api('PUT', url, data, 'update_dividing_ring', headers,
                                success_msg=f"Vòng chia '{record.name}' đã được cập nhật sang B2B.")

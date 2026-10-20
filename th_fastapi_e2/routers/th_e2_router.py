@@ -1,12 +1,16 @@
 import json
-from typing import Annotated, List
+from datetime import date, datetime
+from typing import Annotated, List, Optional
+import base64
+
 from ..schemas import (
     ProductResponse, CategoryProductResponse, SaleOrderResponse, LoyaltyProgramRequest,
-    ReplyQueue, Queuedlq, SaleOrderDatas, InvoiceUpdateStatusRequest
+    ReplyQueue, Queuedlq, SaleOrderDatas, InvoiceUpdateStatusRequest, SaleOrderStateRequest,
+    ChangeTicketRequest, CitizenIdentityCardRequest
 )
 from fastapi.encoders import jsonable_encoder
 from odoo.api import Environment
-from fastapi import APIRouter, Depends, HTTPException, status, BackgroundTasks, Path, Query
+from fastapi import APIRouter, Depends, HTTPException, status, BackgroundTasks, Path, Query, File, UploadFile, Form
 from ..dependencies import fastapi_endpoint, odoo_env, authenticated_fastapi_endpoint
 from odoo.addons.fastapi.models.fastapi_endpoint import FastapiEndpoint as ThFastapi
 import logging
@@ -14,15 +18,9 @@ import logging
 router = APIRouter(tags=["E2"])
 _logger = logging.getLogger(__name__)
 
-
-def action_job_sale_with_invoice(sale_order, res_partner, product_ids, is_invoice, invoice_info, fastapi):
-    sale_order.with_delay().create_lead_account_move_with_invoice(res_partner, product_ids, is_invoice, invoice_info, fastapi)
-
-
 def action_job_sale(sale_order, res_partner, product_ids, fastapi, is_invoice=False, invoice_info=None):
     sale_order.with_delay().create_lead_account_move_e2(res_partner, product_ids, fastapi, is_invoice, invoice_info)
-
-
+    
 def _log_api(env, state, description, input_data, function_name, response_data):
     env['th.log.api'].sudo().create({
         'state': state,
@@ -73,6 +71,8 @@ def get_products_template(
             "sale_ok": product.sale_ok,
             "is_combo": product.is_combo,
             "categ_id_sambala": product.categ_id.id,
+            "combo_type": product.th_type_product_vstep if getattr(product, 'th_type_product_vstep', None) == "combo_service" else "",
+            "course_display_name": product.th_marketing_display_name or "",
             "create_time": product.create_date.strftime("%Y-%m-%d %H:%M:%S") if product.create_date else None,
             "update_recent": product.write_date.strftime("%Y-%m-%d %H:%M:%S") if product.write_date else None
         })
@@ -298,11 +298,7 @@ def _update_logs(env, data_reply, message, record_id):
     return {"status": "success", "message": "Đã xử lý reply queue"}
 
 
-def _update_product_record(record, product):
-    """Cập nhật thông tin cho product.template"""
-    changes = {}
-    if record.th_e2_product_temp_id != product.th_product_id:
-        changes["th_e2_product_temp_id"] = product.th_product_id
+
 
 
 
@@ -338,6 +334,26 @@ def create_sale_orders_ecm(
         is_invoice = data.pop('invoice', None)
         invoice_info = data.pop('invoice_info', None)
         ecm_type = data.get('ecm_type')
+        ecm_state = data.pop('ecm_state', None)
+        valid_states = {
+            'pending_confirm', 'waiting_pickup', 'shipping', 'delivered',
+            'returned', 'cancelled', 'pending_payment', 'paid'
+        }
+
+        if ecm_state and ecm_state not in valid_states:
+            fastapi.env['th.log.api'].create({
+                'state': 'error',
+                'th_model': str(fastapi._name),
+                'th_description': "Trạng thái đơn hàng sàn TMĐT không hợp lệ",
+                'th_input_data': str(sale_order_data),
+                'th_function_call': "create_sale_orders_ecm",
+                'is_log_fast_api': True,
+                'th_fastapi_endpoint_id': fastapi.id,
+            })
+            return {
+                "status_code": 400,
+                "message": f"Trạng thái đơn hàng sàn TMĐT không hợp lệ."
+            }
         if ecm_type == 'ome' or ecm_type == 'ecm_ome':
             origin_id = env.ref('th_setup_parameters.th_origin_vmc').id 
         elif ecm_type == 'vstep':
@@ -381,10 +397,7 @@ def create_sale_orders_ecm(
             product_ids.append(ol.product_id.id)
 
         # Gọi hàm tạo Lead và xác nhận đơn hàng trong nền (background task)
-
         background_tasks.add_task(action_job_sale, sale_order, res_partner, product_ids, fastapi, is_invoice, invoice_info)
-        # Ghi log
-
         fastapi.env['th.log.api'].create({
             'state': 'success',
             'th_model': str(fastapi._name),
@@ -703,4 +716,180 @@ def create_change_ticket(
         _log_api(env, 'error', f"Lỗi tạo phiếu yêu cầu đổi hàng: {str(e)}", ticket_data.model_dump(),
                  'create_change_ticket', '')
         raise HTTPException(status_code=500, detail=f"Lỗi hệ thống: {str(e)}")
+
+
+@router.post("/api/partner/citizen_identity_card")
+def receive_citizen_identity_card(
+    ticket_data: CitizenIdentityCardRequest,
+    fastapi: Annotated[ThFastapi, Depends(authenticated_fastapi_endpoint)],
+):
+    """
+    API tiếp nhận thông tin và hình ảnh CCCD từ Sàn OM'E gửi về Sambala (APM-03).
+    Dữ liệu nhận vào dạng JSON (ảnh được mã hoá base64).
+    """
+    try:
+        if not fastapi:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Không có quyền truy cập!")
+
+        env = fastapi.env
+        data = ticket_data.model_dump()
+
+        # Helper bóc tách chuỗi base64 sạch
+        def _get_base64_str(img_val):
+            if isinstance(img_val, dict):
+                raw = img_val.get('data', '')
+            elif hasattr(img_val, 'data'):
+                raw = img_val.data
+            elif isinstance(img_val, str):
+                raw = img_val
+            else:
+                return ''
+            if raw and ',' in raw and raw.startswith('data:'):
+                raw = raw.split(',', 1)[1]
+            return raw.strip() if raw else ''
+
+        front_b64 = _get_base64_str(data.get('front_image'))
+        back_b64 = _get_base64_str(data.get('back_image'))
+
+        if not front_b64:
+            raise HTTPException(status_code=400, detail="Ảnh mặt trước CCCD không hợp lệ hoặc rỗng!")
+        if not back_b64:
+            raise HTTPException(status_code=400, detail="Ảnh mặt sau CCCD không hợp lệ hoặc rỗng!")
+
+        # Validate Base64
+        try:
+            base64.b64decode(front_b64, validate=True)
+        except Exception:
+            raise HTTPException(status_code=400, detail="Ảnh mặt trước CCCD không phải định dạng base64 hợp lệ!")
+        try:
+            base64.b64decode(back_b64, validate=True)
+        except Exception:
+            raise HTTPException(status_code=400, detail="Ảnh mặt sau CCCD không phải định dạng base64 hợp lệ!")
+
+        # Chuẩn hóa ngày sinh (kiểm tra định dạng YYYY-MM-DD)
+        dob = data.get('date_of_birth')
+        if isinstance(dob, (date, datetime)):
+            dob_val = dob if isinstance(dob, date) else dob.date()
+        else:
+            try:
+                dob_val = datetime.strptime(str(dob).strip(), "%Y-%m-%d").date()
+            except ValueError:
+                raise HTTPException(
+                    status_code=400,
+                    detail="Định dạng ngày sinh không hợp lệ! Vui lòng gửi theo định dạng YYYY-MM-DD (ví dụ: 1990-12-31)."
+                )
+
+        # Chuẩn hóa giới tính
+        sex_lower = str(data.get('sex', '')).strip().lower()
+        if sex_lower in ('nam', 'male'):
+            gender_val = 'male'
+        elif sex_lower in ('nữ', 'nu', 'female'):
+            gender_val = 'female'
+        else:
+            gender_val = 'other'
+
+        cccd_clean = str(data.get('cccd_id', '')).strip()
+        phone_clean = str(data.get('phone', '')).strip() if data.get('phone') else None
+        email_clean = str(data.get('email', '')).strip() if data.get('email') else None
+
+        # 4. Kiểm tra bắt buộc phải có ít nhất Phone hoặc Email
+        if not phone_clean and not email_clean:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Cần cung cấp ít nhất Số điện thoại hoặc Email để định danh khách hàng!"
+            )
+
+        # 5. Tìm kiếm khách hàng: Ưu tiên Phone trước, nếu không thấy thì tìm theo Email
+        partner = None
+        if phone_clean:
+            partner = env['res.partner'].sudo().search([
+                '|', ('phone', '=', phone_clean), ('mobile', '=', phone_clean)
+            ], limit=1)
+
+        if not partner and email_clean:
+            partner = env['res.partner'].sudo().search([
+                ('email', '=', email_clean)
+            ], limit=1)
+
+        partner_vals = {
+            'name': str(data.get('full_name', '')).strip(),
+            'th_citizen_identification': cccd_clean,
+            'th_cccd_front_img': front_b64,
+            'th_cccd_back_img': back_b64,
+            'th_cccd_status': 'pending',
+            'th_cccd_reject_reason': False,
+            'th_birthday': dob_val,
+            'th_gender': gender_val,
+        }
+        if phone_clean:
+            partner_vals['phone'] = phone_clean
+        if email_clean:
+            partner_vals['email'] = email_clean
+
+        if partner:
+            partner.sudo().write(partner_vals)
+        else:
+            apm_module = env.ref('th_setup_parameters.th_apm_module', raise_if_not_found=False)
+            if apm_module:
+                partner_vals['th_module_ids'] = [(4, apm_module.id)]
+            partner = env['res.partner'].sudo().create(partner_vals)
+
+        # Chuẩn bị log payload rút gọn (không ghi base64 dài vào log db)
+        log_payload = data.copy()
+        log_payload['front_image'] = True if front_b64 else False
+        log_payload['back_image'] = True if back_b64 else False
+
+        # 5. Ghi log thành công
+        fastapi.env['th.log.api'].sudo().create({
+            'state': 'success',
+            'th_model': 'res.partner',
+            'th_description': "Tiếp nhận thông tin CCCD từ sàn OM'E thành công",
+            'th_input_data': str(log_payload),
+            'th_function_call': 'receive_citizen_identity_card',
+            'is_log_fast_api': True,
+            'th_record_id': partner.id,
+            'th_fastapi_endpoint_id': fastapi.id,
+        })
+
+        return {
+            "status_code": 200,
+            "message": "Đã tiếp nhận thông tin CCCD và tạo bản ghi đối chiếu thành công",
+            "crm_code": partner.th_customer_code or ""
+        }
+
+    except HTTPException as http_exc:
+        log_payload = ticket_data.model_dump() if 'ticket_data' in locals() and hasattr(ticket_data, 'model_dump') else {}
+        log_payload['front_image'] = True if log_payload.get('front_image') else False
+        log_payload['back_image'] = True if log_payload.get('back_image') else False
+        if 'fastapi' in locals() and fastapi:
+            fastapi.env['th.log.api'].sudo().create({
+                'state': 'error',
+                'th_model': 'res.partner',
+                'th_description': f"Lỗi tham số đầu vào: {http_exc.detail}",
+                'th_input_data': str(log_payload),
+                'th_function_call': 'receive_citizen_identity_card',
+                'is_log_fast_api': True,
+                'th_fastapi_endpoint_id': fastapi.id,
+            })
+        raise
+
+    except Exception as e:
+        if 'env' in locals() and env:
+            env.cr.rollback()
+        _logger.error(f"[CCCD Inbound] Lỗi xử lý tiếp nhận CCCD: {str(e)}", exc_info=True)
+        log_payload = ticket_data.model_dump() if 'ticket_data' in locals() and hasattr(ticket_data, 'model_dump') else {}
+        log_payload['front_image'] = True if log_payload.get('front_image') else False
+        log_payload['back_image'] = True if log_payload.get('back_image') else False
+        if 'fastapi' in locals() and fastapi:
+            fastapi.env['th.log.api'].sudo().create({
+                'state': 'error',
+                'th_model': 'res.partner',
+                'th_description': f"Lỗi tiếp nhận CCCD: {str(e)}",
+                'th_input_data': str(log_payload),
+                'th_function_call': 'receive_citizen_identity_card',
+                'is_log_fast_api': True,
+                'th_fastapi_endpoint_id': fastapi.id,
+            })
+        raise HTTPException(status_code=500, detail=f"Lỗi hệ thống: {str(e)}")
+
 

@@ -54,6 +54,7 @@ class ProductTemplate(models.Model):
                 "default_code": res.default_code if res.default_code else "",
                 "description": res.description or "",
                 "name": res.name,
+                "course_display_name": res.th_marketing_display_name or "",
                 "list_price": res.list_price or 0,
                 "sale_ok": res.sale_ok,
                 "purchase_ok": res.purchase_ok,
@@ -75,7 +76,9 @@ class ProductTemplate(models.Model):
                 data.update({
                     "introductory_course_ids": res.th_introductory_courses_ids.ids if res.th_introductory_courses_ids else [],
                     "is_entrance_test": True if res.th_type_product_vstep == "test" else False,
-                    "is_combo": True if res.th_type_product_vstep in ("combo", "test") else False,
+                    "is_combo": True if res.th_type_product_vstep in ("combo", "test", "combo_service") else False,
+                    "combo_type": res.th_type_product_vstep if getattr(res, 'th_type_product_vstep', None) == "combo_service" else "",
+                    "company_code_ids": res.th_apm_company_ids.mapped("th_company_code") if 'th_apm_company_ids' in res._fields else []
                 })
                 if res.th_study_time:
                     data.update({
@@ -225,7 +228,7 @@ class ProductTemplate(models.Model):
         # Gọi API xóa trước khi thực hiện unlink()
         for sambala_id in self:
             if sambala_id:  # Chỉ gọi API nếu có product_sambala_id hợp lệ
-                self.delete_product_template(sambala_id.id)
+                sambala_id.delete_product_template(sambala_id.id)
 
         # Xóa bản ghi trong Odoo
         return super().unlink()
@@ -261,7 +264,6 @@ class ProductTemplate(models.Model):
 
             if response.status_code == 200:
                 msg = f"✅ Xóa sản phẩm {product_sambala_id} thành công!"
-                self.message_post(body=msg)
                 self._log_api('success', msg, product_sambala_id, 'delete_product_template')
             else:
                 error_message = response_data.get('message', 'Không rõ lỗi') if response_data else "Lỗi không xác định"

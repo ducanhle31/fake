@@ -204,6 +204,7 @@ class SaleOrderSyncMixin(models.Model):
                 'th_semester': getattr(rec, 'th_semester', None) or None,
                 'th_tuition_ticket_id': getattr(rec.tuition_ticket_id, 'id', None) if getattr(rec, 'tuition_ticket_id', None) else None,
                 'th_tuition_ticket_uuid': getattr(rec.tuition_ticket_id, 'th_uuid', None) if getattr(rec, 'tuition_ticket_id', None) else None,
+                'amount_total': rec.amount_total if hasattr(rec, 'amount_total') else 0.0,
             }
         except Exception as e:
             self._th_log_api('error', f"Lỗi xây dựng payload BSM sale.order: {str(e)}", {}, '_th_build_sale_order_payload_bsm')

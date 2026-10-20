@@ -26,6 +26,7 @@ class ThApmB2BSync(models.Model):
         'th_duplicate_description', 'th_duplicate_date', 'th_duplicate_type',
         'th_dup_state', 'th_selection_dup_result', 'th_dup_need_admin',
         'th_is_under_complaint', 'th_is_close_lead', 'th_lead_apm_source_id',
+        'th_estimated_level_up_date',
     ]
 
     def _th_filter_syncable_domain(self):
@@ -110,6 +111,40 @@ class ThApmB2BSync(models.Model):
             and vals.get('th_duplicate_type') == 'need_handle'
         )
 
+    def _th_get_duplicate_log_note(self):
+        """Lấy nội dung thông điệp log note kiểm tra trùng để đồng bộ sang BPM."""
+        self.ensure_one()
+
+        if self.th_is_a_duplicate_opportunity:
+            if self.th_duplicate_description:
+                return self.th_duplicate_description
+            winner = self.th_lead_apm_source_id
+            if winner:
+                return f"Cơ hội {self.name} đã được đánh dấu là trùng với cơ hội {winner.name}. Cơ hội {winner.name} được giữ lại."
+            history = self.env['th.apm.duplicate.check.history'].sudo().search([
+                ('th_lead_apm_id_old', '=', self.id)
+            ], order='id desc', limit=1)
+            if history and history.th_lead_apm_id_new:
+                if history.th_duplicate_type == 'no_results':
+                    return f"Cơ hội {self.name} đã được đánh dấu là trùng với cơ hội {history.th_lead_apm_id_new.name}, nhưng không có điều kiện xử lý phù hợp."
+                return f"Cơ hội {self.name} đã được đánh dấu là trùng với cơ hội {history.th_lead_apm_id_new.name}. Cơ hội {history.th_lead_apm_id_new.name} được giữ lại."
+            return f"Cơ hội {self.name} đã được đánh dấu là cơ hội trùng."
+
+        history = self.env['th.apm.duplicate.check.history'].sudo().search([
+            ('th_lead_apm_id_new', '=', self.id)
+        ], order='id desc', limit=1)
+        if history:
+            loser_name = history.th_name_lead_lose or (history.th_lead_apm_id_old.name if history.th_lead_apm_id_old else False)
+            if loser_name:
+                if history.th_duplicate_type == 'no_results':
+                    return f"Cơ hội {loser_name} đã được đánh dấu là trùng với cơ hội {self.name}, nhưng không có điều kiện xử lý phù hợp."
+                return f"Cơ hội {loser_name} đã được đánh dấu là trùng với cơ hội {self.name}. Cơ hội {self.name} được giữ lại."
+
+        if self.th_selection_dup_result == 'keep':
+            return f"Cơ hội {self.name} được giữ lại sau khi kiểm tra trùng."
+
+        return ''
+
     def _th_build_apm_payload(self, rec):
         """Xây dựng payload cơ hội APM để đồng bộ sang BPM"""
         try:
@@ -159,6 +194,8 @@ class ThApmB2BSync(models.Model):
                 'th_is_under_complaint': rec.th_is_under_complaint,
                 'th_is_close_lead': rec.th_is_close_lead,
                 'th_lead_bpm_source_id': rec.th_lead_apm_source_id.th_uuid or None if rec.th_lead_apm_source_id else None,
+                'th_duplicate_log_note': rec._th_get_duplicate_log_note() or None,
+                'th_estimated_level_up_date': rec.th_estimated_level_up_date.strftime('%Y-%m-%d') if rec.th_estimated_level_up_date else None,
             }
         except Exception as e:
             self._th_log_api('error', f"Lỗi xây dựng payload th.apm: {str(e)}", {}, '_th_build_apm_payload')
@@ -167,7 +204,7 @@ class ThApmB2BSync(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         """Đồng bộ cơ hội APM mới tạo sang hệ thống B2b BPM."""
-        records = super(ThApmB2BSync, self).create(vals_list)
+        records = super(ThApmB2BSync, self.with_context(create_record=True)).create(vals_list)
 
         if not self.env.context.get('th_sync') and self._th_is_realtime_mode():
             try:
@@ -206,7 +243,7 @@ class ThApmB2BSync(models.Model):
 
     def write(self, vals):
         """Đồng bộ cơ hội APM đã cập nhật sang hệ thống B2b BPM."""
-        vals = self._th_prepare_vals_mark_pending_cron_sync(vals)
+        vals = self._th_prepare_vals_mark_pending_cron_sync(vals, self._TH_SYNC_FIELDS)
 
         # Payload khiếu nại từ B2B có thể chứa đầy đủ field,
         # nếu gọi write thường sẽ kích hoạt lại check trùng của module th_apm và sinh thêm lịch sử.
@@ -224,7 +261,7 @@ class ThApmB2BSync(models.Model):
             if sync_back_ids:
                 self._th_enqueue_sync_for_ids(list(sync_back_ids))
 
-        if not self.env.context.get('th_sync') and self._th_is_realtime_mode():
+        if not self.env.context.get('th_sync') and not self.env.context.get('create_record') and self._th_is_realtime_mode():
             if any(field in vals for field in self._TH_SYNC_FIELDS):
                 sync_records = self._th_filter_syncable_domain()
                 if sync_records:

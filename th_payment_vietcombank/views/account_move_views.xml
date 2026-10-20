@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_account_move_vcb_reference_form_inherit" model="ir.ui.view">
+        <field name="name">account.move.vcb.reference.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="th_payment_integration.th_account_move_payment_gateway_form_inherit_view"/>
+        <field name="arch" type="xml">
+            <field name="th_user_reference" position="after">
+                <field name="th_vcb_reference" readonly="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

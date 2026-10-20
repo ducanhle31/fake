@@ -313,6 +313,7 @@ class ProductTemplate(models.Model):
                     "type": res.type,
                     "default_code": res.default_code or "",
                     "name": res.name,
+                    "course_display_name": res.th_marketing_display_name or "",
                     "list_price": res.list_price or 0,
                     "sale_ok": res.sale_ok,
                     "purchase_ok": res.purchase_ok,
@@ -328,7 +329,8 @@ class ProductTemplate(models.Model):
                     data.update({
                         "introductory_course_ids": res.th_introductory_courses_ids.ids if res.th_introductory_courses_ids else [],
                         "is_entrance_test": res.th_type_product_vstep == "test",
-                        "is_combo_vstep": res.th_type_product_vstep == "combo",
+                        "is_combo_vstep": res.th_type_product_vstep in ("combo", "combo_service"),
+                        "combo_type": res.th_type_product_vstep if getattr(res, 'th_type_product_vstep', None) == "combo_service" else "",
                     })
                     if res.th_study_time:
                         data.update({

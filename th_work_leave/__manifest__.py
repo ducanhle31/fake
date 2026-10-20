@@ -12,13 +12,14 @@
     'author': "TH",
     'website': "http://www.yourcompany.com",
     'license': 'LGPL-3',
-    'version': '16.1.20260827',
+    'version': '16.1.20261001',
 
     # any module necessary for this one to work correctly
     'depends': [
         'th_attendance',
         'th_time_off',
-        'web_field_year_picker'
+        'web_field_year_picker',
+        'queue_job',
     ],
 
     'assets': {
@@ -35,6 +36,7 @@
     # always loaded
     'data': [
         'security/ir.model.access.csv',
+        'data/queue_job_data.xml',
         'data/ir_cron_data.xml',
         'data/mail_template_attendance.xml',
         'report/report.xml',

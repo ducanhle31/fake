@@ -10,21 +10,25 @@ class ThCheckHskInteractWizardAPM(models.TransientModel):
             'type': 'ir.actions.act_window',
             'name': 'Danh sách Lognote',
             'view_mode': 'tree',
-            'res_model': 'th.staff.interact.log',
+            'res_model': 'mail.message',
             'domain': self.th_apm_hsk_get_domain_for_lognote(),
             'context': {'create': False, 'edit': False, 'delete': False},
-            'view_id': self.env.ref('th_setup_parameters.th_staff_interact_log_view_tree').id,
+            'view_id': self.env.ref('th_apm.th_apm_view_message_tree').id,
         }
 
     def th_apm_hsk_get_domain_for_lognote(self):
         """ Lấy domain cho list view """
         hsk_origin = self.env.ref('th_setup_parameters.th_origin_hsk')
         domain = [
-            ("module", "=", "apm"),
-            ("model", "=", "th.apm"),
-            ("th_origin_id", "=", hsk_origin.id),
+            ('message_type', '=', 'comment'),
+            ('model', '=', 'th.apm'),
         ]
         if self.th_apm_user_id:
-            domain.append(("user_id", "=", self.th_apm_user_id.id))
+            domain.append(('create_uid', '=', self.th_apm_user_id.id))
+            apm_ids = self.env['th.apm'].search([('th_origin_id', '=', hsk_origin.id)]).ids
+            if apm_ids:
+                domain.append(('res_id', 'in', apm_ids))
+            else:
+                domain.append(('res_id', '=', -1))  # Không có kết quả
 
         return domain

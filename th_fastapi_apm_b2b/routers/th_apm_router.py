@@ -164,6 +164,9 @@ def _th_build_apm_vals(values: dict, env) -> dict:
         else:
             values['th_product_category_ids'] = [(6, 0, [])]
 
+    if 'th_estimated_level_up_date' in values and not values['th_estimated_level_up_date']:
+        values['th_estimated_level_up_date'] = False
+
     return values
 
 
@@ -236,6 +239,8 @@ def th_sync_apms(
         res.data['th_is_under_complaint'] = apm_rec.th_is_under_complaint
         res.data['th_is_close_lead'] = apm_rec.th_is_close_lead
         res.data['th_lead_apm_source_id'] = apm_rec.th_lead_apm_source_id.th_uuid if apm_rec.th_lead_apm_source_id else ''
+        res.data['th_duplicate_log_note'] = apm_rec._th_get_duplicate_log_note() or ''
+        res.data['th_estimated_level_up_date'] = apm_rec.th_estimated_level_up_date.strftime('%Y-%m-%d') if apm_rec.th_estimated_level_up_date else None
     return results
 
 @router.put("/api/apm_leads/{th_uuid}", response_model=ResponseEndpoint)
@@ -279,6 +284,8 @@ def th_update_apm(
             res.data['th_is_under_complaint'] = apm_rec.th_is_under_complaint
             res.data['th_is_close_lead'] = apm_rec.th_is_close_lead
             res.data['th_lead_apm_source_id'] = apm_rec.th_lead_apm_source_id.th_uuid if apm_rec.th_lead_apm_source_id else ''
+            res.data['th_duplicate_log_note'] = apm_rec._th_get_duplicate_log_note() or ''
+            res.data['th_estimated_level_up_date'] = apm_rec.th_estimated_level_up_date.strftime('%Y-%m-%d') if apm_rec.th_estimated_level_up_date else None
     return res
 
 

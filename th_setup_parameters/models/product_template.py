@@ -11,6 +11,7 @@ class ProductTemplate(models.Model):
     th_product_category_domain_1 = fields.Char(compute='_compute_product_categ')
     th_origin_id = fields.Many2one(comodel_name="th.origin",
                                    string="Xuất xứ")
+    th_marketing_display_name = fields.Char(string="Tên hiển thị Marketing")
     th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
 
     @api.model_create_multi

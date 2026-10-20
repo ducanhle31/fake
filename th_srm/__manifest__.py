@@ -1,6 +1,6 @@
 {
     'name': 'ABS Student Relationship Management',
-    'version': '16.0.07072026',
+    'version': '16.0.20260917',
     'category': 'AUM Business System/ SRM',
     'summary': 'Student Relationship Management',
     'author': 'AUM Company',

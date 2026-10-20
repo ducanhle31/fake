@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_lpm3'), ('name', 'in', ['short_level_state_gv2b_assessment', 'short_level_state_gv3_contract', 'short_level_state_gv2a_info', 'short_call_state_gv2a_info'])]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <record id="short_level_state_gv2b_assessment" model="th.lpm3.level.state">
+        <field name="name">Kết quả thẩm định</field><field name="th_level_id" ref="level_short_gv2b"/><field name="sequence">55</field>
+    </record>
+    <record id="short_level_state_gv3_contract" model="th.lpm3.level.state">
+        <field name="name">Trao đổi hợp đồng giảng viên</field><field name="th_level_id" ref="level_short_gv3"/><field name="sequence">65</field>
+    </record>
+
+    <!-- Trạng thái gọi Đã nắm thông tin cho GV2A ngắn hạn -->
+    <record id="short_level_state_gv2a_info" model="th.lpm3.level.state">
+        <field name="name">Đang xử lý (GV2A)</field>
+        <field name="th_level_id" ref="level_short_gv2a"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="short_call_state_gv2a_info" model="th.lpm3.call.state">
+        <field name="name">Đã nắm thông tin</field>
+        <field name="th_level_state_id" ref="short_level_state_gv2a_info"/>
+        <field name="th_is_information_acquired" eval="True"/>
+        <field name="sequence">45</field>
+    </record>
+    <record id="short_call_detail_state_gv2a_info" model="th.lpm3.call.detail.state">
+        <field name="name">Khách hàng xác nhận</field>
+        <field name="th_level_ids" eval="[(4, ref('short_call_state_gv2a_info'))]"/>
+        <field name="sequence">46</field>
+    </record>
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_lpm3'), ('name', 'in', ['short_level_state_gv2b_assessment', 'short_level_state_gv3_contract', 'short_level_state_gv2a_info', 'short_call_state_gv2a_info'])]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+</odoo>

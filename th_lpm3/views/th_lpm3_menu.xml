@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_th_lpm3_root" name="LPM3" sequence="27" web_icon="th_lpm3,static/description/icon.png" groups="th_lpm3.group_lpm3_employee_02,th_lpm3.group_lpm3_employee_01,th_lpm3.group_lpm3_team_manager,th_lpm3.group_lpm3_center_manager,th_lpm3.group_lpm3_admin"/>
+    <menuitem id="menu_th_lpm3_warehouse" name="Kho Giảng viên" parent="menu_th_lpm3_root" sequence="10"/>
+    <menuitem id="menu_th_lpm3_lecturer" name="Danh sách Kho GV" parent="menu_th_lpm3_warehouse" action="action_th_lpm3_lecturer" sequence="10"/>
+    <menuitem id="menu_th_lpm3_warehouse_request" name="Phiếu đề xuất cấp kho" parent="menu_th_lpm3_warehouse" action="action_th_lpm3_warehouse_request" sequence="20"/>
+    <menuitem id="menu_th_lpm3_recall_history" name="Lịch sử thu hồi kho" parent="menu_th_lpm3_warehouse" action="action_th_lpm3_recall_history" sequence="30"/>
+    <menuitem id="menu_th_lpm3_opportunity" name="Cơ hội Giảng viên" parent="menu_th_lpm3_root" sequence="20"/>
+    <menuitem id="menu_th_lpm3_long_opportunity" name="Dài hạn" parent="menu_th_lpm3_opportunity" action="action_th_lpm3_long_project" sequence="10"/>
+    <menuitem id="menu_th_lpm3_short_opportunity" name="Ngắn hạn" parent="menu_th_lpm3_opportunity" action="action_th_lpm3_short_project" sequence="20"/>
+    <menuitem id="menu_th_lpm3_assessment" name="Thẩm định Giảng viên" parent="menu_th_lpm3_root" action="action_th_lpm3_assessment" sequence="30"/>
+    
+    <menuitem id="menu_th_lpm3_report" name="Báo cáo" parent="menu_th_lpm3_root" sequence="80" groups="th_lpm3.group_lpm3_admin,th_lpm3.group_lpm3_center_manager,th_lpm3.group_lpm3_team_manager"/>
+    <menuitem id="menu_th_lpm3_report_lecturer" name="Báo cáo kho GV" parent="menu_th_lpm3_report" action="action_th_lpm3_report_lecturer_wizard" sequence="10"/>
+    <menuitem id="menu_th_lpm3_report_long_opportunity" name="Báo cáo cơ hội dài hạn" parent="menu_th_lpm3_report" action="action_th_lpm3_report_long_opportunity_wizard" sequence="20"/>
+    <menuitem id="menu_th_lpm3_report_short_opportunity" name="Báo cáo cơ hội ngắn hạn" parent="menu_th_lpm3_report" action="action_th_lpm3_report_short_opportunity_wizard" sequence="30"/>
+    
+    <menuitem id="menu_th_lpm3_configuration" name="Cấu hình" parent="menu_th_lpm3_root" sequence="90" groups="th_lpm3.group_lpm3_admin"/>
+    <menuitem id="menu_th_lpm3_team" name="Đội nhóm" parent="menu_th_lpm3_configuration" action="action_th_lpm3_team" sequence="5"/>
+    <menuitem id="menu_th_lpm3_level" name="Cấu hình Level" parent="menu_th_lpm3_configuration" action="th_lpm3_level_action" sequence="8"/>
+    <menuitem id="menu_th_lpm3_teaching_field" name="Lĩnh vực giảng dạy" parent="menu_th_lpm3_configuration" action="action_th_lpm3_teaching_field" sequence="10"/>
+    <menuitem id="menu_th_lpm3_professional_standard" name="Tiêu chuẩn chuyên môn" parent="menu_th_lpm3_configuration" action="action_th_lpm3_professional_standard" sequence="15"/>
+    <menuitem id="menu_th_lpm3_solution_line" name="Dòng giải pháp" parent="menu_th_lpm3_configuration" action="action_th_lpm3_solution_line" sequence="17"/>
+    <menuitem id="menu_th_lpm3_subject" name="Bộ môn" parent="menu_th_lpm3_configuration" action="action_th_lpm3_subject" sequence="18"/>
+    <menuitem id="menu_th_lpm3_grade_code" name="Mã ngạch" parent="th_lpm3.menu_th_lpm3_configuration" action="action_th_lpm3_grade_code" sequence="25"/>
+    <menuitem id="menu_th_lpm3_level_state" name="Trạng thái Level" parent="menu_th_lpm3_configuration" action="action_th_lpm3_level_state" sequence="70"/>
+    <menuitem id="menu_th_lpm3_call_state" name="Trạng thái gọi" parent="menu_th_lpm3_configuration" action="action_th_lpm3_call_state" sequence="80"/>
+    <menuitem id="menu_th_lpm3_call_detail_state" name="Trạng thái gọi chi tiết" parent="menu_th_lpm3_configuration" action="action_th_lpm3_call_detail_state" sequence="85"/>
+    
+</odoo>

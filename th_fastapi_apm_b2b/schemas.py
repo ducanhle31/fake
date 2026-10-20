@@ -126,3 +126,4 @@ class ThApmData(BaseModel):
     th_is_under_complaint: Optional[bool] = None
     th_is_close_lead: Optional[bool] = None
     th_lead_apm_source_id: Optional[str] = None
+    th_estimated_level_up_date: Optional[str] = None

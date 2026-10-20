@@ -20,11 +20,17 @@
                         <field name="th_create_reuse" invisible="1"/>
                         <field name="th_dividing_ring_domain" invisible="1"/>
                         <field name="th_invisible_university" invisible="1"/>
+                        <field name="th_is_partner_proposal" invisible="1"/>
+                        <field name="th_proposal_reuse_context" invisible="1"/>
                         <field name="th_select_type" widget="radio" options="{'horizontal': true}"/>
                         <field name="th_origin_id" required="1"
                                options="{'no_open': True, 'no_quick_create': True},'no_create_edit': True" />
+                        <field name="th_care_type"
+                               string="Loại chăm sóc"
+                               attrs="{'invisible': [('th_proposal_reuse_context', '=', False)], 'required': [('th_proposal_reuse_context', '=', True)]}"
+                               widget="radio" options="{'horizontal': true}"/>
                         <field name="th_dividing_ring_id" string="Vòng chia(CSKH)" domain="th_dividing_ring_domain" options="{'no_create': True, 'no_open': True}"
-                               attrs="{'required': [('th_select_type','=','ring')], 'invisible': [('th_select_type', '!=', 'ring')]}" invisible="context.get('reuse_lead',False)"/>
+                               attrs="{'required': [('th_select_type','=','ring')], 'invisible': ['|', ('th_select_type', '!=', 'ring'), ('th_proposal_reuse_context', '=', True)]}" invisible="context.get('reuse_lead',False)"/>
                         <field name="th_dividing_ring_id" string="Vòng chia(Cơ hội)" domain="th_dividing_ring_domain" options="{'no_create': True, 'no_open': True}"
                                attrs="{'required': [('th_select_type','=','ring')], 'invisible': [('th_select_type', '!=', 'ring')]}" invisible="not context.get('reuse_lead',False)"/>
                         <field name="th_user_ids" options="{'no_create': True, 'no_open': True}"

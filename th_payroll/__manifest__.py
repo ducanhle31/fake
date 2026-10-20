@@ -5,7 +5,7 @@
     'category': 'AUM Business System/ Payroll',
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
-    'version': '16.0.20260827',
+    'version': '16.0.040725',
     'depends': [
         'base',
         'th_contract',

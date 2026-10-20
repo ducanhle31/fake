@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View cho Báo cáo kho giảng viên -->
+    <record id="view_th_lpm3_report_lecturer_wizard_form" model="ir.ui.view">
+        <field name="name">th.lpm3.report.lecturer.wizard.form</field>
+        <field name="model">th.lpm3.report.lecturer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Báo cáo kho giảng viên">
+                <group attrs="{'invisible': [('file_data', '!=', False)]}">
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                </group>
+                
+                <div attrs="{'invisible': [('file_data', '=', False)]}">
+                    <h2>Xuất báo cáo thành công!</h2>
+                    <p>Vui lòng click vào link bên dưới để tải file báo cáo về máy:</p>
+                    <field name="file_name" invisible="1"/>
+                    <field name="file_data" filename="file_name" readonly="1"/>
+                </div>
+                
+                <footer>
+                    <button name="action_export_excel" string="Xuất Excel" type="object" class="btn-primary" attrs="{'invisible': [('file_data', '!=', False)]}"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_lpm3_report_lecturer_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo kho GV</field>
+        <field name="res_model">th.lpm3.report.lecturer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- View cho Báo cáo cơ hội dài hạn -->
+    <record id="view_th_lpm3_report_long_opportunity_wizard_form" model="ir.ui.view">
+        <field name="name">th.lpm3.report.long.opportunity.wizard.form</field>
+        <field name="model">th.lpm3.report.long.opportunity.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Báo cáo cơ hội dài hạn">
+                <group attrs="{'invisible': [('file_data', '!=', False)]}">
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="available_origin_ids" invisible="1"/>
+                        <field name="origin_ids" widget="many2many_tags" domain="[('id', 'in', available_origin_ids)]" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                
+                <div attrs="{'invisible': [('file_data', '=', False)]}">
+                    <h2>Xuất báo cáo thành công!</h2>
+                    <p>Vui lòng click vào link bên dưới để tải file báo cáo về máy:</p>
+                    <field name="file_name" invisible="1"/>
+                    <field name="file_data" filename="file_name" readonly="1"/>
+                </div>
+                
+                <footer>
+                    <button name="action_export_excel" string="Xuất Excel" type="object" class="btn-primary" attrs="{'invisible': [('file_data', '!=', False)]}"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_lpm3_report_long_opportunity_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo cơ hội dài hạn</field>
+        <field name="res_model">th.lpm3.report.long.opportunity.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- View cho Báo cáo cơ hội ngắn hạn -->
+    <record id="view_th_lpm3_report_short_opportunity_wizard_form" model="ir.ui.view">
+        <field name="name">th.lpm3.report.short.opportunity.wizard.form</field>
+        <field name="model">th.lpm3.report.short.opportunity.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Báo cáo cơ hội ngắn hạn">
+                <group attrs="{'invisible': [('file_data', '!=', False)]}">
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                    </group>
+                    <group>
+                        <field name="available_origin_ids" invisible="1"/>
+                        <field name="origin_ids" widget="many2many_tags" domain="[('id', 'in', available_origin_ids)]" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                
+                <div attrs="{'invisible': [('file_data', '=', False)]}">
+                    <h2>Xuất báo cáo thành công!</h2>
+                    <p>Vui lòng click vào link bên dưới để tải file báo cáo về máy:</p>
+                    <field name="file_name" invisible="1"/>
+                    <field name="file_data" filename="file_name" readonly="1"/>
+                </div>
+                
+                <footer>
+                    <button name="action_export_excel" string="Xuất Excel" type="object" class="btn-primary" attrs="{'invisible': [('file_data', '!=', False)]}"/>
+                    <button string="Đóng" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_lpm3_report_short_opportunity_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo cơ hội ngắn hạn</field>
+        <field name="res_model">th.lpm3.report.short.opportunity.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

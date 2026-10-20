@@ -22,33 +22,26 @@
         </field>
     </record>
 
-    <!-- Lọc danh sách sao kê chưa liên kết với module nào -->
-    <record id="th_account_statement_search_view" model="ir.ui.view">
-        <field name="name">th.account.statement.search.view</field>
+    <!-- Kế thừa Search view sao kê từ th_finance để bổ sung các bộ lọc và searchpanel -->
+    <record id="th_account_statement_search_view_inherit" model="ir.ui.view">
+        <field name="name">th.account.statement.search.view.inherit</field>
         <field name="model">th.account.statement</field>
+        <field name="inherit_id" ref="th_finance.th_account_statement_search_view"/>
         <field name="arch" type="xml">
-            <search>
-                <!-- Tìm kiếm theo các trường trên Listview sao kê -->
-                <field name="th_reference_invoice" />
-                <field name="th_payment_date" />
-                <field name="th_account_journal_id" />
-                <field name="th_description" />
+            <xpath expr="//search" position="inside">
                 <field name="th_receipt_number" />
-                <field name="state" />
                 <field name="th_module_id" />
                 <field name="th_state_link_invoice" />
                 <field name="th_account_invoice_ids" />
-                <!-- Lọc trên listview Sao kê -->
                 <filter name="filter_module" string="Chưa đánh dấu Module" domain="[('th_module_id', '=', False)]" />
                 <filter name="filter_not_linked_invoice" string="Chưa liên kết hóa đơn" domain="[('th_account_invoice_ids', '=', False)]" />
-
-            <searchpanel>
-                <field name="th_module_id" icon="fa fa-home" enable_counters="1"/>
-                <field name="th_state_link_invoice" enable_counters="1"/>
-                <field name="th_link_status" enable_counters="1"/>
-                <field name="state" icon="fa fa-rss" enable_counters="1" />
-            </searchpanel>
-            </search>
+                <searchpanel>
+                    <field name="th_module_id" icon="fa fa-home" enable_counters="1"/>
+                    <field name="th_state_link_invoice" enable_counters="1"/>
+                    <field name="th_link_status" enable_counters="1"/>
+                    <field name="state" icon="fa fa-rss" enable_counters="1" />
+                </searchpanel>
+            </xpath>
         </field>
     </record>
 

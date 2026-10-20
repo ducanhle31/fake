@@ -1,6 +1,6 @@
 {
     'name': 'ABS SYNC DATA',
-    'version': '16.0.180725',
+    'version': '16.0.021225',
     'category': 'AUM Business System/ Sync Data',
     'summary': 'SYNC DATA',
     'author': 'AUM Company',

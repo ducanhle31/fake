@@ -41,3 +41,4 @@ access_th_help_link_admin,access_th_help_link_admin,model_th_help_link,base.grou
 access_th_help_link_user_read,access_th_help_link_user_read,model_th_help_link,base.group_user,1,0,0,0
 
 access_th_staff_interact_log_user,access_th_staff_interact_log_user,model_th_staff_interact_log,base.group_user,1,0,0,0
+access_th_reject_cccd_wizard,th.reject.cccd.wizard,model_th_reject_cccd_wizard,base.group_user,1,1,1,1

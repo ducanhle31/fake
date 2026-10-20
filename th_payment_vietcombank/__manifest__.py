@@ -12,8 +12,10 @@
     ],
     'data': [
         "security/ir.model.access.csv",
+        "data/ir_sequence.xml",
         "views/th_payment_gateway.xml",
         "views/th_vcb_va_config_views.xml",
+        "views/account_move_views.xml",
     ],
     'assets': {
     },

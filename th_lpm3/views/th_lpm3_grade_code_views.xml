@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_th_lpm3_grade_code_tree" model="ir.ui.view">
+        <field name="name">th.lpm3.grade.code.tree</field>
+        <field name="model">th.lpm3.grade.code</field>
+        <field name="arch" type="xml">
+            <tree string="Mã ngạch">
+                <field name="th_code"/>
+                <field name="name"/>
+                <field name="th_description"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_th_lpm3_grade_code_form" model="ir.ui.view">
+        <field name="name">th.lpm3.grade.code.form</field>
+        <field name="model">th.lpm3.grade.code</field>
+        <field name="arch" type="xml">
+            <form string="Mã ngạch">
+                <sheet>
+                    <group>
+                        <field name="th_code"/>
+                        <field name="name"/>
+                        <field name="th_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_th_lpm3_grade_code" model="ir.actions.act_window">
+        <field name="name">Cấu hình Mã ngạch</field>
+        <field name="res_model">th.lpm3.grade.code</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

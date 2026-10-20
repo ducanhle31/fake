@@ -1,11 +1,110 @@
 # -*- coding: utf-8 -*-
+import atexit
 import json
 import logging
+import os
 import re
+import sys
 from time import perf_counter
 
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+
+_logger = logging.getLogger(__name__)
+
+# Kích hoạt ANSI escape sequence trên console Windows
+if os.name == "nt":
+    os.system("")
+
+# ANSI Color Codes
+CLR_RESET = "\033[0m"
+CLR_BOLD = "\033[1m"
+CLR_DIM = "\033[2m"
+CLR_GREEN = "\033[92m"       # Xanh lá: PASS / Thành công
+CLR_RED = "\033[91m"         # Đỏ: FAIL / Lỗi
+CLR_YELLOW = "\033[93m"      # Vàng: RUNNING / Thời gian / Cảnh báo
+CLR_BLUE = "\033[94m"        # Xanh dương: Dòng SP / Thông tin
+CLR_MAGENTA = "\033[95m"     # Tím/Hồng: Vai trò người dùng
+CLR_CYAN = "\033[96m"        # Xanh ngọc: Khung viền / Tiêu đề
+CLR_WHITE = "\033[97m"       # Trắng sáng
+
+_STAGE4_ALL_RESULTS = []
+_STAGE4_PRINTED_CLASSES = set()
+_STAGE4_FINAL_SUMMARY_PRINTED = False
+
+
+def _safe_print(text="", flush=True):
+    """In kết quả an toàn trên console Windows / mọi terminal."""
+    encoding = sys.stdout.encoding or "utf-8"
+    try:
+        print(text, flush=flush)
+    except UnicodeEncodeError:
+        print(text.encode(encoding, errors="replace").decode(encoding), flush=flush)
+
+
+def _format_summary_block(title, results):
+    """Tạo khối log tổng kết kết quả kiểm thử theo chuẩn tương tự test_apm_lead_create."""
+    if not results:
+        return ""
+    total = len(results)
+    passed = [r for r in results if r["status"] == "PASS"]
+    failed = [r for r in results if r["status"] != "PASS"]
+
+    lines = []
+    lines.append(f"\n{CLR_BOLD}{CLR_CYAN}{'=' * 95}{CLR_RESET}")
+    lines.append(f"  {CLR_BOLD}{CLR_CYAN}[SUMMARY] {title}{CLR_RESET}")
+    lines.append(f"  Tổng số testcase : {CLR_BOLD}{total}{CLR_RESET}")
+    lines.append(f"  Passed           : {CLR_BOLD}{CLR_GREEN}{len(passed)}{CLR_RESET}")
+    lines.append(f"  Failed           : {CLR_BOLD}{CLR_RED if failed else CLR_GREEN}{len(failed)}{CLR_RESET}")
+    lines.append("")
+    lines.append(f"  {CLR_BOLD}Chi tiết từng testcase:{CLR_RESET}")
+
+    for idx, r in enumerate(results, start=1):
+        status_badge = (
+            f"{CLR_BOLD}{CLR_GREEN}[PASSED] ✅{CLR_RESET}"
+            if r["status"] == "PASS"
+            else f"{CLR_BOLD}{CLR_RED}[{r['status']}] ❌{CLR_RESET}"
+        )
+        line = (
+            f"  {idx}. {status_badge} | "
+            f"SP: {CLR_BOLD}{CLR_BLUE}{r['product']:<5}{CLR_RESET} | "
+            f"Vai trò: {CLR_BOLD}{CLR_MAGENTA}{r['role_name']:<16}{CLR_RESET} | "
+            f"User: {r['creator']:<45} | "
+            f"Time: {CLR_YELLOW}{r['duration']:.3f}s{CLR_RESET}"
+        )
+        lines.append(line)
+        if r.get("lead_info"):
+            lines.append(f"     {CLR_DIM}↳ {r['lead_info']}{CLR_RESET}")
+
+    lines.append("")
+    if failed:
+        lines.append(f"  {CLR_BOLD}{CLR_RED}[RESULT] CÓ TESTCASE BỊ FAIL:{CLR_RESET}")
+        for r in failed:
+            lines.append(f"  - [{r['product']}] {r['role_name']} ({r['method']}): {r['detail']}")
+            if r.get("error_msg"):
+                lines.append(f"    Lỗi: {r['error_msg']}")
+    else:
+        lines.append(f"  {CLR_BOLD}{CLR_GREEN}[RESULT] TẤT CẢ TESTCASE ĐÃ THÀNH CÔNG!{CLR_RESET}")
+
+    lines.append(f"{CLR_BOLD}{CLR_CYAN}{'=' * 95}{CLR_RESET}\n")
+    return "\n".join(lines)
+
+
+def _print_final_summary_at_exit():
+    """In bảng tổng kết hợp nhất khi kết thúc tiến trình nếu có nhiều hơn 1 class/sản phẩm chạy."""
+    global _STAGE4_FINAL_SUMMARY_PRINTED
+    if _STAGE4_FINAL_SUMMARY_PRINTED:
+        return
+    _STAGE4_FINAL_SUMMARY_PRINTED = True
+
+    products = set(r["product"] for r in _STAGE4_ALL_RESULTS if "product" in r)
+    if len(products) > 1:
+        title = "TỔNG HỢP TOÀN BỘ KẾT QUẢ PHÂN CHIA CƠ HỘI THỦ CÔNG (STAGE 4)"
+        _safe_print(_format_summary_block(title, _STAGE4_ALL_RESULTS))
+
+
+atexit.register(_print_final_summary_at_exit)
+
 
 class Stage4ManualLeadDivideMixin:
     """Three independent manual division cases shared by OME and VSTEP."""
@@ -49,6 +148,29 @@ class Stage4ManualLeadDivideMixin:
         if result is None:
             result = self.defaultTestResult()
 
+        case_number = self._stage4_local_case_number()
+        case_detail = self.STAGE4_CASE_DETAILS.get(case_number, {})
+        role_key, role_name, role_group = self.STAGE4_CASE_ROLES.get(
+            case_number,
+            ("unknown", "KHÔNG XÁC ĐỊNH", ""),
+        )
+        creator_user = getattr(self, "creator_users", {}).get(role_key)
+        creator_identity = (
+            f"{creator_user.login} (ID {creator_user.id})"
+            if creator_user
+            else "Chưa khởi tạo"
+        )
+        scenario = case_detail.get("scenario", self._testMethodName)
+        expected = case_detail.get("expected", "Hoàn thành không phát sinh lỗi")
+
+        # In thông báo chạy testcase bằng màu vàng nổi bật
+        _safe_print(
+            f"\n{CLR_BOLD}{CLR_YELLOW}  -> [RUNNING]{CLR_RESET} "
+            f"Dòng SP: {CLR_BOLD}{CLR_BLUE}{self.PRODUCT_CODE:<5}{CLR_RESET} | "
+            f"Vai trò: {CLR_BOLD}{CLR_MAGENTA}{role_name:<16}{CLR_RESET} | "
+            f"User: {creator_identity}"
+        )
+
         tracked_attributes = {
             "failures": ("failures_count", "failures"),
             "errors": ("errors_count", "errors"),
@@ -70,12 +192,17 @@ class Stage4ManualLeadDivideMixin:
 
         status = "PASS"
         result_detail = "Đạt toàn bộ assertion"
+        error_msg = ""
         if after["errors"] > before["errors"]:
             status = "ERROR"
             result_detail = "Có lỗi thực thi; xem traceback ERROR ngay phía trên"
+            if getattr(result, "errors", None):
+                error_msg = str(result.errors[-1][1]).strip().splitlines()[-1]
         elif after["failures"] > before["failures"]:
             status = "FAIL"
             result_detail = "Assertion không đạt; xem traceback FAIL ngay phía trên"
+            if getattr(result, "failures", None):
+                error_msg = str(result.failures[-1][1]).strip().splitlines()[-1]
         elif after["unexpectedSuccesses"] > before["unexpectedSuccesses"]:
             status = "UNEXPECTED_SUCCESS"
             result_detail = "Test thành công ngoài dự kiến"
@@ -86,24 +213,53 @@ class Stage4ManualLeadDivideMixin:
             status = "XFAIL"
             result_detail = "Lỗi đúng như dự kiến"
 
-        case_number = self._stage4_local_case_number()
-        case_detail = self.STAGE4_CASE_DETAILS.get(case_number, {})
-        scenario = case_detail.get("scenario", self._testMethodName)
-        expected = case_detail.get("expected", "Hoàn thành không phát sinh lỗi")
-        logging.getLogger(self.__class__.__module__).info(
-            "\n"
-            "┌─ APM STAGE4 %s\n"
-            "│  Sản phẩm  : %s | Nhóm: %s\n"
-            "│  Tình huống: %s\n"
-            "│  Kỳ vọng   : %s\n"
-            "│  Kết quả   : %s | %.3fs\n"
-            "└─ Method    : %s",
+        lead_info = getattr(self, "_last_lead_info", "")
+
+        status_tag = (
+            f"{CLR_BOLD}{CLR_GREEN}[PASSED] ✅{CLR_RESET}"
+            if status == "PASS"
+            else f"{CLR_BOLD}{CLR_RED}[{status}] ❌{CLR_RESET}"
+        )
+        box_color = CLR_CYAN if status == "PASS" else CLR_RED
+
+        box_lines = [
+            f"{box_color}┌─ [APM STAGE4] {CLR_RESET}"
+            f"Dòng SP: {CLR_BOLD}{CLR_BLUE}{self.PRODUCT_CODE}{CLR_RESET} | "
+            f"Quyền: {CLR_BOLD}{CLR_MAGENTA}{role_name}{CLR_RESET} | "
+            f"Kết quả: {status_tag} {CLR_YELLOW}({duration:.3f}s){CLR_RESET}",
+            f"{box_color}│{CLR_RESET}  Nhóm tính năng : {self.STAGE4_FEATURE}",
+            f"{box_color}│{CLR_RESET}  Nhóm quyền     : {role_group}",
+            f"{box_color}│{CLR_RESET}  User tạo       : {creator_identity}",
+            f"{box_color}│{CLR_RESET}  Tình huống     : {scenario}",
+            f"{box_color}│{CLR_RESET}  Kỳ vọng        : {expected}",
+            f"{box_color}│{CLR_RESET}  Trạng thái     : {status_tag} - {result_detail}",
+        ]
+        if lead_info:
+            box_lines.append(f"{box_color}│{CLR_RESET}  Phân bổ Lead   : {CLR_BOLD}{lead_info}{CLR_RESET}")
+        box_lines.append(f"{box_color}└─ Method         : {self._testMethodName}{CLR_RESET}")
+
+        _safe_print("\n".join(box_lines))
+
+        _STAGE4_ALL_RESULTS.append({
+            "class_name": self.__class__.__name__,
+            "product": self.PRODUCT_CODE,
+            "role_name": role_name,
+            "creator": creator_identity,
+            "method": self._testMethodName,
+            "scenario": scenario,
+            "duration": duration,
+            "status": status,
+            "detail": result_detail,
+            "error_msg": error_msg,
+            "lead_info": lead_info,
+        })
+
+        _logger.info(
+            "[APM STAGE4] %s | origin=%s | role=%s | user=%s | duration=%.3fs | method=%s",
             status,
             self.PRODUCT_CODE,
-            self.STAGE4_FEATURE,
-            scenario,
-            expected,
-            result_detail,
+            role_name,
+            creator_identity,
             duration,
             self._testMethodName,
         )
@@ -187,9 +343,23 @@ class Stage4ManualLeadDivideMixin:
         if cls.dividing_ring not in cls.campaign.th_apm_divide_ring_ids:
             raise AssertionError("Chiến dịch test chưa gắn vòng chia")
 
+    @classmethod
+    def tearDownClass(cls):
+        super().tearDownClass()
+        class_results = [
+            r for r in _STAGE4_ALL_RESULTS if r.get("class_name") == cls.__name__
+        ]
+        if class_results and cls.__name__ not in _STAGE4_PRINTED_CLASSES:
+            _STAGE4_PRINTED_CLASSES.add(cls.__name__)
+            title = (
+                f"KẾT QUẢ TEST PHÂN CHIA CƠ HỘI THỦ CÔNG - DÒNG SP: {cls.PRODUCT_CODE}"
+            )
+            _safe_print(_format_summary_block(title, class_results))
+
     def setUp(self):
         super().setUp()
         self.dividing_ring.sudo().write({"th_flag": json.dumps([0, False])})
+        self._last_lead_info = ""
 
     def _partner(self, index):
         phone = "07%s01%05d" % (self.PRODUCT_DIGIT, index)
@@ -222,23 +392,16 @@ class Stage4ManualLeadDivideMixin:
         self.assertEqual(lead.th_apm_dividing_ring_id, self.dividing_ring)
         return lead
 
-    def _create_manual_leads(self, count):
-        leads = self.env["th.apm"]
-        for index in range(1, count + 1):
-            leads |= self._create_manual_lead(index)
-        return leads
-
-    def test_01_manual_first_lead_is_assigned_to_first_user(self):
-        leads = self._create_manual_leads(1)
-
-        self.assertEqual(leads.th_user_id, self.sales_users[0])
-        self.assertEqual(
-            json.loads(self.dividing_ring.th_flag),
-            [1, self.sales_users[1].id],
+    def _assert_creator_role_keeps_round_robin(self, role_key):
+        creator_user = self.creator_users[role_key]
+        leads = [
+            self._create_manual_lead(index, creator_user)
+            for index in (1, 2, 3)
+        ]
+        self._last_lead_info = "Chia vòng tròn: " + " | ".join(
+            f"Lead #{ld.id} → {ld.th_user_id.name or ld.th_user_id.login}"
+            for ld in leads
         )
-
-    def test_02_manual_second_lead_is_assigned_to_second_user(self):
-        leads = self._create_manual_leads(2)
 
         self.assertEqual(
             [lead.th_user_id.id for lead in leads],

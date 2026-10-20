@@ -128,6 +128,9 @@
                             confirm="Bạn có chắc chắn muốn gom các lỗi/feedback này?"/>
                 </header>
                 <field name="name"/>
+                <field name="th_product_id"/>
+                <field name="th_product_code"/>
+                <field name="th_component_position"/>
                 <field name="create_date" string="Ngày tạo phiếu"/>
                 <field name="th_team_id" groups="th_feedback.group_feedback_handler"/>
                 <field name="th_assign_id" groups="th_feedback.group_feedback_handler"/>
@@ -143,8 +146,8 @@
                 <field name="th_sla_policy_id" optional="hide"/>
                 <field name="th_category_id" optional="hide"/>
                 <field name="th_topic_id" optional="hide"/>
-                <field name="th_error_id" groups="th_feedback.group_feedback_handler" optional="hide"/>
-                <field name="th_error_detail_id" groups="th_feedback.group_feedback_handler" optional="hide"/>
+                <field name="th_error_id" groups="th_feedback.group_feedback_handler" optional="show"/>
+                <field name="th_error_detail_id" groups="th_feedback.group_feedback_handler" optional="show"/>
                 <field name="th_description_error" groups="th_feedback.group_feedback_handler" optional="hide"/>
             </tree>
         </field>
@@ -209,19 +212,7 @@
                                     <div class="oe_kanban_bottom_left">
                                         <field name="priority" widget="priority"/>
                                         <field name="activity_ids" widget="kanban_activity"/>
-                                        <b t-if="record.use_rating.raw_value and record.rating_count.raw_value &gt; 0"
-                                           groups="base.group_user">
-                                            <strong class="fa fa-fw mt4 fa-smile-o text-success fw-bolder"
-                                                    t-if="record.rating_avg.raw_value &gt;= 3.66"
-                                                    title="Average Rating: Satisfied" role="img"
-                                                    aria-label="Happy face"/>
-                                            <strong class="fa fa-fw mt4 fa-meh-o text-warning fw-bolder"
-                                                    t-elif="record.rating_avg.raw_value &gt;= 2.33"
-                                                    title="Average Rating: Okay" role="img" aria-label="Neutral face"/>
-                                            <strong class="fa fa-fw mt4 fa-frown-o text-danger fw-bolder" t-else=""
-                                                    title="Average Rating: Dissatisfied" role="img"
-                                                    aria-label="Sad face"/>
-                                        </b>
+
                                     </div>
                                     <div class="oe_kanban_bottom_right">
                                         <field name="kanban_state" widget="state_selection" groups="base.group_user"/>

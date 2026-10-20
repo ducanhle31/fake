@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_reject_cccd_wizard_form_view" model="ir.ui.view">
+        <field name="name">th.reject.cccd.wizard.form</field>
+        <field name="model">th.reject.cccd.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Lý do từ chối xác thực CCCD">
+                <sheet>
+                    <group>
+                        <field name="partner_id" invisible="1"/>
+                        <field name="reason" placeholder="Nhập chi tiết lý do từ chối xác thực (Ví dụ: Ảnh mờ, thông tin không khớp...)" widget="text" required="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_reject" string="Xác nhận Từ chối" type="object" class="btn-danger"/>
+                    <button string="Hủy bỏ" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

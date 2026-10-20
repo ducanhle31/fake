@@ -38,14 +38,21 @@ class ThBiometricAttendanceLog(models.Model):
     def action_reprocess(self):
         """
         Chuyển các bản ghi được chọn về trạng thái pending để xử lý lại.
-        Sử dụng khi admin đã sửa lỗi mapping nhân viên/PIN.
         """
+        if not self:
+            return True
+
         self.write({
             'th_state': 'pending',
             'th_error_msg': False,
         })
-        # Lấy các thiết bị liên quan để kích hoạt job xử lý
         device_ids = self.mapped('th_device_id')
+        if not device_ids:
+            device_ids = self.env['th.biometric.device'].search([], limit=1)
         if device_ids:
-            device_ids.action_process_staging_to_attendance()
+            device_ids.action_process_staging_to_attendance(
+                states=['pending'],
+                log_ids=self.ids,
+                force_bypass=True,
+            )
         return True

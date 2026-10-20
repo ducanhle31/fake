@@ -94,7 +94,7 @@ def _th_build_crm_vals(values: dict, env) -> dict:
 
     id_map_by_model = {}
     for model_name, uuid_set in uuids_by_model.items():
-        recs = env[model_name].search([('th_uuid', 'in', list(uuid_set))])
+        recs = env[model_name].sudo().search([('th_uuid', 'in', list(uuid_set))])
         id_map_by_model[model_name] = {rec.th_uuid: rec.id for rec in recs}
 
     # Gán lại giá trị Many2one
@@ -200,6 +200,7 @@ def th_sync_crms(
         is_duplead = bool(new_lead and new_lead.th_is_a_duplicate_opportunity)
         losed_lead_noti,lose_lead_uuid = _th_check_dup_notify_lose_lead(env, new_lead)
 
+        # data response trả ngược về b2b
         res.data.update({
             'is_duplead': is_duplead,
             'msg': _th_check_dup_notify(env, new_lead) if is_duplead and new_lead else '',
@@ -211,6 +212,7 @@ def th_sync_crms(
             'th_partner_name': new_lead.partner_id.name if new_lead else '',
             'lose_lead_uuid': lose_lead_uuid if lose_lead_uuid else '',
             'losed_lead_noti': losed_lead_noti if losed_lead_noti else '',
+            'th_registration_date': new_lead.th_registration_date if new_lead.th_registration_date else '',
         })
 
     return results
@@ -261,15 +263,16 @@ def th_handover_crm(
         _logger.info(f"th_handover_crm: Bắt đầu bàn giao {th_uuid} với dividing_ring {crm_data.th_dividing_ring_id}")
 
         env = fastapi.env
-        crm_lead = env['crm.lead'].search([('th_uuid', '=', th_uuid)], limit=1)
+        crm_lead = env['crm.lead'].sudo().search([('th_uuid', '=', th_uuid)], limit=1)
         if not crm_lead:
             raise HTTPException(status_code=404, detail="Không tìm thấy cơ hội trên Sambala.")
 
         empty_assignment_data = {
             'assigned_user_th_uuid': None,
             'assigned_user_name': None,
+            'assigned_user_email': None,
         }
-        dividing_ring = env['th.dividing.ring'].search(
+        dividing_ring = env['th.dividing.ring'].sudo().search(
             [('th_uuid', '=', crm_data.th_dividing_ring_id)],
             limit=1,
         )
@@ -327,6 +330,7 @@ def th_handover_crm(
         result_data = {
             'assigned_user_th_uuid': assigned_user.th_uuid,
             'assigned_user_name': assigned_user.name,
+            'assigned_user_email': assigned_user.login,
         }
 
         _logger.info(f"th_handover_crm: Hoàn thành bàn giao {th_uuid}")
@@ -372,7 +376,7 @@ def th_proposal_reuse_crm(
     try:
         _logger.info(f"th_proposal_reuse_crm: Bắt đầu đề xuất tái kho {th_uuid}")
 
-        crm_lead = fastapi.env['crm.lead'].search([('th_uuid', '=', th_uuid)], limit=1)
+        crm_lead = fastapi.env['crm.lead'].sudo().search([('th_uuid', '=', th_uuid)], limit=1)
         if not crm_lead:
             raise HTTPException(status_code=404, detail="Không tìm thấy cơ hội trên Sambala.")
 

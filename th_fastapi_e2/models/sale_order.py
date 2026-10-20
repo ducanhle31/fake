@@ -27,13 +27,13 @@ class SaleOrder(models.Model):
         if sale_order.ecm_type == 'vstep':
             th_campaign_id = ref('th_apm.campaign_lead_vstep').id
             th_origin_id = ref('th_setup_parameters.th_origin_vstep').id
-        elif sale_order.ecm_type == 'eielts':
+        elif sale_order.ecm_type in ('eielts', 'ielts'):
             th_campaign_id = ref('th_apm_ielts.campaign_lead_ielts').id
             th_origin_id = ref('th_setup_parameters.th_origin_ielts').id
         elif sale_order.ecm_type == 'hsk':
             th_campaign_id = ref('th_apm_hsk.campaign_lead_hsk').id
             th_origin_id = ref('th_setup_parameters.th_origin_hsk').id
-        elif sale_order.ecm_type == 'ejlpt':
+        elif sale_order.ecm_type in ('ejlpt', 'jlpt'):
             th_campaign_id = ref('th_apm_jlpt.campaign_lead_jlpt').id
             th_origin_id = ref('th_apm_jlpt.th_origin_jlpt').id
         else:
@@ -51,9 +51,6 @@ class SaleOrder(models.Model):
                 'th_product_ids': product_ids,
                 'th_ownership_unit_id': ref('th_setup_parameters.th_aum_ownership_unit').id
             }
-            if is_invoice:
-                # Đánh dấu đơn hàng từ web
-                lead_vals["th_ecommerce_platform"] = True
             apm_lead = env['th.apm'].sudo().with_context(lead_auto=True).create(lead_vals)
             sale_order.th_apm_id = apm_lead.id
             sale_order.th_ownership_unit_id = apm_lead.th_ownership_unit_id
@@ -114,6 +111,113 @@ class SaleOrder(models.Model):
                     "th_vat_payment_method": invoice_info.get("payment_method"),
                 })
         return {"lead_id": apm_lead.id if apm_lead else None}
+
+    def create_lead_account_move_with_invoice(sale_order, res_partner, product_ids, is_invoice, invoice_info, fastapi):
+        """
+        Tạo APM Lead và xác nhận đơn hàng.
+
+        :param sale_order: Đơn hàng vừa tạo (sale.order)
+        :param res_partner: Đối tác (res.partner)
+        :param product_ids: Danh sách ID sản phẩm trong đơn hàng
+        :param is_invoice: Xuất hóa đơn VAT
+        :param invoice_info: Thông tin người dùng nhập để xuất hóa đơn VAT
+        :param fastapi: Instance của FastAPI có chứa Odoo environment
+        """
+        env = fastapi.env
+        ref = env.ref
+        # Tạo APM Lead nếu có trạng thái hợp lệ
+        apm_state = env['th.apm.level'].search([('th_vstep_status', '=', True)], limit=1)
+        apm_lead = None
+
+        if sale_order.ecm_type == 'vstep':
+            th_campaign_id = ref('th_apm.campaign_lead_vstep').id
+            th_origin_id = ref('th_setup_parameters.th_origin_vstep').id
+        elif sale_order.ecm_type in ('eielts', 'ielts'):
+            th_campaign_id = ref('th_apm_ielts.campaign_lead_ielts').id
+            th_origin_id = ref('th_setup_parameters.th_origin_ielts').id
+        elif sale_order.ecm_type == 'hsk':
+            th_campaign_id = ref('th_apm_hsk.campaign_lead_hsk').id
+            th_origin_id = ref('th_setup_parameters.th_origin_hsk').id
+        elif sale_order.ecm_type in ('ejlpt', 'jlpt'):
+            th_campaign_id = ref('th_apm_jlpt.campaign_lead_jlpt').id
+            th_origin_id = ref('th_apm_jlpt.th_origin_jlpt').id
+        else:
+            th_campaign_id = ref('th_apm.campaign_lead_ome').id
+            th_origin_id = ref('th_setup_parameters.th_origin_vmc').id
+
+        if apm_state:
+            apm_lead = env['th.apm'].sudo().with_context(lead_auto=True).create({
+                'th_stage_id': apm_state.id if apm_state else False,
+                'name': 'MỚI',
+                'th_partner_id': res_partner.id,
+                'th_source_group_id': ref('th_apm.e-commerce').id,
+                'th_campaign_id': th_campaign_id,
+                'th_origin_id': th_origin_id,
+                'th_product_ids': product_ids,
+                'th_ownership_unit_id': ref('th_setup_parameters.th_aum_ownership_unit').id,
+                "th_is_web_order": True
+            })
+            sale_order.th_apm_id = apm_lead.id
+            sale_order.th_ownership_unit_id = apm_lead.th_ownership_unit_id
+            # Liên kết Lead với đơn hàng
+        # Ghi nhận thông tin hóa đơn vào Sale Order trước khi confirm để copy sang Invoice
+        if is_invoice and invoice_info:
+            vat_type = invoice_info.get("vat_type")
+            sale_order_vals = {
+                'th_request_invoice': True,
+                'th_mail_invoice': True,
+                'th_vat_type': vat_type,
+                'th_buyer_name': invoice_info.get("buyer_name"),
+                'th_invoice_email': invoice_info.get("invoice_email"),
+                'th_phone_number': invoice_info.get("phone_number"),
+                'th_vat_payment_method': invoice_info.get("payment_method"),
+            }
+            if vat_type == "personal":
+                sale_order_vals.update({
+                    'th_personal_address': invoice_info.get("personal_address"),
+                    'th_citizen_id': invoice_info.get("citizen_id") or invoice_info.get("personal_cccd"),
+                })
+            elif vat_type == "company":
+                sale_order_vals.update({
+                    'th_company_name': invoice_info.get("company_name"),
+                    'th_company_address': invoice_info.get("company_address"),
+                    'th_vat_number': invoice_info.get("tax_code") or invoice_info.get("company_tax"),
+                    'th_budget_unit_code': invoice_info.get("budget_relation_code"),
+                })
+            sale_order.write(sale_order_vals)
+
+        # Xác nhận đơn hàng
+        sale_order.action_confirm()
+
+        # Trường hợp có thông tin xuất hóa đơn
+        if is_invoice and invoice_info and sale_order.invoice_ids:
+            vat_type = invoice_info.get("vat_type")
+            if vat_type == "personal":
+                sale_order.invoice_ids.write({
+                    "th_invoice_type": "personal_invoice",
+                    "th_personal_cccd": invoice_info.get("citizen_id") or invoice_info.get("personal_cccd"),
+                    "th_personal_address": invoice_info.get("personal_address"),
+                    "th_buyer_name": invoice_info.get("buyer_name"),
+                    "th_invoice_email": invoice_info.get("invoice_email"),
+                    "th_phone_number": invoice_info.get("phone_number"),
+                    "th_vat_payment_method": invoice_info.get("payment_method"),
+                })
+            elif vat_type == "company":
+                sale_order.invoice_ids.write({
+                    "th_invoice_type": "company_invoice",
+                    "th_company_name": invoice_info.get("company_name"),
+                    "th_company_address": invoice_info.get("company_address"),
+                    "th_company_tax": invoice_info.get("tax_code") or invoice_info.get("company_tax"),
+                    "th_vat_number": invoice_info.get("tax_code") or invoice_info.get("company_tax"),
+                    "th_budget_unit_code": invoice_info.get("budget_relation_code"),
+                    "th_buyer_name": invoice_info.get("buyer_name"),
+                    "th_invoice_email": invoice_info.get("invoice_email"),
+                    "th_phone_number": invoice_info.get("phone_number"),
+                    "th_vat_payment_method": invoice_info.get("payment_method"),
+                })
+
+        return {"lead_id": apm_lead.id if apm_lead else None}
+
     def _log_api(self, state, description, input_data, function_name):
         self.env['th.log.api'].create({
             'state': state,
@@ -130,7 +234,7 @@ class SaleOrder(models.Model):
         res = super(SaleOrder, self).write(vals)
         if self.env.context.get('th_sync'):
             return res
-        
+
         e2_trigger_fields = {'th_status', 'th_ecm_state', 'state', 'order_line', 'th_cohort_id', 'th_cohort_class_id'}
         if not any(k in vals for k in e2_trigger_fields):
             return res
@@ -143,6 +247,7 @@ class SaleOrder(models.Model):
         origin_eielts = self.env.ref('th_setup_parameters.th_origin_ielts').id
         origin_hsk = self.env.ref('th_setup_parameters.th_origin_hsk').id
         origin_jlpt = self.env.ref('th_apm_jlpt.th_origin_jlpt').id
+        origin_ome_care = getattr(self.env.ref('th_apm_ome.th_origin_ome_care', raise_if_not_found=False), 'id', None)
 
         for rec in self:
             is_vmc = rec.th_origin_id.id == origin_vmc
@@ -150,12 +255,16 @@ class SaleOrder(models.Model):
             is_eielts = rec.th_origin_id.id == origin_eielts
             is_hsk = rec.th_origin_id.id == origin_hsk
             is_jlpt = rec.th_origin_id.id == origin_jlpt
-            
-            # Cập nhật trạng thái đơn hàng 
-            if ((th_status and th_status != 'draft' and rec.th_order_vmc_id and not test_import and (is_vmc or is_vstep or is_eielts or is_hsk or is_jlpt))
-                    or (rec.ecm_type == 'ecm_ome' and vals.get('th_ecm_state'))):
+            is_ome_care = bool(origin_ome_care and rec.th_origin_id.id == origin_ome_care)
+            is_sync_origin = is_vmc or is_vstep or is_eielts or is_hsk or is_jlpt or is_ome_care
+
+            # Cập nhật trạng thái đơn hàng
+            if ((th_status and th_status != 'draft' and rec.ecm_type != 'ecm_ome'  and rec.th_order_vmc_id and not test_import and is_sync_origin)
+                    or (vals.get('state') == 'cancel' and rec.th_order_vmc_id and not test_import and is_sync_origin)):
                 rec.th_update_status_sale_order()
-            
+            elif rec.ecm_type == 'ecm_ome' and vals.get('th_ecm_state'):
+                if th_status == 'completed' or th_status == 'canceled':
+                    rec.th_update_status_sale_order()
             # Logic VMC
             if rec.state == 'sale' and rec.order_line and rec.th_apm_id and not rec.th_order_vmc_id and not rec.th_is_a_simple_lesson and not test_import and is_vmc:
                 if rec.th_apm_id.th_ecommerce_platform and not rec.th_order_vmc_id and rec.th_updated:
@@ -207,7 +316,15 @@ class SaleOrder(models.Model):
 
         # Chuẩn bị dữ liệu order_type cho các dòng sản phẩm: vmc, vstep, eielts, hsk
         if rec.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vmc').id:
-            order_type = "vmc"
+            is_combo = any(
+                getattr(line.product_id, 'th_type_product_vstep', None) in ('combo', 'combo_service') or
+                getattr(line.product_id, 'is_combo', False)
+                for line in rec.order_line
+            )
+            if rec.th_cohort_id or is_combo:
+                order_type = "ecm_ome_care"
+            else:
+                order_type = "vmc"
         elif rec.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vstep').id:
             order_type = "vstep"
             company_sambala = rec.th_apm_company_id
@@ -361,6 +478,8 @@ class SaleOrder(models.Model):
             else:
                 order_type = "unknown"
 
+            
+            # status = "cancel" if rec.th_status in ('canceled', 'cancel') or rec.state == 'cancel' else rec.th_status
             data = {
                 "order_type": order_type,
                 "status": rec.th_status,
@@ -369,6 +488,16 @@ class SaleOrder(models.Model):
             
             if rec.ecm_type == "ecm_ome":
                 data["ecm_state"] = rec.th_ecm_state
+
+            if not th_api:
+                msg = "Không tìm thấy cấu hình API server đang hoạt động."
+                self._log_api('error', msg, data, 'th_update_status_sale_order')
+                continue
+
+            if not rec.th_order_vmc_id:
+                continue
+
+            url = f"{th_api.th_url_api}{th_api.th_api_root}/order/update_status/{rec.id}"
 
             try:
                 response = requests.put(url, headers=headers, data=json.dumps(data))
@@ -488,7 +617,9 @@ class SaleOrder(models.Model):
         try:
             # Chuẩn bị dữ liệu cập nhật
             update_vals = {}
-
+            if state_data.ecm_state and state_data.ecm_state == 'cancelled':
+                update_vals['state'] = 'cancel'
+                update_vals['th_status'] = 'canceled'
             # Cập nhật trạng thái ECM (pending_payment, paid, processing, shipped, delivered, cancelled)
             if state_data.ecm_state:
                 update_vals['th_ecm_state'] = state_data.ecm_state

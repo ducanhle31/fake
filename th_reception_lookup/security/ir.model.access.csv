@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_customer_lookup_wizard_reception,th.customer.lookup.wizard.reception,model_th_customer_lookup_wizard,group_reception_user,1,1,1,1
+access_th_customer_lookup_unified_line_reception,th.customer.lookup.unified.line.reception,model_th_customer_lookup_unified_line,group_reception_user,1,1,1,1
+access_th_customer_lookup_crm_line_reception,th.customer.lookup.crm.line.reception,model_th_customer_lookup_crm_line,group_reception_user,1,1,1,1
+access_th_customer_lookup_apm_line_reception,th.customer.lookup.apm.line.reception,model_th_customer_lookup_apm_line,group_reception_user,1,1,1,1
+access_th_customer_lookup_srm_line_reception,th.customer.lookup.srm.line.reception,model_th_customer_lookup_srm_line,group_reception_user,1,1,1,1
+access_th_customer_lookup_wizard_admin,th.customer.lookup.wizard.admin,model_th_customer_lookup_wizard,base.group_system,1,1,1,1
+access_th_customer_lookup_unified_line_admin,th.customer.lookup.unified.line.admin,model_th_customer_lookup_unified_line,base.group_system,1,1,1,1
+access_th_customer_lookup_crm_line_admin,th.customer.lookup.crm.line.admin,model_th_customer_lookup_crm_line,base.group_system,1,1,1,1
+access_th_customer_lookup_apm_line_admin,th.customer.lookup.apm.line.admin,model_th_customer_lookup_apm_line,base.group_system,1,1,1,1
+access_th_customer_lookup_srm_line_admin,th.customer.lookup.srm.line.admin,model_th_customer_lookup_srm_line,base.group_system,1,1,1,1

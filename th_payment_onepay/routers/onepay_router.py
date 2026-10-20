@@ -5,6 +5,7 @@ from fastapi import Depends, HTTPException, APIRouter, Request
 from ...th_fastapi.dependencies import basic_auth_user
 from ..services.th_onepay_client import ThOnePayAPIClient
 from ..schemas import OnePayIPN
+from odoo.addons.th_payment_integration.utils import get_transaction_processing_url
 import re
 import logging
 
@@ -71,8 +72,8 @@ async def onepay_ipn(
             "raw_data": payload,
         }
 
-        # URL của Odoo để xử lý transaction
-        api_url = f"{fastapi.env['ir.config_parameter'].sudo().get_param('web.base.url')}/transaction/processing"
+        # URL để xử lý giao dịch.
+        api_url = get_transaction_processing_url(fastapi.env)
 
         # Gửi dữ liệu đến Odoo
         resp = requests.post(api_url, json=result_payload, timeout=60)

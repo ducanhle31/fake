@@ -57,25 +57,59 @@ class AdmissionDecision(models.Model):
             if not rec.th_attachment_id:
                 raise ValidationError(_('Cần thiết lập danh sách trúng tuyển!'))
 
-            # Đọc Excel
+            # 1. Đọc Excel
             wb = xlrd.open_workbook(file_contents=base64.decodebytes(rec.th_attachment_id))
             sheet = wb.sheet_by_index(0)
+            if sheet.nrows <= 1:
+                raise ValidationError(_('File Excel danh sách trúng tuyển không có dữ liệu!'))
 
-            # Tạo dict map
+            # 2. Tự động nhận diện index cột từ dòng tiêu đề (Header dòng 0)
+            headers = [str(cell).strip().lower() for cell in sheet.row_values(0)]
+            col_lead = 0
+            col_student_code = 10
+            col_class_detail = 11
+            col_class = 13
+            col_decision = 14
+
+            for idx, h in enumerate(headers):
+                if 'cơ hội' in h:
+                    col_lead = idx
+                elif 'mã sv' in h or 'mã sinh viên' in h:
+                    col_student_code = idx
+                elif h == 'lớp' or 'chuyên ngành' in h:
+                    col_class_detail = idx
+                elif 'khóa' in h:
+                    col_class = idx
+                elif 'trúng' in h:
+                    col_decision = idx
+
+            # 3. Tạo dict map dữ liệu an toàn
             data_map = {}
             for i in range(1, sheet.nrows):
                 row = sheet.row_values(i)
-                lead_code = str(row[0])
+                if not row or not any(row):
+                    continue
+                lead_code = str(row[col_lead]).strip().split('.')[0] if len(row) > col_lead and row[col_lead] else ''
+                if not lead_code:
+                    continue
+
+                student_code = str(row[col_student_code]).strip().split('.')[0] if len(row) > col_student_code and row[col_student_code] != '' else False
+                class_detail = str(row[col_class_detail]).strip() if len(row) > col_class_detail and row[col_class_detail] != '' else False
+                class_name = str(row[col_class]).strip() if len(row) > col_class and row[col_class] != '' else False
+                decision_val = str(row[col_decision]).strip() if len(row) > col_decision and row[col_decision] != '' else ''
+
                 data_map[lead_code] = {
-                    'th_class': str(row[11]),
-                    'th_class_detail': str(row[9]),
-                    'th_decision': str(row[14]),
-                    'th_student_code': str(row[8]).split('.')[0]
+                    'th_student_code': student_code,      # Mã SV (Cột 10)
+                    'th_class_detail': class_detail,      # Lớp chuyên ngành (Cột 11)
+                    'th_class': class_name,               # Khóa (Cột 13)
+                    'th_decision': decision_val,          # Trúng (Cột 14)
                 }
 
             lead_codes = list(data_map.keys())
+            if not lead_codes:
+                raise ValidationError(_('Không tìm thấy mã cơ hội hợp lệ trong file Excel!'))
 
-            # lấy toàn bộ lead 1 lần
+            # 4. Tìm kiếm các cơ hội cần cập nhật
             leads = self.env['crm.lead'].sudo().search([
                 ('name_id_sequence', 'in', lead_codes),
                 ('th_origin_id', '=', rec.th_origin_id.id),
@@ -83,15 +117,38 @@ class AdmissionDecision(models.Model):
                 ('th_admission_list_id', 'in', rec.th_admission_list_id.ids)
             ])
 
-            # Tạo danh sách các dict cập nhật
-            values_list = []
+            if not leads:
+                raise ValidationError(_(
+                    'Không tìm thấy cơ hội nào phù hợp!\n'
+                    'Vui lòng kiểm tra lại: \n'
+                    '1. Mã cơ hội trong file Excel có đúng với cơ hội thuộc Đợt xét tuyển đã chọn không.\n'
+                    '2. Các cơ hội đã hoàn thành bước Xét tuyển (chờ xét tuyển) chưa.'
+                ))
+
+            # 5. KHÓA DÒNG (SELECT FOR UPDATE) - CHỐNG LỖI CONCURRENT UPDATE
+            self.env.cr.execute(
+                "SELECT id FROM crm_lead WHERE id IN %s FOR UPDATE",
+                (tuple(leads.ids),)
+            )
+            if rec.th_admission_list_id:
+                self.env.cr.execute(
+                    "SELECT id FROM th_admission_list WHERE id IN %s FOR UPDATE",
+                    (tuple(rec.th_admission_list_id.ids),)
+                )
+
+            # 6. Cập nhật dữ liệu cho từng lead
+            lead_context = {
+                'tracking_disable': True,
+                'mail_create_nosubscribe': True,
+                'mail_post_autofollow': False,
+            }
+
             for lead in leads:
                 data = data_map.get(lead.name_id_sequence)
                 if not data:
                     continue
                 th_admission_status = False if data['th_decision'] else 'fail'
-                values_list.append({
-                    'id': lead.id,
+                vals = {
                     'th_admission_decision': False if th_admission_status else True,
                     'th_decision_id': rec.id,
                     'th_student_code': data['th_student_code'] or False,
@@ -99,79 +156,14 @@ class AdmissionDecision(models.Model):
                     'th_class_detail': data['th_class_detail'] or False,
                     'th_admission_status': th_admission_status,
                     'th_acceptance': rec.name or False
-                })
+                }
+                lead.with_context(**lead_context).write(vals)
 
-            # update batch
-            # (Không for từng lead nữa)
-            if values_list:
-                for vals in values_list:
-                    lead_id = vals.pop('id')
-                    leads.browse(lead_id).sudo().write(vals)
-
-            # Update admission list
+            # 7. Cập nhật danh sách xét tuyển & Trạng thái quyết định
             rec.th_admission_list_id.write({'th_settlement': True})
-
-            # Set state
             rec.state = 'complete'
 
         return True
-        for rec in self:
-            if not rec.th_attachment_id:
-                raise ValidationError(_('Cần thiết lập danh sách trúng tuyển!'))
-            else:
-                wb = xlrd.open_workbook(file_contents=base64.decodebytes(rec.th_attachment_id))
-                sheet = wb.sheet_by_index(0)
-                for i in range(1, sheet.nrows):
-                    row = sheet.row_values(i)
-                    th_lead_code = str(row[0])
-                    th_class = str(row[11])
-                    th_class_detail = str(row[9])
-                    th_student_code = str(row[8]).split('.')[0]
-                    # try:
-                    #     th_student_code_check = float(str(row[1]))
-                    #     if th_student_code_check:
-                    #         th_student_code = int(th_student_code_check)
-                    # except ValueError:
-                    #     pass
-
-                    # if row[11] and row[12]:
-                    #     email = str(row[11])
-                    #     phone_str = str(row[12])
-                    #     phone = phone_str.split('.')[0]
-                    #     partner = self.env['res.partner'].search(['|', '|',
-                    #                                               ('phone', '=',phone),
-                    #                                               ('th_phone2', '=', phone),
-                    #                                               ('email', '=', email)], limit=1)
-                    # elif row[11] and not row[12]:
-                    #     email = str(row[11])
-                    #     partner = self.env['res.partner'].search([('email', '=', email)], limit=1)
-                    # elif not row[11] and row[12]:
-                    #     phone_str = str(row[12])
-                    #     phone = phone_str.split('.')[0]
-                    #     partner = self.env['res.partner'].search(
-                    #         ['|', ('phone', '=', phone), ('th_phone2', '=', phone)], limit=1)
-                    # elif not row[11] and not row[12]:
-                    #     continue
-                    crm_lead_id = self.env['crm.lead'].sudo().search(
-                        [('name_id_sequence', '=', th_lead_code), ('th_origin_id', '=', rec.th_origin_id.id),
-                         ('th_check_admission', '=', True), ('th_admission_list_id', 'in', rec.th_admission_list_id.ids)])
-                    if crm_lead_id:
-                        for lead in crm_lead_id:
-                            lead.sudo().write({'th_admission_decision': True,
-                                       'th_decision_id': rec.id,
-                                        'th_student_code': th_student_code if th_student_code else False,
-                                        'th_class': th_class if th_class else False,
-                                        'th_class_detail': th_class_detail if th_class_detail else False,
-                                        'th_acceptance': rec.name if rec.name else False})
-                            # if lead.th_student_profile_id:
-                            #     lead.th_student_profile_id.sudo().write({'th_decision_name': rec.name,
-                            #                'th_decision_date': rec.th_decision_date,
-                            #                'th_student_code': row[8] if row[8] else False,})
-                th_admission_list_id = self.env['th.admission.list'].search([('id', 'in', rec.th_admission_list_id.ids)])
-                for rec1 in th_admission_list_id:
-                    rec1.sudo().write({'th_settlement': True})
-            rec.state = 'complete'
-
     def action_open_crm_lead(self):
         action = self.env['ir.actions.act_window']._for_xml_id('th_crm.crm_lead_view_act')
         lead_lists = self.env['crm.lead'].search(

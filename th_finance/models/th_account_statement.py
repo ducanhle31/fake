@@ -22,6 +22,14 @@ class ThAccountStatement(models.Model):
     th_account_invoice_ids = fields.Many2many(comodel_name="account.move", string="Hóa đơn", tracking=True)
     th_note = fields.Text(string="Ghi chú", tracking=True)
     th_receipt_number = fields.Integer(string="Số phiếu thu", default=0, tracking=True)
+    # Đơn vị sử dụng - lấy theo sổ nhật ký để phân tách sao kê theo đơn vị trưởng
+    th_origin_id = fields.Many2one(
+        comodel_name='th.origin',
+        string='Đơn vị',
+        related='th_account_journal_id.th_origin_id',
+        store=True,
+        index=True,
+    )
     state = fields.Selection(
         selection=[
             ("draft","Nháp"),

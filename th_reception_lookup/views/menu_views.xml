@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_th_reception_lookup_root"
+              name="Tìm Kiếm Khách Hàng"
+              sequence="15"
+              web_icon="th_reception_lookup,static/description/icon.png"/>
+
+    <menuitem id="menu_th_reception_lookup_action"
+              name="Tìm Kiếm Khách Hàng"
+              parent="menu_th_reception_lookup_root"
+              action="action_th_customer_lookup_wizard"
+              sequence="1"/>
+</odoo>

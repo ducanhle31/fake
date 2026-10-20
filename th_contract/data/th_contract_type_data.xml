@@ -5,12 +5,7 @@
             <field name="name">Hợp đồng thử việc</field>
             <field name="sequence">1</field>
         </record>
-
-        <record id="th_contract_type_internship" model="hr.contract.type">
-            <field name="name">Hợp đồng thực tập</field>
-            <field name="sequence">1</field>
-        </record>
-
+        
         <record id="th_contract_type_first" model="hr.contract.type">
             <field name="name">Hợp đồng lần 1</field>
             <field name="sequence">2</field>

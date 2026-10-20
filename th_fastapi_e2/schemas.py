@@ -238,3 +238,17 @@ class ChangeTicketRequest(BaseModel):
     image: Optional[List[FileAttachment]] = Field(default=[], description="Danh sách ảnh đính kèm")
     video: Optional[List[FileAttachment]] = Field(default=[], description="Danh sách video đính kèm")
     request_date: Optional[date] = None
+
+
+# ===== SCHEMAS CHO TIẾP NHẬN CCCD =====
+class CitizenIdentityCardRequest(BaseModel):
+    """Schema cho request tiếp nhận thông tin và hình ảnh CCCD từ OM'E"""
+    cccd_id: str = Field(..., description="Số CCCD")
+    full_name: str = Field(..., description="Họ và tên")
+    date_of_birth: Union[date, str] = Field(..., description="Ngày sinh (định dạng YYYY-MM-DD)")
+    sex: str = Field(..., description="Giới tính (nam/nữ)")
+    front_image: Union[FileAttachment, str] = Field(..., description="Ảnh mặt trước CCCD (FileAttachment hoặc chuỗi Base64)")
+    back_image: Union[FileAttachment, str] = Field(..., description="Ảnh mặt sau CCCD (FileAttachment hoặc chuỗi Base64)")
+    phone: Optional[str] = Field(default=None, description="Số điện thoại khách hàng")
+    email: Optional[str] = Field(default=None, description="Email khách hàng")
+

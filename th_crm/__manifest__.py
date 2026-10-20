@@ -4,7 +4,7 @@
     'summary': 'ABS CRM',
     'category': 'AUM Business System/ CRM',
     'website': 'https://aum.edu.vn/',
-    'version': '16.1.16072026',
+    'version': '16.1.20261015',
     'license': 'LGPL-3',
     'depends': [
         'base',

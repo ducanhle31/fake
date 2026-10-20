@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="module_category_reception_lookup" model="ir.module.category">
+            <field name="name">Tra cứu Lễ tân / HCNS</field>
+            <field name="description">Phân quyền tra cứu thông tin khách hàng dành cho Bộ phận Lễ tân / HCNS</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="group_reception_user" model="res.groups">
+            <field name="name">Nhân viên Lễ tân / HCNS</field>
+            <field name="category_id" ref="module_category_reception_lookup"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Nhân viên Lễ tân / HCNS có quyền tra cứu thông tin khách hàng qua Số điện thoại.</field>
+        </record>
+    </data>
+</odoo>

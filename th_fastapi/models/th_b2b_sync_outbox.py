@@ -1,5 +1,8 @@
 import json
 import logging
+import psycopg2
+from ..sync_response import classify_response
+from odoo.addons.queue_job.exception import RetryableJobError
 from datetime import timedelta
 from urllib.parse import urlparse
 
@@ -137,6 +140,11 @@ class ThB2BSyncOutbox(models.Model):
         if not record or 'th_b2b_sync_state' not in record._fields:
             return
 
+        if state == 'done' and self.search_count([
+            ('model_name', '=', self.model_name), ('res_id', '=', self.res_id),
+            ('id', '!=', self.id), ('th_state', 'not in', ('done', 'canceled')),
+        ]):
+            return
         values = {'th_b2b_sync_state': state}
         if state in ('done', 'manual') and 'th_b2b_sync_next_retry_at' in record._fields:
             values['th_b2b_sync_next_retry_at'] = False
@@ -348,7 +356,7 @@ class ThB2BSyncOutbox(models.Model):
 
             dedupe_key = f"{rec._name}:{rec.id}:{operation}:{url or ''}"
             self.th_upsert_event({
-                'th_source': 'realtime',
+                'th_source': 'legacy' if self.env.context.get('th_legacy_sync') else 'realtime',
                 'th_state': 'pending',
                 'th_operation': operation,
                 'model_name': rec._name,
@@ -363,8 +371,8 @@ class ThB2BSyncOutbox(models.Model):
             })
 
             # Phản ánh trạng thái retry về bản ghi nguồn nếu có field sync state
-            if 'th_b2b_sync_state' in rec._fields:
-                rec.with_context(th_sync=True).write({'th_b2b_sync_state': 'retry'})
+        if records and 'th_b2b_sync_state' in records._fields:
+            records.with_context(th_sync=True).write({'th_b2b_sync_state': 'retry'})
 
     def _th_extract_record_payload(self, rec, payload, method, url):
         """Trích xuất payload riêng cho từng bản ghi trong batch.
@@ -414,10 +422,23 @@ class ThB2BSyncOutbox(models.Model):
         model = self.env[self.model_name]
         method = (self.th_operation or '').upper()
         payload = self._th_parse_payload()
+        # Khi retry dữ liệu cũ phải gửi dữ liệu mới nhất, tránh dùng payload lỗi cũ
+        # ghi đè lên dữ liệu mới hơn ở B2B.
+        source = model.browse(self.res_id).exists() if self.res_id else model.browse()
+        source._th_lock_sync_records()
+        if (self.th_source == 'legacy' and method == 'POST') or (
+                self.model_name == 'crm.lead' and method in ('POST', 'PUT')):
+            if not source:
+                self.write({'th_state': 'canceled'})
+                return
+            builder = model._th_get_cron_sync_builder()
+            payload = builder(source) if builder else payload
+            if not payload:
+                raise ValidationError('Không thể tạo payload mới nhất để retry dữ liệu cũ.')
         th_api, headers = model._th_get_api_config(th_type=self.api_type)
 
         # Replay đúng URL + method đã lưu, dùng th_skip_outbox_enqueue để tránh vòng lặp
-        model.with_context(
+        response = model.with_context(
             th_outbox_replay=True,
             th_skip_outbox_enqueue=True,
         )._th_call_api(
@@ -428,6 +449,12 @@ class ThB2BSyncOutbox(models.Model):
             headers,
             timeout=300,
         )
+
+        payloads = payload if isinstance(payload, list) else [payload]
+        errors = classify_response(payloads, response, require_uuid=self.model_name == 'crm.lead')
+        failures = [error for error in errors if error is not None]
+        if failures:
+            raise ValidationError('; '.join(dict.fromkeys(failures)))
 
         self.write({
             'th_state': 'done',
@@ -465,8 +492,11 @@ class ThB2BSyncOutbox(models.Model):
 
     @api.model
     def th_job_process_outbox_batch(self, event_ids):
-        """Queue job: xử lý một batch outbox events."""
+        """Queue job: xử lý một lô sự kiện outbox."""
         events = self.browse(event_ids).exists()
+        if len(events) > 1:
+            self._th_enqueue_event_jobs(events)
+            return True
         if not events:
             return True
 
@@ -475,45 +505,52 @@ class ThB2BSyncOutbox(models.Model):
                 continue
 
             try:
-                event._th_process_one_event()
+                with self.env.cr.savepoint():
+                    event._th_process_one_event()
+            except (psycopg2.Error, RetryableJobError):
+                raise
             except Exception as error:
                 event._th_mark_event_retry_or_manual(str(error))
 
         return True
 
-    def th_action_run_now(self):
-        """Action thủ công: chạy ngay các events outbox được chọn trên list view."""
-        events = self.exists()
-        if not events:
-            return True
-
-        success_count = 0
-        fail_count = 0
-
+    def _th_enqueue_event_jobs(self, events):
         for event in events:
-            if event.th_state in ('done', 'canceled'):
-                continue
+            self.with_delay(
+                channel=self._TH_OUTBOX_JOB_CHANNEL,
+                priority=self._TH_OUTBOX_JOB_PRIORITY,
+                max_retries=self._TH_OUTBOX_JOB_MAX_RETRIES,
+                identity_key='b2b-outbox:%s' % event.id,
+                description='B2B outbox event %s' % event.id,
+            ).th_job_process_outbox_batch([event.id])
 
-            try:
-                if event.th_state != 'processing':
-                    event.write({'th_state': 'processing'})
-                event._th_process_one_event()
-                success_count += 1
-            except Exception as error:
-                event._th_mark_event_retry_or_manual(str(error))
-                fail_count += 1
-
-        message = (
-            f"Đã xử lý ngay {success_count} sự kiện thành công"
-            f"{f', {fail_count} sự kiện lỗi' if fail_count else ''}."
+    def _th_claim_events(self, events, allow_manual=False):
+        """Chỉ nhận sự kiện chưa bị khóa trước khi worker thực hiện gọi HTTP."""
+        if not events:
+            return events
+        states = ['pending', 'retry', 'queued']
+        if allow_manual:
+            states.append('manual')
+        self.env.cr.execute(
+            "SELECT id FROM th_b2b_sync_outbox WHERE id = ANY(%s) "
+            "AND th_state = ANY(%s) "
+            "ORDER BY id FOR UPDATE SKIP LOCKED",
+            [events.ids, states],
         )
+        claimed = self.browse([row[0] for row in self.env.cr.fetchall()])
+        claimed.write({'th_state': 'processing'})
+        return claimed
+
+    def th_action_run_now(self):
+        events = self._th_claim_events(self.exists(), allow_manual=True)
+        self._th_enqueue_event_jobs(events)
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',
             'params': {
                 'title': 'B2B Sync Outbox',
-                'message': message,
-                'type': 'warning' if fail_count else 'success',
+                'message': 'Đã đưa %s sự kiện vào hàng đợi xử lý nền.' % len(events),
+                'type': 'info',
                 'sticky': False,
             },
         }
@@ -545,15 +582,10 @@ class ThB2BSyncOutbox(models.Model):
                 break
 
             # Đánh dấu processing để tránh bị enqueue trùng ở lần cron kế tiếp
-            events.write({'th_state': 'processing'})
-
-            description = f"Outbox retry batch ({len(events)} events)"
-            self.with_delay(
-                channel=self._TH_OUTBOX_JOB_CHANNEL,
-                priority=self._TH_OUTBOX_JOB_PRIORITY,
-                max_retries=self._TH_OUTBOX_JOB_MAX_RETRIES,
-                description=description,
-            ).th_job_process_outbox_batch(events.ids)
+            events = self._th_claim_events(events)
+            if not events:
+                break
+            self._th_enqueue_event_jobs(events)
 
             total_enqueued += len(events)
             total_batches += 1
@@ -592,15 +624,10 @@ class ThB2BSyncOutbox(models.Model):
                 break
 
             # Đánh dấu processing để tránh bị enqueue trùng ở lần cron kế tiếp
-            events.write({'th_state': 'processing'})
-
-            description = f"Outbox queued batch ({len(events)} events)"
-            self.with_delay(
-                channel=self._TH_OUTBOX_JOB_CHANNEL,
-                priority=self._TH_OUTBOX_JOB_PRIORITY,
-                max_retries=self._TH_OUTBOX_JOB_MAX_RETRIES,
-                description=description,
-            ).th_job_process_outbox_batch(events.ids)
+            events = self._th_claim_events(events)
+            if not events:
+                break
+            self._th_enqueue_event_jobs(events)
 
             total_enqueued += len(events)
             total_batches += 1

@@ -143,6 +143,44 @@
                 <page name="th_description_page" string="Mô tả">
                     <field name="th_description" nolabel="1"/>
                 </page>
+                <page name="th_cccd_verification_page" string="Xác thực CCCD" attrs="{'invisible': [('th_cccd_status', '=', False), ('th_cccd_front_img', '=', False), ('th_cccd_back_img', '=', False)]}">
+                    <group>
+                        <group string="Trạng thái &amp; Lý do">
+                            <field name="th_cccd_status" widget="badge" decoration-warning="th_cccd_status == 'pending'" decoration-success="th_cccd_status == 'approved'" decoration-danger="th_cccd_status == 'rejected'"/>
+                            <field name="th_cccd_reject_reason" attrs="{'invisible': [('th_cccd_status', '!=', 'rejected')]}"/>
+                        </group>
+                    </group>
+                    <div class="row g-4 my-2 px-2 th_cccd_image_container">
+                        <div class="col-12 col-lg-6">
+                            <div class="card h-100 shadow-sm border">
+                                <div class="card-header bg-light py-2 text-center border-bottom">
+                                    <h6 class="mb-0 fw-bold text-dark text-uppercase">
+                                        <i class="fa fa-id-card-o text-primary me-2"/> Ảnh mặt trước CCCD
+                                    </h6>
+                                </div>
+                                <div class="card-body p-3 d-flex flex-column align-items-center justify-content-center bg-white" style="min-height: 340px;">
+                                    <field name="th_cccd_front_img" widget="image" nolabel="1" readonly="1"
+                                           options="{'zoom': true, 'preview_image': 'th_cccd_front_img', 'size': [900, 600]}"
+                                           class="d-block w-100 text-center"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <div class="card h-100 shadow-sm border">
+                                <div class="card-header bg-light py-2 text-center border-bottom">
+                                    <h6 class="mb-0 fw-bold text-dark text-uppercase">
+                                        <i class="fa fa-id-card-o text-primary me-2"/> Ảnh mặt sau CCCD
+                                    </h6>
+                                </div>
+                                <div class="card-body p-3 d-flex flex-column align-items-center justify-content-center bg-white" style="min-height: 340px;">
+                                    <field name="th_cccd_back_img" widget="image" nolabel="1" readonly="1"
+                                           options="{'zoom': true, 'preview_image': 'th_cccd_back_img', 'size': [900, 600]}"
+                                           class="d-block w-100 text-center"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </page>
             </xpath>
         </field>
     </record>

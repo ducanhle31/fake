@@ -32,8 +32,21 @@ class SaleOrder(models.Model):
         env = fastapi.env
         ref = env.ref
         # Tạo APM Lead nếu có trạng thái hợp lệ
-        apm_state = env['th.apm.level'].search([('th_vstep_status', '=', True)], limit=1)
-        apm_lead = None
+        if sale_order.ecm_type == 'vstep':
+            th_campaign_id = ref('th_apm.campaign_lead_vstep').id
+            th_origin_id = ref('th_setup_parameters.th_origin_vstep').id
+        elif sale_order.ecm_type in ('eielts', 'ielts'):
+            th_campaign_id = ref('th_apm_ielts.campaign_lead_ielts').id
+            th_origin_id = ref('th_setup_parameters.th_origin_ielts').id
+        elif sale_order.ecm_type == 'hsk':
+            th_campaign_id = ref('th_apm_hsk.campaign_lead_hsk').id
+            th_origin_id = ref('th_setup_parameters.th_origin_hsk').id
+        elif sale_order.ecm_type in ('ejlpt', 'jlpt'):
+            th_campaign_id = ref('th_apm_jlpt.campaign_lead_jlpt').id
+            th_origin_id = ref('th_apm_jlpt.th_origin_jlpt').id
+        else:
+            th_campaign_id = ref('th_apm.campaign_lead_ome').id
+            th_origin_id = ref('th_setup_parameters.th_origin_vmc').id
 
         if apm_state:
             apm_lead = env['th.apm'].sudo().with_context(lead_auto=True).create({
@@ -41,8 +54,8 @@ class SaleOrder(models.Model):
                 'name': 'MỚI',
                 'th_partner_id': res_partner.id,
                 'th_source_group_id': ref('th_apm.e-commerce').id,
-                'th_campaign_id':  ref('th_apm.campaign_lead_vstep').id if sale_order.ecm_type == 'vstep' else ref('th_apm.campaign_lead_ome').id,
-                'th_origin_id': ref('th_setup_parameters.th_origin_vstep').id if sale_order.ecm_type == 'vstep' else ref('th_setup_parameters.th_origin_vmc').id,
+                'th_campaign_id': th_campaign_id,
+                'th_origin_id': th_origin_id,
                 'th_product_ids': product_ids,
                 'th_ownership_unit_id': ref('th_setup_parameters.th_aum_ownership_unit').id
             })

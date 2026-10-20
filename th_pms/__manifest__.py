@@ -5,7 +5,7 @@
     'summary': 'Hồ sơ',
     'category': 'AUM Business System/ Hồ sơ',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.07072026',
+    'version': '16.0.20260824',
     'license': 'LGPL-3',
     'depends': [
             'base',

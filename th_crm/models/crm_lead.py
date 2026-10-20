@@ -261,6 +261,14 @@ class CrmLead(models.Model):
     th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
     th_developer_source = fields.Char(string="Nguồn người phát triển")
     th_c0_date = fields.Date(string="Ngày lên C0")
+    th_proposal_reuse = fields.Boolean(string="Đề xuất tái kho", copy=False, default=False,
+                                       help="Đánh dấu cơ hội được đề xuất tái kho từ đối tác")
+    th_proposal_state = fields.Selection(
+        selection=[('pending', 'Chờ duyệt'), ('approved', 'Đã duyệt'), ('rejected', 'Từ chối')],
+        string="Trạng thái đề xuất",
+        copy=False,
+        default='pending'
+    )
 
     th_is_invalid_phone = fields.Boolean(string='Số điện thoại không hợp lệ', default=False)
 
@@ -457,13 +465,24 @@ class CrmLead(models.Model):
 
     def action_lead_reuse(self):
         view_id = self.env.ref('th_crm.lead_reuse_view_form').id
+        active_ids = self.env['crm.lead'].browse(self._context.get('active_ids', []))
+        has_partner_proposal = any(lead.th_proposal_reuse and lead.th_proposal_state == 'pending' for lead in active_ids)
+        is_proposal_reuse_menu = self._context.get('proposal_reuse_menu')
+        context = {
+            'action_assign': True,
+            'reuse_lead': True,
+        }
+        if has_partner_proposal or is_proposal_reuse_menu:
+            context['default_th_is_partner_proposal'] = True
+        if is_proposal_reuse_menu:
+            context['default_th_care_type'] = 'advisor'
         return {
             'name': 'Tái cơ hội',
             'view_mode': 'form',
             'res_model': 'crm.lead.reuse',
             'type': 'ir.actions.act_window',
             'views': [[view_id, 'form']],
-            'context': {'action_assign': True, 'reuse_lead': True},
+            'context': context,
             'target': 'new',
         }
 
@@ -835,7 +854,9 @@ class CrmLead(models.Model):
         if self._context.get('manual') and self._context.get('uid') not in [1,2]:
             for rec in self:
                 values['th_duplicate_type'] = 'manual'
-        if (not self._context.get('th_test_import', False) and not self._context.get('import_file', False)
+        # Khi nhận đồng bộ, giữ nguyên thời gian liên hệ từ bên gửi.
+        if (not self._context.get('th_sync', False)
+            and not self._context.get('th_test_import', False) and not self._context.get('import_file', False)
             and ('description' in values and values.get('description') or 'th_status_detail_id' in values and values.get('th_status_detail_id'))):
             for rec in self:
                 values['th_last_check'] = fields.Date.today()

@@ -6,7 +6,7 @@
     'description': """Functional group""",
     'author': "ABS",
     'website': "http://www.yourcompany.com",
-    "version": "16.0.20260827",
+    "version": "16.0.20260923",
     'application': True,
     'depends': [
         'base',

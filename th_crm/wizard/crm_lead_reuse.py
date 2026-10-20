@@ -70,6 +70,9 @@ class LeadReuse(models.TransientModel):
         crm_origin_ids = self.env.ref('th_setup_parameters.th_crm_module')
         return [('th_module_ids', 'in', crm_origin_ids.ids)]
 
+    def _th_get_proposal_reuse_context(self):
+        return self._context.get('proposal_reuse_menu') and self._context.get('th_is_partner_proposal')
+
     name = fields.Char(string="Tên nguồn tái sử dụng")
     th_divide_by = fields.Selection(selection=[('automatic', 'Tự động'), ('handmade', 'Thủ công')], string="Cách chia",
                                     default='automatic')
@@ -96,7 +99,21 @@ class LeadReuse(models.TransientModel):
                                           domain="[('th_status_category_id', '=?', th_status_group_id),('th_type', '=', 'crm')]",
                                           string="Trạng thái chi tiết", copy=False)
     th_check_waiting_lead_qty = fields.Integer("Số lượng đang trong hàng đợi",compute='_compute_th_qty_waiting_lead')
+    th_is_partner_proposal = fields.Boolean(string="Tái kho từ đối tác đề xuất", default=False, copy=False)
+    th_proposal_reuse_context = fields.Boolean(compute='_compute_th_proposal_reuse_context', store=False)
+    th_care_type = fields.Selection(
+        selection=[('partner', 'Đối tác tự chăm'), ('advisor', 'Tư vấn chăm')],
+        string="Loại chăm sóc",
+        default='advisor',
+        help="Chọn loại chăm sóc khi tái kho từ đề xuất của đối tác. "
+             "Nếu chọn 'Đối tác tự chăm', cơ hội sẽ không qua vòng chia."
+    )
     index = fields.Integer()
+
+    @api.depends('th_is_partner_proposal')
+    def _compute_th_proposal_reuse_context(self):
+        for rec in self:
+            rec.th_proposal_reuse_context = self._context.get('proposal_reuse_menu') and rec.th_is_partner_proposal
 
     @api.depends('th_origin_id')
     def _compute_th_dividing_ring_domain(self):
@@ -218,6 +235,8 @@ class LeadReuse(models.TransientModel):
 # chia cơ hội crm
     def th_divide_lead(self, data, origin):
         try:
+            th_is_partner_proposal = self.th_is_partner_proposal
+            th_care_type = self.th_care_type or 'advisor'
             leads = data.filtered(lambda rec: not rec.sudo().th_is_close_lead)
             for rec in leads:
                 values = {'th_storage': False}
@@ -233,7 +252,19 @@ class LeadReuse(models.TransientModel):
                     values['stage_id'] = self.env.ref('th_crm.th_stage_lead1').id
                     values['th_student_profile_archived'] = False
                     # rec.th_student_profile_id.unlink() if rec.th_student_profile_id else False
-                if self.th_select_type == 'ring':
+
+                # Xử lý tái kho từ đề xuất đối tác
+                if th_is_partner_proposal:
+                    # Xóa đánh dấu đề xuất tái kho
+                    values['th_proposal_reuse'] = False
+                    values['th_proposal_state'] = 'approved'
+                    # Đặt loại chăm sóc theo lựa chọn
+                    values['state'] = 'partner' if th_care_type == 'partner' else 'transfer'
+
+                if th_is_partner_proposal and th_care_type == 'partner':
+                    # Đối tác tự chăm: không chia theo vòng, giữ nguyên user hoặc không gán
+                    pass
+                elif self.th_select_type == 'ring':
                     values['user_id'] = self.th_dividing_ring_id.action_assign_leads_dividing_ring()
                 elif self.th_select_type == 'user':
                     th_user_ids = self.th_user_ids.ids

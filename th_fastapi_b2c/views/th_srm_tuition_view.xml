@@ -22,10 +22,10 @@
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <field name="th_is_sync_b2c" attrs="{'invisible': True}"/>
+                <field name="th_qr_code" attrs="{'invisible': True}"/>
                 <button name="action_sync_b2c_from_ticket" string="Đồng Bộ B2C" type="object"
                         class="btn-primary" attrs="{'invisible': ['|', ('th_is_sync_b2c', '=', True), ('th_qr_code', '=', False)]}"/>
             </xpath>
         </field>
     </record>
-
 </odoo>

@@ -39,6 +39,18 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-12 col-lg-6 o_setting_box" id="th_transaction_processing_url_setting_box" name="th_transaction_processing_url_setting_box">
+                                <div class="o_setting_left_pane"/>
+                                <div class="o_setting_right_pane">
+                                    <label for="th_transaction_processing_url"/>
+                                    <div class="text-muted">
+                                        URL cổng thanh toán gửi kết quả về.
+                                    </div>
+                                    <div class="content-group">
+                                        <field name="th_transaction_processing_url" placeholder="https://samdev.aumpilot.com/transaction/processing"/>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </t>
                 </xpath>

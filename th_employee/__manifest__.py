@@ -4,7 +4,7 @@
     'summary': 'ABS Employee',
     'category': 'AUM Business System/ Employee',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.20260827',
+    'version': '16.0.20260907',
     'license': 'LGPL-3',
     'depends': [
         'base',

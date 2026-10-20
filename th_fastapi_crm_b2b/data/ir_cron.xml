@@ -2,6 +2,16 @@
 <odoo noupdate="0">
 
 
+    <record id="th_action_server_sync_selected_bcm_leads" model="ir.actions.server">
+        <field name="name">Đồng bộ B2B cơ hội đã chọn (Admin)</field>
+        <field name="model_id" ref="th_crm.model_crm_lead"/>
+        <field name="binding_model_id" ref="th_crm.model_crm_lead"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = model.action_server_sync_selected_bcm_leads()</field>
+        <field name="groups_id" eval="[(6, 0, [ref('base.group_no_one')])]"/>
+    </record>
+
     <record id="th_cron_legacy_sync_crm_b2b" model="ir.cron">
         <field name="name">Legacy Sync: CRM B2B (dữ liệu cũ)</field>
         <field name="model_id" ref="th_crm.model_crm_lead"/>
@@ -24,11 +34,27 @@ model.th_cron_orchestrate_legacy_sync(limit=1000, sequence_list=sequence_crm)
         <field name="name">SAM Outbox: Xử lý sự kiện chờ đồng bộ b2b module CRM</field>
         <field name="model_id" ref="th_fastapi.model_th_b2b_sync_outbox"/>
         <field name="state">code</field>
-        <field name="code">model.th_cron_process_queued_outbox(module='crm', max_records=10000, max_batches=100, batch_size=100)</field>
+        <field name="code">model.th_cron_process_queued_outbox(module='crm', max_records=20000, max_batches=200, batch_size=100)</field>
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
         <field name="numbercall">-1</field>
         <field name="doall" eval="False"/>  
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="th_cron_sync_crm_b2b_by_ids" model="ir.cron">
+        <field name="name">Manual Sync: CRM B2B theo danh sách ID (Admin)</field>
+        <field name="model_id" ref="th_crm.model_crm_lead"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+record_ids = ''  # Ví dụ: '101,102,103'
+model.th_cron_sync_bcm_by_ids(record_ids=record_ids, reset_sync_state=True, eta_seconds=0)
+        ]]></field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="doall" eval="False"/>
         <field name="active" eval="False"/>
     </record>
 </odoo>

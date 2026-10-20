@@ -308,6 +308,16 @@ class AttendancePeriodWizardAll(models.TransientModel):
         law_leave_fomula = F"""=SUMIFS('Dữ liệu nghỉ phép'!F5:F{number_of_leave_row},'Dữ liệu nghỉ phép'!G5:G{number_of_leave_row},"Chế độ",'Dữ liệu nghỉ phép'!H5:H{number_of_leave_row},"Duyệt",'Dữ liệu nghỉ phép'!A5:A{number_of_leave_row},'Bảng tính công'!C%s)"""
         changed_work_number_fomula = F"""=SUMIFS('Dữ liệu công'!G5: G{number_of_att_row}, 'Dữ liệu công'!J5: J{number_of_att_row}, "x", 'Dữ liệu công'!A5: A{number_of_att_row}, 'Bảng tính công'!C%s)"""
 
+        # Lấy danh sách các ngày nghỉ lễ và làm bù trong tháng để tính toán công lễ cho từng nhân viên
+        first_day_month = date(int(partners.th_year), int(partners.th_month), 1)
+        last_day_month = first_day_month + relativedelta(months=1) - relativedelta(days=1)
+        public_leaves_month = self.env['resource.calendar.leaves'].search([
+            ('resource_id', '=', False),
+            ('date_from', '<=', datetime.combine(last_day_month, datetime.max.time())),
+            ('date_to', '>=', datetime.combine(first_day_month, datetime.min.time())),
+        ])
+        compensated_dates_all = self.env['th.work.for.leave'].search_read([], ['th_compensated_date', 'th_work_day'])
+
         for employee in self.sudo().env['hr.employee'].search([], order='pin asc'):
             real_row_index = start_row_index + 1
 
@@ -340,22 +350,9 @@ class AttendancePeriodWizardAll(models.TransientModel):
                 str_day += day
             str_day.sort()
 
-            th_holiday_accept = False
-            if actual_state in ['probationary', 'official_staff', 'on_maternity'] and employee.th_state != 'on_maternity':
-                # Kiểm tra ngày bắt đầu làm việc hoặc lên thử việc/chính thức trước ngày lễ
-                has_started = False
-                if employee.th_employee_official_probationary_date and from_date and employee.th_employee_official_probationary_date < from_date:
-                    has_started = True
-                if employee.th_employee_official_promotion_date and from_date and employee.th_employee_official_promotion_date < from_date:
-                    has_started = True
-                
-                # Kiểm tra ngày nghỉ việc phải sau ngày áp dụng nghỉ lễ
-                has_not_quit = True
-                if employee.th_employee_quit_date and from_date and employee.th_employee_quit_date <= from_date:
-                    has_not_quit = False
-                
-                if has_started and has_not_quit:
-                    th_holiday_accept = True
+            emp_holiday_days = self._compute_employee_holiday_work_days(
+                employee, int(partners.th_year), int(partners.th_month), public_leaves_month, compensated_dates_all
+            )
 
             worksheet.write(start_row_index, 0, index, normal_format)
             worksheet.write(start_row_index, 1, employee.registration_number if employee.registration_number else employee.th_intern_number if employee.th_intern_number else "", normal_format)
@@ -535,7 +532,7 @@ class AttendancePeriodWizardAll(models.TransientModel):
             worksheet.write_formula(F"N{real_row_index}", intern_formula, number_format)
             worksheet.write_formula(F"O{real_row_index}", probationary_formula, number_format)
             worksheet.write_formula(F"P{real_row_index}", official_formula, number_format)
-            worksheet.write_formula(F"Q{real_row_index}", str(leave_len) if leave_len and th_holiday_accept else "", number_format)
+            worksheet.write_formula(F"Q{real_row_index}", str(emp_holiday_days) if emp_holiday_days else "", number_format)
             worksheet.write_formula(F"R{real_row_index}", paid_leave_fomula % (real_row_index), number_format)
             worksheet.write_formula(F"S{real_row_index}", F"""=SUM(T{real_row_index}:AX{real_row_index})""", number_format)
 
@@ -707,6 +704,7 @@ class AttendancePeriodWizardAll(models.TransientModel):
         leave_len = 0
         from_date = False
         for leave in public_leaves:
+            wfl = 0
             start_date = max(leave.date_from.date(), first_day)
             from_date = start_date
             end_date = min(leave.date_to.date(), last_day)
@@ -730,3 +728,66 @@ class AttendancePeriodWizardAll(models.TransientModel):
             wfl.th_wfl_date.day if wfl.th_wfl_date.weekday() == 6 and wfl.th_wfl_select_session == 'all' else 0 for wfl
             in wf_leave]
         return leave_len, from_date, wfl_day_sat_mor, wfl_day_sat_all, wfl_day_san, wfl_day_san_all
+
+    def _compute_employee_holiday_work_days(self, employee, partner_year, partner_month, public_leaves, compensated_dates):
+        # Tính toán ngày công nghỉ lễ cho từng nhân viên theo 
+        hol_days_count = 0.0
+        cal = calendar.monthcalendar(partner_year, partner_month)
+
+        for week in cal:
+            for day in week:
+                if day == 0:
+                    continue
+                date_replace = date(partner_year, partner_month, day)
+                # Chủ nhật không tính công lễ
+                if date_replace.weekday() == 6:
+                    continue
+
+                day_val = 0.0
+                is_holiday = False
+                for holiday in public_leaves:
+                    hol_date_from = holiday.date_from.date()
+                    hol_date_to = holiday.date_to.date()
+                    if (date_replace.year == hol_date_from.year or date_replace.year == hol_date_to.year) and hol_date_from <= date_replace <= hol_date_to:
+                        # Kiểm tra điều kiện nhân sự được hưởng ngày nghỉ lễ này
+                        is_eligible = False
+                        if employee.th_state == 'official_staff':
+                            if (employee.th_employee_official_promotion_date and employee.th_employee_official_promotion_date < hol_date_from) or \
+                               (employee.th_employee_official_probationary_date and employee.th_employee_official_probationary_date < hol_date_from):
+                                # Nhân sự kết thúc thai sản đi làm lại thì ngày kết thúc thai sản phải trước thời gian bắt đầu nghỉ lễ mới được hưởng lễ
+                                if not employee.th_maternity_leave_end_date or employee.th_maternity_leave_end_date < hol_date_from:
+                                    is_eligible = True
+                        elif employee.th_state == 'probationary':
+                            if employee.th_employee_official_probationary_date and employee.th_employee_official_probationary_date < hol_date_from:
+                                is_eligible = True
+                        elif employee.th_state == 'on_maternity':
+                            if employee.th_maternity_leave_end_date and employee.th_maternity_leave_end_date < hol_date_from:
+                                is_eligible = True
+                        elif employee.th_state == 'employee_quit':
+                            # Điều kiện nếu thực tập không hưởng ngày nghỉ lễ
+                            is_quit_no_probation = (
+                                employee.th_joined_date and
+                                employee.th_employee_quit_date and
+                                not employee.th_employee_official_probationary_date
+                            )
+                            if employee.th_employee_quit_date and employee.th_employee_quit_date > hol_date_from and not is_quit_no_probation:
+                                if (employee.th_employee_official_probationary_date and employee.th_employee_official_probationary_date < hol_date_from) or \
+                                   (employee.th_employee_official_promotion_date and employee.th_employee_official_promotion_date < hol_date_from):
+                                    is_eligible = True
+
+                        if is_eligible:
+                            is_holiday = True
+                            if date_replace.weekday() != 5:  # Thứ 2 đến thứ 6
+                                day_val = 1.0
+                            else:  # Thứ 7
+                                day_val = 0.5
+
+                            for compensated_date in compensated_dates:
+                                if date_replace == compensated_date['th_compensated_date'] and holiday.th_calendar_wfl_ids.filtered(lambda w: w.th_compensated_date == date_replace):
+                                    day_val = max(0.0, day_val - compensated_date['th_work_day'])
+                            break
+
+                if is_holiday:
+                    hol_days_count += day_val
+
+        return hol_days_count

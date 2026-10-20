@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_th_lpm3_recall_history_tree" model="ir.ui.view">
+        <field name="name">th.lpm3.recall.history.tree</field>
+        <field name="model">th.lpm3.recall.history</field>
+        <field name="arch" type="xml">
+            <tree string="Lịch sử thu hồi kho" create="0" edit="0" delete="0">
+                <field name="th_customer_code"/><field name="name"/><field name="th_previous_responsible"/>
+                <field name="th_handover_user"/><field name="th_opportunity_ref"/><field name="th_recall_reason"/><field name="th_assign_date"/>
+                <field name="th_recall_date"/><field name="th_recall_by"/><field name="th_is_automatic"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_th_lpm3_recall_history_form" model="ir.ui.view">
+        <field name="name">th.lpm3.recall.history.form</field>
+        <field name="model">th.lpm3.recall.history</field>
+        <field name="arch" type="xml">
+            <form string="Lịch sử thu hồi kho" create="0" edit="0" delete="0">
+                <sheet><group><group><field name="th_lecturer_id" options="{'no_open': True}"/><field name="th_customer_code"/><field name="name"/><field name="th_opportunity_ref" options="{'no_open': True}"/><field name="th_assign_date"/></group><group><field name="th_previous_responsible" options="{'no_open': True}"/><field name="th_handover_user" options="{'no_open': True}"/><field name="th_recall_reason"/><field name="th_recall_date"/><field name="th_recall_by" options="{'no_open': True}"/><field name="th_is_automatic"/></group></group><group><field name="th_note"/></group></sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_th_lpm3_recall_history_search" model="ir.ui.view">
+        <field name="name">th.lpm3.recall.history.search</field>
+        <field name="model">th.lpm3.recall.history</field>
+        <field name="arch" type="xml">
+            <search string="Tìm lịch sử thu hồi">
+                <field name="th_customer_code"/><field name="name"/><field name="th_previous_responsible"/><field name="th_recall_reason"/>
+                <filter name="automatic" string="Thu hồi tự động" domain="[('th_is_automatic', '=', True)]"/>
+                <group expand="0" string="Nhóm theo"><filter name="group_reason" string="Lý do thu hồi" context="{'group_by': 'th_recall_reason'}"/><filter name="group_responsible" string="Người phụ trách trước đó" context="{'group_by': 'th_previous_responsible'}"/></group>
+                <searchpanel><field name="th_recall_reason" enable_counters="1"/></searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_th_lpm3_recall_history" model="ir.actions.act_window">
+        <field name="name">Lịch sử thu hồi kho</field><field name="res_model">th.lpm3.recall.history</field>
+        <field name="view_mode">tree,form</field><field name="search_view_id" ref="view_th_lpm3_recall_history_search"/>
+        <field name="context">{'create': False}</field>
+    </record>
+
+</odoo>

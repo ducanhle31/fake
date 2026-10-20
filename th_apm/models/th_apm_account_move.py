@@ -25,14 +25,9 @@ class AccountMove(models.Model):
             ('eielts', "eIELTS"),
             ('hsk', "HSK"),
             ('ecm_ome', "Sàn TMĐT OM’E"),
+            ('ejlpt', 'EJLPT')
         ],
         string="Đơn hàng được tạo từ trang")
-
-    # Hàm bổ sung thêm tính năng đánh dấu hàng loạt để đánh dấu những hóa đơn mà người dùng đã xuất hóa đơn
-    def action_is_invoices_exported(self):
-        for rec in self:
-            if rec.th_is_web_order and not rec.th_is_invoice_exported:
-                rec.th_is_invoice_exported = True
 
     @api.model_create_multi
     def create(self, vals_list):

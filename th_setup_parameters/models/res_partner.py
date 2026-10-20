@@ -40,6 +40,14 @@ class ResPartner(models.Model):
     th_date_identification = fields.Date(string="Ngày cấp CMT/ CCCD", tracking=True)
     th_place_identification = fields.Char(string="Nơi cấp CMT/ CCCD", tracking=True)
     th_citizen_identification_image = fields.Many2many(comodel_name="ir.attachment", string="Tệp đính kèm", tracking=True)
+    th_cccd_front_img = fields.Binary(string="Ảnh mặt trước CCCD", attachment=True)
+    th_cccd_back_img = fields.Binary(string="Ảnh mặt sau CCCD", attachment=True)
+    th_cccd_status = fields.Selection([
+        ('pending', 'Chờ duyệt'),
+        ('approved', 'Đã duyệt'),
+        ('rejected', 'Từ chối')
+    ], string="Trạng thái xác thực CCCD", default='pending', tracking=True, copy=False)
+    th_cccd_reject_reason = fields.Text(string="Lý do từ chối", tracking=True, copy=False)
     th_module_ids = fields.Many2many(comodel_name="therp.module", string="Module")
 
     th_street = fields.Char(string="Địa chỉ (Hộ khẩu)", tracking=True)
@@ -62,6 +70,106 @@ class ResPartner(models.Model):
     th_product_category_ids = fields.Many2many('product.category', string="Danh mục sản phẩm liên quan")
     th_degree = fields.Char(string='Bằng cấp')
     th_description = fields.Text(string='Mô tả')
+
+    @api.constrains('th_citizen_identification', 'th_cccd_status', 'th_cccd_reject_reason')
+    def _check_cccd_validation(self):
+        for rec in self:
+            # VR-03-01: Kiểm tra định dạng số CCCD/CMND nếu có
+            if rec.th_citizen_identification:
+                clean_cccd = str(rec.th_citizen_identification).strip()
+                if clean_cccd and (not clean_cccd.isdigit() or len(clean_cccd) not in (9, 12)):
+                    raise ValidationError(_("Số CCCD/CMND không hợp lệ. Vui lòng nhập đúng 9 chữ số (CMND) hoặc 12 chữ số (CCCD)."))
+            # VR-03-02: Bắt buộc nhập lý do nếu trạng thái là Từ chối
+            if rec.th_cccd_status == 'rejected' and not rec.th_cccd_reject_reason:
+                raise ValidationError(_("Vui lòng nhập lý do từ chối đối chiếu CCCD!"))
+
+    def action_approve_cccd(self):
+        for rec in self:
+            rec.write({
+                'th_cccd_status': 'approved',
+                'th_cccd_reject_reason': False
+            })
+            rec.th_send_cccd_webhook('approved')
+        return True
+
+    def action_reject_cccd(self):
+        self.ensure_one()
+        return {
+            'name': _('Lý do từ chối xác thực CCCD'),
+            'type': 'ir.actions.act_window',
+            'res_model': 'th.reject.cccd.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_partner_id': self.id}
+        }
+
+    def action_reset_pending_cccd(self):
+        for rec in self:
+            rec.write({'th_cccd_status': 'pending'})
+        return True
+
+    def th_send_cccd_webhook(self, status, reject_reason=None):
+        import requests
+        th_api = self.env['th.api.server'].search([
+            ('state', '=', 'deploy'),
+            ('th_type', '=', 'e2')
+        ], limit=1, order='id desc')
+
+        payload = {
+            "phone": self.phone or "",
+            "cccd_number": self.th_citizen_identification or "",
+            "status": status
+        }
+        if status == "rejected" and reject_reason:
+            payload["reject_reason"] = reject_reason
+
+        if not th_api:
+            msg = "Không tìm thấy cấu hình API server đang hoạt động."
+            self._log_api_safe('error', msg, payload, 'th_send_cccd_webhook')
+            return {"status_code": 500, "message": msg}
+
+        api_root = (th_api.th_api_root or "").rstrip('/')
+        if api_root.endswith('/api/v1'):
+            api_endpoint = f"{api_root}/verify_account"
+        else:
+            api_endpoint = f"{api_root}/api/v1/verify_account"
+        url = f"{th_api.th_url_api.rstrip('/')}{api_endpoint}"
+        headers = {
+            "api-key": th_api.th_api_key,
+            "username": th_api.th_user_api,
+            "Content-Type": "application/json"
+        }
+
+        try:
+            response = requests.post(url, headers=headers, json=payload, timeout=10)
+            response_data = {}
+            try:
+                response_data = response.json()
+            except Exception:
+                pass
+
+            if response.status_code == 200:
+                msg = f"✅ Đồng bộ kết quả xác thực CCCD sang OM'E thành công (Trạng thái: {status})"
+                self._log_api_safe('success', msg, payload, 'th_send_cccd_webhook')
+            else:
+                msg = f"⚠️ Lỗi từ API OM'E: {response_data.get('detail', response.text)}"
+                self._log_api_safe('error', msg, payload, 'th_send_cccd_webhook')
+        except Exception as e:
+            msg = f"❌ Lỗi hệ thống khi gọi Webhook OM'E: {str(e)}"
+            self._log_api_safe('error', msg, payload, 'th_send_cccd_webhook')
+
+    def _log_api_safe(self, state, description, input_data, function_name):
+        if hasattr(self, '_log_api'):
+            self._log_api(state, description, input_data, function_name)
+        else:
+            self.env['th.log.api'].create({
+                'state': state,
+                'th_model': self._name,
+                'th_description': description,
+                'th_input_data': str(input_data),
+                'th_function_call': function_name,
+                'is_log_fast_api': True,
+            })
 
     def write(self, vals):
         res = super(ResPartner, self).write(vals)

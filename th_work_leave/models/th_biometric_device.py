@@ -271,7 +271,7 @@ class ThBiometricDevice(models.Model):
 
         return True
 
-    def _job_process_staging_logs(self, log_ids):
+    def _job_process_staging_logs(self, log_ids, force_bypass=False):
         """
         Xử lý danh sách các bản ghi log trong bảng tạm và chuyển chúng vào hr.attendance.
         Đã được tối ưu hóa pre-fetch để chỉ sử dụng tối thiểu số query database.
@@ -304,10 +304,20 @@ class ThBiometricDevice(models.Model):
         
         for att in existing_atts:
             key = (att.employee_id.id, att.th_attendance_date)
-            if att.th_is_changed:
+            if att.th_is_changed and not force_bypass:
                 changed_days.add(key)
             else:
                 atts_map[key].append(att)
+
+        # Kiểm tra thêm các ngày đã có phiếu điều chỉnh công được phê duyệt
+        if not force_bypass and employee_ids and dates:
+            confirmed_requests = self.env['th.attendance.request'].sudo().search([
+                ('th_employee_id', 'in', employee_ids),
+                ('th_date_req', 'in', dates),
+                ('th_status', 'in', ['confirm']),
+            ])
+            for req in confirmed_requests:
+                changed_days.add((req.th_employee_id.id, req.th_date_req))
 
         groups = defaultdict(list)
         for log in logs:
@@ -322,25 +332,35 @@ class ThBiometricDevice(models.Model):
                 })
                 continue
 
-            # Kiểm tra xem ngày này của nhân viên đã có điều chỉnh thủ công được duyệt chưa
+            # Kiểm tra xem ngày này của nhân viên đã có điều chỉnh thủ công hoặc phiếu điều chỉnh được duyệt chưa
             key = (employee.id, attendance_date)
-            if key in changed_days:
+            if not force_bypass and key in changed_days:
                 _logger.info(
-                    "Bỏ qua nhân viên %s ngày %s: đã có bản ghi điều chỉnh thủ công (th_is_changed=True).",
+                    "Bỏ qua nhân viên %s ngày %s: đã có bản ghi điều chỉnh thủ công hoặc phiếu điều chỉnh công đã duyệt.",
                     employee.name, attendance_date
                 )
                 staging_model.browse(l.id for l in group_logs).write({
                     'th_state': 'skipped',
-                    'th_error_msg': 'Ngày này đã có điều chỉnh công được duyệt, bỏ qua đồng bộ.',
+                    'th_error_msg': 'Ngày này đã có điều chỉnh công hoặc phiếu điều chỉnh được duyệt, bỏ qua đồng bộ.',
                 })
                 continue
 
+            group_existing_atts = atts_map.get(key, [])
+            group_log_ids = [l.id for l in group_logs]
             try:
-                # Gọi hàm xử lý và ghép cặp sử dụng dữ liệu đã pre-fetch
-                group_existing_atts = atts_map.get(key, [])
-                self._process_single_group_sync(employee, attendance_date, group_logs, group_existing_atts)
+                with self.env.cr.savepoint():
+                    self._process_single_group_sync(
+                        employee, attendance_date, group_logs, group_existing_atts
+                    )
             except Exception as e:
-                _logger.error("Lỗi khi xử lý sync cho PIN %s ngày %s: %s", employee_pin, attendance_date, e)
+                _logger.error(
+                    "[Job] Lỗi không mong đợi khi xử lý sync cho PIN %s ngày %s: %s",
+                    employee_pin, attendance_date, str(e)
+                )
+                staging_model.browse(group_log_ids).write({
+                    'th_state': 'error',
+                    'th_error_msg': f'[Job] Lỗi không mong đợi: {str(e)[:500]}',
+                })
 
         return True
 
@@ -349,8 +369,10 @@ class ThBiometricDevice(models.Model):
         Xử lý ghép cặp và ghi nhận hr.attendance cho 1 nhân viên trong 1 ngày,
         sử dụng danh sách log và existing_atts đã được pre-fetch.
         """
+        staging_model = self.env['th.biometric.attendance.log']
+        staging_model_ids = [l.id for l in logs]
         hr_attendance = self.env['hr.attendance'].with_context(skip_attendance_check=True)
-        
+
         new_timestamps = []
         for log in logs:
             if log.th_timestamp_utc:
@@ -358,8 +380,7 @@ class ThBiometricDevice(models.Model):
                 new_timestamps.append(pytz.utc.localize(utc_dt))
 
         if not new_timestamps:
-            staging_model_ids = [l.id for l in logs]
-            self.env['th.biometric.attendance.log'].browse(staging_model_ids).write({
+            staging_model.browse(staging_model_ids).write({
                 'th_state': 'error',
                 'th_error_msg': 'Không có dữ liệu timestamp UTC trong bảng tạm.',
             })
@@ -382,29 +403,68 @@ class ThBiometricDevice(models.Model):
             check_out_utc = False
             if i + 1 < len(all_timestamps):
                 check_out_utc = all_timestamps[i + 1].replace(tzinfo=None)
+
+            if check_out_utc and check_in_utc == check_out_utc:
+                _logger.warning(
+                    "Bỏ qua cặp timestamp trùng nhau (check_in == check_out = %s) của nhân viên %s ngày %s.",
+                    check_in_utc, employee.name, attendance_date
+                )
+                continue
+
             vals_list_to_create.append({
                 'employee_id': employee.id,
                 'check_in': check_in_utc,
                 'check_out': check_out_utc,
             })
 
-        if existing_atts:
-            self.env['hr.attendance'].browse([att.id for att in existing_atts]).unlink()
-            
-        if vals_list_to_create:
-            hr_attendance.create(vals_list_to_create)
+        existing_att_ids = [att.id for att in existing_atts]
+        try:
+            with self.env.cr.savepoint():
+                # để tránh lỗi "could not serialize access due to concurrent delete"
+                if existing_att_ids:
+                    self.env.cr.execute(
+                        "SELECT id FROM hr_attendance WHERE id = ANY(%s) FOR UPDATE NOWAIT",
+                        (existing_att_ids,)
+                    )
+                if existing_atts:
+                    hr_attendance.browse(existing_att_ids).unlink()
+                if vals_list_to_create:
+                    hr_attendance.create(vals_list_to_create)
 
-        # Cập nhật trạng thái bảng tạm thành done
-        staging_model_ids = [l.id for l in logs]
-        self.env['th.biometric.attendance.log'].browse(staging_model_ids).write({'th_state': 'done', 'th_error_msg': False})
+            staging_model.browse(staging_model_ids).write({
+                'th_state': 'done',
+                'th_error_msg': False,
+            })
+            _logger.info(
+                "Sync thành công nhân viên %s ngày %s: %d bản ghi hr.attendance.",
+                employee.name, attendance_date, len(vals_list_to_create)
+            )
 
-    def action_process_staging_to_attendance(self, employee_ids=None, date_from=None, date_to=None):
+        except Exception as e:
+            error_msg = f'Lỗi constraint khi tạo bản ghi chấm công: {str(e)[:500]}'
+            _logger.error(
+                "[Group] Lỗi khi sync attendance cho nhân viên %s ngày %s: %s",
+                employee.name, attendance_date, str(e)
+            )
+            staging_model.browse(staging_model_ids).write({
+                'th_state': 'error',
+                'th_error_msg': error_msg,
+            })
+
+    def action_process_staging_to_attendance(self, employee_ids=None, date_from=None, date_to=None, states=None, log_ids=None, force_bypass=False):
         """
-        Đọc bảng tạm th.biometric.attendance.log (state=pending)
+        Đọc và tạo queue job xử lý các bản ghi trong bảng tạm th.biometric.attendance.log.
+        :param states: Danh sách trạng thái cần xử lý, mặc định ['pending'].
+        :param log_ids: Danh sách ID bản ghi log cụ thể cần xử lý nếu có.
+        :param force_bypass: Cho phép bypass qua kiểm tra th_is_changed.
         """
         staging_model = self.env['th.biometric.attendance.log']
 
-        domain = [('th_state', '=', 'pending')]
+        target_states = states if states else ['pending']
+        domain = [('th_state', 'in', target_states)]
+
+        if log_ids:
+            domain.append(('id', 'in', log_ids))
 
         device_ids = self.ids
         if device_ids:
@@ -419,22 +479,24 @@ class ThBiometricDevice(models.Model):
         if date_to:
             domain.append(('th_attendance_date', '<=', date_to))
 
-        pending_logs = staging_model.search(domain)
-        if not pending_logs:
-            _logger.info("Không có bản ghi pending nào trong bảng tạm.")
+        logs = staging_model.search(domain)
+        if not logs:
+            _logger.info("Không có bản ghi %s nào trong bảng tạm.", target_states)
             return True
 
-        pending_logs.write({'th_state': 'processing'})  
+        logs.write({'th_state': 'processing'})  
 
         batch_size = 2000
-        pending_log_ids = pending_logs.ids
-        batches = [pending_log_ids[i:i + batch_size] for i in range(0, len(pending_log_ids), batch_size)]
+        found_log_ids = logs.ids
+        batches = [found_log_ids[i:i + batch_size] for i in range(0, len(found_log_ids), batch_size)]
 
+        job_desc = "Xử lý lại thủ công bảng tạm sang hr.attendance" if force_bypass else ("Xử lý bản ghi công đang xử lý" if target_states == ['processing'] else "Xử lý bảng tạm sang hr.attendance")
         for index, batch_ids in enumerate(batches):
-            self.with_delay(
-                description=f"Xử lý bảng tạm sang hr.attendance (Batch {index + 1}/{len(batches)})",
+            target_device = self[0] if self else logs.browse(batch_ids[0]).th_device_id or self.search([], limit=1)
+            target_device.with_delay(
+                description=f"{job_desc} (Batch {index + 1}/{len(batches)})",
                 channel='root.biometric',
-            )._job_process_staging_logs(batch_ids)
+            )._job_process_staging_logs(batch_ids, force_bypass=force_bypass)
 
         return True
 
@@ -451,6 +513,12 @@ class ThBiometricDevice(models.Model):
 
         self.action_pull_to_staging(
             employee_ids=employee_ids,
+            date_from=date_from,
+            date_to=date_to,
+        )
+
+        self.action_process_staging_to_attendance(
+            states=['processing'],
             date_from=date_from,
             date_to=date_to,
         )
@@ -534,5 +602,5 @@ class ThBiometricDevice(models.Model):
         _logger.info("Cron xử lý bảng tạm: bắt đầu.")
         all_devices = self.search([])
         if all_devices:
-            all_devices.action_process_staging_to_attendance()
+            all_devices.action_process_staging_to_attendance(states=['pending', 'processing'])
         _logger.info("Cron xử lý bảng tạm: kết thúc.")

@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Module Category -->
+    <record id="module_category_lpm3" model="ir.module.category">
+        <field name="name">LPM3</field>
+        <field name="parent_id" ref="th_lpm.module_category_lpm_management"/>
+        <field name="sequence">32</field>
+    </record>
+
+    <!-- Groups -->
+    <record id="group_lpm3_employee_02" model="res.groups">
+        <field name="name">Nhân viên 02 (Xem môn phụ trách)</field>
+        <field name="category_id" ref="module_category_lpm3"/>
+    </record>
+
+    <record id="group_lpm3_employee_01" model="res.groups">
+        <field name="name">Nhân viên 01</field>
+        <field name="category_id" ref="module_category_lpm3"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm3_employee_02'))]"/>
+    </record>
+
+    <record id="group_lpm3_team_manager" model="res.groups">
+        <field name="name">Quản lý nhóm</field>
+        <field name="category_id" ref="module_category_lpm3"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+    </record>
+
+    <record id="group_lpm3_center_manager" model="res.groups">
+        <field name="name">Quản lý trung tâm</field>
+        <field name="category_id" ref="module_category_lpm3"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm3_team_manager'))]"/>
+    </record>
+
+    <record id="group_lpm3_admin" model="res.groups">
+        <field name="name">Admin LPM3 (Toàn quyền)</field>
+        <field name="category_id" ref="module_category_lpm3"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm3_center_manager'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- RECORD RULES -->
+    <!-- Admin & Center Manager: See All -->
+    <record id="rule_lpm3_lecturer_admin" model="ir.rule">
+        <field name="name">Admin/Center Manager: Kho giảng viên (Tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_lecturer"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_admin')), (4, ref('group_lpm3_center_manager'))]"/>
+    </record>
+    
+    <record id="rule_lpm3_long_opp_admin" model="ir.rule">
+        <field name="name">Admin/Center Manager: Cơ hội dài hạn (Tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_long_opportunity"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_admin')), (4, ref('group_lpm3_center_manager'))]"/>
+    </record>
+    
+    <record id="rule_lpm3_short_opp_admin" model="ir.rule">
+        <field name="name">Admin/Center Manager: Cơ hội ngắn hạn (Tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_short_opportunity"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_admin')), (4, ref('group_lpm3_center_manager'))]"/>
+    </record>
+
+    <!-- Team Manager: See Within Team -->
+    <record id="rule_lpm3_lecturer_team" model="ir.rule">
+        <field name="name">Team Manager: Kho giảng viên (Xem tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_lecturer"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_team_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_lecturer_team_write" model="ir.rule">
+        <field name="name">Team Manager: Kho giảng viên (Sửa phụ trách 01 hoặc thuộc nhóm)</field>
+        <field name="model_id" ref="model_th_lpm3_lecturer"/>
+        <field name="domain_force">['|', ('th_responsible_01_ids', 'in', user.id), ('th_manager_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_team_manager'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <record id="rule_lpm3_long_opp_team" model="ir.rule">
+        <field name="name">Team Manager: Cơ hội dài hạn (Trong nhóm)</field>
+        <field name="model_id" ref="model_th_lpm3_long_opportunity"/>
+        <field name="domain_force">['|', '|', '|', '|', ('th_manager_id', '=', user.id), ('th_responsible_01_id', '=', user.id), ('th_responsible_02_id', '=', user.id), ('th_responsible_01_id', '=', False), ('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_team_manager'))]"/>
+    </record>
+    
+    <record id="rule_lpm3_short_opp_team" model="ir.rule">
+        <field name="name">Team Manager: Cơ hội ngắn hạn (Trong nhóm)</field>
+        <field name="model_id" ref="model_th_lpm3_short_opportunity"/>
+        <field name="domain_force">['|', '|', '|', '|', ('th_manager_id', '=', user.id), ('th_responsible_01_id', '=', user.id), ('th_responsible_02_id', '=', user.id), ('th_responsible_01_id', '=', False), ('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_team_manager'))]"/>
+    </record>
+
+    <!-- Employee 01: View All, Edit Assigned -->
+    <record id="rule_lpm3_lecturer_emp01_read" model="ir.rule">
+        <field name="name">Employee 01: Kho giảng viên (Xem tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_lecturer"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_lecturer_emp01_write" model="ir.rule">
+        <field name="name">Employee 01: Kho giảng viên (Chỉ sửa khi là phụ trách 01)</field>
+        <field name="model_id" ref="model_th_lpm3_lecturer"/>
+        <field name="domain_force">[('th_responsible_01_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_lpm3_long_opp_emp01_read" model="ir.rule">
+        <field name="name">Employee 01: Cơ hội dài hạn (Xem thuộc nhóm)</field>
+        <field name="model_id" ref="model_th_lpm3_long_opportunity"/>
+        <field name="domain_force">['|', '|', '|', ('th_manager_id', 'in', user.th_lpm3_team_ids.th_manager_id.ids), ('create_uid', '=', user.id), ('th_responsible_01_id', '=', user.id), ('th_responsible_02_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_long_opp_emp01_write" model="ir.rule">
+        <field name="name">Employee 01: Cơ hội dài hạn (Sửa tạo/phụ trách)</field>
+        <field name="model_id" ref="model_th_lpm3_long_opportunity"/>
+        <field name="domain_force">['|', ('create_uid', '=', user.id), ('th_responsible_01_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_lpm3_short_opp_emp01_read" model="ir.rule">
+        <field name="name">Employee 01: Cơ hội ngắn hạn (Xem thuộc nhóm)</field>
+        <field name="model_id" ref="model_th_lpm3_short_opportunity"/>
+        <field name="domain_force">['|', '|', '|', ('th_manager_id', 'in', user.th_lpm3_team_ids.th_manager_id.ids), ('create_uid', '=', user.id), ('th_responsible_01_id', '=', user.id), ('th_responsible_02_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_short_opp_emp01_write" model="ir.rule">
+        <field name="name">Employee 01: Cơ hội ngắn hạn (Sửa tạo/phụ trách)</field>
+        <field name="model_id" ref="model_th_lpm3_short_opportunity"/>
+        <field name="domain_force">['|', ('create_uid', '=', user.id), ('th_responsible_01_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Employee 02: View Assigned Only -->
+    <record id="rule_lpm3_lecturer_emp02" model="ir.rule">
+        <field name="name">Employee 02: Kho giảng viên (Xem tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_lecturer"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_02'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_long_opp_emp02" model="ir.rule">
+        <field name="name">Employee 02: Cơ hội dài hạn (Xem phụ trách)</field>
+        <field name="model_id" ref="model_th_lpm3_long_opportunity"/>
+        <field name="domain_force">['|', ('th_responsible_01_id', '=', user.id), ('th_responsible_02_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_02'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_short_opp_emp02" model="ir.rule">
+        <field name="name">Employee 02: Cơ hội ngắn hạn (Xem phụ trách)</field>
+        <field name="model_id" ref="model_th_lpm3_short_opportunity"/>
+        <field name="domain_force">['|', ('th_responsible_01_id', '=', user.id), ('th_responsible_02_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_02'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Other Models (Warehouse Request) -->
+    <!-- Admin & Center Manager: All -->
+    <record id="rule_lpm3_warehouse_req_admin" model="ir.rule">
+        <field name="name">Admin/Center Manager: Phiếu cấp kho (Tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_warehouse_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_admin')), (4, ref('group_lpm3_center_manager'))]"/>
+    </record>
+    <record id="rule_lpm3_warehouse_req_team_read" model="ir.rule">
+        <field name="name">Team Manager: Phiếu cấp kho (Xem tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_warehouse_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_team_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_warehouse_req_team_write" model="ir.rule">
+        <field name="name">Team Manager: Phiếu cấp kho (Sửa team/phiếu tạo)</field>
+        <field name="model_id" ref="model_th_lpm3_warehouse_request"/>
+        <field name="domain_force">['|', ('th_manager_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_team_manager'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_lpm3_warehouse_req_emp01_read" model="ir.rule">
+        <field name="name">Employee 01: Phiếu cấp kho (Xem tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_warehouse_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_lpm3_warehouse_req_emp01_write" model="ir.rule">
+        <field name="name">Employee 01: Phiếu cấp kho (Sửa phiếu tạo)</field>
+        <field name="model_id" ref="model_th_lpm3_warehouse_request"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_lpm3_warehouse_req_emp02" model="ir.rule">
+        <field name="name">Employee 02: Phiếu cấp kho (Xem tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_warehouse_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_02'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Assessment Rules -->
+    <record id="rule_lpm3_assessment_approver_read" model="ir.rule">
+        <field name="name">All Users: Thẩm định (Xem nếu là người phê duyệt)</field>
+        <field name="model_id" ref="model_th_lpm3_assessment"/>
+        <field name="domain_force">['|', '|', '|', ('th_approver_l1_ids', 'in', user.id), ('th_approver_l2_ids', 'in', user.id), ('th_approver_l3_ids', 'in', user.id), ('th_approver_l4_ids', 'in', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01')), (4, ref('group_lpm3_employee_02')), (4, ref('group_lpm3_team_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_assessment_admin" model="ir.rule">
+        <field name="name">Admin/Center Manager: Thẩm định (Tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_assessment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_admin')), (4, ref('group_lpm3_center_manager'))]"/>
+    </record>
+    <record id="rule_lpm3_assessment_team" model="ir.rule">
+        <field name="name">Team Manager: Thẩm định (Nhóm)</field>
+        <field name="model_id" ref="model_th_lpm3_assessment"/>
+        <field name="domain_force">['|', '|', '|', '|', '|', '|', ('th_long_opportunity_id.th_manager_id', '=', user.id), ('th_short_opportunity_id.th_manager_id', '=', user.id), ('th_long_opportunity_id.th_responsible_01_id', '=', user.id), ('th_short_opportunity_id.th_responsible_01_id', '=', user.id), ('th_long_opportunity_id.th_responsible_01_id', '=', False), ('th_short_opportunity_id.th_responsible_01_id', '=', False), ('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_team_manager'))]"/>
+    </record>
+    <record id="rule_lpm3_assessment_emp01" model="ir.rule">
+        <field name="name">Employee 01: Thẩm định (Xem thuộc nhóm)</field>
+        <field name="model_id" ref="model_th_lpm3_assessment"/>
+        <field name="domain_force">['|', '|', '|', '|', ('th_long_opportunity_id.th_manager_id', 'in', user.th_lpm3_team_ids.th_manager_id.ids), ('th_short_opportunity_id.th_manager_id', 'in', user.th_lpm3_team_ids.th_manager_id.ids), ('create_uid', '=', user.id), ('th_long_opportunity_id.th_responsible_01_id', '=', user.id), ('th_short_opportunity_id.th_responsible_01_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_assessment_emp01_write" model="ir.rule">
+        <field name="name">Employee 01: Thẩm định (Sửa tạo/phụ trách)</field>
+        <field name="model_id" ref="model_th_lpm3_assessment"/>
+        <field name="domain_force">['|', '|', ('create_uid', '=', user.id), ('th_long_opportunity_id.th_responsible_01_id', '=', user.id), ('th_short_opportunity_id.th_responsible_01_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_assessment_emp02" model="ir.rule">
+        <field name="name">Employee 02: Thẩm định (Xem phụ trách)</field>
+        <field name="model_id" ref="model_th_lpm3_assessment"/>
+        <field name="domain_force">['|', '|', '|', ('th_long_opportunity_id.th_responsible_01_id', '=', user.id), ('th_long_opportunity_id.th_responsible_02_id', '=', user.id), ('th_short_opportunity_id.th_responsible_01_id', '=', user.id), ('th_short_opportunity_id.th_responsible_02_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_02'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Contract Proposal Rules -->
+    <record id="rule_lpm3_contract_proposal_admin" model="ir.rule">
+        <field name="name">Admin/Center Manager: Đề xuất HĐ (Tất cả)</field>
+        <field name="model_id" ref="model_th_lpm3_contract_proposal"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_admin')), (4, ref('group_lpm3_center_manager'))]"/>
+    </record>
+    <record id="rule_lpm3_contract_proposal_team" model="ir.rule">
+        <field name="name">Team Manager: Đề xuất HĐ (Nhóm)</field>
+        <field name="model_id" ref="model_th_lpm3_contract_proposal"/>
+        <field name="domain_force">['|', '|', '|', '|', '|', ('th_long_opportunity_id.th_manager_id', '=', user.id), ('th_short_opportunity_id.th_manager_id', '=', user.id), ('th_long_opportunity_id.th_responsible_01_id', '=', user.id), ('th_short_opportunity_id.th_responsible_01_id', '=', user.id), ('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_team_manager'))]"/>
+    </record>
+    <record id="rule_lpm3_contract_proposal_emp01" model="ir.rule">
+        <field name="name">Employee 01: Đề xuất HĐ (Xem thuộc nhóm)</field>
+        <field name="model_id" ref="model_th_lpm3_contract_proposal"/>
+        <field name="domain_force">['|', '|', '|', '|', ('th_long_opportunity_id.th_manager_id', 'in', user.th_lpm3_team_ids.th_manager_id.ids), ('th_short_opportunity_id.th_manager_id', 'in', user.th_lpm3_team_ids.th_manager_id.ids), ('create_uid', '=', user.id), ('th_long_opportunity_id.th_responsible_01_id', '=', user.id), ('th_short_opportunity_id.th_responsible_01_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_contract_proposal_emp01_write" model="ir.rule">
+        <field name="name">Employee 01: Đề xuất HĐ (Sửa tạo/phụ trách)</field>
+        <field name="model_id" ref="model_th_lpm3_contract_proposal"/>
+        <field name="domain_force">['|', '|', ('create_uid', '=', user.id), ('th_long_opportunity_id.th_responsible_01_id', '=', user.id), ('th_short_opportunity_id.th_responsible_01_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_01'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_contract_proposal_emp02" model="ir.rule">
+        <field name="name">Employee 02: Đề xuất HĐ (Xem phụ trách)</field>
+        <field name="model_id" ref="model_th_lpm3_contract_proposal"/>
+        <field name="domain_force">['|', '|', '|', ('th_long_opportunity_id.th_responsible_01_id', '=', user.id), ('th_short_opportunity_id.th_responsible_01_id', '=', user.id), ('th_long_opportunity_id.th_responsible_02_id', '=', user.id), ('th_short_opportunity_id.th_responsible_02_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm3_employee_02'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_lpm3_lecturer_approver_read" model="ir.rule">
+        <field name="name">Approver: Read Lecturer</field>
+        <field name="model_id" ref="model_th_lpm3_lecturer"/>
+        <field name="domain_force">[
+            '|', '|', '|', '|', '|', '|', '|',
+            ('th_assessment_ids.th_approver_l1_ids', 'in', user.id),
+            ('th_assessment_ids.th_approver_l2_ids', 'in', user.id),
+            ('th_assessment_ids.th_approver_l3_ids', 'in', user.id),
+            ('th_assessment_ids.th_approver_l4_ids', 'in', user.id),
+            ('th_assessment_sub_ids.assessment_id.th_approver_l1_ids', 'in', user.id),
+            ('th_assessment_sub_ids.assessment_id.th_approver_l2_ids', 'in', user.id),
+            ('th_assessment_sub_ids.assessment_id.th_approver_l3_ids', 'in', user.id),
+            ('th_assessment_sub_ids.assessment_id.th_approver_l4_ids', 'in', user.id)
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_lpm3_long_opp_approver_read" model="ir.rule">
+        <field name="name">Approver: Read Long Opportunity</field>
+        <field name="model_id" ref="model_th_lpm3_long_opportunity"/>
+        <field name="domain_force">[
+            '|', '|', '|',
+            ('th_assessment_id.th_approver_l1_ids', 'in', user.id),
+            ('th_assessment_id.th_approver_l2_ids', 'in', user.id),
+            ('th_assessment_id.th_approver_l3_ids', 'in', user.id),
+            ('th_assessment_id.th_approver_l4_ids', 'in', user.id)
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_lpm3_short_opp_approver_read" model="ir.rule">
+        <field name="name">Approver: Read Short Opportunity</field>
+        <field name="model_id" ref="model_th_lpm3_short_opportunity"/>
+        <field name="domain_force">[
+            '|', '|', '|',
+            ('th_assessment_ids.th_approver_l1_ids', 'in', user.id),
+            ('th_assessment_ids.th_approver_l2_ids', 'in', user.id),
+            ('th_assessment_ids.th_approver_l3_ids', 'in', user.id),
+            ('th_assessment_ids.th_approver_l4_ids', 'in', user.id)
+        ]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

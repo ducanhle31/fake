@@ -4,7 +4,7 @@ from uuid import uuid4
 
 class APMLevel(models.Model):
     _name = "th.apm.level"
-    _description = "Mối quan hệ b"
+    _description = "Mối quan hệ"
     _rec_name = "name"
     _order = 'th_sequence asc'
 
@@ -22,7 +22,7 @@ class APMLevel(models.Model):
         'th_status_origin_rel',
         'status_category_id',
         'origin_id',
-        string="Dòng vvvvvvvvsản phẩm",
+        string="Dòng sản phẩm",
     )
     th_uuid = fields.Char(string='UUID', copy=False, index=True, readonly=True)
 

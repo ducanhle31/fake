@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="th_lpm3_product_manufacturing_form_view_readonly" model="ir.ui.view">
+        <field name="name">th_lpm3.product.manufacturing.form.readonly</field>
+        <field name="model">th.product.manufacturing</field>
+        <field name="inherit_id" ref="th_lpm.th_product_manufacturing_form_view"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <form position="attributes">
+                <attribute name="edit">0</attribute>
+                <attribute name="create">0</attribute>
+                <attribute name="delete">0</attribute>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_lpm3_course_form_view_readonly" model="ir.ui.view">
+        <field name="name">th_lpm3.course.form.readonly</field>
+        <field name="model">th.product.manufacturing</field>
+        <field name="inherit_id" ref="th_lpm.th_course_form_view"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <form position="attributes">
+                <attribute name="edit">0</attribute>
+                <attribute name="create">0</attribute>
+                <attribute name="delete">0</attribute>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_th_lpm3_warehouse_request_tree" model="ir.ui.view">
+        <field name="name">th.lpm3.warehouse.request.tree</field>
+        <field name="model">th.lpm3.warehouse.request</field>
+        <field name="arch" type="xml">
+            <tree string="Phiếu đề xuất cấp kho" decoration-success="th_state_code == 'g3'" decoration-danger="th_state_code == 'g2'" decoration-muted="th_state_code == 'g4'">
+                <field name="name"/><field name="th_customer_code"/><field name="name"/><field name="th_proposer_id"/>
+                <field name="th_program_type"/><field name="th_program_name"/><field name="th_state_code" invisible="1"/><field name="th_state_id"/><field name="th_deadline"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_th_lpm3_warehouse_request_search" model="ir.ui.view">
+        <field name="name">th.lpm3.warehouse.request.search</field>
+        <field name="model">th.lpm3.warehouse.request</field>
+        <field name="arch" type="xml">
+            <search string="Tìm phiếu đề xuất cấp kho">
+                <field name="name"/><field name="th_proposer_id"/><field name="th_state_code" invisible="1"/><field name="th_state_id"/><field name="th_customer_code"/>
+                <field name="name"/><field name="th_program_name"/>
+                <filter name="my_requests" string="Phiếu của tôi" domain="[('th_proposer_id', '=', uid)]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_state" string="Trạng thái" context="{'group_by': 'th_state_id'}"/>
+                    <filter name="group_proposer" string="Người đề xuất" context="{'group_by': 'th_proposer_id'}"/>
+                    <filter name="group_program_type" string="Loại chương trình" context="{'group_by': 'th_program_type'}"/>
+                </group>
+                <searchpanel><field name="th_state_id" enable_counters="1"/></searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_th_lpm3_warehouse_request_form" model="ir.ui.view">
+        <field name="name">th.lpm3.warehouse.request.form</field>
+        <field name="model">th.lpm3.warehouse.request</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu đề xuất cấp kho">
+                <header>
+                    <button name="action_submit" string="Gửi đề xuất" type="object" class="oe_highlight" attrs="{'invisible': [('th_state_code', '!=', 'g0')]}"/>
+                    <button name="action_approve" string="Duyệt cấp" type="object" class="oe_highlight" attrs="{'invisible': ['|', ('th_state_code', '!=', 'g1'), ('th_is_approver', '=', False)]}"/>
+                    <button name="action_reject" string="Từ chối" type="object" attrs="{'invisible': ['|', ('th_state_code', '!=', 'g1'), ('th_is_approver', '=', False)]}" confirm="Bạn chắc chắn muốn từ chối phiếu này?"/>
+                    <field name="th_state_code" invisible="1"/>
+                    <field name="th_is_approver" invisible="1"/>
+                    <field name="th_state_id" widget="statusbar" domain="[('th_program_type', '=', 'warehouse_request')]" options="{'clickable': '1'}" force_save="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+                    <group string="Thông tin đề xuất">
+                        <group><field name="th_lecturer_id" options="{'no_create': True, 'no_open': True}"/><field name="th_customer_code"/><field name="name"/><field name="th_teaching_field_id" options="{'no_open': True}"/></group>
+                        <group><field name="th_proposer_id" options="{'no_open': True}"/><field name="th_manager_id" options="{'no_open': True}"/><field name="th_approver_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}"/><field name="th_deadline"/></group>
+                    </group>
+                    <group string="Thông tin chương trình">
+                        <field name="th_program_type" widget="radio" attrs="{'readonly': [('th_state_code', '!=', 'g0')]}"/>
+                        <field name="th_available_origin_ids" invisible="1"/>
+                        <field name="th_available_major_ids" invisible="1"/>
+                        <field name="th_available_project_template_ids" invisible="1"/>
+                        <field name="th_solution_line_name" invisible="1"/>
+                        <field name="th_subject_name" invisible="1"/>
+                        <group>
+                            <field name="th_origin_id" domain="[('id', 'in', th_available_origin_ids)]" attrs="{'invisible': [('th_program_type', '!=', 'long')], 'required': [('th_program_type', '=', 'long')]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_major_ids" widget="many2many_tags" domain="[('id', 'in', th_available_major_ids)]" attrs="{'invisible': [('th_program_type', '!=', 'long')], 'required': [('th_program_type', '=', 'long')]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_origin_id" string="Chương trình" domain="[('id', 'in', th_available_origin_ids)]" attrs="{'invisible': [('th_program_type', '!=', 'short')], 'required': [('th_program_type', '=', 'short')]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_available_solution_line_ids" invisible="1"/>
+                            <field name="th_solution_line_id" domain="[('id', 'in', th_available_solution_line_ids)]" attrs="{'invisible': [('th_program_type', '!=', 'short')], 'required': [('th_program_type', '=', 'short')]}" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_available_subject_ids" invisible="1"/>
+                            <field name="th_subject_id" domain="[('id', 'in', th_available_subject_ids)]" attrs="{'invisible': [('th_program_type', '!=', 'short')], 'required': [('th_program_type', '=', 'short')]}" options="{'no_create': True, 'no_open': True}"/>
+                            <label for="th_product_manufacturing_id" string="Tên học phần" attrs="{'invisible': [('th_program_type', '!=', 'long')]}"/>
+                            <field name="th_product_manufacturing_id" nolabel="1" attrs="{'invisible': [('th_program_type', '!=', 'long')]}" domain="[('id', 'in', th_available_project_template_ids)]" context="{'warehouse_request_program_type': th_program_type}" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                    </group>
+                    <group><field name="th_reason" required="1" placeholder="Nhập lý do đề xuất cấp kho..."/><field name="th_approved_date" attrs="{'invisible': [('th_state_code', '!=', 'g3')]}"/></group>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_lpm3_warehouse_request" model="ir.actions.act_window">
+        <field name="name">Phiếu đề xuất cấp kho</field><field name="res_model">th.lpm3.warehouse.request</field>
+        <field name="view_mode">tree,form</field><field name="search_view_id" ref="view_th_lpm3_warehouse_request_search"/>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Tạo phiếu đề xuất cấp Kho Giảng viên</p></field>
+    </record>
+
+
+
+    <record id="view_th_lpm3_solution_line_tree" model="ir.ui.view"><field name="name">th.lpm3.solution.line.tree</field><field name="model">th.lpm3.solution.line</field><field name="arch" type="xml">
+<tree editable="bottom"><field name="th_code"/><field name="name"/><field name="active" widget="boolean_toggle"/></tree></field></record>
+
+    <record id="view_th_lpm3_subject_tree" model="ir.ui.view"><field name="name">th.lpm3.subject.tree</field><field name="model">th.lpm3.subject</field><field name="arch" type="xml">
+<tree editable="bottom"><field name="th_code"/><field name="name"/><field name="th_solution_line_id"/><field name="active" widget="boolean_toggle"/></tree></field></record>
+
+    <record id="action_th_lpm3_solution_line" model="ir.actions.act_window"><field name="name">Dòng giải pháp</field><field name="res_model">th.lpm3.solution.line</field><field name="view_mode">tree,form</field><field name="groups_id" eval="[(4, ref('th_lpm3.group_lpm3_admin'))]"/></record>
+    <record id="action_th_lpm3_subject" model="ir.actions.act_window"><field name="name">Bộ môn</field><field name="res_model">th.lpm3.subject</field><field name="view_mode">tree,form</field><field name="groups_id" eval="[(4, ref('th_lpm3.group_lpm3_admin'))]"/></record>
+
+</odoo>

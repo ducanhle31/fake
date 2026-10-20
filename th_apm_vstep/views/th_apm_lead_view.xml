@@ -12,6 +12,7 @@
                     <field name="th_sale_order_count" invisible="1"/>
                     <field name="th_order_created" invisible="1"/>
                     <field name="th_can_create_order" invisible="1" />
+                    <field name="th_is_close_lead" invisible="1"/>
                     <button name="action_create_order" string="Tạo đơn hàng" type="object" class="oe_highlight"
                             attrs="{'invisible': ['|',('th_after_sales_care','!=',False),'|',('th_can_create_order', '!=', True), ('th_reason', '!=', False), ('th_after_sales_care','!=',True)]}"/>
                     <button name="action_close_apm_lead" string="Đóng cơ hội" type="object" class="oe_highlight"

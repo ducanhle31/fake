@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_lpm3'), ('name', 'in', ['level_state_gv0_new', 'level_state_gv1a_stop', 'level_state_gv1b_care', 'level_state_gv2a_informed', 'level_state_gv2b_contract', 'level_state_gv3_assessment', 'level_state_gv2b_agreed'])]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <record id="level_state_gv0_new" model="th.lpm3.level.state"><field name="name">Chưa xử lý</field><field name="th_level_id" ref="level_long_gv0"/><field name="sequence">10</field></record>
+    <record id="level_state_gv1a_stop" model="th.lpm3.level.state"><field name="name">Ngừng gọi</field><field name="th_level_id" ref="level_long_gv1a"/><field name="sequence">20</field></record>
+    <record id="level_state_gv1b_care" model="th.lpm3.level.state"><field name="name">Tiếp tục chăm sóc</field><field name="th_level_id" ref="level_long_gv1b"/><field name="sequence">30</field></record>
+    <record id="level_state_gv2a_informed" model="th.lpm3.level.state"><field name="name">Đã nắm được thông tin</field><field name="th_level_id" ref="level_long_gv2a"/><field name="sequence">40</field></record>
+    <record id="level_state_gv2b_contract" model="th.lpm3.level.state"><field name="name">Trao đổi hợp đồng giảng viên</field><field name="th_level_id" ref="level_long_gv2b"/><field name="sequence">50</field></record>
+    <record id="level_state_gv3_assessment" model="th.lpm3.level.state"><field name="name">Kết quả thẩm định</field><field name="th_level_id" ref="level_long_gv3"/><field name="sequence">60</field></record>
+
+    <!-- Trạng thái level Đồng ý HĐ cho GV2B dài hạn -->
+    <record id="level_state_gv2b_agreed" model="th.lpm3.level.state">
+        <field name="name">Đồng ý HĐ</field>
+        <field name="th_level_id" ref="level_long_gv2b"/>
+        <field name="sequence">55</field>
+    </record>
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_lpm3'), ('name', 'in', ['level_state_gv0_new', 'level_state_gv1a_stop', 'level_state_gv1b_care', 'level_state_gv2a_informed', 'level_state_gv2b_contract', 'level_state_gv3_assessment', 'level_state_gv2b_agreed'])]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+    <record id="call_state_gv2b_agreed" model="th.lpm3.call.state">
+        <field name="name">Đã đồng ý ký hợp đồng</field>
+        <field name="th_level_state_id" ref="level_state_gv2b_agreed"/>
+        <field name="th_is_contract_agreed" eval="True"/>
+        <field name="sequence">56</field>
+    </record>
+    <record id="call_detail_state_gv2b_agreed" model="th.lpm3.call.detail.state">
+        <field name="name">Chốt lịch ký</field>
+        <field name="th_level_ids" eval="[(4, ref('call_state_gv2b_agreed'))]"/>
+        <field name="sequence">57</field>
+    </record>
+</odoo>

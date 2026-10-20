@@ -71,25 +71,34 @@ class AttendanceRequestApprove(models.TransientModel):
                 'employee_id': employee_id,
                 'check_in': time[0],
                 'check_out': time[1],
+                'th_is_changed': True,
             })
 
         # Tạo attendance hàng loạt thay vì từng cái một
+        # Sử dụng .sudo() để đảm bảo quyền tạo công khi phê duyệt
         attendances = self.env['hr.attendance'].sudo().create(attendance_vals)
-
-        # Xử lý cập nhật th_is_changed
-        for attendance in attendances:
-            time_check = [
-                attendance.check_in + relativedelta(hours=7),
-                attendance.check_out + relativedelta(hours=7) if attendance.check_out else False
-            ]
-            
-            for request in request_in_dates:
-                if request.th_time in time_check and request.th_is_request_morning == attendance.th_is_morning_att:
-                    attendance.sudo().write({'th_is_changed': True})
-                    break
 
         # Cập nhật trạng thái request một lần
         domain_records.mapped('th_attendance_request_id').write({'th_status': 'confirm'})
+
+        # Nếu có module máy chấm công, đánh dấu các log staging của ngày này sang skipped
+        if 'th.biometric.attendance.log' in self.env:
+            employee = self.env['hr.employee'].sudo().browse(employee_id)
+            pins = set()
+            if employee.pin:
+                p_str = str(employee.pin).strip()
+                pins.add(p_str)
+                pins.add(p_str.zfill(5))
+            if employee.barcode:
+                pins.add(str(employee.barcode).strip())
+            if pins:
+                self.env['th.biometric.attendance.log'].sudo().search([
+                    ('th_attendance_date', '=', date_req),
+                    ('th_employee_pin', 'in', list(pins)),
+                ]).write({
+                    'th_state': 'skipped',
+                    'th_error_msg': 'Đã phê duyệt điều chỉnh công (th_is_changed=True), bỏ qua đồng bộ.',
+                })
 
     @api.model_create_multi
     def create(self, vals_list):

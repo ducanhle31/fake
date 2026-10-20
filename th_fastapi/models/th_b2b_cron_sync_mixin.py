@@ -1,5 +1,7 @@
 import json
 import logging
+import psycopg2
+from ..sync_response import classify_response
 from datetime import timedelta
 
 from odoo import api, fields, models
@@ -21,7 +23,7 @@ class ThB2BCronSyncMixin(models.AbstractModel):
             ('error', 'Lỗi vĩnh viễn'),
             ('manual', 'Cần xử lý thủ công'),
         ],
-        string='Trạng thái đồng bộ B2B',
+        string='Trạng thái đồng bộ sang B2B',
         default=False,
         copy=False,
         index=True,
@@ -49,15 +51,15 @@ class ThB2BCronSyncMixin(models.AbstractModel):
 
     @api.model
     def th_cron_reset_all_sync_state(self, model_names=None, reset_all=True):
-        """Reset trạng thái sync B2B.
+        """Đặt lại trạng thái đồng bộ B2B.
 
-        Option 1: truyền model_names để reset theo danh sách model cụ thể.
-        Option 2: truyền reset_all=True để reset tất cả model có trường sync B2B.
+        Cách 1: truyền model_names để đặt lại theo danh sách model cụ thể.
+        Cách 2: truyền reset_all=True để đặt lại tất cả model có trường đồng bộ B2B.
         """
         total_updated = 0
         registry_models = self.env.registry.models
 
-        # Cho phép truyền chuỗi dạng "model.a,model.b" để tiện cấu hình ở cron code.
+        # Cho phép truyền chuỗi dạng "model.a,model.b" để tiện cấu hình trong mã cron.
         if isinstance(model_names, str):
             model_names = [name.strip() for name in model_names.split(',') if name.strip()]
 
@@ -94,7 +96,7 @@ class ThB2BCronSyncMixin(models.AbstractModel):
             model = registry_models[model_name]
             table_name = model._table
             try:
-                # Dùng savepoint để nếu một model lỗi thì chỉ rollback phần xử lý model đó,
+                # Dùng điểm lưu để nếu một model lỗi thì chỉ hoàn tác phần xử lý model đó,
                 # không làm ảnh hưởng các model đã xử lý thành công trước đó.
                 with self.env.cr.savepoint():
                     self.env.cr.execute(f"""
@@ -119,15 +121,15 @@ class ThB2BCronSyncMixin(models.AbstractModel):
 
 
     def _th_prepare_vals_mark_pending_cron_sync(self, vals, tracked_fields=None):
-        """Đánh dấu bản ghi cần đồng bộ lại khi user sửa dữ liệu nghiệp vụ."""
-        if self.env.context.get('th_sync') or self.env.context.get('th_skip_b2b_mark_pending'):
+        """Đánh dấu bản ghi cần đồng bộ lại khi người dùng sửa dữ liệu nghiệp vụ."""
+        if self.env.context.get('th_sync') or self.env.context.get('th_skip_b2b_mark_pending') or self.env.context.get('create_record'):
             return vals
 
         field_names = set(vals.keys())
         if not field_names:
             return vals
 
-        # Không đánh dấu lại khi chỉ sửa các trường nội bộ sync
+        # Không đánh dấu lại khi chỉ sửa các trường nội bộ phục vụ đồng bộ.
         sync_internal_fields = {
             'th_b2b_sync_state',
             'th_b2b_sync_retry_count',
@@ -149,8 +151,8 @@ class ThB2BCronSyncMixin(models.AbstractModel):
 
 
     def _th_get_cron_sync_domain(self):
-        """Domain tìm bản ghi PENDING (chưa bao giờ sync) cho legacy cron.
-        KHÔNG bao gồm retry (retry xử lý bởi cron global outbox).
+        """Điều kiện tìm bản ghi đang chờ (chưa từng đồng bộ) cho cron dữ liệu cũ.
+        Không bao gồm bản ghi chờ thử lại vì chúng do cron outbox dùng chung xử lý.
         """
         return [('th_b2b_sync_state', '=', False)]
 
@@ -159,18 +161,18 @@ class ThB2BCronSyncMixin(models.AbstractModel):
         return self._TH_CRON_ORDER_DEFAULT
 
     def _th_get_cron_sync_endpoint(self):
-        """Lấy endpoint từ class attribute của model hiện tại."""
+        """Lấy đường dẫn API từ thuộc tính lớp của model hiện tại."""
         return self._TH_CRON_ENDPOINT
 
     def _th_get_cron_sync_builder(self):
-        """Lấy hàm build payload từ class attribute của model hiện tại."""
+        """Lấy hàm tạo dữ liệu gửi đi từ thuộc tính lớp của model hiện tại."""
         builder_name = self._TH_CRON_BUILDER
         if not builder_name:
             return None
         return getattr(self, builder_name, None)
 
     def _th_get_sync_api_type(self):
-        """Lấy loại API sync, bắt buộc model con tự khai báo _TH_SYNC_API_TYPE."""
+        """Lấy loại API đồng bộ; model con bắt buộc tự khai báo _TH_SYNC_API_TYPE."""
         api_type = getattr(self, '_TH_SYNC_API_TYPE', None)
         if not api_type:
             raise UserError(
@@ -180,7 +182,7 @@ class ThB2BCronSyncMixin(models.AbstractModel):
 
     @api.model
     def _th_build_dependency_done_domain(self, child_model, parent_model_name):
-        """Tạo domain dependency theo nguyên tắc: bản ghi cha phải có trạng thái done.
+        """Tạo điều kiện phụ thuộc: bản ghi cha phải có trạng thái ``done``.
         """
         parent_model = self.env[parent_model_name]
         parent_aliases = {parent_model_name}
@@ -232,7 +234,7 @@ class ThB2BCronSyncMixin(models.AbstractModel):
 
     @api.model
     def _th_get_pending_records_for_cron(self, extra_domain=None, limit=None):
-        """Lấy bản ghi pending cho legacy sync."""
+        """Lấy các bản ghi đang chờ đồng bộ dữ liệu cũ."""
         domain = list(self._th_get_cron_sync_domain())
         if extra_domain:
             domain.extend(extra_domain)
@@ -240,7 +242,7 @@ class ThB2BCronSyncMixin(models.AbstractModel):
 
     @api.model
     def _th_split_batches(self, record_ids, batch_size=None):
-        """Chia danh sách ID thành nhiều lô nhỏ để enqueue queue job."""
+        """Chia danh sách ID thành nhiều lô nhỏ để đưa vào hàng đợi tác vụ."""
         batch_size = batch_size or self._TH_CRON_BATCH_SIZE
         if not record_ids:
             return []
@@ -248,7 +250,7 @@ class ThB2BCronSyncMixin(models.AbstractModel):
 
     @api.model
     def _th_enqueue_cron_sync_jobs(self, records=None, extra_domain=None, eta_seconds=0, limit=None):
-        """Enqueue queue-job theo lô cho các bản ghi cần đồng bộ legacy."""
+        """Đưa các lô bản ghi cần đồng bộ dữ liệu cũ vào hàng đợi tác vụ."""
         endpoint = self._th_get_cron_sync_endpoint()
         builder = self._th_get_cron_sync_builder()
         if not endpoint or not builder:
@@ -272,7 +274,7 @@ class ThB2BCronSyncMixin(models.AbstractModel):
             if not batch_records:
                 continue
 
-            # Đánh dấu đã enqueue để tách biệt với luồng auto-retry.
+            # Đánh dấu đã đưa vào hàng đợi để tách biệt với luồng tự động thử lại.
             batch_records.with_context(th_sync=True).write({
                 'th_b2b_sync_state': 'queued',
             })
@@ -291,7 +293,7 @@ class ThB2BCronSyncMixin(models.AbstractModel):
 
     @api.model
     def th_job_sync_b2b_batch(self, record_ids):
-        """Thực thi đồng bộ một batch bản ghi lên hệ thống B2B."""
+        """Thực thi đồng bộ một lô bản ghi lên hệ thống B2B."""
         endpoint = self._th_get_cron_sync_endpoint()
         builder = self._th_get_cron_sync_builder()
         if not endpoint or not builder:
@@ -302,11 +304,12 @@ class ThB2BCronSyncMixin(models.AbstractModel):
         if not records:
             return True
 
-        # Chỉ xử lý bản ghi pending hoặc queued của luồng legacy sync.
+        # Chỉ xử lý bản ghi đang chờ hoặc đã vào hàng đợi của luồng đồng bộ dữ liệu cũ.
         records = records.filtered(lambda r: r.th_b2b_sync_state in (False, 'queued'))
         if not records:
             return True
 
+        records._th_lock_sync_records()
         th_api, headers = self._th_get_api_config(th_type=self._th_get_sync_api_type())
         url = f"{th_api.th_url_api}{th_api.th_api_root}{endpoint}"
 
@@ -327,27 +330,47 @@ class ThB2BCronSyncMixin(models.AbstractModel):
             payload_list.append(payload)
             payload_records |= rec
 
-        # Đánh dấu lỗi cho bản ghi không hợp lệ
-        if skipped_records:
-            for rec in skipped_records:
-                rec.with_context(th_sync=True).write({
-                    'th_b2b_sync_state': 'error',
-                })
-
         if not payload_list:
+            if skipped_records:
+                skipped_records.with_context(th_sync=True).write({'th_b2b_sync_state': 'error'})
             return True
 
         function_name = f"cron_sync_{self._name.replace('.', '_')}"
         success_msg = f"Cron đồng bộ thành công {len(payload_list)} bản ghi của {self._name}"
 
         try:
-            self._th_call_api(
+            # Luồng này tự chịu trách nhiệm lên lịch thử lại, nên không để hàm gọi HTTP
+            # đưa thêm tác vụ vào hàng đợi nhằm tránh tạo hai yêu cầu cho cùng bản ghi.
+            response = self.with_context(th_skip_outbox_enqueue=True)._th_call_api(
                 'POST', url, payload_list, function_name, headers,
                 timeout=300, success_msg=success_msg,
             )
-            self._th_mark_sync_done(payload_records)
-        except (UserError, Exception) as error:
-            self.env['th.b2b.sync.outbox'].th_enqueue_for_retry(
+            errors = classify_response(payload_list, response, require_uuid=self._name == 'crm.lead')
+        except psycopg2.Error:
+            # Để queue_job hoàn tác và thử lại lỗi cạnh tranh dữ liệu trong một
+            # giao dịch mới.
+            raise
+        except Exception as error:
+            errors = [str(error)] * len(payload_list)
+
+        successful_ids = []
+        failures = {}
+        for record, payload, error in zip(payload_records, payload_list, errors):
+            if error is None:
+                successful_ids.append(record.id)
+            else:
+                bucket = failures.setdefault(error, {'ids': [], 'payload': []})
+                bucket['ids'].append(record.id)
+                bucket['payload'].append(payload)
+        # Chỉ cập nhật trạng thái sau khi HTTP trả kết quả để không giữ khóa bản ghi
+        # trong thời gian chờ thao tác vào/ra mạng.
+        if skipped_records:
+            skipped_records.with_context(th_sync=True).write({'th_b2b_sync_state': 'error'})
+        self._th_mark_sync_done(self.browse(successful_ids))
+        for error, failure in failures.items():
+            payload_records = self.browse(failure['ids'])
+            payload_list = failure['payload']
+            self.env['th.b2b.sync.outbox'].with_context(th_legacy_sync=True).th_enqueue_for_retry(
                 payload_records,
                 str(error),
                 method='POST',
@@ -364,13 +387,13 @@ class ThB2BCronSyncMixin(models.AbstractModel):
 
     @api.model
     def th_cron_orchestrate_legacy_sync(self, limit=5000, sequence_list=None):
-        """Generic orchestrator: đẩy dữ liệu cũ theo thứ tự phụ thuộc.
+        """Hàm điều phối dùng chung: đẩy dữ liệu cũ theo thứ tự phụ thuộc.
 
         Đọc sequence_list được truyền vào từ biến code trong cron, nếu không 
         truyền sẽ đọc _TH_LEGACY_SYNC_SEQUENCE để biết thứ tự mặc định. 
         Mỗi bước có thể định nghĩa dependency (VD: sale.order phụ thuộc th.apm).
 
-        Format sequence_list:
+        Cấu trúc của sequence_list:
         [
             {'model': 'th.apm.campaign'},
             {'model': 'th.apm'},
@@ -402,7 +425,7 @@ class ThB2BCronSyncMixin(models.AbstractModel):
                 model = self.env[model_name]
             extra_domain = []
 
-            # Xử lý dependency: chỉ sync record con có cha trạng thái done.
+            # Chỉ đồng bộ bản ghi con khi bản ghi cha đã có trạng thái ``done``.
             depends_on = step.get('depends_on')
             if depends_on:
                 dependency_domain = self._th_build_dependency_done_domain(model, depends_on)

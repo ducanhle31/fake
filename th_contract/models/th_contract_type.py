@@ -9,7 +9,6 @@ class HrContractType(models.Model):
         
         protected_xmlids = [
             'th_contract.th_contract_type_probation',
-            'th_contract.th_contract_type_internship',
             'th_contract.th_contract_type_first',
             'th_contract.th_contract_type_second',
             'th_contract.th_contract_type_third',

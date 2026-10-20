@@ -27,11 +27,11 @@
                        domain="[('th_type_product_vstep', '=', 'course')]"
                        attrs="{
                'invisible': [('is_vstep_origin', '!=', True)],
-               'required': [('th_type_product_vstep', 'in', ['combo', 'test'])]
+               'required': [('th_type_product_vstep', 'in', ['combo', 'test', 'combo_service'])]
            }"/>
             </xpath>
             <xpath expr="//notebook" position="inside">
-                <page string="Combo Slots" attrs="{'invisible': [('th_type_product_vstep', '!=', 'combo')]}">
+                <page string="Combo Slots" attrs="{'invisible': [('th_type_product_vstep', 'not in', ['combo', 'combo_service'])]}">
                     <field name="th_slot_vstep_ids">
                         <tree editable="bottom">
                             <field name="name" required="True"/>
@@ -42,7 +42,7 @@
                 </page>
             </xpath>
             <xpath expr="//notebook" position="inside">
-                <page string="Combo Stage" attrs="{'invisible': [('th_type_product_vstep', '!=', 'combo')]}">
+                <page string="Combo Stage" attrs="{'invisible': [('th_type_product_vstep', 'not in', ['combo', 'combo_service'])]}">
                     <field name="th_stage_vstep_ids">
                         <tree editable="bottom">
                             <field name="name" required="True"/>

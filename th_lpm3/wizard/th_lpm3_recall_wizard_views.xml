@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_th_lpm3_recall_wizard_form" model="ir.ui.view">
+        <field name="name">th.lpm3.recall.wizard.form</field>
+        <field name="model">th.lpm3.recall.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Thu hồi Kho Giảng viên">
+                <group>
+                    <field name="th_recall_reason"/>
+                    <field name="th_user_ids" widget="many2many_tags" 
+                           options="{'no_create': True}" 
+                           domain="[('share', '=', False)]"
+                           attrs="{'invisible': [('th_recall_reason', '!=', 'employee_leave')], 'required': [('th_recall_reason', '=', 'employee_leave')]}"/>
+                    <field name="th_note" placeholder="Ghi chú lý do thu hồi..."/>
+                    <field name="th_lecturer_ids" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Xác nhận" class="oe_highlight"/>
+                    <button string="Hủy" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_lpm3_recall_lecturer" model="ir.actions.act_window">
+        <field name="name">Thu hồi Kho</field>
+        <field name="res_model">th.lpm3.recall.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="th_lpm3.model_th_lpm3_lecturer"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('th_lpm3.group_lpm3_admin')), (4, ref('th_lpm3.group_lpm3_center_manager')), (4, ref('th_lpm3.group_lpm3_team_manager'))]"/>
+    </record>
+
+    <record id="action_th_lpm3_recall_long_opp" model="ir.actions.act_window">
+        <field name="name">Thu hồi Kho</field>
+        <field name="res_model">th.lpm3.recall.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="th_lpm3.model_th_lpm3_long_opportunity"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('th_lpm3.group_lpm3_admin')), (4, ref('th_lpm3.group_lpm3_center_manager')), (4, ref('th_lpm3.group_lpm3_team_manager'))]"/>
+    </record>
+
+    <record id="action_th_lpm3_recall_short_opp" model="ir.actions.act_window">
+        <field name="name">Thu hồi Kho</field>
+        <field name="res_model">th.lpm3.recall.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="th_lpm3.model_th_lpm3_short_opportunity"/>
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[(4, ref('th_lpm3.group_lpm3_admin')), (4, ref('th_lpm3.group_lpm3_center_manager')), (4, ref('th_lpm3.group_lpm3_team_manager'))]"/>
+    </record>
+</odoo>

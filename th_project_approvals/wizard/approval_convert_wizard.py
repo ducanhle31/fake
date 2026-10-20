@@ -34,16 +34,15 @@ class ApprovalConvertWizard(models.TransientModel):
 
     def _get_approvals_to_convert(self):
         to_convert_ids = self.env.context.get('to_convert', [])
-        return self.env['th.custom.approval.request'].browse(to_convert_ids)
+        return self.env['approval.request'].browse(to_convert_ids)
 
     def _get_task_values(self, approval):
-        partner = approval.th_partner_id or approval.th_request_owner_id.partner_id
         return {
             'name': approval.name,
-            'description': approval.th_reason,
+            'description': approval.reason,
             'project_id': self.th_project_id.id,
             'stage_id': self.th_stage_id.id,
-            'partner_id': partner.id,
+            'partner_id': approval.request_owner_id.partner_id.id,
             'user_ids': False,
         }
     def action_convert(self):
@@ -60,15 +59,16 @@ class ApprovalConvertWizard(models.TransientModel):
             approval.sudo().message_post(body=_("Phê duyệt được chuyển đổi thành nhiệm vụ %s", f"<a href='#' data-oe-model='th.project.task' data-oe-id='{task.id}'>{task.name}</a>"))
             approval.sudo().th_task_itc_ids = [(4, task.id)]
             task.sudo().message_post(
-                body=_("Nhiệm vụ được tạo từ phê duyệt %s", f"<a href='#' data-oe-model='th.custom.approval.request' data-oe-id='{approval.id}'>{approval.name}</a>"),
+                body=_("Nhiệm vụ được tạo từ phê duyệt %s", f"<a href='#' data-oe-model='approval.request' data-oe-id='{approval.id}'>{approval.name}</a>"),
                 is_internal=True,
                 subtype_id=subtype_id,
             )
-            for attach in approval.message_ids.attachment_ids:
-                attach.copy({
-                    'res_id': task.id,
-                    'res_model': 'th.project.task',
-                })
+            task_attachment_ids = self.env['ir.attachment'].search([('id', '=', approval.message_ids.attachment_ids.ids)])
+            for attach in task_attachment_ids:
+                attach.copy()
+            for attach in task_attachment_ids:
+                attach.update({'res_id': task.id,
+                               'res_model': 'th.project.task'})
             template = self.env.ref('th_project_approvals.th_project_approvals_mail_template_data1')
             template_ctx = {
                 'object': task,
@@ -90,7 +90,7 @@ class ApprovalConvertWizard(models.TransientModel):
         return {
             'name': _('Converted Tasks'),
             'view_mode': 'tree,form',
-            'res_model': 'th.project.task',
+            'res_model': 'th_project.task',
             'views': [(self.env.ref('th_project_itc.th_view_task_tree2').id, 'tree'), (self.env.ref('th_project_itc.th_view_task_form2').id, 'form')],
             'type': 'ir.actions.act_window',
             'domain': [('id', 'in', created_tasks.ids)],

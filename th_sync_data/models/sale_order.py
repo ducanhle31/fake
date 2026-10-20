@@ -20,29 +20,30 @@ class SaleOrder(models.Model):
                         rec.action_confirm()
         return sale_order
 
-    def write(self, vals):
-        res = super(SaleOrder, self).write(vals)
-        if self.env.context.get('th_sync'):
-            return res
-        for rec in self:
-            if vals.get('th_status', False) != 'draft' and vals.get('th_status', False)  and not self._context.get('th_test_import', False) and rec.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vmc').id:
-                rec.th_sync_status_sale_order()
-            if rec.state == 'sale' and rec.order_line and rec.th_apm_id and not self._context.get(
-                    'th_test_import', False) and not rec.th_order_vmc_id and rec.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vmc').id and not rec.th_is_a_simple_lesson:
-                if rec.th_apm_id.th_ecommerce_platform == True and rec.th_updated:
-                    self.th_sync_order_vmc(rec)
-                    rec.th_sync_status_sale_order()
-                elif rec.th_apm_id.th_ecommerce_platform == False:
-                    self.th_sync_order_vmc(rec)
-            if vals.get('th_status', False) != 'draft' and vals.get('th_status',False) and not self._context.get('th_test_import', False) and rec.th_origin_id.id == self.env.ref(
-                            'th_setup_parameters.th_origin_vstep').id:
-                        rec.th_update_status_sale_order_vstep()
-            if rec.state == 'sale' and not self._context.get('th_test_import', False)  and rec.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vstep').id and rec.th_cohort_id and not rec.th_order_vmc_id:
-                    self.th_apm_create_order_vstep(rec)
-                    # rec.th_update_status_sale_order_vstep()
+
+    # def write(self, vals):
+    #     res = super(SaleOrder, self).write(vals)
+    #     if self.env.context.get('th_sync'):
+    #         return res
+    #     for rec in self:
+    #         if vals.get('th_status', False) != 'draft' and vals.get('th_status', False)  and not self._context.get('th_test_import', False) and rec.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vmc').id:
+    #             rec.th_sync_status_sale_order()
+    #         if rec.state == 'sale' and rec.order_line and rec.th_apm_id and not self._context.get(
+    #                 'th_test_import', False) and not rec.th_order_vmc_id and rec.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vmc').id and not rec.th_is_a_simple_lesson:
+    #             if rec.th_apm_id.th_ecommerce_platform == True and rec.th_updated:
+    #                 self.th_sync_order_vmc(rec)
+    #                 rec.th_sync_status_sale_order()
+    #             elif rec.th_apm_id.th_ecommerce_platform == False:
+    #                 self.th_sync_order_vmc(rec)
+    #         if vals.get('th_status', False) != 'draft' and vals.get('th_status',False) and not self._context.get('th_test_import', False) and rec.th_origin_id.id == self.env.ref(
+    #                         'th_setup_parameters.th_origin_vstep').id:
+    #                     rec.th_update_status_sale_order_vstep()
+    #         if rec.state == 'sale' and not self._context.get('th_test_import', False)  and rec.th_origin_id.id == self.env.ref('th_setup_parameters.th_origin_vstep').id and rec.th_cohort_id and not rec.th_order_vmc_id:
+    #                 self.th_apm_create_order_vstep(rec)
+    #                 # rec.th_update_status_sale_order_vstep()
 
 
-        return res
+    #     return res
 
     def th_sync_order_vmc(self, res=None):
         vals = {}

@@ -6,7 +6,7 @@
     'category': 'AUM Business System/ Odoo FastAPI',
     'description': "",
     "website": "https://github.com/OCA/rest-framework",
-    'version': '16.1.20260827',
+    'version': '16.1.23072026',
     'license': 'LGPL-3',
     'depends': ['th_fastapi','th_apm'],
     'data': [

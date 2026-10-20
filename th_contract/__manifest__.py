@@ -4,18 +4,14 @@
     'summary': 'ABS Contract',
     'category': 'AUM Business System/ Contract',
     'website': 'https://aum.edu.vn/',
-    'version': '16.1.19052026',
     'license': 'LGPL-3',
     'depends': [
         'hr_contract',
         'th_employee',
     ],
     'data': [
-        'data/ir_cron_data.xml',
         'data/th_contract_type_data.xml',
         'data/th_template_contract.xml',
-        'template/hr_contract_template.xml',
-        'views/res_config_settings_views.xml',
         'views/th_contract_views.xml',
         'views/th_employee_contract_button.xml',
     ],

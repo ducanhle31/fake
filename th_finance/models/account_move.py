@@ -66,13 +66,16 @@ class AccountMove(models.Model):
                                          store=True,
                                          precompute=False,
                                          tracking=True)
+    th_receipt_count = fields.Integer(string="Số phiếu thu",
+                                      compute='_compute_th_receipt_count',
+                                      store=True)
 
     th_origin_id = fields.Many2one('th.origin', string="Đơn vị sử dụng")
 
     th_vat_invoice_type = fields.Selection([
-        ('completed', 'Đã phát hành'),
+        ('issued', 'Đã phát hành'),
         ('rejected', 'Từ chối'),
-        ('draft', 'Điều chỉnh')
+        ('adjusted', 'Điều chỉnh')
     ], string="Hóa đơn GTGT")
     th_vat_invoice_date = fields.Date(string="Ngày xuất HĐ GTGT")
     th_rejection_reason = fields.Char(string="Lý do từ chối")
@@ -247,14 +250,20 @@ class AccountMove(models.Model):
                 if move.payment_state in ('not_paid', 'partial'):
                     move.th_final_payment_date = False
 
+    @api.depends('th_receipt_expenditure_book_ids')
+    def _compute_th_receipt_count(self):
+        # Đếm tổng số lượng phiếu thu thuộc hóa đơn, không phân biệt đã liên kết (th_link_state) hay chưa
+        for move in self:
+            move.th_receipt_count = len(move.th_receipt_expenditure_book_ids)
+
     # Logic khi thay đổi Sổ thu chi
     @api.depends('th_receipt_expenditure_book_ids', 'th_receipt_expenditure_book_ids.th_link_state',
-                 'th_receipt_expenditure_book_ids.th_amount', 'state', 'th_vat_invoice_date')
+                 'th_receipt_expenditure_book_ids.th_amount', 'state')
     def _compute_th_payment_status(self):
         for move in self:
-            # Ngắt logic khi ấn tạo mới phiếu
-            if not move.id:
-                return
+            # Ngắt logic khi ấn tạo mới phiếu hoặc bản ghi ảo onchange chưa lưu DB
+            if not move.id or not isinstance(move.id, int):
+                continue
             if move.state == 'posted':
                 # Tự động thanh toán với hóa đơn 0 đồng
                 if not move.th_receipt_expenditure_book_ids.filtered(

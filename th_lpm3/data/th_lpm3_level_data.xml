@@ -1,0 +1,294 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Kho GV -->
+        <record id="level_gv_warehouse_g0" model="th.lpm3.level">
+            <field name="th_code">g0</field>
+            <field name="name">G0</field>
+            <field name="th_program_type">gv_warehouse</field>
+            <field name="sequence">1</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_gv_warehouse_g1" model="th.lpm3.level">
+            <field name="th_code">g1</field>
+            <field name="name">G1</field>
+            <field name="th_program_type">gv_warehouse</field>
+            <field name="sequence">2</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_gv_warehouse_g2" model="th.lpm3.level">
+            <field name="th_code">g2</field>
+            <field name="name">G2</field>
+            <field name="th_program_type">gv_warehouse</field>
+            <field name="sequence">3</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+
+        <!-- Phiếu duyệt cấp kho -->
+        <record id="level_warehouse_request_g0" model="th.lpm3.level">
+            <field name="th_code">g0</field>
+            <field name="name">G0</field>
+            <field name="th_program_type">warehouse_request</field>
+            <field name="sequence">1</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_warehouse_request_g1" model="th.lpm3.level">
+            <field name="th_code">g1</field>
+            <field name="name">G1</field>
+            <field name="th_program_type">warehouse_request</field>
+            <field name="sequence">2</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_warehouse_request_g2" model="th.lpm3.level">
+            <field name="th_code">g2</field>
+            <field name="name">G2</field>
+            <field name="th_program_type">warehouse_request</field>
+            <field name="sequence">3</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_warehouse_request_g3" model="th.lpm3.level">
+            <field name="th_code">g3</field>
+            <field name="name">G3</field>
+            <field name="th_program_type">warehouse_request</field>
+            <field name="sequence">4</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_warehouse_request_g4" model="th.lpm3.level">
+            <field name="th_code">g4</field>
+            <field name="name">G4</field>
+            <field name="th_program_type">warehouse_request</field>
+            <field name="sequence">5</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+
+        <!-- Cơ hội GV dài hạn -->
+        <record id="level_long_gv0" model="th.lpm3.level">
+            <field name="th_code">gv0</field>
+            <field name="name">GV0</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">1</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv1a" model="th.lpm3.level">
+            <field name="th_code">gv1a</field>
+            <field name="name">GV1A</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">2</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv1b" model="th.lpm3.level">
+            <field name="th_code">gv1b</field>
+            <field name="name">GV1B</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">3</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv2a" model="th.lpm3.level">
+            <field name="th_code">gv2a</field>
+            <field name="name">GV2A</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">4</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv2b" model="th.lpm3.level">
+            <field name="th_code">gv2b</field>
+            <field name="name">GV2B</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">5</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv3" model="th.lpm3.level">
+            <field name="th_code">gv3</field>
+            <field name="name">GV3</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">6</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv4" model="th.lpm3.level">
+            <field name="th_code">gv4</field>
+            <field name="name">GV4</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">7</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv5" model="th.lpm3.level">
+            <field name="th_code">gv5</field>
+            <field name="name">GV5</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">8</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv6" model="th.lpm3.level">
+            <field name="th_code">gv6</field>
+            <field name="name">GV6</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">9</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv7" model="th.lpm3.level">
+            <field name="th_code">gv7</field>
+            <field name="name">GV7</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">10</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv8" model="th.lpm3.level">
+            <field name="th_code">gv8</field>
+            <field name="name">GV8</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">11</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv9" model="th.lpm3.level">
+            <field name="th_code">gv9</field>
+            <field name="name">GV9</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">12</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_long_gv10" model="th.lpm3.level">
+            <field name="th_code">gv10</field>
+            <field name="name">GV10</field>
+            <field name="th_program_type">long</field>
+            <field name="sequence">13</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+
+        <!-- Cơ hội GV ngắn hạn -->
+        <record id="level_short_gv0" model="th.lpm3.level">
+            <field name="th_code">gv0</field>
+            <field name="name">GV0</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">1</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv1a" model="th.lpm3.level">
+            <field name="th_code">gv1a</field>
+            <field name="name">GV1A</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">2</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv1b" model="th.lpm3.level">
+            <field name="th_code">gv1b</field>
+            <field name="name">GV1B</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">3</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv2a" model="th.lpm3.level">
+            <field name="th_code">gv2a</field>
+            <field name="name">GV2A</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">4</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv2b" model="th.lpm3.level">
+            <field name="th_code">gv2b</field>
+            <field name="name">GV2B</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">5</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv3" model="th.lpm3.level">
+            <field name="th_code">gv3</field>
+            <field name="name">GV3</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">6</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv4" model="th.lpm3.level">
+            <field name="th_code">gv4</field>
+            <field name="name">GV4</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">7</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv5" model="th.lpm3.level">
+            <field name="th_code">gv5</field>
+            <field name="name">GV5</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">8</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv6" model="th.lpm3.level">
+            <field name="th_code">gv6</field>
+            <field name="name">GV6</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">9</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv7" model="th.lpm3.level">
+            <field name="th_code">gv7</field>
+            <field name="name">GV7</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">10</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv8" model="th.lpm3.level">
+            <field name="th_code">gv8</field>
+            <field name="name">GV8</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">11</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_short_gv9" model="th.lpm3.level">
+            <field name="th_code">gv9</field>
+            <field name="name">GV9</field>
+            <field name="th_program_type">short</field>
+            <field name="sequence">12</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+
+        <!-- Phiếu thẩm định -->
+        <record id="level_assessment_g0" model="th.lpm3.level">
+            <field name="th_code">g0</field>
+            <field name="name">G0</field>
+            <field name="th_program_type">assessment</field>
+            <field name="sequence">1</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_assessment_g1" model="th.lpm3.level">
+            <field name="th_code">g1</field>
+            <field name="name">G1</field>
+            <field name="th_program_type">assessment</field>
+            <field name="sequence">2</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_assessment_g2" model="th.lpm3.level">
+            <field name="th_code">g2</field>
+            <field name="name">G2</field>
+            <field name="th_program_type">assessment</field>
+            <field name="sequence">3</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_assessment_g3" model="th.lpm3.level">
+            <field name="th_code">g3</field>
+            <field name="name">G3</field>
+            <field name="th_program_type">assessment</field>
+            <field name="sequence">4</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_assessment_g4" model="th.lpm3.level">
+            <field name="th_code">g4</field>
+            <field name="name">G4</field>
+            <field name="th_program_type">assessment</field>
+            <field name="sequence">5</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_assessment_g5" model="th.lpm3.level">
+            <field name="th_code">g5</field>
+            <field name="name">G5</field>
+            <field name="th_program_type">assessment</field>
+            <field name="sequence">6</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+        <record id="level_assessment_g6" model="th.lpm3.level">
+            <field name="th_code">g6</field>
+            <field name="name">G6</field>
+            <field name="th_program_type">assessment</field>
+            <field name="sequence">7</field>
+            <field name="th_is_system_data" eval="True"/>
+        </record>
+    </data>
+</odoo>

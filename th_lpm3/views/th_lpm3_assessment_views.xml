@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View Tree: Thẩm định Giảng viên -->
+    <record id="view_th_lpm3_assessment_tree" model="ir.ui.view">
+        <field name="name">th.lpm3.assessment.tree</field>
+        <field name="model">th.lpm3.assessment</field>
+        <field name="arch" type="xml">
+            <tree string="Thẩm định Giảng viên" create="0" decoration-info="th_state_code=='g0'" decoration-success="th_state_code=='g6'">
+                <field name="name" string="Tên GV"/>
+                <field name="th_subject_name" string="Học phần / Khóa học"/>
+                <field name="th_state_code" invisible="1"/>
+                <field name="th_level_state_id" widget="badge"/>
+                <field name="th_approver_l1_ids" string="Cần duyệt L1" widget="many2many_tags" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_employee_01)d)]"/>
+                <field name="th_approved_l1_ids" string="Đã duyệt L1" widget="many2many_tags"/>
+                <field name="th_approver_l2_ids" string="Cần duyệt L2" widget="many2many_tags" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_employee_01)d)]"/>
+                <field name="th_approved_l2_ids" string="Đã duyệt L2" widget="many2many_tags"/>
+                <field name="th_approver_l3_ids" string="Cần duyệt L3" widget="many2many_tags" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_employee_01)d)]"/>
+                <field name="th_approved_l3_ids" string="Đã duyệt L3" widget="many2many_tags"/>
+                <field name="th_approver_l4_ids" string="Cần duyệt L4" widget="many2many_tags" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_employee_01)d)]"/>
+                <field name="th_approved_l4_ids" string="Đã duyệt L4" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- View Form: Thẩm định Giảng viên -->
+    <record id="view_th_lpm3_assessment_form" model="ir.ui.view">
+        <field name="name">th.lpm3.assessment.form</field>
+        <field name="model">th.lpm3.assessment</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu thẩm định Giảng viên" create="0">
+                <header>
+                    <field name="th_state_code" invisible="1"/>
+                    <field name="th_is_current_user_approver" invisible="1"/>
+                    <button name="action_start_processing" type="object" string="Bắt đầu xử lý" class="oe_highlight" attrs="{'invisible': [('th_state_code', '!=', 'g0')]}"/>
+                    <button name="action_propose" type="object" string="Đề xuất thẩm định" class="oe_highlight" attrs="{'invisible': [('th_state_code', '!=', 'g1')]}"/>
+                    <button name="action_send_to_g3" type="object" string="Chuyển thẩm định" class="oe_highlight" attrs="{'invisible': [('th_state_code', '!=', 'g2')]}"/>
+                    <button name="action_approve" type="object" string="Phê duyệt" class="oe_highlight" attrs="{'invisible': ['|', '|', ('th_state_code', 'in', ['g0','g1','g2']), ('result', '!=', False), ('th_is_current_user_approver', '=', False)]}"/>
+                    <button name="action_reject" type="object" string="Từ chối thẩm định" attrs="{'invisible': ['|', '|', ('th_state_code', 'in', ['g0','g1','g2']), ('result', '!=', False), ('th_is_current_user_approver', '=', False)]}"/>
+                    <field name="th_level_state_id" widget="statusbar" options="{'clickable': '0'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_creator_id" options="{'no_open': True}"/>
+                            <field name="create_date"/>
+                            <field name="th_long_opportunity_id" attrs="{'invisible': [('th_long_opportunity_id', '=', False)]}" options="{'no_open': True}"/>
+                            <field name="th_short_opportunity_id" attrs="{'invisible': [('th_short_opportunity_id', '=', False)]}" options="{'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="result" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Thông tin Khóa học &amp; Sản xuất">
+                            <group attrs="{'invisible': [('th_long_opportunity_id', '=', False)]}" string="Chương trình dài hạn">
+                                <field name="th_aum_code"/>
+                                <field name="th_origin_id" options="{'no_open': True}"/>
+                                <field name="th_major_ids" widget="many2many_tags" options="{'no_open': True}"/>
+                                <field name="th_subject_name"/>
+                                <field name="th_credit"/>
+                            </group>
+                            <group attrs="{'invisible': [('th_short_opportunity_id', '=', False)]}" string="Chương trình ngắn hạn">
+                                <field name="th_solution_line_id" options="{'no_open': True}"/>
+                                <field name="th_subject_id" options="{'no_open': True}"/>
+
+                            </group>
+                            <group string="Kế hoạch Sản xuất">
+                                <field name="th_order_content"/>
+                                <field name="th_template"/>
+                                <field name="th_order_specification"/>
+                                <field name="th_production_volume"/>
+                                <label for="th_production_time_from" string="Thời gian SX"/>
+                                <div class="o_row d-flex align-items-center" style="max-width: 300px;">
+                                    <field name="th_production_time_from" class="oe_inline w-auto"/>
+                                    <i class="fa fa-long-arrow-right mx-2" aria-label="Đến ngày" title="Đến ngày"/>
+                                    <field name="th_production_time_to" class="oe_inline w-auto"/>
+                                </div>
+                                <field name="th_coordination_process"/>
+                            </group>
+                        </page>
+                        <page string="Thông tin Giảng viên chính">
+                            <group>
+                                <group string="Thông tin cơ bản">
+                                    <field name="th_customer_code"/>
+                                    <field name="name"/>
+                                    <field name="th_email"/>
+                                    <field name="th_phone_1"/>
+                                    <field name="th_phone_2"/>
+                                    <field name="th_birthday"/>
+                                    <field name="th_gender"/>
+                                    <label for="th_province_id" string="Khu vực sinh sống"/>
+                                    <div class="o_address_format">
+                                        <field name="th_province_id" class="o_address_state" style="width:100%"
+                                               placeholder="Tỉnh/ Thành phố"
+                                               options='{"no_open": True, "no_create": True}'/>
+                                    </div>
+                                    <label for="th_district_id" string="Địa chỉ liên lạc"/>
+                                    <div class="o_address_format">
+                                        <field name="th_country_id" placeholder="Quốc gia" class="o_address_country"
+                                               options='{"no_open": True, "no_create": True}'/>
+                                        <field name="th_state_id" class="o_address_state" style="width:100%"
+                                               placeholder="Tỉnh/ Thành phố"
+                                               options='{"no_open": True, "no_create": True}'/>
+                                        <field name="th_district_id" placeholder="Quận / Huyện"
+                                               class="o_address_district"
+                                               style="width:50%" options='{"no_open": True, "no_create": True}'/>
+                                        <field name="th_ward_id" placeholder="Xã / Phường" class="o_address_ward"
+                                               style="width:50%" options='{"no_open": True, "no_create": True}'/>
+                                        <field name="th_street" placeholder="Đường phố..."
+                                               class="o_address_street"/>
+                                    </div>
+                                    <label string="Địa chỉ sau sáp nhập" for="th_new_country_id"/>
+                                    <div class="o_address_format">
+                                        <field name="th_new_country_id" placeholder="Quốc gia" class="o_address_country" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="th_new_state_id" placeholder="Tỉnh / TP (Mới)" class="o_address_state" style="width:100%" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="th_new_ward_id" placeholder="Xã / Phường (Mới)" class="o_address_ward" style="width:100%" options="{'no_open': True, 'no_create': True}"/>
+                                        <field name="th_merge_address" placeholder="Đường phố..." class="o_address_street" options="{'no_open': True, 'no_create': True}"/>
+                                    </div>
+                                    <field name="th_work_unit"/>
+                                    <field name="th_title"/>
+                                </group>
+                                <group string="Chuyên môn">
+                                    <field name="th_teaching_field_id" options="{'no_open': True}"/>
+                                    <field name="th_teaching_subject" options="{'no_open': True}"/>
+                                    <field name="th_experience"/>
+                                    <field name="th_profile_link" widget="url"/>
+                                    <field name="th_grade_code_id"/>
+                                </group>
+                            </group>
+                            <group string="Bằng cấp - Chứng chỉ">
+                                <group string="Bằng cấp">
+                                    <field name="th_academic_rank_1"/>
+                                    <field name="th_academic_rank_2"/>
+                                    <field name="th_degree_1"/>
+                                    <field name="th_degree_2"/>
+                                    <field name="th_degree_3"/>
+                                    <field name="th_degree_image" widget="many2many_binary"/>
+                                </group>
+                                <group string="Chứng chỉ">
+                                    <field name="th_certificate_1"/>
+                                    <field name="th_certificate_2"/>
+                                    <field name="th_certificate_3"/>
+                                    <field name="th_certificate_image" widget="many2many_binary"/>
+                                </group>
+                            </group>
+                            <group string="Tài khoản">
+                                <field name="th_bank_ids" colspan="2" nolabel="1">
+                                    <tree>
+                                        <field name="bank_id" string="Ngân hàng"/>
+                                        <field name="acc_holder_name" string="Họ và tên chủ tài khoản"/>
+                                        <field name="acc_number" string="Số tài khoản"/>
+                                        <field name="th_branch_name"/>
+                                    </tree>
+                                </field>
+                            </group>
+                            <group string="Căn cước công dân &amp; Thuế">
+                                <group>
+                                    <field name="th_number"/>
+                                    <field name="th_issue_date"/>
+                                    <field name="th_issue_place"/>
+                                </group>
+                                <group>
+                                    <field name="th_image" widget="many2many_binary"/>
+                                    <field name="th_tax_code"/>
+                                    <label for="th_district_tax_id" string="Địa chỉ xuất chứng từ thuế"/>
+                                    <div class="o_address_format">
+                                        <field name="th_country_tax_id" placeholder="Quốc gia"
+                                               class="o_address_country"
+                                               options='{"no_open": True, "no_create": True}'/>
+                                        <field name="th_state_tax_id" class="o_address_state" style="width:100%"
+                                               placeholder="Tỉnh/ Thành phố"
+                                               options='{"no_open": True, "no_create": True}'/>
+                                        <field name="th_district_tax_id" placeholder="Quận / Huyện"
+                                               class="o_address_district"
+                                               style="width:50%" options='{"no_open": True, "no_create": True}'/>
+                                        <field name="th_ward_tax_id" placeholder="Xã / Phường" class="o_address_ward"
+                                               style="width:50%" options='{"no_open": True, "no_create": True}'/>
+                                        <field name="th_tax_address" placeholder="Đường phố..."
+                                               class="o_address_street"/>
+                                    </div>
+                                </group>
+                            </group>
+                            <group string="Hồ sơ &amp; Bàn giao">
+                                <group string="Tình trạng hồ sơ">
+                                    <field name="th_profile_status"/>
+                                    <field name="th_handover_status"/>
+                                    <field name="th_handover_date"/>
+                                </group>
+                                <group string="Tệp đính kèm &amp; Ghi chú">
+                                    <field name="th_attachment" widget="many2many_binary"/>
+                                    <field name="th_note"/>
+                                </group>
+                            </group>
+                            <group string="Tiêu chí đánh giá">
+                                <group string="Phẩm chất &amp; Thái độ làm việc">
+                                    <field name="th_ethics"/>
+                                    <field name="th_work_attitude"/>
+                                    <field name="th_collaboration_level"/>
+                                    <field name="th_reputation"/>
+                                    <field name="th_long_term_coop"/>
+                                </group>
+                                <group string="Kỹ năng sư phạm &amp; Tin học">
+                                    <field name="th_teaching_skill"/>
+                                    <field name="th_performance_skill"/>
+                                    <field name="th_voice"/>
+                                    <field name="th_word_skill"/>
+                                    <field name="th_powerpoint_skill"/>
+                                    <field name="th_excel_skill"/>
+                                </group>
+                                <group string="Nhận xét khác" colspan="2">
+                                    <field name="th_comment" nolabel="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Giảng viên phụ">
+                            <field name="th_sub_lecturer_ids">
+                                <tree editable="bottom">
+                                    <field name="th_lecturer_id" options="{'no_open': True, 'no_create': True}"/>
+                                    <field name="th_customer_code"/>
+                                    <field name="name"/>
+                                    <field name="th_email"/>
+                                    <field name="th_phone_1"/>
+                                    <button name="action_view_lecturer" type="object" icon="fa-eye" title="Xem chi tiết" />
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Thẩm định &amp; Phê duyệt">
+                            <group string="Đánh giá sơ bộ">
+                                <field name="th_profile_evaluation"/>
+                                <field name="th_contract_understanding"/>
+                                <field name="th_unit_price"/>
+                            </group>
+                            <group string="Cấp 1: Thẩm định pháp lý">
+                                <field name="th_approver_l1_ids" widget="many2many_tags" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_employee_01)d)]" options="{'no_open': True}"/>
+                                <field name="th_approved_l1_ids" widget="many2many_tags" readonly="1" options="{'no_open': True}"/>
+                                <field name="th_note_l1" readonly="1"/>
+                            </group>
+                            <group string="Cấp 2: Thẩm định chuyên môn">
+                                <field name="th_approver_l2_ids" widget="many2many_tags" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_employee_01)d)]" options="{'no_open': True}"/>
+                                <field name="th_approved_l2_ids" widget="many2many_tags" readonly="1" options="{'no_open': True}"/>
+                                <field name="th_note_l2" readonly="1"/>
+                            </group>
+                            <group string="Cấp 3: Thẩm định Kế hoạch SX">
+                                <field name="th_approver_l3_ids" widget="many2many_tags" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_employee_01)d)]" options="{'no_open': True}"/>
+                                <field name="th_approved_l3_ids" widget="many2many_tags" readonly="1" options="{'no_open': True}"/>
+                                <field name="th_note_l3" readonly="1"/>
+                            </group>
+                            <group string="Cấp 4: Phê duyệt thẩm định">
+                                <field name="th_approver_l4_ids" widget="many2many_tags" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_employee_01)d)]" options="{'no_open': True}"/>
+                                <field name="th_approved_l4_ids" widget="many2many_tags" readonly="1" options="{'no_open': True}"/>
+                                <field name="th_note_l4" readonly="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_th_lpm3_assessment_search" model="ir.ui.view">
+        <field name="name">th.lpm3.assessment.search</field>
+        <field name="model">th.lpm3.assessment</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Phiếu thẩm định">
+                <field name="th_lecturer_id"/>
+                <field name="th_subject_name"/>
+                <filter string="Chờ xử lý" name="pending" domain="[('th_state_code', 'not in', ['g0', 'g6'])]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Level" name="group_by_level" context="{'group_by':'th_level_state_id'}"/>
+                </group>
+                <searchpanel>
+                    <field name="th_level_state_id" icon="fa-tasks" select="multi"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_th_lpm3_assessment" model="ir.actions.act_window">
+        <field name="name">Thẩm định Giảng viên</field>
+        <field name="res_model">th.lpm3.assessment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_th_lpm3_assessment_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo phiếu thẩm định mới
+            </p>
+        </field>
+    </record>
+
+</odoo>

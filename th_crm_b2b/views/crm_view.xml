@@ -571,7 +571,7 @@
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">crm.lead</field>
         <field name="view_mode">tree,form,pivot</field>
-        <field name="context">{'default_state':'keep', 'create': 0, 'default_state':'keep'}</field>
+        <field name="context">{'default_state':'keep', 'create': 0, 'default_state':'keep', 'view_b2b':True}</field>
         <field name="domain">[('type','=','opportunity'),('th_is_a_duplicate_opportunity', '=', False), ('th_storage','=', False)]</field>
         <field name="search_view_id" ref="th_crm_b2b_lead_search_view"/>
         <field name="view_ids" eval="[(5, 0, 0),

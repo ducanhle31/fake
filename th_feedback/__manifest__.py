@@ -5,7 +5,7 @@
     'summary': 'ABS Feedback',
     'category': 'AUM Business System/ Feedback',
     'description': "",
-    "version": "16.0.10072026",
+    "version": "16.0.20260930",
     'website': 'https://aum.edu.vn/',
     'license': 'LGPL-3',
     'depends': [

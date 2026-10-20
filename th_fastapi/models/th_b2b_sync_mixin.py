@@ -1,10 +1,13 @@
 import logging
+import psycopg2
 import json
 import requests
 import time
+import random
+from odoo.addons.queue_job.exception import RetryableJobError
 
 from odoo import api, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError, AccessError
 
 _logger = logging.getLogger(__name__)
 
@@ -27,6 +30,24 @@ class ThB2BSyncMixin(models.AbstractModel):
     """
     _name = 'th.b2b.sync.mixin'
     _description = 'Mixin đồng bộ dữ liệu sang hệ thống B2B'
+
+    def _th_lock_sync_records(self):
+        """Tuần tự hóa các worker đồng bộ mà không khóa dòng dữ liệu nghiệp vụ.
+
+        Khóa tư vấn không chờ này được giải phóng cùng giao dịch của queue job.
+        Nếu bản ghi đang bận thì hoãn job, không giữ khóa dòng trong lúc chờ.
+        Các luồng CRM dữ liệu cũ và realtime đều sử dụng chung một khóa.
+        """
+        if self._name != 'crm.lead' or not self.ids:
+            return
+        self.env.cr.execute(
+            "SELECT pg_try_advisory_xact_lock(hashtext(%s), record_id) "
+            "FROM unnest(%s::int[]) AS record_id ORDER BY record_id",
+            ['b2b-sync:' + self._name, sorted(self.ids)],
+        )
+        if not all(row[0] for row in self.env.cr.fetchall()):
+            raise RetryableJobError('Một worker khác đang đồng bộ bản ghi CRM này',
+                                    seconds=random.randint(5, 20))
 
     def _th_is_realtime_mode(self):
         """Kiểm tra chế độ đồng bộ
@@ -136,6 +157,8 @@ class ThB2BSyncMixin(models.AbstractModel):
                 log_data['th_response_data'] = th_response_data
 
             self.env['th.log.api'].create(log_data)
+        except psycopg2.Error:
+            raise
         except Exception as e:
             _logger.error("Lỗi ghi log API [%s]: %s", self._name, str(e))
 
@@ -279,7 +302,7 @@ class ThB2BSyncMixin(models.AbstractModel):
 
             # Xử lý response dạng LIST (batch)
             if isinstance(response_data, list):
-                failed = [item for item in response_data if item.get('status') != 'success']
+                failed = [item for item in response_data if not isinstance(item, dict) or item.get('status') != 'success']
                 if not failed:
                     msg = success_msg or "Đồng bộ dữ liệu sang B2B thành công."
                     self._th_log_api(
@@ -292,7 +315,7 @@ class ThB2BSyncMixin(models.AbstractModel):
                     )
                     self._send_notification("Đồng bộ thành công", msg, warning=False)
                 else:
-                    error_msg = f"Một số bản ghi đồng bộ thất bại: {[f.get('response') for f in failed]}"
+                    error_msg = f"Một số bản ghi đồng bộ thất bại: {[f.get('message') or f.get('response') if isinstance(f, dict) else str(f) for f in failed]}"
                     self._th_log_api(
                         'error', error_msg, payload, function_name,
                         status_code=response.status_code,
@@ -345,7 +368,7 @@ class ThB2BSyncMixin(models.AbstractModel):
             )
 
         except requests.exceptions.HTTPError as e:
-            status_code = response.status_code if response else 500
+            status_code = response.status_code if response is not None else 500
             response_text = ""
             if response is not None:
                 try:
@@ -660,3 +683,237 @@ class ThB2BSyncMixin(models.AbstractModel):
             batch_size=self._TH_GLOBAL_RETRY_BATCH_SIZE,
         )
         return True
+
+    def _register_hook(self):
+        """Kích hoạt Server Action đồng bộ B2B cho các model kế thừa mixin."""
+        super()._register_hook()
+        if self._abstract or self._name == 'th.b2b.sync.mixin':
+            return
+        self._th_create_or_update_sync_server_action()
+
+    @api.model
+    def _th_create_or_update_sync_server_action(self):
+        """Tự động tạo hoặc kích hoạt Server Action đồng bộ B2B trên giao diện cho model này.
+            Chỉ cấp quyền cho nhóm Quản trị viên (base.group_system).
+        """
+        try:
+            cr = self.env.cr
+            cr.execute("SELECT 1 FROM information_schema.tables WHERE table_name = 'ir_act_server'")
+            if not cr.fetchone():
+                return
+        except Exception:
+            return
+
+        try:
+            # Sử dụng sudo() vì hook _register_hook chạy trong ngữ cảnh nạp registry hệ thống
+            ir_model = self.env['ir.model'].sudo().search([('model', '=', self._name)], limit=1)
+            if not ir_model:
+                return
+
+            action_name = "Đồng bộ B2B"
+            action_code = "action = records.th_action_sync_b2b()"
+            admin_group = self.env.ref('base.group_system', raise_if_not_found=False)
+
+            server_action_model = self.env['ir.actions.server'].sudo()
+            existing_action = server_action_model.search([
+                ('model_id', '=', ir_model.id),
+                ('code', '=', action_code),
+            ], limit=1)
+
+            vals = {
+                'name': action_name,
+                'model_id': ir_model.id,
+                'binding_model_id': ir_model.id,
+                'binding_view_types': 'list,form',
+                'state': 'code',
+                'code': action_code,
+            }
+            if admin_group:
+                vals['groups_id'] = [(6, 0, [admin_group.id])]
+
+            if not existing_action:
+                server_action_model.create(vals)
+            else:
+                update_vals = {}
+                if existing_action.binding_model_id.id != ir_model.id:
+                    update_vals['binding_model_id'] = ir_model.id
+                if existing_action.binding_view_types != 'list,form':
+                    update_vals['binding_view_types'] = 'list,form'
+                if existing_action.name != action_name:
+                    update_vals['name'] = action_name
+                if admin_group and admin_group not in existing_action.groups_id:
+                    update_vals['groups_id'] = [(6, 0, [admin_group.id])]
+                if update_vals:
+                    existing_action.write(update_vals)
+        except Exception as e:
+            _logger.warning("Không thể tạo hoặc cập nhật Server Action đồng bộ B2B cho model %s: %s", self._name, str(e))
+
+    def th_action_sync_b2b(self):
+        """Action Server cho phép tích chọn và đồng bộ trực tiếp trên giao diện Odoo.
+        """
+        if not self.env.is_admin() and not self.env.user.has_group('base.group_system'):
+            raise AccessError("Chỉ quản trị viên hệ thống (Admin) mới có quyền thực hiện đồng bộ B2B.")
+
+        # Lấy danh sách bản ghi cần đồng bộ từ self hoặc từ context active_ids
+        records = self
+        if not records and self.env.context.get('active_ids'):
+            records = self.browse(self.env.context.get('active_ids'))
+
+        records = records.exists()
+        if not records:
+            raise UserError("Vui lòng chọn ít nhất một bản ghi để đồng bộ.")
+
+        # Lọc các bản ghi thỏa mãn điều kiện đồng bộ của model nếu có
+        if hasattr(records, '_th_filter_syncable_domain'):
+            syncable_records = records._th_filter_syncable_domain()
+        else:
+            syncable_records = records
+
+        if not syncable_records:
+            raise UserError("Không có bản ghi nào hợp lệ hoặc thỏa mãn điều kiện để đồng bộ sang B2B.")
+
+        return syncable_records._th_execute_direct_sync()
+
+    def _th_execute_direct_sync(self):
+        """Thực thi logic đồng bộ trực tiếp các bản ghi đã lọc."""
+        # Nếu model con có method tùy chỉnh riêng, ưu tiên gọi method đó
+        if hasattr(self, '_th_action_sync_b2b_custom'):
+            return self._th_action_sync_b2b_custom()
+
+        # Đặt lại trạng thái đồng bộ nếu model có trường th_b2b_sync_state
+        if 'th_b2b_sync_state' in self._fields:
+            self.with_context(th_sync=True).write({
+                'th_b2b_sync_state': False,
+                'th_b2b_sync_retry_count': 0,
+                'th_b2b_sync_next_retry_at': False,
+            })
+
+        # Xử lý trường hợp model con có hàm xác định api_type theo từng record (như sale.order)
+        if hasattr(self, '_th_get_sync_api_type_for_record') and hasattr(self, 'th_job_sync_b2b_batch'):
+            groups = {}
+            for rec in self:
+                api_type = self._th_get_sync_api_type_for_record(rec)
+                if api_type:
+                    groups.setdefault(api_type, self.browse())
+                    groups[api_type] |= rec
+            total_synced = 0
+            for api_type, grp_records in groups.items():
+                if len(grp_records) <= 50:
+                    grp_records.with_context(th_sync_api_type=api_type).th_job_sync_b2b_batch(grp_records.ids)
+                    total_synced += len(grp_records)
+                else:
+                    if hasattr(grp_records, '_th_enqueue_cron_sync_jobs'):
+                        grp_records.with_context(th_sync_api_type=api_type)._th_enqueue_cron_sync_jobs(records=grp_records, eta_seconds=0)
+                    else:
+                        grp_records.with_context(th_sync_api_type=api_type).th_job_sync_b2b_batch(grp_records.ids)
+                    total_synced += len(grp_records)
+
+            model_name = self._description or self._name
+            return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Đồng bộ B2B hoàn tất',
+                    'message': f"Đã thực hiện đồng bộ {total_synced} bản ghi của '{model_name}' sang B2B.",
+                    'type': 'success',
+                    'sticky': False,
+                }
+            }
+
+        # Trường hợp model kế thừa th.b2b.cron.sync.mixin có hàm th_job_sync_b2b_batch
+        if hasattr(self, 'th_job_sync_b2b_batch'):
+            if len(self) <= 50:
+                self.th_job_sync_b2b_batch(self.ids)
+                model_name = self._description or self._name
+                return {
+                    'type': 'ir.actions.client',
+                    'tag': 'display_notification',
+                    'params': {
+                        'title': 'Đồng bộ B2B thành công',
+                        'message': f"Đã đồng bộ trực tiếp thành công {len(self)} bản ghi của '{model_name}' sang B2B.",
+                        'type': 'success',
+                        'sticky': False,
+                    }
+                }
+            else:
+                if hasattr(self, '_th_enqueue_cron_sync_jobs'):
+                    queued = self._th_enqueue_cron_sync_jobs(records=self, eta_seconds=0)
+                    model_name = self._description or self._name
+                    return {
+                        'type': 'ir.actions.client',
+                        'tag': 'display_notification',
+                        'params': {
+                            'title': 'Đồng bộ B2B đã được đưa vào hàng đợi',
+                            'message': f"Đã tạo {queued} tác vụ đồng bộ ngầm cho {len(self)} bản ghi của '{model_name}'.",
+                            'type': 'info',
+                            'sticky': False,
+                        }
+                    }
+                else:
+                    self.th_job_sync_b2b_batch(self.ids)
+                    model_name = self._description or self._name
+                    return {
+                        'type': 'ir.actions.client',
+                        'tag': 'display_notification',
+                        'params': {
+                            'title': 'Đồng bộ B2B thành công',
+                            'message': f"Đã đồng bộ trực tiếp {len(self)} bản ghi của '{model_name}' sang B2B.",
+                            'type': 'success',
+                            'sticky': False,
+                        }
+                    }
+
+        # Trường hợp các model kế thừa th.b2b.sync.mixin thông thường
+        endpoint = (
+            getattr(self, '_th_get_cron_sync_endpoint', lambda: None)()
+            or getattr(self, '_TH_CRON_ENDPOINT', None)
+            or getattr(self, '_TH_SYNC_ENDPOINT', None)
+        )
+        api_type = getattr(self, '_TH_SYNC_API_TYPE', None)
+        if not api_type and hasattr(self, '_th_get_sync_api_type'):
+            try:
+                api_type = self._th_get_sync_api_type()
+            except Exception:
+                api_type = 'b2b'
+
+        builder = None
+        if hasattr(self, '_th_get_cron_sync_builder'):
+            builder = self._th_get_cron_sync_builder()
+        elif getattr(self, '_TH_CRON_BUILDER', None):
+            builder = getattr(self, getattr(self, '_TH_CRON_BUILDER'))
+        if not builder:
+            for name in [f"_th_build_{self._name.replace('.', '_')}_payload", '_th_build_payload']:
+                if hasattr(self, name):
+                    builder = getattr(self, name)
+                    break
+
+        if endpoint and builder:
+            success_count = 0
+            for rec in self:
+                if not getattr(rec, 'th_uuid', True):
+                    continue
+                try:
+                    try:
+                        payload = builder(rec)
+                    except TypeError:
+                        payload = rec.builder()
+                    if not payload:
+                        continue
+                    rec._th_push_to_outbox('PUT', endpoint, payload, api_type=api_type)
+                    success_count += 1
+                except Exception as e:
+                    _logger.error("Lỗi đồng bộ trực tiếp %s ID %s: %s", rec._name, rec.id, str(e))
+
+            model_name = self._description or self._name
+            return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Đồng bộ B2B hoàn tất',
+                    'message': f"Đã gửi yêu cầu đồng bộ {success_count}/{len(self)} bản ghi của '{model_name}' sang B2B.",
+                    'type': 'success',
+                    'sticky': False,
+                }
+            }
+
+        raise UserError(f"Model {self._name} chưa cấu hình endpoint hoặc builder để thực hiện đồng bộ trực tiếp.")

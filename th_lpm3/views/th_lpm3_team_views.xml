@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_th_lpm3_team_tree" model="ir.ui.view">
+        <field name="name">th.lpm3.team.tree</field>
+        <field name="model">th.lpm3.team</field>
+        <field name="arch" type="xml">
+            <tree string="Đội nhóm">
+                <field name="th_name"/>
+                <field name="th_manager_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_th_lpm3_team_form" model="ir.ui.view">
+        <field name="name">th.lpm3.team.form</field>
+        <field name="model">th.lpm3.team</field>
+        <field name="arch" type="xml">
+            <form string="Đội nhóm">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="th_name" placeholder="Tên đội nhóm..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_manager_id" options="{'no_create': True}" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_team_manager)d)]"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Thành viên" name="members">
+                            <field name="th_member_ids" options="{'no_create': True}" domain="[('groups_id', '=', %(th_lpm3.group_lpm3_employee_01)d), ('groups_id', '!=', %(th_lpm3.group_lpm3_team_manager)d), ('groups_id', '!=', %(th_lpm3.group_lpm3_center_manager)d), ('groups_id', '!=', %(th_lpm3.group_lpm3_admin)d)]">
+                                <tree create="0">
+                                    <field name="name"/>
+                                    <field name="login"/>
+                                </tree>
+                                <form edit="0" create="0" delete="0">
+                                    <sheet>
+                                        <group>
+                                            <field name="name" readonly="1"/>
+                                            <field name="login" readonly="1"/>
+                                            <field name="email" readonly="1"/>
+                                            <field name="phone" readonly="1"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_lpm3_team" model="ir.actions.act_window">
+        <field name="name">Cấu hình Đội nhóm</field>
+        <field name="res_model">th.lpm3.team</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo Đội nhóm mới
+            </p>
+            <p>
+                Cấu hình Đội nhóm để phục vụ việc phân công và theo dõi cơ hội giảng viên.
+            </p>
+        </field>
+    <field name="groups_id" eval="[(4, ref('th_lpm3.group_lpm3_admin'))]"/></record>
+</odoo>

@@ -193,7 +193,8 @@ class ThStudentProfile(models.Model):
                 if not record.th_uuid:
                     _logger.warning("Hồ sơ %s không có th_uuid, bỏ qua đồng bộ", record.name)
                     continue
-                data = self._th_build_payload(record)
+                # sudo() để đảm bảo build payload không phụ thuộc quyền của user vừa tạo bản ghi
+                data = self._th_build_payload(record.sudo())
                 record._th_push_to_outbox(
                     'POST',
                     '/api/student_profiles',
@@ -214,7 +215,8 @@ class ThStudentProfile(models.Model):
             if not record.th_uuid:
                 _logger.warning("Hồ sơ %s không có th_uuid, bỏ qua đồng bộ", record.name)
                 continue
-            data = self._th_build_payload(record)
+            # sudo() để đảm bảo build payload không phụ thuộc quyền của user vừa cập nhật bản ghi
+            data = self._th_build_payload(record.sudo())
             record._th_push_to_outbox(
                 'PUT',
                 '/api/student_profiles',

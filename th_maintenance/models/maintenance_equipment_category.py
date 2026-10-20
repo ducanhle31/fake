@@ -50,5 +50,8 @@ class MaintenanceEquipmentCategory(models.Model):
                 ('category_id', '=', self.id),
                 ('th_owner_equipment_id', '=', self.env.context.get('default_th_owner_equipment_id')),
             ],
-            'context': context,
+            'context': {
+                'default_category_id': self.id,
+                'group_by': group_by,
+            },
         }

@@ -15,7 +15,7 @@ class CrmLead(models.Model):
     th_partner_domain = fields.Char(default="[]")
     th_domain_dividing = fields.Char(default=[], compute="_compute_th_domain_dividing")
     th_domain_own = fields.Char(default="[]", compute="_compute_th_domain_own")
-    readonly_domain = fields.Char()
+    readonly_domain = fields.Char(compute="_compute_readonly_domain")
     th_check_admin = fields.Boolean(compute="_compute_th_check_admin")
     th_dup_need_admin = fields.Boolean()
 
@@ -32,13 +32,21 @@ class CrmLead(models.Model):
     #         rec.th_domain_own = json.dumps(domain)
 
     def _compute_readonly_domain(self):
+        readonly_b2b_enabled = (
+            self.env['ir.config_parameter'].sudo().get_param(
+                'th_readonly_lock_crm_b2b', default='False'
+            ) == 'True'
+        )
         for rec in self:
             if not self._context.get('view_b2b', False):
                 rec.readonly_domain = json.dumps(
                     ['|', ('th_is_a_duplicate_opportunity', '=', True), ('th_is_close_lead', '=', True)])
             else:
-                rec.readonly_domain = json.dumps(
-                    ['|', ('th_is_a_duplicate_opportunity', '=', True), ('state', '=', 'transfer')])
+                if readonly_b2b_enabled:
+                    rec.readonly_domain = json.dumps([])
+                else:
+                    rec.readonly_domain = json.dumps(
+                        ['|', ('th_is_a_duplicate_opportunity', '=', True), ('state', '=', 'transfer')])
 
     @api.depends("th_origin_id", 'stage_id')
     def _compute_th_domain_dividing(self):

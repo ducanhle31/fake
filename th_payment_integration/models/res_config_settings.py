@@ -12,6 +12,15 @@ class ResConfigSettings(models.TransientModel):
         help="Số hóa đơn được xử lý trong mỗi queue job tạo mã QR.",
     )
 
+    th_transaction_processing_url = fields.Char(
+        string="URL xử lý giao dịch thanh toán",
+        config_parameter='th_payment_integration.transaction_processing_url',
+        help=(
+            "URL dùng chung để các cổng thanh toán gửi kết quả về Odoo, "
+            "ví dụ https://samdev.aumpilot.com/transaction/processing."
+        ),
+    )
+
     @api.constrains('th_qr_code_batch_size')
     def _check_th_qr_code_batch_size(self):
         for record in self:

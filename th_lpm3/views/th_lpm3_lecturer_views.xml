@@ -1,0 +1,382 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <!-- TREE VIEW -->
+    <record id="view_th_lpm3_lecturer_tree" model="ir.ui.view">
+        <field name="name">th.lpm3.lecturer.tree</field>
+        <field name="model">th.lpm3.lecturer</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách Kho GV" sample="1">
+                <field name="th_can_see_private_info" invisible="1" />
+                <field name="th_customer_code" decoration-bf="1"/>
+                <field name="name" decoration-bf="1"/>
+                <field name="th_phone_1" widget="phone" optional="show"/>
+                <field name="th_email" widget="email" optional="show"/>
+                <field name="th_teaching_field_id"/>
+                <field name="th_work_unit" optional="show"/>
+                <field name="th_responsible_01_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="th_responsible_02_id" optional="hide"/>
+                <field name="th_manager_ids" widget="many2many_tags" optional="hide"/>
+                <field name="th_assignment_state" widget="badge" 
+                       decoration-info="th_assignment_state == 'uncontacted'" 
+                       decoration-success="th_assignment_state == 'interacted'" 
+                       decoration-danger="th_assignment_state == 'recalled'"/>
+                <field name="th_assign_date" optional="show"/>
+                <field name="th_last_interaction_date" optional="hide"/>
+                <field name="create_date" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- KANBAN VIEW -->
+    <record id="view_th_lpm3_lecturer_kanban" model="ir.ui.view">
+        <field name="name">th.lpm3.lecturer.kanban</field>
+        <field name="model">th.lpm3.lecturer</field>
+        <field name="arch" type="xml">
+            <kanban sample="1">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="th_customer_code"/>
+                <field name="th_work_unit"/>
+                <field name="th_teaching_field_id"/>
+                <field name="th_teaching_subject"/>
+                <field name="th_phone_1"/>
+                <field name="th_email"/>
+                <field name="th_assignment_state"/>
+                <field name="th_responsible_01_ids"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click p-3" style="border-radius: 8px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); min-height: 135px;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge" style="background-color: #e0f2fe; color: #0284c7; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #bae6fd;" t-if="record.th_customer_code.value">
+                                    <i class="fa fa-tag me-1"/> <field name="th_customer_code"/>
+                                </span>
+                                <span class="badge" style="background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #e2e8f0;" t-if="record.th_assignment_state.value">
+                                    <field name="th_assignment_state"/>
+                                </span>
+                            </div>
+                            <div class="o_kanban_record_title my-2">
+                                <strong style="color: #0f172a; font-size: 14px; font-weight: 600; line-height: 1.4; display: block;">
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+                            <div class="small mb-1" style="color: #64748b;" t-if="record.th_work_unit.value">
+                                <i class="fa fa-university me-1" style="color: #6366f1;" title="Đơn vị công tác"/>
+                                <span><field name="th_work_unit"/></span>
+                            </div>
+                            <div class="small mb-3" style="color: #64748b;" t-if="record.th_teaching_field_id.value or record.th_teaching_subject.value">
+                                • <field name="th_teaching_field_id" t-if="record.th_teaching_field_id.value"/><t t-if="record.th_teaching_field_id.value and record.th_teaching_subject.value"> - </t><field name="th_teaching_subject" t-if="record.th_teaching_subject.value"/>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                <span class="badge" style="background-color: #ecfdf5; color: #059669; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #a7f3d0;" t-if="record.th_phone_1.value">
+                                    <i class="fa fa-phone me-1"/> <field name="th_phone_1"/>
+                                </span>
+                                <span class="badge" style="background-color: #ecfdf5; color: #059669; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #a7f3d0;" t-if="!record.th_phone_1.value and record.th_email.value">
+                                    <i class="fa fa-envelope me-1"/> <field name="th_email"/>
+                                </span>
+                                <span class="small fw-semibold" style="font-size: 12px; color: #4f46e5;">
+                                    Xem chi tiết <i class="fa fa-chevron-right ms-1"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_th_lpm3_lecturer_search" model="ir.ui.view">
+        <field name="name">th.lpm3.lecturer.search</field>
+        <field name="model">th.lpm3.lecturer</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Kho Giảng viên">
+                <field name="th_customer_code" />
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('th_customer_code', 'ilike', self)]"/>
+                <field name="th_phone_1" />
+                <field name="th_email" />
+                <field name="th_teaching_field_id" />
+                <field name="th_responsible_01_ids" />
+                <separator />
+                <filter name="my_lecturers" string="Tôi phụ trách" domain="[('th_responsible_01_ids', 'in', uid)]" />
+                <separator />
+                <filter name="state_uncontacted" string="GV0 - Chưa tương tác" domain="[('th_assignment_state', '=', 'uncontacted')]" />
+                <filter name="state_interacted" string="Đã tương tác" domain="[('th_assignment_state', '=', 'interacted')]" />
+                <filter name="state_recalled" string="Đã thu hồi" domain="[('th_assignment_state', '=', 'recalled')]" />
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_teaching_field" string="Lĩnh vực giảng dạy" context="{'group_by': 'th_teaching_field_id'}" />
+                    <filter name="group_assignment_state" string="Trạng thái cấp kho" context="{'group_by': 'th_assignment_state'}" />
+                    <filter name="group_assign_date" string="Ngày cấp kho" context="{'group_by': 'th_assign_date:month'}" />
+                </group>
+                <searchpanel>
+                    <field name="th_teaching_field_id" icon="fa-book" enable_counters="1" />
+                    <field name="th_assignment_state" icon="fa-tasks" enable_counters="1" />
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_th_lpm3_lecturer_form" model="ir.ui.view">
+        <field name="name">th.lpm3.lecturer.form</field>
+        <field name="model">th.lpm3.lecturer</field>
+        <field name="arch" type="xml">
+            <form string="Giảng viên">
+                <field name="th_can_edit" invisible="1" />
+                <field name="th_can_see_private_info" invisible="1" />
+                <header>
+                    <button name="action_propose_warehouse_assignment" type="object" string="Đề xuất cấp kho" class="oe_highlight" invisible="context.get('hide_propose_button')"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_partner" type="object" class="oe_stat_button" icon="fa-address-card" attrs="{'invisible': [('th_partner_id', '=', False)]}">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Khách hàng</span>
+                            </div>
+                        </button>
+                        <button name="action_view_opportunities_wizard" type="object" class="oe_stat_button" icon="fa-briefcase">
+                            <field name="th_opportunity_count" widget="statinfo" string="Cơ hội" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                        </button>
+                        <button name="action_view_warehouse_requests" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="th_request_count" widget="statinfo" string="Phiếu đề xuất" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="th_partner_id"/>
+                        <h1>
+                            <field name="th_partner_id" placeholder="Họ và tên" attrs="{'readonly': ['|', ('th_can_edit', '=', False), ('id', '!=', False)]}" options='{"no_open": True, "no_quick_create": True}' force_save="1" required="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="th_customer_code" readonly="1" force_save="1" />
+                            <field name="th_phone_1" attrs="{'invisible': [('id', '!=', False), ('th_can_see_private_info', '=', False)], 'readonly': ['|', ('th_can_edit', '=', False), ('th_partner_id', '!=', False)]}" force_save="1" required="1" />
+                            <field name="th_teaching_field_id" options="{'no_create': True, 'no_open': True}" attrs="{'readonly': [('th_can_edit', '=', False)]}" required="1" />
+                        </group>
+                        <group attrs="{'invisible': ['|', ('id', '=', False), ('th_can_see_private_info', '=', False)]}">
+                            <field name="th_responsible_01_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create': True, 'no_open': True}" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                            <field name="th_responsible_02_id" options="{'no_create': True, 'no_open': True}" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                            <field name="th_manager_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create': True, 'no_open': True}" readonly="1" force_save="1" />
+                            <field name="th_assign_date" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                            <field name="th_assignment_state" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                            <field name="th_last_interaction_date" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sơ yếu lý lịch" name="general_information" attrs="{'invisible': [('id', '!=', False), ('th_can_see_private_info', '=', False)]}">
+                            <group>
+                                <group string="Thông tin cá nhân">
+                                    <field name="th_email" widget="email"/>
+                                    <field name="th_phone_2" widget="phone" />
+                                    <field name="th_birthday" />
+                                    <field name="th_gender" />
+                                    <label for="th_province_id" string="Khu vực sinh sống"/>
+                                    <div class="o_address_format">
+                                        <field name="th_province_id" class="o_address_state" style="width:100%"
+                                               placeholder="Tỉnh/ Thành phố"
+                                               options='{"no_open": True, "no_create": True}' attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                                    </div>
+                                </group>
+                                <group string="Địa chỉ liên lạc">
+                                    <label for="th_district_id" string="Địa chỉ liên lạc"/>
+                                    <div class="o_address_format mb16">
+                                        <field name="th_country_id" placeholder="Quốc gia" class="o_address_country"
+                                               options='{"no_open": True, "no_create": True}' />
+                                        <field name="th_state_id" class="o_address_state" style="width:100%"
+                                               placeholder="Tỉnh/ Thành phố"
+                                               options='{"no_open": True, "no_create": True}' />
+                                        <field name="th_district_id" placeholder="Quận / Huyện"
+                                               class="o_address_district"
+                                               style="width:50%" options='{"no_open": True, "no_create": True}' />
+                                        <field name="th_ward_id" placeholder="Xã / Phường" class="o_address_ward"
+                                               style="width:50%" options='{"no_open": True, "no_create": True}' />
+                                        <field name="th_street" placeholder="Đường phố..."
+                                               class="o_address_street" />
+                                    </div>
+
+                                    <label string="Địa chỉ sau sáp nhập" for="th_new_country_id"/>
+                                    <div class="o_address_format">
+                                        <field name="th_new_country_id" placeholder="Quốc gia" class="o_address_country" options="{'no_open': True, 'no_create': True}" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                                        <field name="th_new_state_id" placeholder="Tỉnh / TP (Mới)" class="o_address_state" style="width:100%" options="{'no_open': True, 'no_create': True}" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                                        <field name="th_new_ward_id" placeholder="Xã / Phường (Mới)" class="o_address_ward" style="width:100%" options="{'no_open': True, 'no_create': True}" attrs="{'readonly': [('th_can_edit', '=', False)]}" domain="[('th_new_province_id', '=?', th_new_state_id)]"/>
+                                        <field name="th_merge_address" placeholder="Đường phố..." class="o_address_street" options="{'no_open': True, 'no_create': True}" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                                    </div>
+                                    <field name="th_work_unit" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_title" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                </group>
+                            </group>
+                            <group string="Căn cước công dân &amp; Thông tin thuế">
+                                <group>
+                                    <field name="th_number" />
+                                    <field name="th_issue_date" />
+                                    <field name="th_issue_place" />
+                                    <field name="th_image" widget="many2many_binary" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                </group>
+                                <group>
+                                    <field name="th_tax_code" />
+                                    <label for="th_district_tax_id" string="Địa chỉ xuất chứng từ thuế"/>
+                                    <div class="o_address_format">
+                                        <field name="th_country_tax_id" placeholder="Quốc gia"
+                                               class="o_address_country"
+                                               options='{"no_open": True, "no_create": True}' attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                                        <field name="th_state_tax_id" class="o_address_state" style="width:100%"
+                                               placeholder="Tỉnh/ Thành phố"
+                                               options='{"no_open": True, "no_create": True}' attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                                        <field name="th_district_tax_id" placeholder="Quận / Huyện"
+                                               class="o_address_district"
+                                               style="width:50%" options='{"no_open": True, "no_create": True}' attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                                        <field name="th_ward_tax_id" placeholder="Xã / Phường" class="o_address_ward"
+                                               style="width:50%" options='{"no_open": True, "no_create": True}' attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                                        <field name="th_tax_address" placeholder="Đường phố..."
+                                               class="o_address_street" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                                    </div>
+                                </group>
+                            </group>
+                            <group string="Tài khoản ngân hàng">
+                                <field name="th_bank_ids" colspan="2" nolabel="1" attrs="{'readonly': [('th_can_edit', '=', False)]}" context="{'default_partner_id': th_partner_id}">
+                                    <tree editable="bottom">
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="bank_id" required="1" string="Ngân hàng" options="{'no_create': True, 'no_open': True}"/>
+                                        <field name="acc_holder_name" string="Họ và tên chủ tài khoản"/>
+                                        <field name="acc_number" string="Số tài khoản"/>
+                                        <field name="th_branch_name"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </page>
+                        <page string="Chuyên môn &amp; Bằng cấp" name="professional_information" attrs="{'invisible': [('id', '!=', False), ('th_can_see_private_info', '=', False)]}">
+                            <group>
+                                <group string="Thông tin chuyên môn">
+                                    <field name="th_teaching_subject" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_experience" attrs="{'readonly': [('th_can_edit', '=', False)]}" placeholder="Kinh nghiệm làm việc..." />
+                                    <field name="th_profile_link" widget="url" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_grade_code_id" attrs="{'readonly': [('th_can_edit', '=', False)]}" options="{'no_create': True, 'no_open': True}"/>
+                                </group>
+                                <group string="Học hàm &amp; Học vị">
+                                    <field name="th_academic_rank_1" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_academic_rank_2" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Bằng cấp">
+                                    <field name="th_degree_1" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_degree_2" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_degree_3" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_degree_image" widget="many2many_binary" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                </group>
+                                <group string="Chứng chỉ">
+                                    <field name="th_certificate_1" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_certificate_2" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_certificate_3" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_certificate_image" widget="many2many_binary" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Hồ sơ &amp; Bàn giao" name="profile_handover" attrs="{'invisible': [('id', '!=', False), ('th_can_see_private_info', '=', False)]}">
+                            <group>
+                                <group string="Tình trạng hồ sơ">
+                                    <field name="th_profile_status" widget="radio" options="{'horizontal': true}" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_handover_status" widget="radio" options="{'horizontal': true}" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_handover_date" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                </group>
+                                <group string="Tệp đính kèm &amp; Ghi chú">
+                                    <field name="th_attachment" widget="many2many_binary" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_note" placeholder="Ghi chú về hồ sơ..." attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Tiêu chí đánh giá" name="evaluation">
+                            <group>
+                                <group string="Phẩm chất &amp; Thái độ làm việc">
+                                    <field name="th_ethics" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_work_attitude" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_collaboration_level" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_reputation" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_long_term_coop" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                </group>
+                                <group string="Kỹ năng sư phạm &amp; Tin học">
+                                    <field name="th_teaching_skill" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_performance_skill" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_voice" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_word_skill" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_powerpoint_skill" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                    <field name="th_excel_skill" attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                                </group>
+                            </group>
+                            <separator string="Nhận xét khác"/>
+                            <field name="th_comment" placeholder="Thêm nhận xét đánh giá khác về giảng viên..." attrs="{'readonly': [('th_can_edit', '=', False)]}" />
+                        </page>
+                        <page string="Lịch sử thu hồi" name="recall_history">
+                            <field name="th_recall_history_ids" readonly="1">
+                                <tree create="0" edit="0" delete="0">
+                                    <field name="th_assign_date" string="Ngày cấp"/>
+                                    <field name="th_previous_responsible" string="Người phụ trách cũ"/>
+                                    <field name="th_handover_user" string="Người bàn giao"/>
+                                    <field name="th_recall_reason" string="Lý do thu hồi" widget="badge"/>
+                                    <field name="th_recall_date" string="Ngày thu hồi"/>
+                                    <field name="th_recall_by" string="Người thu hồi"/>
+                                    <field name="th_is_automatic" string="Tự động" widget="boolean"/>
+                                    <field name="th_note" string="Ghi chú"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_th_lpm3_lecturer" model="ir.actions.act_window">
+        <field name="name">Danh sách Kho GV</field>
+        <field name="res_model">th.lpm3.lecturer</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[]</field>
+        <field name="search_view_id" ref="view_th_lpm3_lecturer_search" />
+        <field name="context">{'search_default_group_level': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Tạo giảng viên đầu tiên trong kho</p>
+        </field>
+    </record>
+
+    <!-- CONFIG VIEWS -->
+    <record id="view_th_lpm3_teaching_field_tree" model="ir.ui.view">
+        <field name="name">th.lpm3.teaching.field.tree</field>
+        <field name="model">th.lpm3.teaching.field</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="th_code" />
+                <field name="name" />
+                <field name="active" widget="boolean_toggle" />
+            </tree>
+        </field>
+    </record>
+    <record id="action_th_lpm3_teaching_field" model="ir.actions.act_window">
+        <field name="name">Lĩnh vực giảng dạy</field>
+        <field name="res_model">th.lpm3.teaching.field</field>
+        <field name="view_mode">tree,form</field>
+        <field name="groups_id" eval="[(4, ref('th_lpm3.group_lpm3_admin'))]"/>
+    </record>
+
+    <record id="view_th_lpm3_professional_standard_tree" model="ir.ui.view">
+        <field name="name">th.lpm3.professional.standard.tree</field>
+        <field name="model">th.lpm3.professional.standard</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="th_code" />
+                <field name="name" />
+                <field name="active" widget="boolean_toggle" />
+            </tree>
+        </field>
+    </record>
+    <record id="action_th_lpm3_professional_standard" model="ir.actions.act_window">
+        <field name="name">Tiêu chuẩn chuyên môn</field>
+        <field name="res_model">th.lpm3.professional.standard</field>
+        <field name="view_mode">tree,form</field>
+        <field name="groups_id" eval="[(4, ref('th_lpm3.group_lpm3_admin'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Search View -->
+    <record id="res_partner_cccd_search_view" model="ir.ui.view">
+        <field name="name">res.partner.cccd.search</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm xác thực CCCD">
+                <field name="name" string="Khách hàng"/>
+                <field name="th_customer_code" string="Mã khách hàng"/>
+                <field name="th_citizen_identification" string="Số CCCD"/>
+                <field name="phone" string="Số điện thoại"/>
+                <separator/>
+                <filter string="Chờ đối chiếu / duyệt" name="filter_pending" domain="[('th_cccd_status', '=', 'pending')]"/>
+                <filter string="Đã duyệt" name="filter_approved" domain="[('th_cccd_status', '=', 'approved')]"/>
+                <filter string="Từ chối" name="filter_rejected" domain="[('th_cccd_status', '=', 'rejected')]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Trạng thái xác thực" name="group_by_cccd_status" context="{'group_by': 'th_cccd_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="res_partner_cccd_tree_view" model="ir.ui.view">
+        <field name="name">res.partner.cccd.tree</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách Đối soát &amp; Xác thực CCCD" create="false" edit="false">
+                <field name="th_customer_code" string="Mã khách hàng"/>
+                <field name="name" string="Tên khách hàng"/>
+                <field name="phone" string="Số điện thoại"/>
+                <field name="th_citizen_identification" string="Số CCCD"/>
+                <field name="th_birthday" string="Ngày sinh"/>
+                <field name="th_gender" string="Giới tính"/>
+                <field name="th_cccd_status" string="Trạng thái xác thực" widget="badge"
+                       decoration-warning="th_cccd_status == 'pending'"
+                       decoration-success="th_cccd_status == 'approved'"
+                       decoration-danger="th_cccd_status == 'rejected'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="res_partner_cccd_form_view" model="ir.ui.view">
+        <field name="name">res.partner.cccd.form</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết Đối soát &amp; Xác thực CCCD" create="false">
+                <header>
+                    <button name="action_approve_cccd" string="Phê duyệt" type="object" class="btn-success"
+                            attrs="{'invisible': [('th_cccd_status', '=', 'approved')]}"/>
+                    <button name="action_reject_cccd" string="Từ chối" type="object" class="btn-danger"
+                            attrs="{'invisible': [('th_cccd_status', '=', 'rejected')]}"/>
+                    <button name="action_reset_pending_cccd" string="Đặt lại Chờ duyệt" type="object" class="btn-secondary"
+                            attrs="{'invisible': [('th_cccd_status', '=', 'pending')]}"/>
+                    <field name="th_cccd_status" widget="statusbar" statusbar_visible="pending,approved,rejected"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" name="reject_box" role="alert" attrs="{'invisible': [('th_cccd_status', '!=', 'rejected')]}">
+                        <strong>Lý do từ chối: </strong>
+                        <field name="th_cccd_reject_reason" readonly="1" force_save="1"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin cá nhân">
+                            <field name="th_customer_code" readonly="1"/>
+                            <field name="phone" readonly="1" widget="phone"/>
+                            <field name="email" readonly="1" widget="email"/>
+                        </group>
+                        <group string="Thông tin căn cước công dân">
+                            <field name="th_citizen_identification" readonly="1"/>
+                            <field name="th_birthday" readonly="1"/>
+                            <field name="th_gender" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Hình ảnh CCCD" name="cccd_images">
+                            <div class="row g-4 my-2 px-2 th_cccd_image_container">
+                                <div class="col-12 col-lg-6">
+                                    <div class="card h-100 shadow-sm border">
+                                        <div class="card-header bg-light py-2 text-center border-bottom">
+                                            <h6 class="mb-0 fw-bold text-dark text-uppercase">
+                                                <i class="fa fa-id-card-o text-primary me-2"/> Ảnh mặt trước CCCD
+                                            </h6>
+                                        </div>
+                                        <div class="card-body p-3 d-flex flex-column align-items-center justify-content-center bg-white" style="min-height: 340px;">
+                                            <field name="th_cccd_front_img" widget="image" nolabel="1" readonly="1"
+                                                   options="{'zoom': true, 'preview_image': 'th_cccd_front_img', 'size': [900, 600]}"
+                                                   class="d-block w-100 text-center"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-lg-6">
+                                    <div class="card h-100 shadow-sm border">
+                                        <div class="card-header bg-light py-2 text-center border-bottom">
+                                            <h6 class="mb-0 fw-bold text-dark text-uppercase">
+                                                <i class="fa fa-id-card-o text-primary me-2"/> Ảnh mặt sau CCCD
+                                            </h6>
+                                        </div>
+                                        <div class="card-body p-3 d-flex flex-column align-items-center justify-content-center bg-white" style="min-height: 340px;">
+                                            <field name="th_cccd_back_img" widget="image" nolabel="1" readonly="1"
+                                                   options="{'zoom': true, 'preview_image': 'th_cccd_back_img', 'size': [900, 600]}"
+                                                   class="d-block w-100 text-center"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_partner_cccd_verification" model="ir.actions.act_window">
+        <field name="name">Xác thực CCCD Khách hàng</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('res_partner_cccd_tree_view')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('res_partner_cccd_form_view')})]"/>
+        <field name="domain">['|', ('th_cccd_front_img', '!=', False), ('th_cccd_back_img', '!=', False)]</field>
+        <field name="context">{'search_default_filter_pending': 1}</field>
+        <field name="search_view_id" ref="res_partner_cccd_search_view"/>
+    </record>
+
+    <!-- Menu: Kế toán › Khách hàng › Xác thực CCCD Khách hàng -->
+    <menuitem id="menu_finance_partner_cccd_verification"
+              name="Xác thực CCCD Khách hàng"
+              parent="account.menu_finance_receivables"
+              action="action_partner_cccd_verification"
+              sequence="120"
+              groups="account.group_account_invoice,account.group_account_readonly,account.group_account_user"/>
+</odoo>

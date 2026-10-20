@@ -5,7 +5,7 @@
     'summary': 'ABS Maintenance',
     'category': 'AUM Business System/ Maintenance',
     'website': 'https://aum.edu.vn/',
-    'version': '16.0.20260827',
+    'version': '16.0.20260923',
     'license': 'LGPL-3',
     'depends': [
         'base',

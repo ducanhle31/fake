@@ -188,7 +188,7 @@ class ThRefundInvoiceSRM(models.TransientModel):
                             record.price_subtotal = 0
                             record.price_unit = 0
                     refund_product_id = self.env.ref('th_select_module.th_refund_product')
-                    refund_product_id.detailed_type = 'consu'
+                    refund_product_id.sudo().detailed_type = 'consu'
                     # refund_product_id.uom_id.category_id = False
                     new_refund_line = self.env['account.move.line'].sudo().create({
                         'product_id': refund_product_id.id,

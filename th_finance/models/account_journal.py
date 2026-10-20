@@ -4,6 +4,9 @@ from odoo.exceptions import ValidationError
 class AccountJournal(models.Model):
     _inherit = 'account.journal'
 
+    # Trường đơn vị sử dụng cho sổ nhật ký - dùng để tách sao kê theo đơn vị trưởng
+    # (Nếu th_select_module đã cài thì field này sẽ được ghi đè bởi th_select_module, không conflict)
+    th_origin_id = fields.Many2one('th.origin', string="Trường")
     th_vnpay_auto = fields.Boolean("Thanh toán tự động VNPay")
     th_payment_auto = fields.Selection([
         ('vnpay', 'VNPay'),
@@ -23,3 +26,4 @@ class AccountJournal(models.Model):
             ], limit=1)
             if exists:
                 raise ValidationError("Chỉ được phép có một sổ được đánh dấu là thanh toán tự động cho phương thức này.")
+

@@ -55,6 +55,7 @@
                        decoration-success="th_payment_status == 'paid'"
                        decoration-primary="th_payment_status == 'over_payment'"
                        optional="show"/>
+                <field name="th_receipt_count"/>
             </xpath>
             <xpath expr="//tree/field[@name='payment_state']" position="attributes">
                 <attribute name="decoration-primary">payment_state == 'over_payment'</attribute>
@@ -240,6 +241,10 @@
                     <filter name="over_payment"
                             string="Thanh toán thừa"
                             domain="[('state', '=', 'posted'), ('th_payment_status', '=', 'over_payment')]"/>
+                    <separator/>
+                    <filter name="two_or_more_receipts"
+                            string="Thu từ 2 lần trở lên"
+                            domain="[('state', '=', 'posted'), ('th_receipt_count', '>=', 2)]"/>
                 </group>
                 <searchpanel>
                     <field name="th_payment_status" icon="fa-user-circle" enable_counters="1"/>

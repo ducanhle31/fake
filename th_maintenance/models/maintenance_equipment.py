@@ -329,6 +329,16 @@ class MaintenanceEquipment(models.Model):
         records._generate_specifications()
         return records
 
+    def _track_subtype(self, init_values):
+        """
+        override để custom tracking
+        nếu đổi employee_id hoặc department_id thì chỉ log note (mt_note), k gửi mail
+        các field khác thì để mặc định
+        """
+        if 'employee_id' in init_values or 'department_id' in init_values:
+            return self.env.ref('mail.mt_note')  # chỉ lognote k gửi mail
+        return super()._track_subtype(init_values)
+
     def write(self, vals):
         for rec in self:
             messages = []
@@ -348,7 +358,11 @@ class MaintenanceEquipment(models.Model):
                 messages += rec._log_equipment_update_change(vals)
 
             if messages:
-                rec.message_post(body="<br/>".join(messages))
+                rec.message_post(
+                    body="<br/>".join(messages),
+                    message_type='comment',
+                    subtype_xmlid="mail.mt_note"
+                )
 
         # --- Phần xử lý logic viết chung (giữ nguyên) ---
         if 'employee_id' in vals:

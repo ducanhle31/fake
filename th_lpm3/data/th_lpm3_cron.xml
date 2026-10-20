@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_lpm3'), ('name', 'in', ['ir_cron_recall_uncontacted_lecturers'])]"/>
+        </function>
+        <value eval="{'noupdate': False}"/>
+    </function>
+
+    <record id="ir_cron_recall_uncontacted_lecturers" model="ir.cron">
+        <field name="name">LPM3: Thu hồi contact chưa tương tác quá 7 ngày</field>
+        <field name="model_id" ref="model_th_lpm3_lecturer"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_recall_uncontacted_assignments()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+
+    <function name="write" model="ir.model.data">
+        <function name="search" model="ir.model.data">
+            <value eval="[('module', '=', 'th_lpm3'), ('name', 'in', ['ir_cron_recall_uncontacted_lecturers'])]"/>
+        </function>
+        <value eval="{'noupdate': True}"/>
+    </function>
+</odoo>

@@ -142,12 +142,12 @@ class ThAttendanceWizard(models.TransientModel):
                         hol_date_from = holiday.date_from.date()
                         hol_date_to = holiday.date_to.date()
                         if (date_replace.year == hol_date_from.year or date_replace.year == hol_date_to.year) and hol_date_from <= date_replace <= hol_date_to:
-                            if ((th_employee.th_state == 'official_staff' and th_employee.th_employee_official_promotion_date and
-                                th_employee.th_employee_official_promotion_date < hol_date_from) or
-                                (th_employee.th_state == 'official_staff' and th_employee.th_employee_official_promotion_date and
-                                 th_employee.th_employee_official_probationary_date < hol_date_from) or
+                            if ((th_employee.th_state == 'official_staff' and (
+                                    (th_employee.th_employee_official_promotion_date and th_employee.th_employee_official_promotion_date < hol_date_from) or
+                                    (th_employee.th_employee_official_probationary_date and th_employee.th_employee_official_probationary_date < hol_date_from)
+                                ) and (not th_employee.th_maternity_leave_end_date or th_employee.th_maternity_leave_end_date < hol_date_from)) or
                                 (th_employee.th_state == 'on_maternity' and th_employee.th_maternity_leave_end_date and
-                                 th_employee.th_maternity_leave_end_date < hol_date_to) or
+                                 th_employee.th_maternity_leave_end_date < hol_date_from) or
                                 (th_employee.th_employee_quit_date and th_employee.th_employee_quit_date > holiday.date_from.date() and
                                  th_employee.th_state == 'employee_quit') or
                                 (user.employee_id.th_employee_official_probationary_date and user.employee_id.th_employee_official_probationary_date < holiday.date_from.date()

@@ -337,12 +337,40 @@ class ThStocktaking(models.Model):
         st_field = self.env['maintenance.equipment']._fields.get('th_equipment_states')
         st_map = dict(st_field.selection) if st_field and st_field.selection else {}
 
-        # lấy value từ specification private theo name
-        def _get_private_spec(eq, spec_name):
-            spec = eq.th_specification_private_ids.filtered(
-                lambda s: s.specification_type_id.name == spec_name
-            )
-            return spec[:1].value if spec else ""
+        def _normalize_str(val):
+            if not val:
+                return ""
+            import unicodedata
+            text = unicodedata.normalize('NFC', str(val))
+            return " ".join(text.strip().lower().split())
+
+        def _get_spec_val(eq, spec_names):
+            if isinstance(spec_names, str):
+                spec_names = [spec_names]
+            spec_names_clean = {_normalize_str(s) for s in spec_names if s}
+
+            specs = getattr(eq, 'th_latest_update_specification_ids', self.env['th.equipment.update'])
+            for s in specs:
+                t = getattr(s, 'th_specification_type', False)
+                line = getattr(s, 'th_specification_line_id', False)
+                t_name = _normalize_str(t.name) if t else ""
+                if t_name in spec_names_clean and line:
+                    return line.name or line.value or ""
+
+            all_updates = getattr(eq, 'th_equipment_update_ids', self.env['th.equipment.update'])
+            for u in all_updates:
+                t = getattr(u, 'th_specification_type', False)
+                line = getattr(u, 'th_specification_line_id', False)
+                t_name = _normalize_str(t.name) if t else ""
+                if t_name in spec_names_clean and line:
+                    return line.name or line.value or ""
+
+            if hasattr(eq, 'th_specification_private_ids'):
+                for p in eq.th_specification_private_ids:
+                    p_name = _normalize_str(p.specification_type_id.name) if p.specification_type_id else ""
+                    if p_name in spec_names_clean:
+                        return p.value or ""
+            return ""
 
         # Hàm xử lý trường Many2many
         def _m2m_names(rec, field_name):
@@ -423,8 +451,8 @@ class ThStocktaking(models.Model):
 
             ws.write_number(r, 0, idx, cell_center)                            # STT
             ws.write(r, 1, default_code, cell)                                 # SĐT
-            ws.write(r, 2, _get_private_spec(eq, "Nhà Mạng"), cell)  # Loại SIM
-            ws.write(r, 3, _get_private_spec(eq, "Gói Cước"), cell)  # Gói cước
+            ws.write(r, 2, _get_spec_val(eq, ["Nhà mạng", "Loại SIM"]), cell)  # Loại SIM
+            ws.write(r, 3, _get_spec_val(eq, ["Tính năng gói cước", "Gói cước"]), cell)  # Tính năng gói cước
             ws.write(r, 4, state_label, cell)                                  # Trạng thái
 
             if purchase_date:
@@ -444,7 +472,7 @@ class ThStocktaking(models.Model):
             )
             ws.write(r, 9, emp_code, cell)      # Mã nhân sự
             ws.write(r, 10, emp_name, cell)     # Người sử dụng
-            ws.write(r, 11, "", cell)           # Hotline
+            ws.write(r, 11, _get_spec_val(eq, ["Hotline/Gọi", "Gọi/Hotline", "Hotline", "Gọi"]), cell)  # Hotline
             ws.write(r, 12, location_txt, cell) # Khu vực
             ws.write(r, 13, dept_name, cell)    # Bộ phận
             ws.write(r, 14, "", cell)           # Ký nhận

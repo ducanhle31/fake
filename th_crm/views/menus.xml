@@ -65,6 +65,7 @@
     <menuitem id="th_crm_lead_action_archives_menu" sequence="4" parent="crm.crm_menu_root" name="Kho lưu trữ">
         <menuitem id="th_crm_lead_archives_action" name="Kho lưu trữ" action="th_university_view_kanban_action_archives" sequence="0" groups="th_crm.th_group_user_crm"/>
         <menuitem id="th_crm_lead_all_archives_action" name="Kho tổng" action="th_crm_lead_action_all_archives" sequence="1" groups="th_crm.th_group_user_crm"/>
+        <menuitem id="th_crm_proposal_reuse_menu" name="Kho đề xuất" action="th_crm_proposal_reuse_action" sequence="5" groups="th_crm.th_group_admin_crm"/>
     </menuitem>
 
     <menuitem id="th_crm_th_action_partner_form" name="Liên hệ tiềm năng" parent="crm.crm_menu_root" action="th_action_partner_crm" sequence="4" groups="th_crm.th_group_admin_crm"/>

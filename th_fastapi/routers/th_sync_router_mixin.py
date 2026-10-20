@@ -110,6 +110,40 @@ class ThSyncRouterMixin:
                         if 'th_warning_message' in vals:
                             warning_message = vals.pop('th_warning_message')
                     if th_uuid:
+                        # Kiểm tra bản ghi đã tồn tại theo th_uuid để tránh tạo trùng
+                        # khi request bị gọi lại (retry mạng, queue job lặp...).
+                        existing_record = False
+                        if 'th_uuid' in fastapi.env[model_name]._fields:
+                            existing_record = fastapi.env[model_name].sudo().search(
+                                [('th_uuid', '=', th_uuid)], limit=1
+                            )
+
+                        if existing_record:
+                            existing_record.with_context(th_sync=True).sudo().write(vals)
+                            total_time_ms = self._th_duration_ms(start_time)
+                            self._th_log_api(
+                                fastapi,
+                                values,
+                                'success',
+                                total_time_ms,
+                                model_name,
+                                function_name,
+                                f"Cập nhật {entity_label} do đã tồn tại bản ghi (th_uuid={th_uuid}) thành công" + (f", {warning_message}" if warning_message else ""),
+                                method='POST',
+                                endpoint_path=endpoint_path,
+                                status_code=200,
+                                processing_time_ms=total_time_ms,
+                            )
+                            results.append(ResponseEndpoint(
+                                status='success',
+                                message=f"Cập nhật {entity_label} thành công",
+                                data={
+                                    'id': existing_record.id,
+                                    'processing_time': total_time_ms,
+                                },
+                            ))
+                            continue
+
                         new_rec = (
                             fastapi.env[model_name]
                             .with_context(th_sync=True)
@@ -217,7 +251,7 @@ class ThSyncRouterMixin:
                 vals = build_vals_fn(vals, fastapi.env)
                 if 'th_warning_message' in vals:
                     warning_message = vals.pop('th_warning_message')
-            existing = fastapi.env[model_name].search([('th_uuid', '=', th_uuid)], limit=1)
+            existing = fastapi.env[model_name].sudo().search([('th_uuid', '=', th_uuid)], limit=1)
             if not existing:
                 raise HTTPException(
                     status_code=404,
@@ -309,7 +343,7 @@ class ThSyncRouterMixin:
     ) -> ResponseEndpoint:
         """Xóa một bản ghi theo th_uuid cho luồng đồng bộ."""
         try:
-            existing = fastapi.env[model_name].search([('th_uuid', '=', th_uuid)], limit=1)
+            existing = fastapi.env[model_name].sudo().search([('th_uuid', '=', th_uuid)], limit=1)
             if not existing:
                 raise HTTPException(
                     status_code=404,

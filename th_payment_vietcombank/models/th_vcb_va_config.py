@@ -1,7 +1,15 @@
 from odoo import api, fields, models, _
 from odoo.exceptions import ValidationError
 
-from ..utils.va_number import DEFAULT_VA_CODE, DEFAULT_VA_PREFIX, VA_CODE_SIZE, create_va_number
+from ..utils.va_number import (
+    DEFAULT_VA_CODE,
+    DEFAULT_VA_PREFIX,
+    VA_CODE_SIZE,
+    VCB_VA_NUMBER_SIZE,
+    create_va_number,
+    get_va_reference,
+    is_vcb_reference,
+)
 
 
 class ThVcbVaConfig(models.Model):
@@ -38,10 +46,11 @@ class ThVcbVaConfig(models.Model):
 
     @api.model
     def _get_va_prefix(self):
-        return self.env['ir.config_parameter'].sudo().get_param(
+        prefix = self.env['ir.config_parameter'].sudo().get_param(
             'th_payment_vietcombank.va_prefix',
             default=DEFAULT_VA_PREFIX,
         ) or DEFAULT_VA_PREFIX
+        return prefix.strip().upper()
 
     def name_get(self):
         result = []
@@ -88,10 +97,45 @@ class ThVcbVaConfig(models.Model):
     @api.model
     def create_va_number_for_invoice(self, invoice):
         invoice.ensure_one()
+        if not invoice.th_vcb_reference:
+            raise ValidationError(
+                _("Hóa đơn chưa có mã tham chiếu Vietcombank.")
+            )
         va_code = self._get_va_code_by_origin(invoice.th_srm_major)
 
-        return create_va_number(
-            invoice.th_reference_invoice,
+        va_number = create_va_number(
+            invoice.th_vcb_reference,
             va_code=va_code,
             va_prefix=self._get_va_prefix(),
+        )
+        if len(va_number) != VCB_VA_NUMBER_SIZE:
+            raise ValidationError(
+                _("Mã định danh Vietcombank phải gồm đúng %s ký tự.") % VCB_VA_NUMBER_SIZE
+            )
+        return va_number
+
+    @api.model
+    def find_invoice_by_va_number(self, va_number):
+        """Tìm hóa đơn theo mã định danh VCB mới gồm 19 ký tự."""
+        va_number = (va_number or "").strip()
+        va_prefix = self._get_va_prefix()
+        if (
+            len(va_number) != VCB_VA_NUMBER_SIZE
+            or not va_number.startswith(va_prefix)
+        ):
+            return self.env["account.move"]
+
+        reference = get_va_reference(va_number, va_prefix=va_prefix)
+        invoice_model = self.env["account.move"].sudo()
+        if not is_vcb_reference(reference):
+            return invoice_model
+
+        invoice = invoice_model.search(
+            [("th_vcb_reference", "=", reference)],
+            limit=1,
+        )
+        return (
+            invoice
+            if invoice and va_number == self.create_va_number_for_invoice(invoice)
+            else invoice_model
         )

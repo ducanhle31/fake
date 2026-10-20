@@ -14,3 +14,4 @@ from . import srm_sale_order
 from . import res_user
 from . import configuration_srm
 from . import mail_message
+from . import th_account_statement

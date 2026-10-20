@@ -64,11 +64,5 @@
         <field name="perm_unlink" eval="0"/>
     </record>
 
-    <record id="th_group_user_pms_profile_rule" model="ir.rule">
-        <field name="name">Nhân viên hồ sơ xem và sửa được các hồ sơ chưa nhập học hặc chưa đủ</field>
-        <field name="model_id" ref="model_th_student_profile"/>
-        <field name="groups" eval="[(4, ref('th_pms.th_group_user_pms'))]"/>
-        <field name="domain_force">['&amp;',('th_status_detail_lead_id','not ilike','Nhập học thành công'),('th_profile_status','!=','full')]</field>
-    </record>
 
 </odoo>

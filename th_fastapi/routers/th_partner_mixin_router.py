@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 from typing import Any, Dict, Optional
 import logging
-import re
 
 _logger = logging.getLogger(__name__)
 
@@ -10,21 +9,18 @@ class ThPartnerRouterMixin:
     """Mixin dùng chung để tìm / tạo partner và bind vào payload."""
 
     def _th_normalize_phone(self, phone: Optional[str]) -> Optional[str]:
-        """Chuẩn hóa số điện thoại về dạng bắt đầu bằng 0."""
-        if not phone:
+        """Giữ nguyên số điện thoại nhận được từ hệ thống nguồn."""
+        if phone is None:
             return False
-
-        phone = re.sub(r"[^\d]", "", phone)
-        if not phone:
-            return False
-
-        if phone.startswith("84") and len(phone) == 11:
-            phone = "0" + phone[2:]
-
-        if not phone.startswith("0"):
-            phone = "0" + phone
-
         return phone
+
+    def _th_find_partner_by_uuid(self, env, partner_uuid: Optional[str] = None):
+        """Tìm partner theo UUID trước khi dùng các tiêu chí dự phòng."""
+        if not partner_uuid:
+            return env["res.partner"]
+        return env["res.partner"].sudo().search(
+            [("th_uuid", "=", partner_uuid)], limit=1
+        )
 
     def _th_get_module_filter(
         self,
@@ -168,24 +164,33 @@ class ThPartnerRouterMixin:
         extra_vals: Optional[Dict[str, Any]] = None,
         module_xmlid: Optional[str] = None,
         check_module_param: Optional[str] = None,
+        partner_uuid: Optional[str] = None,
     ):
         """Lấy partner nếu đã tồn tại, chưa có thì tạo mới."""
-        partner = self._th_find_partner(
-            env=env,
-            phone=phone,
-            email=email,
-            module_xmlid=module_xmlid,
-            check_module_param=check_module_param,
-        )
+        partner = self._th_find_partner_by_uuid(env, partner_uuid)
+        if not partner:
+            partner = self._th_find_partner(
+                env=env,
+                phone=phone,
+                email=email,
+                module_xmlid=module_xmlid,
+                check_module_param=check_module_param,
+            )
         if partner:
+            if partner_uuid and not partner.th_uuid:
+                partner.with_context(th_sync=True).write({"th_uuid": partner_uuid})
             return partner
+
+        create_vals = extra_vals.copy() if extra_vals else {}
+        if partner_uuid:
+            create_vals["th_uuid"] = partner_uuid
 
         return self._th_create_partner(
             env=env,
             name=name,
             phone=phone,
             email=email,
-            extra_vals=extra_vals,
+            extra_vals=create_vals,
         )
 
     def _th_bind_partner_uuid_to_item(
@@ -196,6 +201,7 @@ class ThPartnerRouterMixin:
         phone_field: str = "phone",
         email_field: str = "email_from",
         partner_field: str = "partner_id",
+        partner_uuid_field: Optional[str] = None,
         module_xmlid: Optional[str] = None,
         check_module_param: Optional[str] = None,
         extra_partner_vals: Optional[Dict[str, Any]] = None,
@@ -204,6 +210,7 @@ class ThPartnerRouterMixin:
         name = getattr(item, name_field, None)
         phone = getattr(item, phone_field, None)
         email = getattr(item, email_field, None)
+        partner_uuid = getattr(item, partner_uuid_field or partner_field, None)
 
         partner = self._th_get_or_create_partner(
             env=env,
@@ -213,6 +220,7 @@ class ThPartnerRouterMixin:
             extra_vals=extra_partner_vals,
             module_xmlid=module_xmlid,
             check_module_param=check_module_param,
+            partner_uuid=partner_uuid,
         )
 
         setattr(item, partner_field, partner.th_uuid)

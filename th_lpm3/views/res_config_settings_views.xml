@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_lpm3" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.lpm3</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="100"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('settings')]" position="inside">
+                <div class="app_settings_block" data-string="LPM3" string="LPM3" data-key="th_lpm3">
+                    <h2>Quản lý LPM3</h2>
+                    <div class="row mt16 o_settings_container">
+                        <div class="col-12 col-lg-6 o_setting_box">
+                            <div class="o_setting_left_pane">
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="th_warehouse_approver_ids"/>
+                                <div class="text-muted">
+                                    Cấu hình người duyệt cấp kho
+                                </div>
+                                <field name="th_warehouse_approver_ids" widget="many2many_tags" class="mt8" domain="[('groups_id.category_id', '=', %(th_lpm3.module_category_lpm3)d)]"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_lpm3_config_settings" model="ir.actions.act_window">
+        <field name="name">Thiết lập LPM3</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'th_lpm3', 'bin_size': False}</field>
+    </record>
+
+    <menuitem id="menu_lpm3_config_settings" name="Thiết lập" parent="th_lpm3.menu_th_lpm3_configuration" sequence="0" action="action_lpm3_config_settings"/>
+</odoo>

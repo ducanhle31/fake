@@ -182,6 +182,7 @@ class TuitionTicket(models.Model):
 
                 'th_subject': ', '.join(rec.th_subject_ids.mapped('name')) if getattr(rec, 'th_subject_ids',
                                                                                       None) else False,
+                'th_subject_code': getattr(rec, 'th_subject_code', None),
                 # 'th_sale_order_ids': getattr(rec.sale_order_ids, 'ids', None) if getattr(rec, 'sale_order_ids',
                 #                                                                          None) else False,
                 'th_origin_id': _get_uuid(rec.th_origin_id) if getattr(rec, 'th_origin_id', None) else False,

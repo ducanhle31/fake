@@ -46,7 +46,8 @@ class CRMStage(models.Model):
             url = f"{th_api.th_url_api}{th_api.th_api_root}/api/crm_stages"
 
             payloads = []
-            for rec in records:
+            # sudo() để đảm bảo build payload không phụ thuộc quyền của user vừa tạo bản ghi
+            for rec in records.sudo():
                 if not rec.th_uuid:
                     _logger.warning("Mối quan hệ %s không có th_uuid, bỏ qua đồng bộ", rec.name)
                     continue
@@ -77,7 +78,8 @@ class CRMStage(models.Model):
             try:
                 th_api, headers = self._th_get_api_config(th_type="bcm")
 
-                for rec in self:
+                # sudo() để đảm bảo build payload không phụ thuộc quyền của user vừa cập nhật bản ghi
+                for rec in self.sudo():
                     if not rec.th_uuid:
                         _logger.warning("Mối quan hệ %s không có th_uuid, bỏ qua đồng bộ", rec.name)
                         continue

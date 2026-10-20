@@ -43,7 +43,6 @@ class ThProperties(models.Model):
     th_percent_gv = fields.Float(string="%GV", default=100)
     th_production_time = fields.Float(string="Tổng thời lượng sản xuất", compute="_compute_production_time")
     th_day = fields.Float(string="Ngày")
-    display_name = fields.Char()
     th_object_type = fields.Selection([('base', 'Cơ sở'),
                                        ('specialized', 'Chuyên ngành'),
                                        ('outline', 'Đại cương'),

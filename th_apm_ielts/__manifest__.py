@@ -11,7 +11,6 @@
     'application': True,
 
     'data': [
-        'data/data.xml',
         'security/ir.model.access.csv',
         'views/th_apm_ielts_view.xml',
         'views/th_apm_campaign_view.xml',

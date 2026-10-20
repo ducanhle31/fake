@@ -6,7 +6,7 @@
     'description': """Long description of module's purpose""",
     'author': "ABS",
     'website': "http://www.yourcompany.com",
-    'version': '16.0.300525',
+    'version': '16.0.260525',
     'depends': [
                 'voip'
                 ],
