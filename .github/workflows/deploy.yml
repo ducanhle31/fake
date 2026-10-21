@@ -1,7 +1,7 @@
 name: Deploy Odoo by Tag
 
 # HIỂN THỊ TRỰC TIẾP TÊN INSTANCE, TAG VÀ MODULE RA DANH SÁCH NGOÀI
-run-name: "🚀 [${{ inputs.target_instance }}] Tag: ${{ inputs.release_tag }}${{ inputs.modules_to_update != '' && format(' | Update(-u): {0}', inputs.modules_to_update) || '' }}${{ inputs.modules_to_install != '' && format(' | Cài mới(-i): {0}', inputs.modules_to_install) || '' }}"
+run-name: "🚀 [${{ inputs.target_instance }}] Tag: ${{ inputs.release_tag }}${{ inputs.modules_to_update != '' && format(' | Cập nhật(-u): {0}', inputs.modules_to_update) || '' }}${{ inputs.modules_to_install != '' && format(' | Cài mới(-i): {0}', inputs.modules_to_install) || '' }}"
 
 on:
   workflow_dispatch:
