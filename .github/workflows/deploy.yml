@@ -30,19 +30,18 @@ jobs:
     name: Triển khai Odoo trên Server
     runs-on: self-hosted
     steps:
-      # Bước 1: GitHub TỰ ĐỘNG kéo đúng Tag về thư mục Action (Không bao giờ hỏi mật khẩu)
       - name: 1. Tự động Checkout code theo Tag
         uses: actions/checkout@v3
         with:
           ref: ${{ github.event.inputs.release_tag }}
 
-      # Bước 2: Thực thi quy trình đưa code vào instance và cập nhật Odoo
       - name: 2. Triển khai vào Instance Odoo
         run: |
           set -e
           INSTANCE="${{ github.event.inputs.target_instance }}"
           CONF_FILE="/etc/sam/${INSTANCE}.conf"
           ADDONS_DIR="/opt/sam/instances/${INSTANCE}/addons"
+          LOG_FILE="/var/log/sam/${INSTANCE}/sam.log"
           HTTP_PORT=$(grep -E '^http_port' "$CONF_FILE" | awk -F '=' '{print $2}' | tr -d ' ')
 
           echo "=========================================================="
@@ -63,14 +62,14 @@ jobs:
 
           # 2. Backup database & filestore
           echo "-> [2/6] Backup an toàn dữ liệu cho $INSTANCE..."
-          cd /opt/sam/scripts && bash backup.sh "$INSTANCE"
+          (cd /opt/sam/scripts && bash backup.sh "$INSTANCE")
 
-          # 3. Đồng bộ code từ thư mục Action vào thư mục addons của Odoo
-          echo "-> [3/6] Đồng bộ code mới vào $ADDONS_DIR..."
+          # 3. Đồng bộ đúng 100% code từ GitHub Workspace vào addons
+          echo "-> [3/6] Đồng bộ mã nguồn Odoo vào $ADDONS_DIR..."
           sudo rm -rf "$ADDONS_DIR"
           sudo mkdir -p "$ADDONS_DIR"
-          # Copy toàn bộ code vừa checkout từ Action vào addons (loại trừ file .git)
-          sudo cp -r ./* "$ADDONS_DIR/"
+          # Dùng đường dẫn tuyệt đối $GITHUB_WORKSPACE để copy đúng code dự án
+          sudo cp -r "$GITHUB_WORKSPACE"/* "$ADDONS_DIR/"
           sudo chown -R sam:odoo-team "$ADDONS_DIR"
           sudo chmod -R 775 "$ADDONS_DIR"
 
@@ -92,16 +91,23 @@ jobs:
           sudo systemctl start "sam@$INSTANCE"
           sleep 4
 
-          # 6. Smoke Test kiểm tra kết quả
-          echo "-> [6/6] Kiểm tra dịch vụ (Smoke Test)..."
-          sudo systemctl status "sam@$INSTANCE" --no-pager
-          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:${HTTP_PORT}" || true)
-          echo "-> Mã phản hồi HTTP: $HTTP_CODE"
+          # 6. IN LOG RA GITHUB VÀ KIỂM TRA MÃ HTTP /web
+          echo "=========================================================="
+          echo "📋 35 DÒNG LOG ODOO MỚI NHẤT TRÊN SERVER:"
+          echo "=========================================================="
+          tail -n 35 "$LOG_FILE" || true
+          echo "=========================================================="
 
-          if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "303" ]; then
+          HTTP_CODE=$(curl -s -L -o /dev/null -w "%{http_code}" "http://127.0.0.1:${HTTP_PORT}/web" || true)
+          echo "-> Mã phản hồi HTTP khi vào /web: $HTTP_CODE"
+
+          if [ "$HTTP_CODE" = "200" ]; then
             echo "=========================================================="
-            echo " 🎉 DEPLOY THÀNH CÔNG RỰC RỠ! (HTTP $HTTP_CODE)"
+            echo " 🎉 DEPLOY THÀNH CÔNG RỰC RỠ! (HTTP 200 - Web sẵn sàng sử dụng)"
             echo "=========================================================="
           else
-            echo "⚠️ CẢNH BÁO: Service đã bật nhưng HTTP trả về mã $HTTP_CODE. Vui lòng check log!"
+            echo "=========================================================="
+            echo " ❌ LỖI: Trang /web trả về mã $HTTP_CODE! Deploy không đạt yêu cầu!"
+            echo "=========================================================="
+            exit 1
           fi
