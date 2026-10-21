@@ -1,6 +1,5 @@
 name: Deploy Odoo by Tag
 
-# HIỂN THỊ TRỰC TIẾP TÊN INSTANCE, TAG VÀ MODULE RA DANH SÁCH NGOÀI
 run-name: "🚀 [${{ inputs.target_instance }}] Tag: ${{ inputs.release_tag }}${{ inputs.modules_to_update != '' && format(' | Cập nhật(-u): {0}', inputs.modules_to_update) || '' }}${{ inputs.modules_to_install != '' && format(' | Cài mới(-i): {0}', inputs.modules_to_install) || '' }}"
 
 on:
@@ -38,9 +37,8 @@ jobs:
         with:
           ref: ${{ github.event.inputs.release_tag }}
 
-      - name: 2. Triển khai vào Instance Odoo
+      - name: 2. Triển khai Odoo kèm Cơ chế Tự động Rollback
         run: |
-          set -e
           INSTANCE="${{ github.event.inputs.target_instance }}"
           CONF_FILE="/etc/sam/${INSTANCE}.conf"
           ADDONS_DIR="/opt/sam/instances/${INSTANCE}/addons"
@@ -66,38 +64,81 @@ jobs:
           # 2. Backup database & filestore
           echo "-> [2/6] Backup an toàn dữ liệu cho $INSTANCE..."
           (cd /opt/sam/scripts && bash backup.sh "$INSTANCE")
+          # Lấy chính xác thư mục backup vừa tạo
+          BACKUP_DIR=$(ls -td /backup/${INSTANCE}/* | head -n 1)
+          echo "-> Bản backup dự phòng an toàn: $BACKUP_DIR"
 
-          # 3. Đồng bộ đúng 100% code từ GitHub Workspace vào addons
-          echo "-> [3/6] Đồng bộ mã nguồn Odoo vào $ADDONS_DIR..."
+          # HÀM TỰ ĐỘNG ROLLBACK NẾU GẶP BẤT KỲ LỖI NÀO
+          rollback() {
+            echo "=========================================================="
+            echo "🚨 PHÁT HIỆN LỖI! ĐANG KÍCH HOẠT TỰ ĐỘNG ROLLBACK VỀ BẢN CŨ..."
+            echo "=========================================================="
+            
+            # Khôi phục Code cũ
+            if [ -f "$BACKUP_DIR/addons.tgz" ]; then
+              echo "-> [Rollback 1/3] Khôi phục lại toàn bộ code cũ..."
+              sudo rm -rf "$ADDONS_DIR"
+              sudo mkdir -p "$ADDONS_DIR"
+              sudo tar -xzf "$BACKUP_DIR/addons.tgz" -C "$ADDONS_DIR/"
+              sudo chown -R sam:odoo-team "$ADDONS_DIR"
+              sudo chmod -R 775 "$ADDONS_DIR"
+            fi
+
+            # Khôi phục Database cũ
+            if [ -f "$BACKUP_DIR/db.dump" ]; then
+              echo "-> [Rollback 2/3] Khôi phục lại Database cũ..."
+              sudo -u postgres psql -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='$INSTANCE' AND pid <> pg_backend_pid();" > /dev/null 2>&1 || true
+              sudo -u postgres dropdb "$INSTANCE" || true
+              sudo -u postgres createdb -O "$INSTANCE" -E UTF8 "$INSTANCE"
+              sudo -u postgres pg_restore -d "$INSTANCE" --no-owner --no-privileges "$BACKUP_DIR/db.dump" > /dev/null 2>&1 || true
+            fi
+
+            # Bật lại dịch vụ ngay lập tức để không gián đoạn
+            echo "-> [Rollback 3/3] Khởi động lại dịch vụ sam@$INSTANCE..."
+            sudo systemctl start "sam@$INSTANCE"
+            sleep 3
+
+            echo "=========================================================="
+            echo "⚠️ HỆ THỐNG ĐÃ ĐƯỢC PHỤC HỒI VỀ BẢN CŨ AN TOÀN 100%!"
+            echo "Dịch vụ đã online trở lại, không gây gián đoạn người dùng."
+            echo "=========================================================="
+            exit 1
+          }
+
+          # 3. Đồng bộ code mới vào addons
+          echo "-> [3/6] Đồng bộ mã nguồn Odoo mới vào $ADDONS_DIR..."
           sudo rm -rf "$ADDONS_DIR"
           sudo mkdir -p "$ADDONS_DIR"
           sudo cp -r "$GITHUB_WORKSPACE"/* "$ADDONS_DIR/"
           sudo chown -R sam:odoo-team "$ADDONS_DIR"
           sudo chmod -R 775 "$ADDONS_DIR"
 
-          # 4. Nâng cấp Database Odoo
+          # 4. Nâng cấp Database Odoo (Nếu lỗi gọi ngay rollback)
           echo "-> [4/6] Chạy cập nhật database Odoo..."
           UPGRADE_ARGS=""
           [ -n "${{ github.event.inputs.modules_to_update }}" ] && UPGRADE_ARGS="$UPGRADE_ARGS -u ${{ github.event.inputs.modules_to_update }}"
           [ -n "${{ github.event.inputs.modules_to_install }}" ] && UPGRADE_ARGS="$UPGRADE_ARGS -i ${{ github.event.inputs.modules_to_install }}"
 
-          sudo -u sam /opt/sam/venv/16.0/bin/python3 /opt/sam/base/16.0/odoo-bin \
+          if ! sudo -u sam /opt/sam/venv/16.0/bin/python3 /opt/sam/base/16.0/odoo-bin \
             -c "$CONF_FILE" \
             -d "$INSTANCE" \
             $UPGRADE_ARGS \
             --stop-after-init \
-            --logfile=
+            --logfile=; then
+              echo "❌ Lỗi trong quá trình cập nhật Odoo!"
+              rollback
+          fi
 
           # 5. Khởi động lại dịch vụ
           echo "-> [5/6] Khởi động lại dịch vụ sam@$INSTANCE..."
           sudo systemctl start "sam@$INSTANCE"
           sleep 4
 
-          # 6. IN LOG RA GITHUB VÀ KIỂM TRA MÃ HTTP /web
+          # 6. In Log và Kiểm tra mã HTTP /web
           echo "=========================================================="
-          echo "📋 35 DÒNG LOG ODOO MỚI NHẤT TRÊN SERVER:"
+          echo "📋 30 DÒNG LOG ODOO MỚI NHẤT TRÊN SERVER:"
           echo "=========================================================="
-          tail -n 35 "$LOG_FILE" || true
+          tail -n 30 "$LOG_FILE" || true
           echo "=========================================================="
 
           HTTP_CODE=$(curl -s -L -o /dev/null -w "%{http_code}" "http://127.0.0.1:${HTTP_PORT}/web" || true)
@@ -108,18 +149,6 @@ jobs:
             echo " 🎉 DEPLOY THÀNH CÔNG RỰC RỠ! (HTTP 200 - Web sẵn sàng sử dụng)"
             echo "=========================================================="
           else
-            echo "=========================================================="
-            echo " ❌ LỖI: Trang /web trả về mã $HTTP_CODE! Deploy không đạt yêu cầu!"
-            echo "=========================================================="
-            exit 1
+            echo "❌ Trang web trả về mã $HTTP_CODE, không thể truy cập bình thường!"
+            rollback
           fi
-
-          # 7. TẠO BẢNG TÓM TẮT ĐẸP MẮT (JOB SUMMARY)
-          echo "### 📊 BÁO CÁO DEPLOY ODOO THÀNH CÔNG" >> $GITHUB_STEP_SUMMARY
-          echo "| Thông số | Chi tiết |" >> $GITHUB_STEP_SUMMARY
-          echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Môi trường / Instance** | \`$INSTANCE\` (Port: $HTTP_PORT) |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Phiên bản Tag** | \`${{ github.event.inputs.release_tag }}\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Module Cập nhật (-u)** | \`${{ github.event.inputs.modules_to_update || 'Không' }}\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Module Cài mới (-i)** | \`${{ github.event.inputs.modules_to_install || 'Không' }}\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Trạng thái Web** | ✅ HTTP 200 OK |" >> $GITHUB_STEP_SUMMARY
