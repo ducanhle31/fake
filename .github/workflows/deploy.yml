@@ -1,0 +1,43 @@
+name: Deploy Odoo by Tag
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: '1. Tag release cần deploy (đã push lên Git)'
+        required: true
+        type: string
+      target_instance:
+        description: '2. Chọn Instance đích trên Server'
+        required: true
+        type: choice
+        options:
+          - sam1
+          - sam2
+          - sam3
+          - sam4
+      modules_to_update:
+        description: '3. Danh sách module Cập nhật (-u) - cách nhau bởi dấu phẩy'
+        required: false
+        type: string
+      modules_to_install:
+        description: '4. Danh sách module Cài mới (-i nếu có) - cách nhau bởi dấu phẩy'
+        required: false
+        type: string
+
+jobs:
+  deploy:
+    name: Triển khai Odoo trên Server
+    runs-on: self-hosted  # Chạy trực tiếp trên Runner vừa cài
+    steps:
+      - name: Chạy kịch bản deploy tự động
+        run: |
+          echo "Bắt đầu triển khai Tag: ${{ github.event.inputs.release_tag }} vào Instance: ${{ github.event.inputs.target_instance }}"
+          
+          # Gọi script lõi trên server, tự động lấy đúng tên Repo GitHub hiện tại
+          sudo /opt/sam/scripts/deploy-by-tag.sh \
+            -t "${{ github.event.inputs.release_tag }}" \
+            -i "${{ github.event.inputs.target_instance }}" \
+            -r "${{ github.event.repository.name }}" \
+            -u "${{ github.event.inputs.modules_to_update }}" \
+            -n "${{ github.event.inputs.modules_to_install }}"
