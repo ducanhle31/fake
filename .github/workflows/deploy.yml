@@ -1,5 +1,8 @@
 name: Deploy Odoo by Tag
 
+# HIỂN THỊ TRỰC TIẾP TÊN INSTANCE, TAG VÀ MODULE RA DANH SÁCH NGOÀI
+run-name: "🚀 [${{ inputs.target_instance }}] Tag: ${{ inputs.release_tag }} | Mods: ${{ inputs.modules_to_update || inputs.modules_to_install || 'All' }}"
+
 on:
   workflow_dispatch:
     inputs:
@@ -68,7 +71,6 @@ jobs:
           echo "-> [3/6] Đồng bộ mã nguồn Odoo vào $ADDONS_DIR..."
           sudo rm -rf "$ADDONS_DIR"
           sudo mkdir -p "$ADDONS_DIR"
-          # Dùng đường dẫn tuyệt đối $GITHUB_WORKSPACE để copy đúng code dự án
           sudo cp -r "$GITHUB_WORKSPACE"/* "$ADDONS_DIR/"
           sudo chown -R sam:odoo-team "$ADDONS_DIR"
           sudo chmod -R 775 "$ADDONS_DIR"
@@ -111,3 +113,13 @@ jobs:
             echo "=========================================================="
             exit 1
           fi
+
+          # 7. TẠO BẢNG TÓM TẮT ĐẸP MẮT (JOB SUMMARY)
+          echo "### 📊 BÁO CÁO DEPLOY ODOO THÀNH CÔNG" >> $GITHUB_STEP_SUMMARY
+          echo "| Thông số | Chi tiết |" >> $GITHUB_STEP_SUMMARY
+          echo "| :--- | :--- |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Môi trường / Instance** | \`$INSTANCE\` (Port: $HTTP_PORT) |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Phiên bản Tag** | \`${{ github.event.inputs.release_tag }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Module Cập nhật (-u)** | \`${{ github.event.inputs.modules_to_update || 'Không' }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Module Cài mới (-i)** | \`${{ github.event.inputs.modules_to_install || 'Không' }}\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **Trạng thái Web** | ✅ HTTP 200 OK |" >> $GITHUB_STEP_SUMMARY
