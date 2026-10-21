@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: '1. Tag release cần deploy (đã push lên Git)'
+        description: '1. Nhập Tag release cần deploy'
         required: true
         type: string
       target_instance:
-        description: '2. Chọn Instance đích trên Server'
+        description: '2. Chọn Instance đích'
         required: true
         type: choice
         options:
@@ -17,27 +17,91 @@ on:
           - sam3
           - sam4
       modules_to_update:
-        description: '3. Danh sách module Cập nhật (-u) - cách nhau bởi dấu phẩy'
+        description: '3. Danh sách module Cập nhật (-u)'
         required: false
         type: string
       modules_to_install:
-        description: '4. Danh sách module Cài mới (-i nếu có) - cách nhau bởi dấu phẩy'
+        description: '4. Danh sách module Cài mới (-i nếu có)'
         required: false
         type: string
 
 jobs:
   deploy:
     name: Triển khai Odoo trên Server
-    runs-on: self-hosted  # Chạy trực tiếp trên Runner vừa cài
+    runs-on: self-hosted
     steps:
-      - name: Chạy kịch bản deploy tự động
+      # Bước 1: GitHub TỰ ĐỘNG kéo đúng Tag về thư mục Action (Không bao giờ hỏi mật khẩu)
+      - name: 1. Tự động Checkout code theo Tag
+        uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.inputs.release_tag }}
+
+      # Bước 2: Thực thi quy trình đưa code vào instance và cập nhật Odoo
+      - name: 2. Triển khai vào Instance Odoo
         run: |
-          echo "Bắt đầu triển khai Tag: ${{ github.event.inputs.release_tag }} vào Instance: ${{ github.event.inputs.target_instance }}"
-          
-          # Gọi script lõi trên server, tự động lấy đúng tên Repo GitHub hiện tại
-          sudo /opt/sam/scripts/deploy-by-tag.sh \
-            -t "${{ github.event.inputs.release_tag }}" \
-            -i "${{ github.event.inputs.target_instance }}" \
-            -r "${{ github.event.repository.name }}" \
-            -u "${{ github.event.inputs.modules_to_update }}" \
-            -n "${{ github.event.inputs.modules_to_install }}"
+          set -e
+          INSTANCE="${{ github.event.inputs.target_instance }}"
+          CONF_FILE="/etc/sam/${INSTANCE}.conf"
+          ADDONS_DIR="/opt/sam/instances/${INSTANCE}/addons"
+          HTTP_PORT=$(grep -E '^http_port' "$CONF_FILE" | awk -F '=' '{print $2}' | tr -d ' ')
+
+          echo "=========================================================="
+          echo "🚀 [BẮT ĐẦU DEPLOY] Instance: $INSTANCE | Tag: ${{ github.event.inputs.release_tag }}"
+          echo "⏰ Thời gian: $(date '+%Y-%m-%d %H:%M:%S')"
+          echo "=========================================================="
+
+          # 1. Dừng instance và chờ nhả port
+          echo "-> [1/6] Dừng dịch vụ sam@$INSTANCE..."
+          sudo systemctl stop "sam@$INSTANCE"
+          for i in {1..15}; do
+            if ! sudo ss -lntp | grep -q ":${HTTP_PORT}\b"; then
+              echo "   Port $HTTP_PORT đã nhả hoàn toàn."
+              break
+            fi
+            sleep 1
+          done
+
+          # 2. Backup database & filestore
+          echo "-> [2/6] Backup an toàn dữ liệu cho $INSTANCE..."
+          cd /opt/sam/scripts && bash backup.sh "$INSTANCE"
+
+          # 3. Đồng bộ code từ thư mục Action vào thư mục addons của Odoo
+          echo "-> [3/6] Đồng bộ code mới vào $ADDONS_DIR..."
+          sudo rm -rf "$ADDONS_DIR"
+          sudo mkdir -p "$ADDONS_DIR"
+          # Copy toàn bộ code vừa checkout từ Action vào addons (loại trừ file .git)
+          sudo cp -r ./* "$ADDONS_DIR/"
+          sudo chown -R sam:odoo-team "$ADDONS_DIR"
+          sudo chmod -R 775 "$ADDONS_DIR"
+
+          # 4. Nâng cấp Database Odoo
+          echo "-> [4/6] Chạy cập nhật database Odoo..."
+          UPGRADE_ARGS=""
+          [ -n "${{ github.event.inputs.modules_to_update }}" ] && UPGRADE_ARGS="$UPGRADE_ARGS -u ${{ github.event.inputs.modules_to_update }}"
+          [ -n "${{ github.event.inputs.modules_to_install }}" ] && UPGRADE_ARGS="$UPGRADE_ARGS -i ${{ github.event.inputs.modules_to_install }}"
+
+          sudo -u sam /opt/sam/venv/16.0/bin/python3 /opt/sam/base/16.0/odoo-bin \
+            -c "$CONF_FILE" \
+            -d "$INSTANCE" \
+            $UPGRADE_ARGS \
+            --stop-after-init \
+            --logfile=
+
+          # 5. Khởi động lại dịch vụ
+          echo "-> [5/6] Khởi động lại dịch vụ sam@$INSTANCE..."
+          sudo systemctl start "sam@$INSTANCE"
+          sleep 4
+
+          # 6. Smoke Test kiểm tra kết quả
+          echo "-> [6/6] Kiểm tra dịch vụ (Smoke Test)..."
+          sudo systemctl status "sam@$INSTANCE" --no-pager
+          HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:${HTTP_PORT}" || true)
+          echo "-> Mã phản hồi HTTP: $HTTP_CODE"
+
+          if [ "$HTTP_CODE" = "200" ] || [ "$HTTP_CODE" = "303" ]; then
+            echo "=========================================================="
+            echo " 🎉 DEPLOY THÀNH CÔNG RỰC RỠ! (HTTP $HTTP_CODE)"
+            echo "=========================================================="
+          else
+            echo "⚠️ CẢNH BÁO: Service đã bật nhưng HTTP trả về mã $HTTP_CODE. Vui lòng check log!"
+          fi
