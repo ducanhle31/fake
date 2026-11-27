@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<templates>
-    <t t-name="th_payroll.work_entry_button">
-        <button t-if="disabled" t-attf-class="btn {{btn-primary}} btn-work-entry1 {{ event_class }}" type="button" t-esc="button_text"/>
-        <button t-else="" t-attf-class="btn {{primary?'btn-primary':'btn-secondary'}} btn-work-entry2 {{ event_class }}" type="button" t-esc="button_text"/>
-    </t>
-</templates>

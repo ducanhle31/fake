@@ -1,0 +1,93 @@
+<odoo>
+<!--    <record id="group_hr_staff" model="res.groups">-->
+<!--        <field name="name">Staff</field>-->
+<!--        <field name="category_id" ref="base.module_category_human_resources_employees"/>-->
+<!--&lt;!&ndash;        <field name="implied_ids" eval="[(6, 0, [ref('hr_attendance.group_hr_attendance_kiosk'), ref('base.group_user'), ref('hr_attendance.group_hr_attendance')])]"/>&ndash;&gt;-->
+<!--    </record>-->
+
+<!--    <record id="hr.group_hr_user" model="res.groups">-->
+<!--        <field name="name">Reporting Officier</field>-->
+<!--        <field name="implied_ids" eval="[(4, ref('group_hr_staff'))]"/>-->
+<!--    </record>-->
+
+<!--    <record id="th_group_hr_staff_rule" model="ir.rule">-->
+<!--        <field name="name">group hr staff access</field>-->
+<!--        <field name="model_id" ref="model_hr_employee" />-->
+<!--        <field name="domain_force">[('user_id','=',user.id)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('group_hr_staff'))]" />-->
+<!--    </record>-->
+
+<!--    <record id="th_group_hr_user_rule" model="ir.rule">-->
+<!--        <field name="name">group hr employee access</field>-->
+<!--        <field name="model_id" ref="model_hr_employee" />-->
+<!--        <field name="domain_force">['|',('th_managers_users', 'in', user.id),('user_id','=',user.id)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]" />-->
+<!--    </record>  -->
+
+<!--    <record id="th_group_hr_manager_rule" model="ir.rule">-->
+<!--        <field name="name">group manager employee access</field>-->
+<!--        <field name="model_id" ref="model_hr_employee" />-->
+<!--        <field name="domain_force">[(1, '=', 1)]</field>-->
+<!--        <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]" />-->
+<!--    </record>-->
+
+    <!-- Bảo mật thông tin người phụ thuộc / bằng cấp:
+         nhân viên thường chỉ truy cập được bản ghi của chính mình,
+         nhóm HR (hr.group_hr_user) truy cập toàn bộ như trước. -->
+    <record id="th_children_employee_rule_own" model="ir.rule">
+        <field name="name">Người phụ thuộc: chỉ xem của chính mình</field>
+        <field name="model_id" ref="model_children_employee"/>
+        <field name="domain_force">[('th_child_information.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="th_children_employee_rule_hr" model="ir.rule">
+        <field name="name">Người phụ thuộc: HR xem toàn bộ</field>
+        <field name="model_id" ref="model_children_employee"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <record id="th_qualifications_rule_own" model="ir.rule">
+        <field name="name">Bằng cấp: chỉ xem của chính mình</field>
+        <field name="model_id" ref="model_th_qualifications"/>
+        <field name="domain_force">[('th_employee_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="th_qualifications_rule_hr" model="ir.rule">
+        <field name="name">Bằng cấp: HR xem toàn bộ</field>
+        <field name="model_id" ref="model_th_qualifications"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <!-- Chặn user không thuộc HR tạo/sửa/xóa tài khoản ngân hàng gắn với hồ sơ nhân sự,
+         giữ nguyên quyền đọc/ghi tài khoản ngân hàng của đối tác/giảng viên/công ty -->
+    <record id="th_res_partner_bank_rule_write_user" model="ir.rule">
+        <field name="name">Tài khoản ngân hàng nhân viên: chặn ghi ngoài HR</field>
+        <field name="model_id" ref="base.model_res_partner_bank"/>
+        <field name="domain_force">[('th_employee_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="th_res_partner_bank_rule_write_hr" model="ir.rule">
+        <field name="name">Tài khoản ngân hàng nhân viên: HR toàn quyền ghi</field>
+        <field name="model_id" ref="base.model_res_partner_bank"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

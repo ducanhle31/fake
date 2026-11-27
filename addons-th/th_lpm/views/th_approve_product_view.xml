@@ -1,0 +1,24 @@
+<odoo>
+    <record id="approval_request_product_view_tree" model="ir.ui.view">
+        <field name="name">th.custom.approval.request.view.product.tree</field>
+        <field name="model">th.custom.approval.request</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <tree sample="1" decoration-info="th_request_status == 'new'">
+                <field name="name"/>
+                <field name="th_request_owner_id" widget="many2one_avatar_user" options="{'no_open': True}"/>
+                <field name="th_category_id"/>
+                <field name="activity_ids" widget="list_activity"/>
+                <field name="th_request_status" decoration-info="th_request_status == 'new'" decoration-warning="th_request_status == 'pending'" decoration-success="th_request_status == 'approved'" decoration-danger="th_request_status == 'refused'" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+   <record id="action_approve_product" model="ir.actions.server">
+        <field name="name">Phê duyệt sản phẩm</field>
+        <field name="model_id" ref="th_custom_approvals.model_th_custom_approval_category"/>
+           <field name="state">code</field>
+        <field name="code">
+           action = model.create_request_product()
+        </field>
+    </record>
+</odoo>

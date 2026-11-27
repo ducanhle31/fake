@@ -1,0 +1,27 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'TH Appraisals CE',
+    'author': 'TH Company',
+    'summary': 'Independent Appraisals Module for Odoo 16 CE',
+    'category': 'Human Resources/Appraisals',
+    'website': 'https://aum.edu.vn/',
+    'license': 'LGPL-3',
+    'version': '16.0.20261106',
+    'depends': ['hr', 'calendar', 'mail', 'base_setup'],
+    'data': [
+        'security/th_appraisal_security.xml',
+        'security/ir.model.access.csv',
+        'data/th_appraisal_data.xml',
+        'views/th_appraisal_type_views.xml',
+        'views/th_appraisal_note_views.xml',
+        'views/th_appraisal_run_views.xml',
+        'views/th_appraisal_views.xml',
+        'views/th_appraisal_goal_views.xml',
+        'wizard/th_request_appraisal_views.xml',
+        'report/th_appraisal_report.xml',
+        'views/menu_view.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}

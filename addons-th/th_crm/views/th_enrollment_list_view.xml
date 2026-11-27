@@ -1,0 +1,77 @@
+<odoo>
+    <!-- Search view -->
+    <record id="th_enrollment_list_view_search" model="ir.ui.view">
+        <field name="name">th.enrollment.list.view.search</field>
+        <field name="model">th.enrollment.list</field>
+        <field name="arch" type="xml">
+            <search>
+                <!-- Lọc theo đã lưu trữ - khi nhấn tìm kiếm các bảng ghi đã lưu trữ -->
+                <filter name="filter_active" string="Đã lưu trữ" domain="[('active', '=', False)]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="th_enrollment_list_view_tree" model="ir.ui.view">
+        <field name="name">th_enrollment_list_view_tree</field>
+        <field name="model">th.enrollment.list</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name"/>
+                <field name="th_origin_id"/>
+                <field name="th_admission_decision_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'complete'" decoration-info="state == 'draft'"/>
+                <field name="active" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_enrollment_list_view_form" model="ir.ui.view">
+        <field name="name">th_enrollment_list_view_form</field>
+        <field name="model">th.enrollment.list</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button name="action_check_file" type="object" string="Kiểm tra file" states="draft" class="btn btn-secondary"/>
+                    <button name="th_action_confirm" type="object" string="Xác nhận" states='draft' class="btn btn-primary"/>
+                    <button name="th_draft" type="object" string="Trở về dự thảo" states="complete" invisible="1" confirm="Bạn có chắc chắn muốn chuyển danh sách khai giảng này về Dự thảo? Cờ khai giảng của các cơ hội liên quan sẽ được gỡ bỏ."/>
+                    <button name="action_download_template" type="object" string="Lấy file mẫu" class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_opportunity_enrollment" type="object" class="oe_stat_button" icon="fa-list-alt" attrs="{'invisible': [('th_opportunity_enrollment_count', '=', 0)]}">
+                            <field name="th_opportunity_enrollment_count" widget="statinfo" string="Danh sách khai giảng"/>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="name"/>
+                        <field name="th_origin_id" required="1" options="{'no_create': True, 'no_open': True}" domain="[('th_module_ids.name', 'in', ['CRM'])]"/>
+                        <field name="th_enrollment_list" filename="th_file_name"/>
+                        <field name="th_admission_decision_id" options="{'no_create': True, 'no_open': True}" domain="th_admission_decision_domain"/>
+                        <field name="th_admission_decision_domain" invisible="1"/>
+                        <field name="th_file_name" invisible="1"/>
+                        <field name="active" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Nhật ký khai giảng &amp; Danh sách lỗi" name="import_log" attrs="{'invisible': [('th_import_log', '=', False)]}">
+                            <field name="th_import_log" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_enrollment_list_view_action" model="ir.actions.act_window">
+        <field name="name">Danh sách khai giảng</field>
+        <field name="res_model">th.enrollment.list</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

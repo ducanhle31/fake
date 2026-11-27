@@ -1,0 +1,40 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_th_lpm4_contract_admin,th.lpm4.contract admin,model_th_lpm4_contract,th_lpm4.group_lpm4_admin,1,1,1,1
+access_th_lpm4_contract_manager,th.lpm4.contract manager,model_th_lpm4_contract,th_lpm4.group_lpm4_manager,1,1,1,0
+access_th_lpm4_contract_emp01,th.lpm4.contract emp01,model_th_lpm4_contract,th_lpm4.group_lpm4_employee_01,1,1,1,0
+access_th_lpm4_contract_emp02,th.lpm4.contract emp02,model_th_lpm4_contract,th_lpm4.group_lpm4_employee_02,1,0,0,0
+
+access_th_lpm4_contract_line_admin,th.lpm4.contract.line admin,model_th_lpm4_contract_line,th_lpm4.group_lpm4_admin,1,1,1,1
+access_th_lpm4_contract_line_manager,th.lpm4.contract.line manager,model_th_lpm4_contract_line,th_lpm4.group_lpm4_manager,1,1,1,0
+access_th_lpm4_contract_line_emp01,th.lpm4.contract.line emp01,model_th_lpm4_contract_line,th_lpm4.group_lpm4_employee_01,1,1,1,0
+access_th_lpm4_contract_line_emp02,th.lpm4.contract.line emp02,model_th_lpm4_contract_line,th_lpm4.group_lpm4_employee_02,1,0,0,0
+
+access_th_lpm4_history_admin,th.lpm4.level.history admin,model_th_lpm4_level_history,th_lpm4.group_lpm4_admin,1,1,1,1
+access_th_lpm4_history_user,th.lpm4.level.history user,model_th_lpm4_level_history,base.group_user,1,0,1,0
+access_th_lpm4_history_emp02,th.lpm4.level.history emp02,model_th_lpm4_level_history,th_lpm4.group_lpm4_employee_02,1,0,0,0
+
+access_th_lpm4_wizard_admin,th.lpm4.contract.approval.wizard admin,model_th_lpm4_contract_approval_wizard,base.group_user,1,1,1,1
+
+access_th_lpm4_level_admin,th.lpm4.level admin,model_th_lpm4_level,th_lpm4.group_lpm4_admin,1,1,1,1
+access_th_lpm4_level_emp02,th.lpm4.level emp02,model_th_lpm4_level,th_lpm4.group_lpm4_employee_02,1,0,0,0
+
+access_th_lpm4_level_state_admin,th.lpm4.level.state admin,model_th_lpm4_level_state,th_lpm4.group_lpm4_admin,1,1,1,1
+access_th_lpm4_level_state_emp02,th.lpm4.level.state emp02,model_th_lpm4_level_state,th_lpm4.group_lpm4_employee_02,1,0,0,0
+
+access_th_lpm4_payment_admin,th.lpm4.payment admin,model_th_lpm4_payment,th_lpm4.group_lpm4_admin,1,1,1,1
+access_th_lpm4_payment_manager,th.lpm4.payment manager,model_th_lpm4_payment,th_lpm4.group_lpm4_manager,1,1,1,0
+access_th_lpm4_payment_emp01,th.lpm4.payment emp01,model_th_lpm4_payment,th_lpm4.group_lpm4_employee_01,1,1,1,0
+access_th_lpm4_payment_emp02,th.lpm4.payment emp02,model_th_lpm4_payment,th_lpm4.group_lpm4_employee_02,1,0,0,0
+
+access_th_lpm4_payment_line_admin,th.lpm4.payment.line admin,model_th_lpm4_payment_line,th_lpm4.group_lpm4_admin,1,1,1,1
+access_th_lpm4_payment_line_manager,th.lpm4.payment.line manager,model_th_lpm4_payment_line,th_lpm4.group_lpm4_manager,1,1,1,0
+access_th_lpm4_payment_line_emp01,th.lpm4.payment.line emp01,model_th_lpm4_payment_line,th_lpm4.group_lpm4_employee_01,1,1,1,0
+access_th_lpm4_payment_line_emp02,th.lpm4.payment.line emp02,model_th_lpm4_payment_line,th_lpm4.group_lpm4_employee_02,1,0,0,0
+
+access_th_lpm4_payment_wizard_admin,th.lpm4.payment.approval.wizard admin,model_th_lpm4_payment_approval_wizard,base.group_user,1,1,1,1
+access_th_lpm4_project_admin,th.lpm4.project admin,model_th_lpm4_project,th_lpm4.group_lpm4_admin,1,1,1,1
+access_th_lpm4_project_manager,th.lpm4.project manager,model_th_lpm4_project,th_lpm4.group_lpm4_manager,1,1,1,0
+access_th_lpm4_project_emp01,th.lpm4.project emp01,model_th_lpm4_project,th_lpm4.group_lpm4_employee_01,1,1,1,0
+access_th_lpm4_project_emp02,th.lpm4.project emp02,model_th_lpm4_project,th_lpm4.group_lpm4_employee_02,1,0,0,0
+
+access_th_lpm4_report_wizard_manager,th.lpm4.report.wizard manager,model_th_lpm4_report_wizard,th_lpm4.group_lpm4_manager,1,1,1,1

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View Wizard Xuất Báo Cáo LPM4 -->
+    <record id="view_th_lpm4_report_wizard_form" model="ir.ui.view">
+        <field name="name">th.lpm4.report.wizard.form</field>
+        <field name="model">th.lpm4.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Xuất Báo cáo Quản lý Hợp đồng &amp; Thanh toán LPM4">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <strong>Lưu ý:</strong> Báo cáo sẽ được xuất ra định dạng file Excel (.xlsx). Các vai trò Quản lý Trung tâm và Quản trị viên có thể xuất toàn hệ thống; Quản lý Nhóm xuất dữ liệu trong phạm vi nhóm quản lý.
+                    </div>
+                    <group>
+                        <group string="Chọn Mẫu Báo Cáo" colspan="2">
+                            <field name="th_report_type" widget="radio"/>
+                        </group>
+                    </group>
+                    <group string="Bộ Lọc Dữ Liệu Nâng Cao (Tùy chọn)">
+                        <group>
+                            <field name="th_date_from"/>
+                            <field name="th_available_origin_ids" invisible="1"/>
+                            <field name="th_origin_ids"
+                                   widget="many2many_tags"
+                                   domain="[('id', 'in', th_available_origin_ids)]"
+                                   attrs="{'invisible': [('th_report_type', 'in', ('m03', 'm04'))]}"
+                                   options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="th_date_to"/>
+                            <field name="th_allowed_user_ids" invisible="1"/>
+                            <field name="th_user_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_print_xlsx_report" 
+                            string="Xuất Báo cáo (Excel)" 
+                            type="object" 
+                            class="btn-primary" 
+                            icon="fa-file-excel-o"/>
+                    <button string="Hủy bỏ" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Window Action: Mở Wizard Báo cáo LPM4 -->
+    <record id="action_th_lpm4_report_wizard" model="ir.actions.act_window">
+        <field name="name">Báo cáo Quản lý Hợp đồng &amp; Thanh toán LPM4</field>
+        <field name="res_model">th.lpm4.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_th_report_type': 'm01'}</field>
+    </record>
+
+    <!-- Window Action: Mẫu 01 -->
+    <record id="action_th_lpm4_report_wizard_m01" model="ir.actions.act_window">
+        <field name="name">Mẫu 01: Tổng quan HĐ Dài hạn theo Nhân sự</field>
+        <field name="res_model">th.lpm4.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_th_report_type': 'm01'}</field>
+    </record>
+
+    <!-- Window Action: Mẫu 02 -->
+    <record id="action_th_lpm4_report_wizard_m02" model="ir.actions.act_window">
+        <field name="name">Mẫu 02: Chi tiết HĐ Dài hạn theo Trường</field>
+        <field name="res_model">th.lpm4.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_th_report_type': 'm02'}</field>
+    </record>
+
+    <!-- Window Action: Mẫu 03 -->
+    <record id="action_th_lpm4_report_wizard_m03" model="ir.actions.act_window">
+        <field name="name">Mẫu 03: Tổng quan HĐ Ngắn hạn theo Nhân sự</field>
+        <field name="res_model">th.lpm4.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_th_report_type': 'm03'}</field>
+    </record>
+
+    <!-- Window Action: Mẫu 04 -->
+    <record id="action_th_lpm4_report_wizard_m04" model="ir.actions.act_window">
+        <field name="name">Mẫu 04: Chi tiết HĐ Ngắn hạn theo Dòng giải pháp</field>
+        <field name="res_model">th.lpm4.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_th_report_type': 'm04'}</field>
+    </record>
+
+    <!-- Window Action: Mẫu 05 -->
+    <record id="action_th_lpm4_report_wizard_m05" model="ir.actions.act_window">
+        <field name="name">Mẫu 05: Chi tiết Thanh toán Dài hạn theo Trường</field>
+        <field name="res_model">th.lpm4.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_th_report_type': 'm05'}</field>
+    </record>
+</odoo>

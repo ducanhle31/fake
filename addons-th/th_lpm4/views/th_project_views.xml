@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Search View cho Dự án Học liệu -->
+    <record id="view_th_lpm4_project_search" model="ir.ui.view">
+        <field name="name">th.lpm4.project.search</field>
+        <field name="model">th.lpm4.project</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Dự án">
+                <field name="name" string="Tên dự án"/>
+                <field name="th_project_code" string="Mã dự án"/>
+                <field name="th_origin_id" string="Đơn vị sử dụng (Trường)"/>
+                
+                <separator/>
+                <filter string="Có Hợp đồng" name="filter_has_contract" domain="[('th_contract_ids', '!=', False)]"/>
+                <filter string="Có Phiếu thanh toán" name="filter_has_payment" domain="[('th_payment_ids', '!=', False)]"/>
+                
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Đơn vị sử dụng (Trường)" name="group_origin" context="{'group_by': 'th_origin_id'}"/>
+                </group>
+
+                <!-- Thanh SearchPanel tiện lợi bên trái -->
+                <searchpanel>
+                    <field name="th_origin_id" icon="fa-university" enable_counters="1" select="multi" string="Trường / Đơn vị"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Kanban View Hiện Đại, Tối Giản & Sắc Nét cho Dự án Học liệu LPM4 -->
+    <record id="view_th_lpm4_project_kanban" model="ir.ui.view">
+        <field name="name">th.lpm4.project.kanban</field>
+        <field name="model">th.lpm4.project</field>
+        <field name="arch" type="xml">
+            <kanban default_order="id desc" create="false" class="o_kanban_dashboard" action="action_view_contracts" type="object">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="th_project_code"/>
+                <field name="th_origin_id"/>
+                <field name="th_program_type"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click" style="border-radius: 12px; border: 1px solid #e2e8f0; background: #ffffff; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); transition: all 0.2s ease;">
+                            
+                            <!-- Hàng 1: Mã dự án -->
+                            <div class="d-flex align-items-center mb-2">
+                                <span style="background: #f1f5f9; color: #475569; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; font-family: monospace; border: 1px solid #e2e8f0;">
+                                    <i class="fa fa-barcode me-1 text-muted"/>
+                                    <field name="th_project_code"/>
+                                </span>
+                            </div>
+
+                            <!-- Hàng 2: Tên dự án nổi bật, tối đa 2 dòng -->
+                            <div class="mb-2">
+                                <strong style="font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; border-radius: 0; overflow: hidden; height: 38px;" t-att-title="record.name.value">
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+
+                            <!-- Hàng 3: Trường / Đơn vị sử dụng có icon -->
+                            <div class="d-flex align-items-center text-muted mb-0" style="font-size: 12px;">
+                                <i class="fa fa-university me-2" style="color: #6366f1;"/>
+                                <span style="font-weight: 500; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    <field name="th_origin_id"/>
+                                </span>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Tree View cho Dự án -->
+    <record id="view_th_lpm4_project_tree" model="ir.ui.view">
+        <field name="name">th.lpm4.project.tree</field>
+        <field name="model">th.lpm4.project</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc" string="Danh sách Dự án" create="false" action="action_view_contracts" type="object">
+                <field name="th_project_code" string="Mã dự án"/>
+                <field name="name" string="Tên dự án"/>
+                <field name="th_origin_id" string="Đơn vị sử dụng"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View cho Dự án -->
+    <record id="view_th_lpm4_project_form" model="ir.ui.view">
+        <field name="name">th.lpm4.project.form</field>
+        <field name="model">th.lpm4.project</field>
+        <field name="arch" type="xml">
+            <form string="Dự án" create="false">
+                <header>
+                    <button name="action_view_contracts" type="object" string="Xem Hợp đồng" class="oe_highlight" icon="fa-file-text-o"/>
+                    <button name="action_view_payments" type="object" string="Xem Phiếu thanh toán" icon="fa-money"/>
+                </header>
+                <sheet>
+                    <field name="th_program_type" invisible="1"/>
+                    <div class="oe_title">
+                        <label for="th_project_code" class="oe_edit_only" string="Mã dự án"/>
+                        <h1>
+                            <field name="th_project_code" class="text-muted me-2" readonly="1"/>
+                            <field name="name" class="oe_inline" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin Dự án">
+                            <field name="th_origin_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_source_project_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Danh mục Môn học dự án" name="lpm4_courses">
+                            <field name="th_course_ids" readonly="1">
+                                <tree string="Môn học dự án" create="false" delete="false" edit="false">
+                                    <field name="th_c1" string="Dòng giải pháp" options="{'no_create': True, 'no_open': True}" attrs="{'column_invisible': [('parent.th_program_type', '!=', 'short')]}"/>
+                                    <field name="th_c2" string="Bộ môn" options="{'no_create': True, 'no_open': True}" attrs="{'column_invisible': [('parent.th_program_type', '!=', 'short')]}"/>
+                                    <field name="th_default_code" string="Mã HL AUM" attrs="{'column_invisible': [('parent.th_program_type', '!=', 'long')]}"/>
+                                    <field name="th_course_code" string="Mã môn / Khóa học" optional="show"/>
+                                    <field name="th_project_template_id" string="Tên môn / Khóa học" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_number_of_credits" string="Số TC" attrs="{'column_invisible': [('parent.th_program_type', '!=', 'long')]}"/>
+                                    <field name="th_type" string="Loại" attrs="{'column_invisible': [('parent.th_program_type', '!=', 'long')]}"/>
+                                    <field name="th_production_standard_id" string="Tiêu chuẩn SX" options="{'no_create': True, 'no_open': True}" optional="hide" attrs="{'column_invisible': [('parent.th_program_type', '!=', 'long')]}"/>
+                                    <field name="th_object_costs" string="Chi phí đề xuất" attrs="{'column_invisible': [('parent.th_program_type', '!=', 'long')]}"/>
+                                    <field name="th_lpm4_lecturer_names" string="Giảng viên HĐ"/>
+                                    <field name="th_lpm4_contract_status" string="Tình trạng HĐ LPM4" decoration-success="th_lpm4_contract_count &gt; 0" decoration-muted="th_lpm4_contract_count == 0"/>
+                                    <field name="th_lpm4_contract_count" invisible="1"/>
+                                    <button name="action_view_lpm4_contracts" type="object" string="Xem HĐ" icon="fa-file-text-o" attrs="{'invisible': [('th_lpm4_contract_count', '=', 0)]}"/>
+                                </tree>
+                                <form string="Chi tiết Môn học / Khóa học" create="false" delete="false" edit="false">
+                                    <sheet>
+                                        <!-- Dành cho Dài hạn -->
+                                        <group attrs="{'invisible': [('parent.th_program_type', '!=', 'long')]}">
+                                            <group string="Thông tin Môn học (Dài hạn)">
+                                                <field name="th_default_code" string="Mã HL AUM" readonly="1"/>
+                                                <field name="th_term_code" string="Mã học phần" readonly="1"/>
+                                                <field name="th_project_template_id" string="Tên học phần" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_units_used_id" string="Đơn vị sử dụng" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_major_ids" widget="many2many_tags" string="Ngành học" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_type" string="Loại" readonly="1"/>
+                                            </group>
+                                            <group string="Tiêu chuẩn &amp; Chi phí">
+                                                <field name="th_number_of_credits" string="Số tín chỉ" readonly="1"/>
+                                                <field name="th_production_standard_id" string="Tiêu chuẩn sản xuất" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_proposed_costs" string="Chi phí đề xuất theo tín chỉ" widget="monetary" readonly="1"/>
+                                                <field name="th_object_costs" string="Chi phí đề xuất theo môn" widget="monetary" readonly="1"/>
+                                            </group>
+                                        </group>
+
+                                        <!-- Dành cho Ngắn hạn -->
+                                        <group attrs="{'invisible': [('parent.th_program_type', '!=', 'short')]}">
+                                            <group string="Thông tin Khóa học (Ngắn hạn)">
+                                                <field name="th_default_code" string="Mã khóa học" readonly="1"/>
+                                                <field name="th_project_template_id" string="Tên khóa học" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_code_old" string="Mã cũ" readonly="1"/>
+                                                <field name="th_units_used_id" string="Chương trình" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                            </group>
+                                            <group string="Phân loại &amp; Kế hoạch">
+                                                <field name="th_c1" string="Dòng giải pháp (C1)" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_c2" string="Bộ môn (C2)" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_c3" string="Khóa học (C3)" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_production_standard_id" string="Tiêu chuẩn sản xuất" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_production_plan" string="Kế hoạch sản xuất" readonly="1"/>
+                                                <field name="th_publishing" string="Xuất bản" readonly="1"/>
+                                                <field name="th_exploit" string="Khai thác" readonly="1"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Danh sách Hợp đồng LPM4" name="lpm4_contracts">
+                            <field name="th_contract_ids" readonly="1">
+                                <tree string="Hợp đồng" decoration-success="th_level_code in ['hd05','hd06','hd07','hd08','hd09a','hd09b','hd09c','hd10']" decoration-info="th_level_code in ['hd01','hd02a','hd03a','hd03b']">
+                                    <field name="display_name" string="Số / Mã HĐ"/>
+                                    <field name="th_subject_code" string="Mã môn"/>
+                                    <field name="th_subject_name" string="Tên môn"/>
+                                    <field name="th_level_id" string="Level"/>
+                                    <field name="th_level_state_id" string="Trạng thái"/>
+                                    <field name="th_total_contract_value" string="Tổng giá trị HĐ"/>
+                                    <field name="th_total_net_payment" string="Thực nhận"/>
+                                    <field name="th_level_code" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Danh sách Thanh toán LPM4" name="lpm4_payments">
+                            <field name="th_payment_ids" readonly="1">
+                                <tree string="Phiếu thanh toán" decoration-info="th_level_code=='tt01'" decoration-warning="th_level_code in ('tt02a','tt03')" decoration-danger="th_level_code=='tt02b'" decoration-success="th_level_code in ('tt06','tt08')">
+                                    <field name="name" string="Mã phiếu"/>
+                                    <field name="th_contract_code" string="Mã HĐ"/>
+                                    <field name="th_subject_name" string="Môn học"/>
+                                    <field name="th_payment_method" string="Hình thức TT"/>
+                                    <field name="th_total_contract_limit" widget="monetary"/>
+                                    <field name="th_total_payment" widget="monetary"/>
+                                    <field name="th_level_id" widget="badge"/>
+                                    <field name="th_level_state_id" string="Trạng thái"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="th_level_code" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Giảng viên phụ" name="lpm4_sub_lecturers">
+                            <field name="th_sub_lecturer_ids" readonly="1">
+                                <tree string="Giảng viên phụ" create="false" edit="false" delete="false">
+                                    <field name="th_customer_code" string="Mã KH"/>
+                                    <field name="name" string="Họ và tên"/>
+                                    <field name="th_email" string="Email"/>
+                                    <field name="th_phone_1" string="Số điện thoại"/>
+                                    <field name="th_work_unit" string="Đơn vị công tác" optional="show"/>
+                                    <field name="th_teaching_field_id" string="Lĩnh vực giảng dạy" options="{'no_create': True, 'no_open': True}" optional="show"/>
+                                    <field name="th_teaching_subject" string="Môn học giảng dạy" optional="show"/>
+                                </tree>
+                                <form string="Chi tiết Giảng viên phụ" create="false" edit="false" delete="false">
+                                    <sheet>
+                                        <group>
+                                            <group string="Thông tin Giảng viên phụ">
+                                                <field name="th_customer_code" string="Mã KH" readonly="1"/>
+                                                <field name="name" string="Họ và tên" readonly="1"/>
+                                                <field name="th_email" string="Email" readonly="1"/>
+                                                <field name="th_phone_1" string="Số điện thoại" readonly="1"/>
+                                            </group>
+                                            <group string="Chuyên môn">
+                                                <field name="th_work_unit" string="Đơn vị công tác" readonly="1"/>
+                                                <field name="th_teaching_field_id" string="Lĩnh vực giảng dạy" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_teaching_subject" string="Môn học giảng dạy" readonly="1"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ACTION DỰ ÁN HỌC LIỆU DÀI HẠN -->
+    <record id="action_th_lpm4_project_long" model="ir.actions.act_window">
+        <field name="name">Dự án học liệu dài hạn</field>
+        <field name="res_model">th.lpm4.project</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('th_program_type', '=', 'long')]</field>
+        <field name="context">{'default_th_program_type': 'long'}</field>
+        <field name="search_view_id" ref="view_th_lpm4_project_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_th_lpm4_project_kanban')}),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_th_lpm4_project_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_th_lpm4_project_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có Dự án Học liệu Dài hạn nào!
+            </p>
+        </field>
+    </record>
+
+    <!-- ACTION DỰ ÁN HỌC LIỆU NGẮN HẠN -->
+    <record id="action_th_lpm4_project_short" model="ir.actions.act_window">
+        <field name="name">Dự án học liệu ngắn hạn</field>
+        <field name="res_model">th.lpm4.project</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('th_program_type', '=', 'short')]</field>
+        <field name="context">{'default_th_program_type': 'short'}</field>
+        <field name="search_view_id" ref="view_th_lpm4_project_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_th_lpm4_project_kanban')}),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_th_lpm4_project_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_th_lpm4_project_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có Dự án Học liệu Ngắn hạn nào!
+            </p>
+        </field>
+    </record>
+
+    <!-- Kanban View cho Dự án Thanh toán LPM4 (Click xem Phiếu TT) -->
+    <record id="view_th_lpm4_payment_project_kanban" model="ir.ui.view">
+        <field name="name">th.lpm4.project.payment.kanban</field>
+        <field name="model">th.lpm4.project</field>
+        <field name="arch" type="xml">
+            <kanban default_order="id desc" create="false" class="o_kanban_dashboard" action="action_view_payments" type="object">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="th_project_code"/>
+                <field name="th_origin_id"/>
+                <field name="th_program_type"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click" style="border-radius: 12px; border: 1px solid #e2e8f0; background: #ffffff; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); transition: all 0.2s ease;">
+                            
+                            <!-- Hàng 1: Mã dự án -->
+                            <div class="d-flex align-items-center mb-2">
+                                <span style="background: #f1f5f9; color: #475569; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 11px; font-family: monospace; border: 1px solid #e2e8f0;">
+                                    <i class="fa fa-barcode me-1 text-muted"/>
+                                    <field name="th_project_code"/>
+                                </span>
+                            </div>
+
+                            <!-- Hàng 2: Tên dự án -->
+                            <div class="mb-2">
+                                <strong style="font-size: 14px; font-weight: 700; color: #0f172a; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 38px;" t-att-title="record.name.value">
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+
+                            <!-- Hàng 3: Đơn vị sử dụng -->
+                            <div class="d-flex align-items-center text-muted mb-0" style="font-size: 12px;">
+                                <i class="fa fa-university me-2" style="color: #6366f1;"/>
+                                <span style="font-weight: 500; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                    <field name="th_origin_id"/>
+                                </span>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Tree View cho Dự án Thanh toán LPM4 -->
+    <record id="view_th_lpm4_payment_project_tree" model="ir.ui.view">
+        <field name="name">th.lpm4.project.payment.tree</field>
+        <field name="model">th.lpm4.project</field>
+        <field name="arch" type="xml">
+            <tree default_order="id desc" string="Dự án Thanh toán" create="false" action="action_view_payments" type="object">
+                <field name="th_project_code" string="Mã dự án"/>
+                <field name="name" string="Tên dự án"/>
+                <field name="th_origin_id" string="Đơn vị sử dụng"/>
+                <button name="action_view_payments" type="object" string="Xem Phiếu thanh toán" class="btn btn-primary btn-sm"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ACTION DỰ ÁN THANH TOÁN DÀI HẠN -->
+    <record id="action_th_lpm4_payment_project_long" model="ir.actions.act_window">
+        <field name="name">Thanh toán dài hạn</field>
+        <field name="res_model">th.lpm4.project</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('th_program_type', '=', 'long')]</field>
+        <field name="context">{'default_th_program_type': 'long'}</field>
+        <field name="search_view_id" ref="view_th_lpm4_project_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_th_lpm4_payment_project_kanban')}),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_th_lpm4_payment_project_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_th_lpm4_project_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có Dự án nào có dữ liệu thanh toán.
+            </p>
+        </field>
+    </record>
+
+</odoo>

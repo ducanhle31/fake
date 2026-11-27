@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Sequence Hợp đồng Giảng viên Dài hạn -->
+        <record id="seq_th_lpm4_contract_long" model="ir.sequence">
+            <field name="name">Mã Hợp đồng GV Dài hạn</field>
+            <field name="code">th.lpm4.contract.long</field>
+            <field name="prefix">HD-DH-%(year)s%(month)s-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequence Hợp đồng Giảng viên Ngắn hạn -->
+        <record id="seq_th_lpm4_contract_short" model="ir.sequence">
+            <field name="name">Mã Hợp đồng GV Ngắn hạn</field>
+            <field name="code">th.lpm4.contract.short</field>
+            <field name="prefix">HD-NH-%(year)s%(month)s-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Sequence Phiếu đề xuất thanh toán GV Dài hạn -->
+        <record id="seq_th_lpm4_payment" model="ir.sequence">
+            <field name="name">Mã Phiếu đề xuất TT GV Dài hạn</field>
+            <field name="code">th.lpm4.payment</field>
+            <field name="prefix">TT-DH-%(year)s%(month)s-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

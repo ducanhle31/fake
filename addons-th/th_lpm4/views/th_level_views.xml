@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== 1. CẤU HÌNH LEVEL ==================== -->
+    <record id="view_th_lpm4_level_tree" model="ir.ui.view">
+        <field name="name">th.lpm4.level.tree</field>
+        <field name="model">th.lpm4.level</field>
+        <field name="priority" eval="10"/>
+        <field name="arch" type="xml">
+            <tree string="Cấu hình Level">
+                <field name="th_sequence" widget="handle"/>
+                <field name="th_code" string="Mã Level"/>
+                <field name="th_name" string="Tên Level"/>
+                <field name="th_description" string="Ý nghĩa / Giai đoạn" optional="show"/>
+                <field name="th_program_type" string="Phân loại"/>
+                <field name="th_default_state_id" string="Trạng thái mặc định" optional="show"/>
+                <field name="th_is_clickable" string="Cho phép click Statusbar" widget="boolean_toggle" optional="show"/>
+                <field name="th_state_count" string="Số trạng thái" optional="show"/>
+                <field name="th_is_system_data" string="Hệ thống" readonly="1" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_th_lpm4_level_form" model="ir.ui.view">
+        <field name="name">th.lpm4.level.form</field>
+        <field name="model">th.lpm4.level</field>
+        <field name="priority" eval="10"/>
+        <field name="arch" type="xml">
+            <form string="Cấu hình Level">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="th_name" string="Tên Level"/>
+                        <h1>
+                            <field name="th_name" placeholder="Ví dụ: HĐ01"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin Level">
+                            <field name="th_code" attrs="{'readonly': [('th_is_system_data', '=', True)]}"/>
+                            <field name="th_program_type" attrs="{'readonly': [('th_is_system_data', '=', True)]}"/>
+                            <field name="th_sequence"/>
+                            <field name="th_description" placeholder="Mô tả ý nghĩa / giai đoạn..."/>
+                        </group>
+                        <group string="Thuộc tính &amp; Chuyển đổi">
+                            <field name="th_default_state_id" domain="[('th_level_id', '=', id)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_is_clickable" string="Cho phép chuyển trực tiếp (Click statusbar)" widget="boolean_toggle"/>
+                            <field name="th_is_system_data" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Danh sách Trạng thái của Level (Chỉ xem)" name="states_readonly">
+                            <field name="th_state_ids" readonly="1">
+                                <tree string="Danh sách Trạng thái" create="false" edit="false" delete="false">
+                                    <field name="sequence"/>
+                                    <field name="name" string="Tên trạng thái"/>
+                                    <field name="th_target_level_id" context="{'show_level_type': True}" string="Chuyển sang Level"/>
+                                    <field name="th_target_state_id" string="Trạng thái Level đích"/>
+                                    <field name="active" string="Hoạt động"/>
+                                </tree>
+                                <form string="Chi tiết Trạng thái Level" create="false" edit="false" delete="false">
+                                    <sheet>
+                                        <group>
+                                            <group string="Thông tin Trạng thái">
+                                                <field name="name" readonly="1"/>
+                                                <field name="sequence" readonly="1"/>
+                                                <field name="active" readonly="1"/>
+                                            </group>
+                                            <group string="Chuyển tiếp tự động">
+                                                <field name="th_target_level_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_target_state_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_th_lpm4_level_search" model="ir.ui.view">
+        <field name="name">th.lpm4.level.search</field>
+        <field name="model">th.lpm4.level</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Level">
+                <field name="th_code"/>
+                <field name="th_name"/>
+                <field name="th_program_type"/>
+                <filter string="HĐ Dài hạn" name="type_long" domain="[('th_program_type', '=', 'long')]"/>
+                <filter string="HĐ Ngắn hạn" name="type_short" domain="[('th_program_type', '=', 'short')]"/>
+                <filter string="Thanh toán Dài hạn" name="type_payment_long" domain="[('th_program_type', '=', 'payment_long')]"/>
+                <group expand="0" string="Nhóm theo">
+                    <filter string="Phân loại" name="group_by_type" context="{'group_by': 'th_program_type'}"/>
+                </group>
+                <searchpanel>
+                    <field name="th_program_type" icon="fa-filter" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_th_lpm4_level" model="ir.actions.act_window">
+        <field name="name">Cấu hình Level</field>
+        <field name="res_model">th.lpm4.level</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_th_lpm4_level_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_th_lpm4_level_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_th_lpm4_level_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Khởi tạo Level mới cho LPM4
+            </p>
+        </field>
+    </record>
+
+    <!-- ==================== 2. TRẠNG THÁI LEVEL ==================== -->
+    <record id="view_th_lpm4_level_state_config_tree" model="ir.ui.view">
+        <field name="name">th.lpm4.level.state.config.tree</field>
+        <field name="model">th.lpm4.level</field>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <tree string="Trạng thái Level" create="false" delete="false">
+                <field name="th_sequence" widget="handle"/>
+                <field name="th_code" string="Mã Level"/>
+                <field name="th_name" string="Tên Level"/>
+                <field name="th_description" string="Ý nghĩa / Giai đoạn" optional="show"/>
+                <field name="th_program_type" string="Phân loại"/>
+                <field name="th_state_count" string="Số trạng thái"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_th_lpm4_level_state_config_form" model="ir.ui.view">
+        <field name="name">th.lpm4.level.state.config.form</field>
+        <field name="model">th.lpm4.level</field>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <form string="Cấu hình Trạng thái Level" create="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="th_name" string="Level"/>
+                        <h1>
+                            <field name="th_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin Level">
+                            <field name="th_code" readonly="1"/>
+                            <field name="th_program_type" readonly="1"/>
+                        </group>
+                        <group string="Mô tả Giai đoạn">
+                            <field name="th_description" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Danh sách Trạng thái của Level" name="states">
+                            <field name="th_state_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" string="Tên trạng thái" placeholder="Nhập tên trạng thái..."/>
+                                    <field name="th_target_level_id" context="{'show_level_type': True}" string="Chuyển sang Level" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_target_state_id" domain="[('th_level_id', '=', th_target_level_id)]" string="Trạng thái Level đích" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="active" widget="boolean_toggle" string="Hoạt động"/>
+                                </tree>
+                                <form string="Trạng thái Level">
+                                    <sheet>
+                                        <group>
+                                            <group string="Thông tin Trạng thái">
+                                                <field name="name" required="1"/>
+                                                <field name="sequence"/>
+                                                <field name="active" widget="boolean_toggle"/>
+                                            </group>
+                                            <group string="Chuyển tiếp tự động">
+                                                <field name="th_target_level_id" context="{'show_level_type': True}" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_target_state_id" domain="[('th_level_id', '=', th_target_level_id)]" options="{'no_create': True, 'no_open': True}"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View độc lập của model th.lpm4.level.state (giữ phục vụ tra cứu Many2one) -->
+    <record id="view_th_lpm4_level_state_tree" model="ir.ui.view">
+        <field name="name">th.lpm4.level.state.tree</field>
+        <field name="model">th.lpm4.level.state</field>
+        <field name="arch" type="xml">
+            <tree string="Trạng thái Level" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="th_level_id" context="{'show_level_type': True}"/>
+                <field name="th_target_level_id" context="{'show_level_type': True}"/>
+                <field name="th_target_state_id"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_th_lpm4_level_state_form" model="ir.ui.view">
+        <field name="name">th.lpm4.level.state.form</field>
+        <field name="model">th.lpm4.level.state</field>
+        <field name="arch" type="xml">
+            <form string="Trạng thái Level">
+                <sheet>
+                    <group>
+                        <group string="Thông tin Trạng thái">
+                            <field name="name"/>
+                            <field name="th_level_id" context="{'show_level_type': True}"/>
+                            <field name="sequence"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                        <group string="Chuyển tiếp Level tự động">
+                            <field name="th_target_level_id" context="{'show_level_type': True}"/>
+                            <field name="th_target_state_id" domain="[('th_level_id', '=', th_target_level_id)]"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_th_lpm4_level_state" model="ir.actions.act_window">
+        <field name="name">Trạng thái Level</field>
+        <field name="res_model">th.lpm4.level</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_th_lpm4_level_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_th_lpm4_level_state_config_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_th_lpm4_level_state_config_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chọn một Level để cấu hình, tùy chỉnh thêm bớt các trạng thái tương ứng.
+            </p>
+        </field>
+    </record>
+</odoo>

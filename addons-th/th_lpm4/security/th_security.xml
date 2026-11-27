@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Module Category LPM4 (Đặt chung thư mục cha với LPM1, LPM2, LPM3) -->
+    <record id="module_category_lpm4" model="ir.module.category">
+        <field name="name">LPM4</field>
+        <field name="parent_id" ref="th_lpm.module_category_lpm_management"/>
+        <field name="sequence">35</field>
+    </record>
+
+    <!-- ==================== 4 ROLE CHÍNH TRÊN DROPDOWN LPM4 ==================== -->
+
+    <!-- 1. CHỈ XEM: Chỉ xem dữ liệu theo chương trình phụ trách; không tạo, sửa, duyệt, xuất báo cáo -->
+    <record id="group_lpm4_employee_02" model="res.groups">
+        <field name="name">Chỉ xem</field>
+        <field name="category_id" ref="module_category_lpm4"/>
+    </record>
+
+    <!-- 2. NHÂN VIÊN: Tạo/sửa hợp đồng & thanh toán phụ trách; đề xuất duyệt; không có quyền duyệt; không xuất báo cáo -->
+    <record id="group_lpm4_employee_01" model="res.groups">
+        <field name="name">Nhân viên</field>
+        <field name="category_id" ref="module_category_lpm4"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm4_employee_02'))]"/>
+    </record>
+
+    <!-- 3. QUẢN LÝ: Quản lý hồ sơ được gán; đổi trạng thái Level, sửa thông tin; duyệt HĐ & TT; xuất báo cáo -->
+    <record id="group_lpm4_manager" model="res.groups">
+        <field name="name">Quản lý</field>
+        <field name="category_id" ref="module_category_lpm4"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm4_employee_01'))]"/>
+    </record>
+
+    <!-- 4. ADMIN: Toàn quyền tạo, sửa, xóa, duyệt; cấu hình danh mục Level/Trạng thái -->
+    <record id="group_lpm4_admin" model="res.groups">
+        <field name="name">Admin</field>
+        <field name="category_id" ref="module_category_lpm4"/>
+        <field name="implied_ids" eval="[(4, ref('group_lpm4_manager'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- ==================== 1 CHECKBOX HÀNH VI DỮ LIỆU TRONG TECHNICAL ==================== -->
+
+    <!-- LPM4 - Xem tất cả: Mở rộng phạm vi từ "chỉ hồ sơ được gán" thành toàn bộ hệ thống -->
+    <record id="group_lpm4_view_all" model="res.groups">
+        <field name="name">LPM4 - Xem tất cả</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <!-- ==================== RECORD RULES CHO HỢP ĐỒNG (th.lpm4.contract) ==================== -->
+
+    <!-- Rule 1: Admin & Xem tất cả -> Truy cập toàn bộ Hợp đồng trên hệ thống -->
+    <record id="rule_lpm4_contract_admin_center" model="ir.rule">
+        <field name="name">Admin &amp; Xem tất cả: Toàn bộ Hợp đồng hệ thống</field>
+        <field name="model_id" ref="model_th_lpm4_contract"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_admin')), (4, ref('group_lpm4_view_all'))]"/>
+    </record>
+
+    <!-- Rule 2: Quản lý (khi không tích Xem tất cả) -> Truy cập các HĐ được gán quản lý / duyệt / phụ trách -->
+    <record id="rule_lpm4_contract_team" model="ir.rule">
+        <field name="name">Quản lý: Hợp đồng thuộc phạm vi được gán quản lý / duyệt</field>
+        <field name="model_id" ref="model_th_lpm4_contract"/>
+        <field name="domain_force">['|', '|', '|', '|', '|', '|', ('th_approver_1_id', '=', user.id), ('th_approver_2_id', '=', user.id), ('th_manager_id', '=', user.id), ('th_assignee_1_ids', 'in', [user.id]), ('th_assignee_2_id', '=', user.id), ('create_uid', '=', user.id), ('th_manager_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_manager'))]"/>
+    </record>
+
+    <!-- Rule 3: Nhân viên 01 -> Chỉ xem và sửa hợp đồng mình phụ trách -->
+    <record id="rule_lpm4_contract_emp01_read" model="ir.rule">
+        <field name="name">Employee 01: Chỉ xem hợp đồng phụ trách</field>
+        <field name="model_id" ref="model_th_lpm4_contract"/>
+        <field name="domain_force">['|', ('th_assignee_1_ids', 'in', [user.id]), ('th_assignee_2_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_employee_01'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_lpm4_contract_emp01_write" model="ir.rule">
+        <field name="name">Employee 01: Chỉ sửa hợp đồng phụ trách</field>
+        <field name="model_id" ref="model_th_lpm4_contract"/>
+        <field name="domain_force">[('th_assignee_1_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_employee_01'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Rule 4: Nhân viên 02 -> Chỉ xem theo môn/chương trình được gán -->
+    <record id="rule_lpm4_contract_emp02" model="ir.rule">
+        <field name="name">Employee 02: Chỉ xem hợp đồng phụ trách</field>
+        <field name="model_id" ref="model_th_lpm4_contract"/>
+        <field name="domain_force">['|', ('th_assignee_1_ids', 'in', [user.id]), ('th_assignee_2_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_employee_02'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- ==================== RECORD RULES CHO THANH TOÁN (th.lpm4.payment) ==================== -->
+
+    <!-- Rule 1: Admin & Xem tất cả -> Truy cập toàn bộ Phiếu thanh toán trên hệ thống -->
+    <record id="rule_lpm4_payment_admin_center" model="ir.rule">
+        <field name="name">Admin &amp; Xem tất cả: Toàn bộ Phiếu thanh toán hệ thống</field>
+        <field name="model_id" ref="model_th_lpm4_payment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_admin')), (4, ref('group_lpm4_view_all'))]"/>
+    </record>
+
+    <!-- Rule 2: Quản lý (khi không tích Xem tất cả) -> Phạm vi được gán quản lý / duyệt -->
+    <record id="rule_lpm4_payment_team" model="ir.rule">
+        <field name="name">Quản lý: Phiếu thanh toán thuộc phạm vi được gán quản lý / duyệt</field>
+        <field name="model_id" ref="model_th_lpm4_payment"/>
+        <field name="domain_force">['|', '|', '|', '|', '|', '|', '|', '|', ('th_approver_1_id', '=', user.id), ('th_approver_2_id', '=', user.id), ('th_approver_3_id', '=', user.id), ('th_approver_4_id', '=', user.id), ('th_manager_id', '=', user.id), ('th_assignee_1_ids', 'in', [user.id]), ('th_assignee_2_id', '=', user.id), ('create_uid', '=', user.id), ('th_manager_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_manager'))]"/>
+    </record>
+
+    <!-- Rule 3: Nhân viên 01 -> Chỉ xem và sửa phiếu thanh toán mình phụ trách -->
+    <record id="rule_lpm4_payment_emp01_read" model="ir.rule">
+        <field name="name">Employee 01: Chỉ xem phiếu thanh toán phụ trách</field>
+        <field name="model_id" ref="model_th_lpm4_payment"/>
+        <field name="domain_force">['|', ('th_assignee_1_ids', 'in', [user.id]), ('th_assignee_2_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_employee_01'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_lpm4_payment_emp01_write" model="ir.rule">
+        <field name="name">Employee 01: Chỉ sửa phiếu thanh toán phụ trách</field>
+        <field name="model_id" ref="model_th_lpm4_payment"/>
+        <field name="domain_force">[('th_assignee_1_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_employee_01'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- Rule 4: Nhân viên 02 -> Chỉ xem phiếu thanh toán phụ trách -->
+    <record id="rule_lpm4_payment_emp02" model="ir.rule">
+        <field name="name">Employee 02: Chỉ xem phiếu thanh toán phụ trách</field>
+        <field name="model_id" ref="model_th_lpm4_payment"/>
+        <field name="domain_force">['|', ('th_assignee_1_ids', 'in', [user.id]), ('th_assignee_2_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_employee_02'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <!-- ==================== RECORD RULES CHO VỎ DỰ ÁN (th.lpm4.project) ==================== -->
+
+    <!-- Rule 1: Admin & Xem tất cả -> Truy cập toàn bộ Vỏ dự án (kể cả vỏ dự án chưa có HĐ/TT) -->
+    <record id="rule_lpm4_project_admin_center" model="ir.rule">
+        <field name="name">Admin &amp; Xem tất cả: Toàn bộ Vỏ dự án hệ thống</field>
+        <field name="model_id" ref="model_th_lpm4_project"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_admin')), (4, ref('group_lpm4_view_all'))]"/>
+    </record>
+
+    <!-- Rule 2: Quản lý (khi không tích Xem tất cả) -> Chỉ hiện Vỏ dự án có ít nhất 1 HĐ hoặc TT thuộc phạm vi -->
+    <record id="rule_lpm4_project_team" model="ir.rule">
+        <field name="name">Quản lý: Chỉ hiển thị Vỏ dự án có HĐ hoặc TT thuộc phạm vi</field>
+        <field name="model_id" ref="model_th_lpm4_project"/>
+        <field name="domain_force">['|', '|', '|', '|', '|', '|', '|', '|', '|', '|', '|', '|', '|', ('th_contract_ids.th_approver_1_id', '=', user.id), ('th_contract_ids.th_approver_2_id', '=', user.id), ('th_contract_ids.th_manager_id', '=', user.id), ('th_contract_ids.th_assignee_1_ids', 'in', [user.id]), ('th_contract_ids.th_assignee_2_id', '=', user.id), ('th_contract_ids.create_uid', '=', user.id), ('th_payment_ids.th_approver_1_id', '=', user.id), ('th_payment_ids.th_approver_2_id', '=', user.id), ('th_payment_ids.th_approver_3_id', '=', user.id), ('th_payment_ids.th_approver_4_id', '=', user.id), ('th_payment_ids.th_manager_id', '=', user.id), ('th_payment_ids.th_assignee_1_ids', 'in', [user.id]), ('th_payment_ids.th_assignee_2_id', '=', user.id), ('th_payment_ids.create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_manager'))]"/>
+    </record>
+
+    <!-- Rule 3: Nhân viên & Chỉ xem (khi không tích Xem tất cả) -> Chỉ hiện Vỏ dự án có ít nhất 1 HĐ hoặc TT phụ trách -->
+    <record id="rule_lpm4_project_emp" model="ir.rule">
+        <field name="name">Nhân viên &amp; Chỉ xem: Chỉ hiển thị Vỏ dự án có HĐ hoặc TT phụ trách</field>
+        <field name="model_id" ref="model_th_lpm4_project"/>
+        <field name="domain_force">['|', '|', '|', ('th_contract_ids.th_assignee_1_ids', 'in', [user.id]), ('th_contract_ids.th_assignee_2_id', '=', user.id), ('th_payment_ids.th_assignee_1_ids', 'in', [user.id]), ('th_payment_ids.th_assignee_2_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_lpm4_employee_01')), (4, ref('group_lpm4_employee_02'))]"/>
+    </record>
+</odoo>

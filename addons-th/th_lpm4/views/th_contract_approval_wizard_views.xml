@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_th_lpm4_contract_approval_wizard_form" model="ir.ui.view">
+        <field name="name">th.lpm4.contract.approval.wizard.form</field>
+        <field name="model">th.lpm4.contract.approval.wizard</field>
+        <field name="active">True</field>
+        <field name="arch" type="xml">
+            <form string="Thao tác Phê duyệt">
+                <field name="th_action_type" invisible="1"/>
+                <group>
+                    <field name="contract_id" readonly="1" force_save="1" options="{'no_open': True}"/>
+                </group>
+
+                <!-- Trình phê duyệt -->
+                <group attrs="{'invisible': [('th_action_type', '!=', 'submit_approval')]}">
+                    <field name="th_approver_1_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" attrs="{'required': [('th_action_type', '=', 'submit_approval')]}"/>
+                    <field name="th_approver_2_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" attrs="{'required': [('th_action_type', '=', 'submit_approval')]}"/>
+                </group>
+
+                <!-- Từ chối hoặc Hủy đề xuất -->
+                <group attrs="{'invisible': [('th_action_type', '=', 'submit_approval')]}">
+                    <field name="th_reason" placeholder="Nhập chi tiết lý do từ chối hoặc hủy đề xuất..." attrs="{'required': [('th_action_type', 'in', ['reject_approval', 'cancel_proposal'])]}"/>
+                </group>
+
+                <footer>
+                    <button name="action_confirm" string="Xác nhận" type="object" class="btn-primary"/>
+                    <button string="Hủy bỏ" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

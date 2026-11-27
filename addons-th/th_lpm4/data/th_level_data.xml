@@ -1,0 +1,1130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- ================================================================= -->
+    <!-- 1. HỢP ĐỒNG DÀI HẠN (LONG-TERM CONTRACT LEVELS)                   -->
+    <!-- ================================================================= -->
+    <record id="level_contract_long_hd00" model="th.lpm4.level">
+        <field name="th_code">hd00</field>
+        <field name="th_name">HĐ00</field>
+        <field name="th_description">Danh mục môn duyệt SX</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">1</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd00_new" model="th.lpm4.level.state">
+        <field name="name">Chưa xử lý</field>
+        <field name="th_level_id" ref="level_contract_long_hd00"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="level_contract_long_hd01" model="th.lpm4.level">
+        <field name="th_code">hd01</field>
+        <field name="th_name">HĐ01</field>
+        <field name="th_description">Đề xuất soạn HĐ</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">2</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd01_new" model="th.lpm4.level.state">
+        <field name="name">Chưa xử lý</field>
+        <field name="th_level_id" ref="level_contract_long_hd01"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd01_pause" model="th.lpm4.level.state">
+        <field name="name">Tạm dừng đối soát</field>
+        <field name="th_level_id" ref="level_contract_long_hd01"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="level_contract_long_hd02a" model="th.lpm4.level">
+        <field name="th_code">hd02a</field>
+        <field name="th_name">HĐ02A</field>
+        <field name="th_description">Đề xuất đang đối soát</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">3</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd02a_not_standard" model="th.lpm4.level.state">
+        <field name="name">Chưa chuẩn dữ liệu</field>
+        <field name="th_level_id" ref="level_contract_long_hd02a"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd02a_adjusted" model="th.lpm4.level.state">
+        <field name="name">Đã điều chỉnh</field>
+        <field name="th_level_id" ref="level_contract_long_hd02a"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd02a_not_adjusted" model="th.lpm4.level.state">
+        <field name="name">Không điều chỉnh</field>
+        <field name="th_level_id" ref="level_contract_long_hd02a"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_long_hd02a_failed" model="th.lpm4.level.state">
+        <field name="name">Không đạt</field>
+        <field name="th_level_id" ref="level_contract_long_hd02a"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="level_contract_long_hd02b" model="th.lpm4.level">
+        <field name="th_code">hd02b</field>
+        <field name="th_name">HĐ02B</field>
+        <field name="th_description">Hủy đề xuất soạn HĐ</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">4</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd02b_canceled" model="th.lpm4.level.state">
+        <field name="name">Hủy đề xuất</field>
+        <field name="th_level_id" ref="level_contract_long_hd02b"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="level_contract_long_hd03a" model="th.lpm4.level">
+        <field name="th_code">hd03a</field>
+        <field name="th_name">HĐ03A</field>
+        <field name="th_description">Đồng ý dữ liệu đề xuất</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">5</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd03a_waiting" model="th.lpm4.level.state">
+        <field name="name">Chờ duyệt</field>
+        <field name="th_level_id" ref="level_contract_long_hd03a"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd03a_pause" model="th.lpm4.level.state">
+        <field name="name">Tạm dừng đề xuất</field>
+        <field name="th_level_id" ref="level_contract_long_hd03a"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="level_contract_long_hd03b" model="th.lpm4.level">
+        <field name="th_code">hd03b</field>
+        <field name="th_name">HĐ03B</field>
+        <field name="th_description">Duyệt đề xuất soạn HĐ</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">6</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd03b_new" model="th.lpm4.level.state">
+        <field name="name">Chưa xử lý</field>
+        <field name="th_level_id" ref="level_contract_long_hd03b"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd03b_reviewing" model="th.lpm4.level.state">
+        <field name="name">Đang xem xét</field>
+        <field name="th_level_id" ref="level_contract_long_hd03b"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd03b_app1" model="th.lpm4.level.state">
+        <field name="name">Phê duyệt lần 1</field>
+        <field name="th_level_id" ref="level_contract_long_hd03b"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_long_hd03b_app2" model="th.lpm4.level.state">
+        <field name="name">Phê duyệt lần 2</field>
+        <field name="th_level_id" ref="level_contract_long_hd03b"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="state_long_hd03b_done" model="th.lpm4.level.state">
+        <field name="name">Hoàn tất phê duyệt</field>
+        <field name="th_level_id" ref="level_contract_long_hd03b"/>
+        <field name="sequence">50</field>
+    </record>
+    <record id="state_long_hd03b_rejected" model="th.lpm4.level.state">
+        <field name="name">Không duyệt</field>
+        <field name="th_level_id" ref="level_contract_long_hd03b"/>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="level_contract_long_hd04" model="th.lpm4.level">
+        <field name="th_code">hd04</field>
+        <field name="th_name">HĐ04</field>
+        <field name="th_description">Soạn Hợp đồng</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">7</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd04_drafting" model="th.lpm4.level.state">
+        <field name="name">Đang soạn</field>
+        <field name="th_level_id" ref="level_contract_long_hd04"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd04_stop" model="th.lpm4.level.state">
+        <field name="name">Dừng soạn</field>
+        <field name="th_level_id" ref="level_contract_long_hd04"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd04_drafted" model="th.lpm4.level.state">
+        <field name="name">Đã soạn, chờ ký</field>
+        <field name="th_level_id" ref="level_contract_long_hd04"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_contract_long_hd05" model="th.lpm4.level">
+        <field name="th_code">hd05</field>
+        <field name="th_name">HĐ05</field>
+        <field name="th_description">GV ký Hợp đồng</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">8</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd05_cancel" model="th.lpm4.level.state">
+        <field name="name">Hủy HĐ</field>
+        <field name="th_level_id" ref="level_contract_long_hd05"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd05_sent_waiting" model="th.lpm4.level.state">
+        <field name="name">Đã gửi, Chờ ký</field>
+        <field name="th_level_id" ref="level_contract_long_hd05"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd05_signed_enough" model="th.lpm4.level.state">
+        <field name="name">Đã ký, Đủ HS</field>
+        <field name="th_level_id" ref="level_contract_long_hd05"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_long_hd05_signed_missing" model="th.lpm4.level.state">
+        <field name="name">Đã ký, Chưa đủ HS</field>
+        <field name="th_level_id" ref="level_contract_long_hd05"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="level_contract_long_hd06" model="th.lpm4.level">
+        <field name="th_code">hd06</field>
+        <field name="th_name">HĐ06</field>
+        <field name="th_description">BP Kế toán nhận bàn giao HĐ</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">9</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd06_enough_pending" model="th.lpm4.level.state">
+        <field name="name">Đã đủ, Chờ xử lý</field>
+        <field name="th_level_id" ref="level_contract_long_hd06"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd06_missing_pending" model="th.lpm4.level.state">
+        <field name="name">Chưa đủ HS, Chưa xử lý</field>
+        <field name="th_level_id" ref="level_contract_long_hd06"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd06_rejected_return" model="th.lpm4.level.state">
+        <field name="name">Chưa đạt, trả lại HĐ</field>
+        <field name="th_level_id" ref="level_contract_long_hd06"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_long_hd06_failed_req" model="th.lpm4.level.state">
+        <field name="name">Không đạt yêu cầu</field>
+        <field name="th_level_id" ref="level_contract_long_hd06"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="level_contract_long_hd07" model="th.lpm4.level">
+        <field name="th_code">hd07</field>
+        <field name="th_name">HĐ07</field>
+        <field name="th_description">BLĐ ký Hợp đồng</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">10</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd07_rejected_sign" model="th.lpm4.level.state">
+        <field name="name">Chưa ký, trả lại HĐ</field>
+        <field name="th_level_id" ref="level_contract_long_hd07"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd07_refused" model="th.lpm4.level.state">
+        <field name="name">Không ký</field>
+        <field name="th_level_id" ref="level_contract_long_hd07"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd07_pending_sign" model="th.lpm4.level.state">
+        <field name="name">Đang trình ký</field>
+        <field name="th_level_id" ref="level_contract_long_hd07"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_long_hd07_signed" model="th.lpm4.level.state">
+        <field name="name">Đã ký, chờ xử lý</field>
+        <field name="th_level_id" ref="level_contract_long_hd07"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="level_contract_long_hd08" model="th.lpm4.level">
+        <field name="th_code">hd08</field>
+        <field name="th_name">HĐ08</field>
+        <field name="th_description">Lưu hợp đồng</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">11</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd08_hl_saved" model="th.lpm4.level.state">
+        <field name="name">HL đã lưu, GV chưa lưu</field>
+        <field name="th_level_id" ref="level_contract_long_hd08"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd08_sending_gv" model="th.lpm4.level.state">
+        <field name="name">Đang gửi GV lưu</field>
+        <field name="th_level_id" ref="level_contract_long_hd08"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd08_gv_saved" model="th.lpm4.level.state">
+        <field name="name">GV đã lưu</field>
+        <field name="th_level_id" ref="level_contract_long_hd08"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_contract_long_hd09a" model="th.lpm4.level">
+        <field name="th_code">hd09a</field>
+        <field name="th_name">HĐ09A</field>
+        <field name="th_description">Hoàn tất BBNTTL</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">12</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd09a_waiting_bb" model="th.lpm4.level.state">
+        <field name="name">Hoàn thành TT, chờ BBNTTL</field>
+        <field name="th_level_id" ref="level_contract_long_hd09a"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd09a_processing" model="th.lpm4.level.state">
+        <field name="name">Đang xử lý</field>
+        <field name="th_level_id" ref="level_contract_long_hd09a"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd09a_done_wait_save" model="th.lpm4.level.state">
+        <field name="name">Đã hoàn tất, chờ Lưu</field>
+        <field name="th_level_id" ref="level_contract_long_hd09a"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_contract_long_hd09b" model="th.lpm4.level">
+        <field name="th_code">hd09b</field>
+        <field name="th_name">HĐ09B</field>
+        <field name="th_description">Lưu BBNTTLHĐ</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">13</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd09b_hl_saved" model="th.lpm4.level.state">
+        <field name="name">HL đã lưu, GV chưa lưu</field>
+        <field name="th_level_id" ref="level_contract_long_hd09b"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd09b_sending_gv" model="th.lpm4.level.state">
+        <field name="name">Đang gửi GV lưu</field>
+        <field name="th_level_id" ref="level_contract_long_hd09b"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd09b_gv_saved" model="th.lpm4.level.state">
+        <field name="name">GV đã lưu, chờ chứng từ</field>
+        <field name="th_level_id" ref="level_contract_long_hd09b"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_contract_long_hd10" model="th.lpm4.level">
+        <field name="th_code">hd10</field>
+        <field name="th_name">HĐ10</field>
+        <field name="th_description">Hoàn tất Chứng từ</field>
+        <field name="th_program_type">long</field>
+        <field name="th_sequence">14</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_long_hd10_processing" model="th.lpm4.level.state">
+        <field name="name">Đang xử lý</field>
+        <field name="th_level_id" ref="level_contract_long_hd10"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_long_hd10_done_wait_send" model="th.lpm4.level.state">
+        <field name="name">Đã hoàn tất, chờ gửi GV</field>
+        <field name="th_level_id" ref="level_contract_long_hd10"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_long_hd10_sending_gv" model="th.lpm4.level.state">
+        <field name="name">Đang gửi GV</field>
+        <field name="th_level_id" ref="level_contract_long_hd10"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_long_hd10_gv_saved" model="th.lpm4.level.state">
+        <field name="name">GV lưu chứng từ</field>
+        <field name="th_level_id" ref="level_contract_long_hd10"/>
+        <field name="sequence">40</field>
+    </record>
+
+
+    <!-- ================================================================= -->
+    <!-- 2. HỢP ĐỒNG NGẮN HẠN (SHORT-TERM CONTRACT LEVELS)                  -->
+    <!-- ================================================================= -->
+    <record id="level_contract_short_hd00" model="th.lpm4.level">
+        <field name="th_code">hd00</field>
+        <field name="th_name">HĐ00</field>
+        <field name="th_description">Danh mục khóa học duyệt SX</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">1</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd00_new" model="th.lpm4.level.state">
+        <field name="name">Chưa xử lý</field>
+        <field name="th_level_id" ref="level_contract_short_hd00"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="level_contract_short_hd01" model="th.lpm4.level">
+        <field name="th_code">hd01</field>
+        <field name="th_name">HĐ01</field>
+        <field name="th_description">Đề xuất soạn HĐ</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">2</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd01_new" model="th.lpm4.level.state">
+        <field name="name">Chưa xử lý</field>
+        <field name="th_level_id" ref="level_contract_short_hd01"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd01_pause" model="th.lpm4.level.state">
+        <field name="name">Tạm dừng đối soát</field>
+        <field name="th_level_id" ref="level_contract_short_hd01"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="level_contract_short_hd02a" model="th.lpm4.level">
+        <field name="th_code">hd02a</field>
+        <field name="th_name">HĐ02A</field>
+        <field name="th_description">Đề xuất đang đối soát</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">3</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd02a_not_standard" model="th.lpm4.level.state">
+        <field name="name">Chưa chuẩn dữ liệu</field>
+        <field name="th_level_id" ref="level_contract_short_hd02a"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd02a_adjusted" model="th.lpm4.level.state">
+        <field name="name">Đã điều chỉnh</field>
+        <field name="th_level_id" ref="level_contract_short_hd02a"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd02a_not_adjusted" model="th.lpm4.level.state">
+        <field name="name">Không điều chỉnh</field>
+        <field name="th_level_id" ref="level_contract_short_hd02a"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_short_hd02a_failed" model="th.lpm4.level.state">
+        <field name="name">Không đạt</field>
+        <field name="th_level_id" ref="level_contract_short_hd02a"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="level_contract_short_hd02b" model="th.lpm4.level">
+        <field name="th_code">hd02b</field>
+        <field name="th_name">HĐ02B</field>
+        <field name="th_description">Hủy đề xuất soạn HĐ</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">4</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd02b_canceled" model="th.lpm4.level.state">
+        <field name="name">Hủy đề xuất</field>
+        <field name="th_level_id" ref="level_contract_short_hd02b"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="level_contract_short_hd03a" model="th.lpm4.level">
+        <field name="th_code">hd03a</field>
+        <field name="th_name">HĐ03A</field>
+        <field name="th_description">Đồng ý dữ liệu đề xuất</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">5</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd03a_waiting" model="th.lpm4.level.state">
+        <field name="name">Chờ duyệt</field>
+        <field name="th_level_id" ref="level_contract_short_hd03a"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd03a_pause" model="th.lpm4.level.state">
+        <field name="name">Tạm dừng đề xuất</field>
+        <field name="th_level_id" ref="level_contract_short_hd03a"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="level_contract_short_hd03b" model="th.lpm4.level">
+        <field name="th_code">hd03b</field>
+        <field name="th_name">HĐ03B</field>
+        <field name="th_description">Duyệt đề xuất soạn HĐ</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">6</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd03b_new" model="th.lpm4.level.state">
+        <field name="name">Chưa xử lý</field>
+        <field name="th_level_id" ref="level_contract_short_hd03b"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd03b_reviewing" model="th.lpm4.level.state">
+        <field name="name">Đang xem xét</field>
+        <field name="th_level_id" ref="level_contract_short_hd03b"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd03b_app1" model="th.lpm4.level.state">
+        <field name="name">Phê duyệt lần 1</field>
+        <field name="th_level_id" ref="level_contract_short_hd03b"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_short_hd03b_app2" model="th.lpm4.level.state">
+        <field name="name">Phê duyệt lần 2</field>
+        <field name="th_level_id" ref="level_contract_short_hd03b"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="state_short_hd03b_done" model="th.lpm4.level.state">
+        <field name="name">Hoàn tất phê duyệt</field>
+        <field name="th_level_id" ref="level_contract_short_hd03b"/>
+        <field name="sequence">50</field>
+    </record>
+    <record id="state_short_hd03b_rejected" model="th.lpm4.level.state">
+        <field name="name">Không duyệt</field>
+        <field name="th_level_id" ref="level_contract_short_hd03b"/>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="level_contract_short_hd04" model="th.lpm4.level">
+        <field name="th_code">hd04</field>
+        <field name="th_name">HĐ04</field>
+        <field name="th_description">Soạn Hợp đồng</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">7</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd04_drafting" model="th.lpm4.level.state">
+        <field name="name">Đang soạn</field>
+        <field name="th_level_id" ref="level_contract_short_hd04"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd04_stop" model="th.lpm4.level.state">
+        <field name="name">Dừng soạn</field>
+        <field name="th_level_id" ref="level_contract_short_hd04"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd04_drafted" model="th.lpm4.level.state">
+        <field name="name">Đã soạn, chờ ký</field>
+        <field name="th_level_id" ref="level_contract_short_hd04"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_contract_short_hd05" model="th.lpm4.level">
+        <field name="th_code">hd05</field>
+        <field name="th_name">HĐ05</field>
+        <field name="th_description">GV ký Hợp đồng</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">8</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd05_cancel" model="th.lpm4.level.state">
+        <field name="name">Hủy HĐ</field>
+        <field name="th_level_id" ref="level_contract_short_hd05"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd05_sent_waiting" model="th.lpm4.level.state">
+        <field name="name">Đã gửi, Chờ ký</field>
+        <field name="th_level_id" ref="level_contract_short_hd05"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd05_signed_enough" model="th.lpm4.level.state">
+        <field name="name">Đã ký, Đủ HS</field>
+        <field name="th_level_id" ref="level_contract_short_hd05"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_short_hd05_signed_missing" model="th.lpm4.level.state">
+        <field name="name">Đã ký, Chưa đủ HS</field>
+        <field name="th_level_id" ref="level_contract_short_hd05"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="level_contract_short_hd06" model="th.lpm4.level">
+        <field name="th_code">hd06</field>
+        <field name="th_name">HĐ06</field>
+        <field name="th_description">BP Kế toán nhận bàn giao HĐ</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">9</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd06_enough_pending" model="th.lpm4.level.state">
+        <field name="name">Đã đủ, Chờ xử lý</field>
+        <field name="th_level_id" ref="level_contract_short_hd06"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd06_missing_pending" model="th.lpm4.level.state">
+        <field name="name">Chưa đủ HS, Chưa xử lý</field>
+        <field name="th_level_id" ref="level_contract_short_hd06"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd06_rejected_return" model="th.lpm4.level.state">
+        <field name="name">Chưa đạt, trả lại HĐ</field>
+        <field name="th_level_id" ref="level_contract_short_hd06"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_short_hd06_failed_req" model="th.lpm4.level.state">
+        <field name="name">Không đạt yêu cầu</field>
+        <field name="th_level_id" ref="level_contract_short_hd06"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="level_contract_short_hd07" model="th.lpm4.level">
+        <field name="th_code">hd07</field>
+        <field name="th_name">HĐ07</field>
+        <field name="th_description">BLĐ ký Hợp đồng</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">10</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd07_rejected_sign" model="th.lpm4.level.state">
+        <field name="name">Chưa ký, trả lại HĐ</field>
+        <field name="th_level_id" ref="level_contract_short_hd07"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd07_refused" model="th.lpm4.level.state">
+        <field name="name">Không ký</field>
+        <field name="th_level_id" ref="level_contract_short_hd07"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd07_pending_sign" model="th.lpm4.level.state">
+        <field name="name">Đang trình ký</field>
+        <field name="th_level_id" ref="level_contract_short_hd07"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_short_hd07_signed" model="th.lpm4.level.state">
+        <field name="name">Đã ký, chờ xử lý</field>
+        <field name="th_level_id" ref="level_contract_short_hd07"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="level_contract_short_hd08" model="th.lpm4.level">
+        <field name="th_code">hd08</field>
+        <field name="th_name">HĐ08</field>
+        <field name="th_description">Lưu hợp đồng</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">11</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd08_hl_saved" model="th.lpm4.level.state">
+        <field name="name">HL đã lưu, GV chưa lưu</field>
+        <field name="th_level_id" ref="level_contract_short_hd08"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd08_sending_gv" model="th.lpm4.level.state">
+        <field name="name">Đang gửi GV lưu</field>
+        <field name="th_level_id" ref="level_contract_short_hd08"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd08_gv_saved" model="th.lpm4.level.state">
+        <field name="name">GV đã lưu</field>
+        <field name="th_level_id" ref="level_contract_short_hd08"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_contract_short_hd09a" model="th.lpm4.level">
+        <field name="th_code">hd09a</field>
+        <field name="th_name">HĐ09A</field>
+        <field name="th_description">Đề xuất soạn BBTL</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">12</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd09a_drafting" model="th.lpm4.level.state">
+        <field name="name">Đang soạn</field>
+        <field name="th_level_id" ref="level_contract_short_hd09a"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd09a_drafted" model="th.lpm4.level.state">
+        <field name="name">Đã soạn</field>
+        <field name="th_level_id" ref="level_contract_short_hd09a"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd09a_stop" model="th.lpm4.level.state">
+        <field name="name">Dừng soạn</field>
+        <field name="th_level_id" ref="level_contract_short_hd09a"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_contract_short_hd09b" model="th.lpm4.level">
+        <field name="th_code">hd09b</field>
+        <field name="th_name">HĐ09B</field>
+        <field name="th_description">GV ký BBTLHĐ</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">13</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd09b_not_sent" model="th.lpm4.level.state">
+        <field name="name">Chưa gửi BB thanh lý HĐ</field>
+        <field name="th_level_id" ref="level_contract_short_hd09b"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd09b_sent_unsigned" model="th.lpm4.level.state">
+        <field name="name">Đã gửi, chưa ký</field>
+        <field name="th_level_id" ref="level_contract_short_hd09b"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd09b_signed" model="th.lpm4.level.state">
+        <field name="name">Đã ký</field>
+        <field name="th_level_id" ref="level_contract_short_hd09b"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_contract_short_hd09c" model="th.lpm4.level">
+        <field name="th_code">hd09c</field>
+        <field name="th_name">HĐ09C</field>
+        <field name="th_description">Lưu BBTLHĐ</field>
+        <field name="th_program_type">short</field>
+        <field name="th_sequence">14</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_short_hd09c_hl_saved" model="th.lpm4.level.state">
+        <field name="name">HL đã lưu, GV chưa lưu</field>
+        <field name="th_level_id" ref="level_contract_short_hd09c"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_short_hd09c_sending_gv" model="th.lpm4.level.state">
+        <field name="name">Đang gửi GV lưu</field>
+        <field name="th_level_id" ref="level_contract_short_hd09c"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_short_hd09c_gv_saved" model="th.lpm4.level.state">
+        <field name="name">GV đã lưu</field>
+        <field name="th_level_id" ref="level_contract_short_hd09c"/>
+        <field name="sequence">30</field>
+    </record>
+
+
+    <!-- ================================================================= -->
+    <!-- 3. THANH TOÁN DÀI HẠN (LONG-TERM PAYMENT LEVELS)                  -->
+    <!-- ================================================================= -->
+    <record id="level_payment_long_tt00" model="th.lpm4.level">
+        <field name="th_code">tt00</field>
+        <field name="th_name">TT00</field>
+        <field name="th_description">Danh mục môn duyệt SX</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">1</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt00_new" model="th.lpm4.level.state">
+        <field name="name">Chưa xử lý</field>
+        <field name="th_level_id" ref="level_payment_long_tt00"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="level_payment_long_tt01" model="th.lpm4.level">
+        <field name="th_code">tt01</field>
+        <field name="th_name">TT01</field>
+        <field name="th_description">Đề xuất thanh toán</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">2</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt01_new" model="th.lpm4.level.state">
+        <field name="name">Chưa xử lý</field>
+        <field name="th_level_id" ref="level_payment_long_tt01"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_payment_long_tt01_pause" model="th.lpm4.level.state">
+        <field name="name">Tạm dừng đối soát</field>
+        <field name="th_level_id" ref="level_payment_long_tt01"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="level_payment_long_tt02a" model="th.lpm4.level">
+        <field name="th_code">tt02a</field>
+        <field name="th_name">TT02A</field>
+        <field name="th_description">Đề xuất TT đang đối soát</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">3</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt02a_not_standard" model="th.lpm4.level.state">
+        <field name="name">Chưa chuẩn dữ liệu</field>
+        <field name="th_level_id" ref="level_payment_long_tt02a"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_payment_long_tt02a_adjusted" model="th.lpm4.level.state">
+        <field name="name">Đã điều chỉnh</field>
+        <field name="th_level_id" ref="level_payment_long_tt02a"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_payment_long_tt02a_not_adjusted" model="th.lpm4.level.state">
+        <field name="name">Không điều chỉnh</field>
+        <field name="th_level_id" ref="level_payment_long_tt02a"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_payment_long_tt02a_failed" model="th.lpm4.level.state">
+        <field name="name">Không đạt</field>
+        <field name="th_level_id" ref="level_payment_long_tt02a"/>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="level_payment_long_tt02b" model="th.lpm4.level">
+        <field name="th_code">tt02b</field>
+        <field name="th_name">TT02B</field>
+        <field name="th_description">Hủy đề xuất thanh toán</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">4</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt02b_canceled" model="th.lpm4.level.state">
+        <field name="name">Hủy đề xuất</field>
+        <field name="th_level_id" ref="level_payment_long_tt02b"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record id="level_payment_long_tt03" model="th.lpm4.level">
+        <field name="th_code">tt03</field>
+        <field name="th_name">TT03</field>
+        <field name="th_description">Đồng ý dữ liệu đề xuất TT</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">5</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt03_waiting" model="th.lpm4.level.state">
+        <field name="name">Chờ duyệt</field>
+        <field name="th_level_id" ref="level_payment_long_tt03"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_payment_long_tt03_pause" model="th.lpm4.level.state">
+        <field name="name">Tạm dừng đề xuất</field>
+        <field name="th_level_id" ref="level_payment_long_tt03"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="level_payment_long_tt04" model="th.lpm4.level">
+        <field name="th_code">tt04</field>
+        <field name="th_name">TT04</field>
+        <field name="th_description">Duyệt đề xuất thanh toán</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">6</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt04_new" model="th.lpm4.level.state">
+        <field name="name">Chưa xử lý</field>
+        <field name="th_level_id" ref="level_payment_long_tt04"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_payment_long_tt04_reviewing" model="th.lpm4.level.state">
+        <field name="name">Đang xem xét</field>
+        <field name="th_level_id" ref="level_payment_long_tt04"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_payment_long_tt04_app1" model="th.lpm4.level.state">
+        <field name="name">Phê duyệt lần 1</field>
+        <field name="th_level_id" ref="level_payment_long_tt04"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="state_payment_long_tt04_app2" model="th.lpm4.level.state">
+        <field name="name">Phê duyệt lần 2</field>
+        <field name="th_level_id" ref="level_payment_long_tt04"/>
+        <field name="sequence">40</field>
+    </record>
+    <record id="state_payment_long_tt04_app3" model="th.lpm4.level.state">
+        <field name="name">Phê duyệt lần 3</field>
+        <field name="th_level_id" ref="level_payment_long_tt04"/>
+        <field name="sequence">50</field>
+    </record>
+    <record id="state_payment_long_tt04_app4" model="th.lpm4.level.state">
+        <field name="name">Phê duyệt lần 4</field>
+        <field name="th_level_id" ref="level_payment_long_tt04"/>
+        <field name="sequence">60</field>
+    </record>
+    <record id="state_payment_long_tt04_done" model="th.lpm4.level.state">
+        <field name="name">Hoàn tất phê duyệt</field>
+        <field name="th_level_id" ref="level_payment_long_tt04"/>
+        <field name="sequence">70</field>
+    </record>
+    <record id="state_payment_long_tt04_rejected" model="th.lpm4.level.state">
+        <field name="name">Không duyệt</field>
+        <field name="th_level_id" ref="level_payment_long_tt04"/>
+        <field name="sequence">80</field>
+    </record>
+
+    <record id="level_payment_long_tt05" model="th.lpm4.level">
+        <field name="th_code">tt05</field>
+        <field name="th_name">TT05</field>
+        <field name="th_description">GV xác nhận dữ liệu TT</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">7</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt05_confirmed" model="th.lpm4.level.state">
+        <field name="name">Đã liên hệ, GV xác nhận</field>
+        <field name="th_level_id" ref="level_payment_long_tt05"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_payment_long_tt05_unconfirmed" model="th.lpm4.level.state">
+        <field name="name">Đã liên hệ, GV chưa xác nhận</field>
+        <field name="th_level_id" ref="level_payment_long_tt05"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_payment_long_tt05_cannot_contact" model="th.lpm4.level.state">
+        <field name="name">Chưa liên hệ được</field>
+        <field name="th_level_id" ref="level_payment_long_tt05"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_payment_long_tt06" model="th.lpm4.level">
+        <field name="th_code">tt06</field>
+        <field name="th_name">TT06</field>
+        <field name="th_description">Kế toán thanh toán</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">8</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt06_processing" model="th.lpm4.level.state">
+        <field name="name">Đang xử lý</field>
+        <field name="th_level_id" ref="level_payment_long_tt06"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_payment_long_tt06_paid" model="th.lpm4.level.state">
+        <field name="name">Đã thanh toán</field>
+        <field name="th_level_id" ref="level_payment_long_tt06"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="level_payment_long_tt07" model="th.lpm4.level">
+        <field name="th_code">tt07</field>
+        <field name="th_name">TT07</field>
+        <field name="th_description">GV xác nhận đã thanh toán</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">9</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt07_confirmed" model="th.lpm4.level.state">
+        <field name="name">Đã liên hệ, GV xác nhận</field>
+        <field name="th_level_id" ref="level_payment_long_tt07"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="state_payment_long_tt07_unconfirmed" model="th.lpm4.level.state">
+        <field name="name">Đã liên hệ, GV chưa xác nhận</field>
+        <field name="th_level_id" ref="level_payment_long_tt07"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="state_payment_long_tt07_cannot_contact" model="th.lpm4.level.state">
+        <field name="name">Chưa liên hệ được</field>
+        <field name="th_level_id" ref="level_payment_long_tt07"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record id="level_payment_long_tt08" model="th.lpm4.level">
+        <field name="th_code">tt08</field>
+        <field name="th_name">TT08</field>
+        <field name="th_description">Hoàn tất thanh toán</field>
+        <field name="th_program_type">payment_long</field>
+        <field name="th_sequence">10</field>
+        <field name="th_is_system_data" eval="True"/>
+    </record>
+    <record id="state_payment_long_tt08_done" model="th.lpm4.level.state">
+        <field name="name">Hoàn thành TT, chờ BBNTTL</field>
+        <field name="th_level_id" ref="level_payment_long_tt08"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- ================================================================= -->
+    <!-- 4. CẤU HÌNH QUY TẮC CHUYỂN LEVEL ĐỘNG (DYNAMIC TRANSITIONS)       -->
+    <!-- ================================================================= -->
+    <!-- 4.1 Khóa click chuyển trực tiếp từ Level HĐ04 trở đi (Dài hạn) -->
+    <record id="level_contract_long_hd04" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_long_hd04_drafting"/>
+    </record>
+    <record id="level_contract_long_hd05" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_long_hd05_sent_waiting"/>
+    </record>
+    <record id="level_contract_long_hd06" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_long_hd06_missing_pending"/>
+    </record>
+    <record id="level_contract_long_hd07" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_long_hd07_pending_sign"/>
+    </record>
+    <record id="level_contract_long_hd08" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_long_hd08_hl_saved"/>
+    </record>
+    <record id="level_contract_long_hd09a" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_long_hd09a_waiting_bb"/>
+    </record>
+    <record id="level_contract_long_hd09b" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_long_hd09b_hl_saved"/>
+    </record>
+    <record id="level_contract_long_hd10" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_long_hd10_processing"/>
+    </record>
+
+    <!-- 4.2 Khóa click chuyển trực tiếp từ Level HĐ04 trở đi (Ngắn hạn) -->
+    <record id="level_contract_short_hd04" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_short_hd04_drafting"/>
+    </record>
+    <record id="level_contract_short_hd05" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_short_hd05_sent_waiting"/>
+    </record>
+    <record id="level_contract_short_hd06" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_short_hd06_missing_pending"/>
+    </record>
+    <record id="level_contract_short_hd07" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_short_hd07_pending_sign"/>
+    </record>
+    <record id="level_contract_short_hd08" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_short_hd08_hl_saved"/>
+    </record>
+    <record id="level_contract_short_hd09a" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_short_hd09a_drafting"/>
+    </record>
+    <record id="level_contract_short_hd09b" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_short_hd09b_not_sent"/>
+    </record>
+    <record id="level_contract_short_hd09c" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_short_hd09c_hl_saved"/>
+    </record>
+
+    <!-- 4.3 Cấu hình Level chuyển tiếp trên Trạng thái Level (Dài hạn) -->
+    <!-- HĐ02A: Không đạt -> HĐ02B (Hủy đề xuất) -->
+    <record id="state_long_hd02a_failed" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_long_hd02b"/>
+        <field name="th_target_state_id" ref="state_long_hd02b_canceled"/>
+    </record>
+    <!-- HĐ04: Đã soạn, chờ ký -> HĐ05 (Đã gửi, Chờ ký) -->
+    <record id="state_long_hd04_drafted" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_long_hd05"/>
+        <field name="th_target_state_id" ref="state_long_hd05_sent_waiting"/>
+    </record>
+    <!-- HĐ05: Đã ký, Đủ HS -> HĐ06 (Chưa đủ HS, Chưa xử lý) -->
+    <record id="state_long_hd05_signed_enough" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_long_hd06"/>
+        <field name="th_target_state_id" ref="state_long_hd06_missing_pending"/>
+    </record>
+    <!-- HĐ05: Đã ký, Chưa đủ HS -> HĐ06 (Chưa đủ HS, Chưa xử lý) -->
+    <record id="state_long_hd05_signed_missing" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_long_hd06"/>
+        <field name="th_target_state_id" ref="state_long_hd06_missing_pending"/>
+    </record>
+    <!-- HĐ06: Đã đủ, Chờ xử lý -> HĐ07 (Đang trình ký) -->
+    <record id="state_long_hd06_enough_pending" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_long_hd07"/>
+        <field name="th_target_state_id" ref="state_long_hd07_pending_sign"/>
+    </record>
+    <!-- HĐ07: Đã ký, chờ xử lý -> HĐ08 (HL đã lưu, GV chưa lưu) -->
+    <record id="state_long_hd07_signed" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_long_hd08"/>
+        <field name="th_target_state_id" ref="state_long_hd08_hl_saved"/>
+    </record>
+    <!-- HĐ09A: Đã hoàn tất, chờ Lưu -> HĐ09B (HL đã lưu, GV chưa lưu) -->
+    <record id="state_long_hd09a_done_wait_save" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_long_hd09b"/>
+        <field name="th_target_state_id" ref="state_long_hd09b_hl_saved"/>
+    </record>
+    <!-- HĐ09B: GV đã lưu, chờ chứng từ -> HĐ10 (Đang xử lý) -->
+    <record id="state_long_hd09b_gv_saved" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_long_hd10"/>
+        <field name="th_target_state_id" ref="state_long_hd10_processing"/>
+    </record>
+
+    <!-- 4.4 Cấu hình Level chuyển tiếp trên Trạng thái Level (Ngắn hạn) -->
+    <!-- HĐ02A: Không đạt -> HĐ02B (Hủy đề xuất) -->
+    <record id="state_short_hd02a_failed" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_short_hd02b"/>
+        <field name="th_target_state_id" ref="state_short_hd02b_canceled"/>
+    </record>
+    <!-- HĐ04: Đã soạn, chờ ký -> HĐ05 (Đã gửi, Chờ ký) -->
+    <record id="state_short_hd04_drafted" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_short_hd05"/>
+        <field name="th_target_state_id" ref="state_short_hd05_sent_waiting"/>
+    </record>
+    <!-- HĐ05: Đã ký, Đủ HS -> HĐ06 (Chưa đủ HS, Chưa xử lý) -->
+    <record id="state_short_hd05_signed_enough" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_short_hd06"/>
+        <field name="th_target_state_id" ref="state_short_hd06_missing_pending"/>
+    </record>
+    <!-- HĐ05: Đã ký, Chưa đủ HS -> HĐ06 (Chưa đủ HS, Chưa xử lý) -->
+    <record id="state_short_hd05_signed_missing" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_short_hd06"/>
+        <field name="th_target_state_id" ref="state_short_hd06_missing_pending"/>
+    </record>
+    <!-- HĐ06: Đã đủ, Chờ xử lý -> HĐ07 (Đang trình ký) -->
+    <record id="state_short_hd06_enough_pending" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_short_hd07"/>
+        <field name="th_target_state_id" ref="state_short_hd07_pending_sign"/>
+    </record>
+    <!-- HĐ07: Đã ký, chờ xử lý -> HĐ08 (HL đã lưu, GV chưa lưu) -->
+    <record id="state_short_hd07_signed" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_short_hd08"/>
+        <field name="th_target_state_id" ref="state_short_hd08_hl_saved"/>
+    </record>
+    <!-- HĐ09A: Đã soạn -> HĐ09B (Chưa gửi BB thanh lý HĐ) -->
+    <record id="state_short_hd09a_drafted" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_short_hd09b"/>
+        <field name="th_target_state_id" ref="state_short_hd09b_not_sent"/>
+    </record>
+    <!-- HĐ09B: Đã ký -> HĐ09C (HL đã lưu, GV chưa lưu) -->
+    <record id="state_short_hd09b_signed" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_contract_short_hd09c"/>
+        <field name="th_target_state_id" ref="state_short_hd09c_hl_saved"/>
+    </record>
+
+    <!-- 4.5 Khóa click chuyển trực tiếp từ Level TT04 trở đi (Thanh toán Dài hạn) -->
+    <record id="level_payment_long_tt04" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_payment_long_tt04_new"/>
+    </record>
+    <record id="level_payment_long_tt05" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_payment_long_tt05_unconfirmed"/>
+    </record>
+    <record id="level_payment_long_tt06" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_payment_long_tt06_processing"/>
+    </record>
+    <record id="level_payment_long_tt07" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_payment_long_tt07_unconfirmed"/>
+    </record>
+    <record id="level_payment_long_tt08" model="th.lpm4.level">
+        <field name="th_is_clickable" eval="False"/>
+        <field name="th_default_state_id" ref="state_payment_long_tt08_done"/>
+    </record>
+
+    <!-- 4.6 Cấu hình Level chuyển tiếp trên Trạng thái Level (Thanh toán Dài hạn) -->
+    <!-- TT02A: Không đạt -> TT02B (Hủy đề xuất) -->
+    <record id="state_payment_long_tt02a_failed" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_payment_long_tt02b"/>
+        <field name="th_target_state_id" ref="state_payment_long_tt02b_canceled"/>
+    </record>
+    <!-- TT04: Hoàn tất phê duyệt -> TT05 (GV xác nhận dữ liệu TT: Đã liên hệ, GV chưa xác nhận) -->
+    <record id="state_payment_long_tt04_done" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_payment_long_tt05"/>
+        <field name="th_target_state_id" ref="state_payment_long_tt05_unconfirmed"/>
+    </record>
+    <!-- TT05: Đã liên hệ, GV xác nhận -> TT06 (Kế toán thanh toán: Đang xử lý) -->
+    <record id="state_payment_long_tt05_confirmed" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_payment_long_tt06"/>
+        <field name="th_target_state_id" ref="state_payment_long_tt06_processing"/>
+    </record>
+    <!-- TT06: Đã thanh toán -> TT07 (GV xác nhận đã thanh toán: Đã liên hệ, GV chưa xác nhận) -->
+    <record id="state_payment_long_tt06_paid" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_payment_long_tt07"/>
+        <field name="th_target_state_id" ref="state_payment_long_tt07_unconfirmed"/>
+    </record>
+    <!-- TT07: Đã liên hệ, GV xác nhận -> TT08 (Hoàn tất thanh toán: Hoàn thành TT, chờ BBNTTL) -->
+    <record id="state_payment_long_tt07_confirmed" model="th.lpm4.level.state">
+        <field name="th_target_level_id" ref="level_payment_long_tt08"/>
+        <field name="th_target_state_id" ref="state_payment_long_tt08_done"/>
+    </record>
+</odoo>
+

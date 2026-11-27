@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Root Menu LPM4 -->
+    <menuitem id="menu_th_lpm4_root" 
+              name="LPM4" 
+              sequence="28" 
+              web_icon="th_lpm4,static/description/icon.png"
+              groups="th_lpm4.group_lpm4_employee_02"/>
+
+    <!-- Menu Dự án Học liệu (Xổ xuống Dài hạn & Ngắn hạn) -->
+    <menuitem id="menu_th_lpm4_project" 
+              name="Hợp đồng"
+              parent="menu_th_lpm4_root" 
+              sequence="5"/>
+
+    <menuitem id="menu_th_lpm4_project_long" 
+              name="Dài hạn" 
+              parent="menu_th_lpm4_project" 
+              action="action_th_lpm4_project_long" 
+              sequence="10"/>
+
+    <menuitem id="menu_th_lpm4_project_short" 
+              name="Ngắn hạn" 
+              parent="menu_th_lpm4_project" 
+              action="action_th_lpm4_project_short" 
+              sequence="20"/>
+
+    <!-- Menu Thanh toán (LPM4-05 & LPM4-06) -->
+    <menuitem id="menu_th_lpm4_payment_root" 
+              name="Thanh toán" 
+              parent="menu_th_lpm4_root" 
+              sequence="20"/>
+
+    <menuitem id="menu_th_lpm4_payment_long" 
+              name="Dài hạn" 
+              parent="menu_th_lpm4_payment_root" 
+              action="action_th_lpm4_payment_project_long" 
+              sequence="10"/>
+
+    <!-- Menu Báo cáo: Chỉ Quản lý, Admin (NV01 và NV02 không có quyền xem) -->
+    <!-- Bấm trực tiếp vào menu sẽ mở popup wizard chọn mẫu báo cáo, không xổ dropdown -->
+    <menuitem id="menu_th_lpm4_report_root" 
+              name="Báo cáo" 
+              parent="menu_th_lpm4_root" 
+              action="action_th_lpm4_report_wizard"
+              sequence="80" 
+              groups="th_lpm4.group_lpm4_manager"/>
+
+    <!-- Menu Cấu hình: Chỉ Admin -->
+    <menuitem id="menu_th_lpm4_config_root" 
+              name="Cấu hình" 
+              parent="menu_th_lpm4_root" 
+              sequence="90" 
+              groups="th_lpm4.group_lpm4_admin"/>
+
+    <menuitem id="menu_th_lpm4_level" 
+              name="Cấu hình Level" 
+              parent="menu_th_lpm4_config_root" 
+              action="action_th_lpm4_level" 
+              sequence="10"/>
+
+    <menuitem id="menu_th_lpm4_level_state" 
+              name="Trạng thái Level" 
+              parent="menu_th_lpm4_config_root" 
+              action="action_th_lpm4_level_state" 
+              sequence="20"/>
+</odoo>

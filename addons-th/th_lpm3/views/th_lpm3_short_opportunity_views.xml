@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_th_lpm3_short_project_kanban" model="ir.ui.view">
+        <field name="name">th.lpm3.short.project.kanban</field><field name="model">th.lpm3.short.project</field>
+        <field name="arch" type="xml">
+            <kanban create="0" action="action_view_courses" type="object" class="o_kanban_dashboard">
+                <field name="name"/><field name="th_project_code"/><field name="th_origin_id"/><field name="th_course_count"/><field name="th_opportunity_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click p-3" style="border-radius: 8px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); min-height: 135px;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge" style="background-color: #e0f2fe; color: #0284c7; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #bae6fd;">
+                                    <i class="fa fa-tag me-1"/> <field name="th_project_code"/>
+                                </span>
+                                <span class="badge" style="background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #e2e8f0;">
+                                    <field name="th_course_count"/> khóa
+                                </span>
+                            </div>
+                            <div class="o_kanban_record_title my-2">
+                                <strong style="color: #0f172a; font-size: 14px; font-weight: 600; line-height: 1.4; display: block;">
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+                            <div class="small mb-3" style="color: #64748b;" t-if="record.th_origin_id.value">
+                                <i class="fa fa-university me-1" style="color: #6366f1;" title="Trường / Đơn vị"/>
+                                <span><field name="th_origin_id"/></span>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                <span class="badge" style="background-color: #ecfdf5; color: #059669; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #a7f3d0;">
+                                    <i class="fa fa-users me-1"/> <field name="th_opportunity_count"/> cơ hội
+                                </span>
+                                <span class="small fw-semibold" style="font-size: 12px; color: #4f46e5;">
+                                    Xem khóa học <i class="fa fa-chevron-right ms-1"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_th_lpm3_short_project_tree" model="ir.ui.view"><field name="name">th.lpm3.short.project.tree</field><field name="model">th.lpm3.short.project</field><field name="arch" type="xml">
+<tree create="0"><field name="th_project_code"/><field name="name"/><field name="th_origin_id"/><field name="th_course_count"/><field name="th_opportunity_count"/><button name="action_view_courses" type="object" string="Xem khóa học"/></tree></field></record>
+
+    <record id="view_th_lpm3_short_project_form" model="ir.ui.view">
+        <field name="name">th.lpm3.short.project.form</field>
+        <field name="model">th.lpm3.short.project</field>
+        <field name="arch" type="xml">
+            <form string="Dự án" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="th_source_project_id" options="{'no_open': True}"/>
+                            <field name="th_project_code"/>
+                        </group>
+                        <group>
+                            <field name="name"/>
+                            <field name="th_origin_id" options="{'no_open': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="th_course_ids" readonly="1"/>
+                        <field name="th_course_count"/>
+                        <field name="th_opportunity_count"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_th_lpm3_short_project" model="ir.actions.act_window"><field name="name">Cơ hội Giảng viên ngắn hạn</field><field name="res_model">th.lpm3.short.project</field><field name="view_mode">kanban,tree,form</field><field name="context">{'create': False}</field></record>
+
+    <record id="view_th_lpm3_short_course_kanban" model="ir.ui.view">
+        <field name="name">th.lpm3.short.course.kanban</field><field name="model">th.lpm3.short.course</field>
+        <field name="arch" type="xml">
+            <kanban create="0" action="action_view_opportunities" type="object" class="o_kanban_dashboard">
+                <field name="th_course_code"/><field name="th_course_name"/><field name="th_origin_id"/><field name="th_credit"/><field name="th_solution_line_id"/><field name="th_subject_id"/><field name="th_opportunity_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click p-3" style="border-radius: 8px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); min-height: 135px;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge" style="background-color: #e0f2fe; color: #0284c7; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #bae6fd;">
+                                    <i class="fa fa-tag me-1"/> <field name="th_course_code"/>
+                                </span>
+                                <span class="badge" style="background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #e2e8f0;" t-if="record.th_credit.value">
+                                    <field name="th_credit"/> tín chỉ
+                                </span>
+                            </div>
+                            <div class="o_kanban_record_title my-2">
+                                <strong style="color: #0f172a; font-size: 14px; font-weight: 600; line-height: 1.4; display: block;">
+                                    <field name="th_course_name"/>
+                                </strong>
+                            </div>
+                            <div class="small mb-1" style="color: #64748b;" t-if="record.th_origin_id.value">
+                                <i class="fa fa-university me-1" style="color: #6366f1;" title="Đơn vị sử dụng"/>
+                                <span><field name="th_origin_id"/></span>
+                            </div>
+                            <div class="small mb-3" style="color: #64748b;" t-if="record.th_subject_id.value">
+                                • <field name="th_subject_id"/>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                <span class="badge" style="background-color: #ecfdf5; color: #059669; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #a7f3d0;">
+                                    <i class="fa fa-users me-1"/> <field name="th_opportunity_count"/> cơ hội
+                                </span>
+                                <span class="small fw-semibold" style="font-size: 12px; color: #4f46e5;">
+                                    Xem cơ hội <i class="fa fa-chevron-right ms-1"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_th_lpm3_short_course_tree" model="ir.ui.view"><field name="name">th.lpm3.short.course.tree</field><field name="model">th.lpm3.short.course</field><field name="arch" type="xml">
+<tree create="0"><field name="th_course_name"/><field name="th_solution_line_id"/><field name="th_subject_id"/><button name="action_view_opportunities" type="object" string="Xem cơ hội"/></tree></field></record>
+
+    <record id="view_th_lpm3_short_course_form" model="ir.ui.view">
+        <field name="name">th.lpm3.short.course.form</field>
+        <field name="model">th.lpm3.short.course</field>
+        <field name="arch" type="xml">
+            <form string="Khóa học" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="th_project_id" options="{'no_open': True}"/>
+                            <field name="th_course_name"/>
+                        </group>
+                        <group>
+                            <field name="th_source_course_id" options="{'no_open': True}"/>
+                            <field name="th_solution_line_id" options="{'no_open': True}"/>
+                            <field name="th_subject_id" options="{'no_open': True}"/>
+                        </group>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_th_lpm3_short_course" model="ir.actions.act_window"><field name="name">Khóa học ngắn hạn</field><field name="res_model">th.lpm3.short.course</field><field name="view_mode">kanban,tree,form</field><field name="context">{'create': False}</field></record>
+
+    <record id="view_th_lpm3_short_opportunity_tree" model="ir.ui.view">
+        <field name="name">th.lpm3.short.opportunity.tree</field><field name="model">th.lpm3.short.opportunity</field>
+        <field name="arch" type="xml">
+            <tree create="1" decoration-success="th_level_code == 'gv3'" decoration-danger="th_level_code == 'gv1a'">
+                <field name="th_customer_code"/>
+                <field name="name"/>
+                <field name="th_level_code" invisible="1"/>          
+                <field name="th_level_id"/>
+                <field name="th_level_state_id"/>
+                <field name="th_call_state_id"/>
+                <field name="th_responsible_01_id"/>
+            </tree></field>
+    </record>
+    <record id="view_th_lpm3_short_opportunity_form" model="ir.ui.view">
+        <field name="name">th.lpm3.short.opportunity.form</field><field name="model">th.lpm3.short.opportunity</field>
+        <field name="arch" type="xml">
+            <form string="Cơ hội Giảng viên ngắn hạn">
+                <header>
+                    <button name="action_create_assessment" type="object" string="Thẩm định GV" class="oe_highlight" attrs="{'invisible': ['|', ('th_level_code', '!=', 'gv2a'), ('th_information_acquired', '=', False)]}"/>
+                    <button name="action_create_contract_proposal" type="object" string="Đề xuất soạn HĐ" class="oe_highlight" attrs="{'invisible': ['|', ('th_level_code', '!=', 'gv3'), ('th_assessment_result', '!=', 'passed')]}"/>
+                    <field name="th_level_id" widget="statusbar" domain="[('th_program_type', '=', 'short')]" options="{'clickable': '1'}" force_save="1" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                </header>
+                <sheet>
+                    <field name="th_can_edit" invisible="1"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" attrs="{'readonly': [('th_can_edit', '=', False)]}"/></h1></div>
+                    <group string="Thông tin giảng viên">
+                        <group>
+                            <field name="th_allowed_lecturer_ids" invisible="1"/>
+                            <field name="th_lecturer_id" domain="[('id', 'in', th_allowed_lecturer_ids)]" options="{'no_create': True, 'no_open': True}" attrs="{'readonly': ['|', ('th_level_code', '!=', 'gv0'), ('th_can_edit', '=', False)]}"/>
+                            <field name="th_customer_code" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                            <field name="th_email" widget="email" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                            <field name="th_phone_1" widget="phone" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                            <field name="th_phone_2" widget="phone" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                        </group>
+                        <group>
+                            <field name="th_job" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                            <field name="th_allowed_responsible_ids" invisible="1"/>
+                            <field name="th_responsible_01_id" domain="[('id', 'in', th_allowed_responsible_ids)]" options="{'no_create': True, 'no_open': True}" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                            <field name="th_lpm3_user_ids" invisible="1"/>
+                            <field name="th_responsible_02_id" domain="[('id', 'in', th_lpm3_user_ids)]" options="{'no_create': True, 'no_open': True}" attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                            <field name="th_manager_id" options="{'no_open': True}" readonly="1"/>
+                            <field name="th_level_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Thông tin chương trình ngắn hạn"><field name="th_solution_line_ids" widget="many2many_tags" readonly="1" force_save="1"/><field name="th_subject_ids" widget="many2many_tags" readonly="1" force_save="1"/></group>
+                    <group string="Thông tin liên hệ">
+                        <group>
+                            <field name="th_level_code" invisible="1"/>
+                            <field name="th_level_state_id" attrs="{'required': [('th_level_code', 'in', ['gv1a', 'gv1b', 'gv2a', 'gv2b', 'gv3'])], 'readonly': [('th_can_edit', '=', False)]}" domain="[('th_level_id', '=', th_level_id)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_call_state_id" attrs="{'required': [('th_level_code', 'in', ['gv1a', 'gv1b', 'gv2a', 'gv2b', 'gv3'])], 'readonly': [('th_can_edit', '=', False)]}" domain="[('th_level_state_id', '=', th_level_state_id)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_call_detail_state_id" attrs="{'required': [('th_level_code', 'in', ['gv1a', 'gv1b', 'gv2a', 'gv2b', 'gv3'])], 'readonly': [('th_can_edit', '=', False)]}" domain="[('th_level_ids', '=', th_call_state_id)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_information_acquired" invisible="1"/>
+                            <field name="th_contract_agreed" invisible="1"/>
+                              <field name="th_call_state_name" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="th_contact_detail_note" placeholder="Cập nhật nội dung liên hệ..." attrs="{'readonly': [('th_can_edit', '=', False)]}"/>
+                            <field name="th_assessment_result" attrs="{'invisible': [('th_level_code', 'not in', ['gv2b', 'gv3'])]}"/>
+                        </group>
+                    </group>
+                    <notebook><page string="Lịch sử Level và liên hệ"><field name="th_history_ids" readonly="1"><tree create="0" edit="0" delete="0"><field name="th_change_date"/><field name="th_change_type"/><field name="th_old_value"/><field name="th_new_value"/><field name="th_changed_by" options="{'no_open': True}"/><field name="th_note"/></tree></field></page></notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+    <record id="view_th_lpm3_short_opportunity_search" model="ir.ui.view">
+        <field name="name">th.lpm3.short.opportunity.search</field><field name="model">th.lpm3.short.opportunity</field>
+        <field name="arch" type="xml">
+<search><field name="th_customer_code"/><field name="name"/><field name="th_solution_line_ids"/><field name="th_subject_ids"/><field name="th_level_id"/><field name="th_call_state_id"/><field name="th_responsible_01_id"/><filter name="mine" string="Tôi phụ trách" domain="['|', ('th_responsible_01_id', '=', uid), ('th_responsible_02_id', '=', uid)]"/><group expand="0" string="Nhóm theo"><filter name="group_solution" string="Dòng giải pháp" context="{'group_by': 'th_solution_line_id'}"/><filter name="group_subject" string="Bộ môn" context="{'group_by': 'th_subject_id'}"/><filter name="group_level" string="Level" context="{'group_by': 'th_level_id'}"/><filter name="group_level_state" string="Trạng thái Level" context="{'group_by': 'th_level_state_id'}"/><filter name="group_call" string="Trạng thái gọi" context="{'group_by': 'th_call_state_id'}"/></group><searchpanel><field name="th_solution_line_id" enable_counters="1"/><field name="th_subject_id" enable_counters="1"/><field name="th_level_id" enable_counters="1"/><field name="th_level_state_id" enable_counters="1"/><field name="th_call_state_id" enable_counters="1"/></searchpanel></search></field>
+    </record>
+    <record id="view_th_lpm3_short_opportunity_kanban" model="ir.ui.view">
+        <field name="name">th.lpm3.short.opportunity.kanban</field>
+        <field name="model">th.lpm3.short.opportunity</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="th_level_id" sample="1">
+                <field name="name"/>
+                <field name="th_customer_code"/>
+                <field name="th_phone_1"/>
+                <field name="th_email"/>
+                <field name="th_work_unit"/>
+                <field name="th_subject_id"/>
+                <field name="th_level_id"/>
+                <field name="th_level_code"/>
+                <field name="th_level_state_id"/>
+                <field name="th_call_state_id"/>
+                <field name="th_responsible_01_id"/>
+                <field name="th_assessment_result"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click p-3" style="border-radius: 8px; border: 1px solid #e2e8f0; background: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); min-height: 135px;">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge" style="background-color: #e0f2fe; color: #0284c7; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #bae6fd;" t-if="record.th_customer_code.value">
+                                    <i class="fa fa-tag me-1"/> <field name="th_customer_code"/>
+                                </span>
+                                <span class="badge" style="background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #e2e8f0;" t-if="record.th_level_state_id.value">
+                                    <field name="th_level_state_id"/>
+                                </span>
+                            </div>
+                            <div class="o_kanban_record_title my-2">
+                                <strong style="color: #0f172a; font-size: 14px; font-weight: 600; line-height: 1.4; display: block;">
+                                    <field name="name"/>
+                                </strong>
+                            </div>
+                            <div class="small mb-1" style="color: #64748b;" t-if="record.th_work_unit.value">
+                                <i class="fa fa-university me-1" style="color: #6366f1;" title="Trường / Đơn vị"/>
+                                <span><field name="th_work_unit"/></span>
+                            </div>
+                            <div class="small mb-3" style="color: #64748b;" t-if="record.th_subject_id.value">
+                                • <field name="th_subject_id"/>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                <span class="badge" style="background-color: #ecfdf5; color: #059669; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #a7f3d0;" t-if="record.th_responsible_01_id.value">
+                                    <i class="fa fa-user me-1"/> <field name="th_responsible_01_id"/>
+                                </span>
+                                <span class="badge" style="background-color: #ecfdf5; color: #059669; font-weight: 600; font-size: 11px; padding: 4px 8px; border-radius: 4px; border: 1px solid #a7f3d0;" t-if="!record.th_responsible_01_id.value and record.th_phone_1.value">
+                                    <i class="fa fa-phone me-1"/> <field name="th_phone_1"/>
+                                </span>
+                                <span class="small fw-semibold" style="font-size: 12px; color: #4f46e5;">
+                                    Xem chi tiết <i class="fa fa-chevron-right ms-1"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_th_lpm3_short_opportunity" model="ir.actions.act_window"><field name="name">Cơ hội Giảng viên ngắn hạn</field><field name="res_model">th.lpm3.short.opportunity</field><field name="view_mode">kanban,tree,form</field><field name="search_view_id" ref="view_th_lpm3_short_opportunity_search"/><field name="context">{'create': True}</field></record>
+
+
+    <record id="view_th_lpm3_contract_proposal_form" model="ir.ui.view"><field name="name">th.lpm3.contract.proposal.form</field><field name="model">th.lpm3.contract.proposal</field><field name="arch" type="xml">
+<form string="Đề xuất soạn hợp đồng"><sheet><group><field name="th_short_opportunity_id" readonly="1" attrs="{'invisible': [('th_short_opportunity_id', '=', False)]}"/><field name="th_long_opportunity_id" readonly="1" attrs="{'invisible': [('th_long_opportunity_id', '=', False)]}"/><field name="th_state_id" widget="statusbar"/><field name="create_date"/></group></sheet></form></field></record>
+    <record id="action_th_lpm3_contract_proposal" model="ir.actions.act_window">
+        <field name="name">Đề xuất soạn hợp đồng</field>
+        <field name="res_model">th.lpm3.contract.proposal</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

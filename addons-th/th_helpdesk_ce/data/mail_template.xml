@@ -1,0 +1,75 @@
+<odoo>
+    <record id="mail_template_th_helpdesk_ticket_received" model="mail.template">
+        <field name="name">Phiếu: Xác nhận đã nhận được phiếu</field>
+        <field name="model_id" ref="model_th_helpdesk_ticket"/>
+        <field name="subject">{{ object.name }}</field>
+        <field name="email_from">{{ (object.th_company_id.email_formatted or object.user_id.email_formatted or user.email_formatted) }}</field>
+        <field name="email_to">{{ (object.sudo().th_partner_email if not object.sudo().th_partner_id.email or object.sudo().th_partner_id.email != object.sudo().th_partner_email else '') }}</field>
+        <field name="partner_to">{{ object.th_partner_id.id if object.sudo().th_partner_id.email and object.sudo().th_partner_id.email == object.th_partner_email else '' }}</field>
+        <field name="lang">{{ object.th_partner_id.lang or object.th_user_id.lang or user.lang }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Kính gửi <strong><t t-out="object.th_partner_id.name"/></strong>,</p>
+                <p>Chúng tôi đã nhận được phiếu hỗ trợ <strong><t t-out="object.name"/></strong> của bạn. Phiếu đang được xử lý bởi <strong><t t-out="object.th_team_id.name"/></strong>. Chúng tôi sẽ liên hệ với bạn trong thời gian sớm nhất.</p>
+                <p>Trân trọng,</p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_th_helpdesk_ticket_assigned" model="mail.template">
+        <field name="name">Phiếu: Thông báo phân công xử lý</field>
+        <field name="model_id" ref="model_th_helpdesk_ticket"/>
+        <field name="subject">Bạn được phân công xử lý phiếu hỗ trợ: {{ object.th_number }} - {{ object.name }}</field>
+        <field name="email_from">{{ (object.th_company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.th_user_id.partner_id.id }}</field>
+        <field name="lang">{{ object.th_user_id.lang or user.lang }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+                <p>Kính gửi <strong><t t-out="object.th_user_id.name"/></strong>,</p>
+                <p>
+                    Bạn vừa được phân công xử lý phiếu hỗ trợ sau:
+                </p>
+                <table style="border-collapse: collapse; width: 100%; margin: 12px 0;">
+                    <tr>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd; background: #f5f5f5; width: 180px;"><strong>Số phiếu</strong></td>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd;"><t t-out="object.th_number"/></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd; background: #f5f5f5;"><strong>Tiêu đề</strong></td>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd;"><t t-out="object.name"/></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd; background: #f5f5f5;"><strong>Khách hàng</strong></td>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd;"><t t-out="object.th_partner_id.name or object.th_partner_name or ''"/></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd; background: #f5f5f5;"><strong>Nhóm hỗ trợ</strong></td>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd;"><t t-out="object.th_team_id.name or ''"/></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd; background: #f5f5f5;"><strong>Danh mục</strong></td>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd;"><t t-out="object.th_category_id.name or ''"/></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd; background: #f5f5f5;"><strong>Độ ưu tiên</strong></td>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd;"><t t-out="dict({'0':'Thấp','1':'Bình thường','2':'Cao','3':'Khẩn cấp'}).get(object.th_priority, '')"/></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd; background: #f5f5f5;"><strong>Ngày phân công</strong></td>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd;"><t t-out="object.th_assigned_date"/></td>
+                    </tr>
+                    <t t-if="object.th_sla_deadline">
+                    <tr>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd; background: #f5f5f5;"><strong>Deadline SLA</strong></td>
+                        <td style="padding: 6px 12px; border: 1px solid #ddd;"><t t-out="object.th_sla_deadline"/></td>
+                    </tr>
+                    </t>
+                </table>
+                <p>
+                    Vui lòng truy cập hệ thống để xem chi tiết và xử lý phiếu kịp thời.
+                </p>
+                <p>Trân trọng,<br/><t t-out="object.th_company_id.name or ''"/></p>
+            </div>
+        </field>
+    </record>
+</odoo>

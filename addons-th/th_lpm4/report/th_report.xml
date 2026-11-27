@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_lpm4_xlsx" model="ir.actions.report">
+        <field name="name">Báo cáo Quản lý Hợp đồng &amp; Thanh toán LPM4 (XLSX)</field>
+        <field name="model">th.lpm4.report.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">th_lpm4.report_lpm4_xlsx</field>
+        <field name="report_file">th_lpm4.report_lpm4_xlsx</field>
+        <field name="print_report_name">'Bao_cao_LPM4'</field>
+    </record>
+</odoo>

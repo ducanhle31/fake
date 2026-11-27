@@ -1,0 +1,21 @@
+{
+    'name': 'ABS CFS Interfer CRM',
+    'version': '16.1.20261126',
+    'category': 'AUM Business System/ CFS Interfer CRM',
+    'summary': 'CFS Interfer CRM',
+    'author': 'AUM Company',
+    'website': 'https://aum.edu.vn/',
+    'depends': ['th_cfs', 'th_crm'],
+    'data': [
+        'security/cfs_security.xml',
+        'security/ir.model.access.csv',
+        'views/ccs_lead_view.xml',
+        'views/ccs_team.xml',
+        'views/th_ownership_view.xml',
+        'views/menus.xml',
+        'wizard/lead_reuse_view.xml',
+    ],
+    'installable': True,
+    'auto_install': True,
+    'license': 'OEEL-1',
+}

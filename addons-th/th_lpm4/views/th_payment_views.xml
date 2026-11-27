@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- KANBAN VIEW -->
+    <record id="view_th_lpm4_payment_kanban" model="ir.ui.view">
+        <field name="name">th.lpm4.payment.kanban</field>
+        <field name="model">th.lpm4.payment</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="th_level_id" class="o_kanban_small_column" records_draggable="false" create="false">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="project_id"/>
+                <field name="th_contract_code"/>
+                <field name="th_aum_code"/>
+                <field name="th_subject_name"/>
+                <field name="th_units_used_id"/>
+                <field name="th_level_id"/>
+                <field name="th_level_code"/>
+                <field name="th_level_state_id"/>
+                <field name="th_level_sub_state"/>
+                <field name="th_total_payment"/>
+                <field name="currency_id"/>
+                <field name="th_payment_method"/>
+                <field name="th_manager_id"/>
+                <field name="th_assignee_1_ids"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click oe_kanban_card">
+                            <div class="o_kanban_record_top mb-1">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title text-primary">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div class="text-muted small">
+                                        <i class="fa fa-file-text-o mr-1" title="Hợp đồng"/>
+                                        <field name="th_contract_code"/>
+                                    </div>
+                                </div>
+                                <span class="badge rounded-pill bg-info text-dark">
+                                    <field name="th_level_sub_state"/>
+                                </span>
+                            </div>
+
+                            <div class="o_kanban_record_body my-2">
+                                <div class="font-weight-bold text-dark text-truncate" t-att-title="record.th_subject_name.value">
+                                    <field name="th_subject_name"/>
+                                </div>
+                                <div class="text-muted small">
+                                    <i class="fa fa-university mr-1" title="Đơn vị sử dụng"/>
+                                    <field name="th_units_used_id"/>
+                                </div>
+                                <div t-if="record.project_id.value" class="text-muted small">
+                                    <i class="fa fa-folder-open-o mr-1" title="Dự án"/>
+                                    <field name="project_id"/>
+                                </div>
+                                <div class="mt-1 font-weight-bold text-success">
+                                    <field name="th_total_payment" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                </div>
+                            </div>
+
+                            <div class="o_kanban_record_bottom mt-2 pt-2 border-top d-flex justify-content-between align-items-center">
+                                <div class="oe_kanban_bottom_left">
+                                    <span class="badge bg-light text-secondary border">
+                                        <field name="th_payment_method"/>
+                                    </span>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="th_manager_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- TREE / LIST VIEW -->
+    <record id="view_th_lpm4_payment_tree" model="ir.ui.view">
+        <field name="name">th.lpm4.payment.tree</field>
+        <field name="model">th.lpm4.payment</field>
+        <field name="arch" type="xml">
+            <tree string="Thanh toán dài hạn" create="false" decoration-info="th_level_code=='tt01'" decoration-warning="th_level_code in ('tt02a','tt03')" decoration-danger="th_level_code=='tt02b'" decoration-success="th_level_code in ('tt06','tt08')">
+                <field name="th_level_code" invisible="1"/>
+                <field name="name" string="Mã phiếu TT"/>
+                <field name="project_id" string="Dự án" optional="show"/>
+                <field name="th_contract_code" string="Mã HĐ"/>
+                <field name="th_aum_code" string="Mã HL AUM" optional="show"/>
+                <field name="th_units_used_id" string="Đơn vị sử dụng"/>
+                <field name="th_subject_name" string="Môn học"/>
+                <field name="th_approval_decision_number" optional="hide"/>
+                <field name="th_material_approval_date" optional="hide"/>
+                <field name="th_manager_id" string="Người quản lý" widget="many2one_avatar_user"/>
+                <field name="th_total_contract_limit" widget="monetary"/>
+                <field name="th_total_pit_deduction" widget="monetary" optional="hide"/>
+                <field name="th_total_payment" widget="monetary"/>
+                <field name="th_payment_method" optional="show"/>
+                <field name="th_level_id" widget="badge"/>
+                <field name="th_level_state_id" string="Trạng thái Level"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_th_lpm4_payment_form" model="ir.ui.view">
+        <field name="name">th.lpm4.payment.form</field>
+        <field name="model">th.lpm4.payment</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu đề xuất thanh toán Giảng viên Dài hạn" create="false">
+                <header>
+                    <!-- Trường compute ẩn để kiểm soát hiển thị nút -->
+                    <field name="th_level_code" invisible="1"/>
+                    <field name="th_allow_approve_level_1" invisible="1"/>
+                    <field name="th_allow_approve_level_2" invisible="1"/>
+                    <field name="th_allow_approve_level_3" invisible="1"/>
+                    <field name="th_allow_approve_level_4" invisible="1"/>
+                    <field name="th_allow_reject_approval" invisible="1"/>
+
+                    <!-- Nút Trình phê duyệt 4 cấp tại TT03 -->
+                    <button name="action_submit_approval"
+                            string="Trình phê duyệt 4 cấp"
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('th_level_code', '!=', 'tt03')]}"/>
+
+                    <!-- Các nút Duyệt 4 cấp tại TT04 -->
+                    <button name="action_approve_level_1"
+                            string="Duyệt Cấp 1 (QL Nhóm HL)"
+                            type="object"
+                            class="btn-success"
+                            attrs="{'invisible': [('th_allow_approve_level_1', '=', False)]}"/>
+
+                    <button name="action_approve_level_2"
+                            string="Duyệt Cấp 2 (QL Nhóm KT)"
+                            type="object"
+                            class="btn-success"
+                            attrs="{'invisible': [('th_allow_approve_level_2', '=', False)]}"/>
+
+                    <button name="action_approve_level_3"
+                            string="Duyệt Cấp 3 (QL Trung tâm HL)"
+                            type="object"
+                            class="btn-success"
+                            attrs="{'invisible': [('th_allow_approve_level_3', '=', False)]}"/>
+
+                    <button name="action_approve_level_4"
+                            string="Duyệt Cấp 4 (QL Trung tâm KT)"
+                            type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('th_allow_approve_level_4', '=', False)]}"/>
+
+                    <!-- Nút Từ chối duyệt -->
+                    <button name="action_reject_approval"
+                            string="Không duyệt"
+                            type="object"
+                            class="btn-danger"
+                            attrs="{'invisible': [('th_allow_reject_approval', '=', False)]}"/>
+
+
+                    <!-- Thanh Level dạng statusbar: Cho phép click khi th_is_level_clickable=True (TT00-TT03), khóa click khi False (TT04-TT08) -->
+                    <field name="th_is_level_clickable" invisible="1"/>
+                    <field name="th_level_id" widget="statusbar" options="{'clickable': '1'}"
+                           attrs="{'invisible': [('th_is_level_clickable', '=', False)]}"/>
+                    <field name="th_level_id" widget="statusbar"
+                           attrs="{'invisible': [('th_is_level_clickable', '=', True)]}"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <!-- Smart Button mở Hợp đồng -->
+                        <button name="action_view_contract"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o"
+                                attrs="{'invisible': [('contract_id', '=', False)]}">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Hợp đồng</span>
+                                <span class="o_stat_value"><field name="th_contract_code" readonly="1"/></span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Banner Cảnh báo từ chối / Hủy đề xuất -->
+                    <div class="alert alert-danger mb-3" role="alert" attrs="{'invisible': [('th_reject_reason', '=', False)]}">
+                        <strong><i class="fa fa-exclamation-triangle mr-1"/> Lý do từ chối / Hủy:</strong>
+                        <field name="th_reject_reason" readonly="1"/>
+                    </div>
+
+                    <div class="oe_title">
+                        <span class="o_form_label">Mã phiếu đề xuất</span>
+                        <h1>
+                            <field name="name" readonly="1" class="text-primary"/>
+                        </h1>
+                    </div>
+
+                    <!-- THÔNG TIN CHUNG: BỐ CỤC 2 CỘT ĐỐI XỨNG GỌN GÀNG -->
+                    <group>
+                        <group string="Thông tin chung &amp; Hợp đồng">
+                            <field name="contract_id" options="{'no_create': True, 'no_open': True}" domain="[('th_contract_type', '=', 'long')]"/>
+                            <field name="th_contract_code"/>
+                            <field name="th_aum_code"/>
+                            <field name="th_units_used_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_payment_method"/>
+                        </group>
+                        <group string="Tiến độ &amp; Quản lý">
+                            <field name="project_id" string="Dự án" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_level_state_id" domain="[('th_level_id', '=', th_level_id)]" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_level_date" readonly="1"/>
+                            <field name="th_manager_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_primary_assignee_id" invisible="1"/>
+                            <field name="th_assignee_1_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_assignee_2_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- TAB 1: DANH SÁCH GIẢNG VIÊN & TÀI CHÍNH THANH TOÁN (CHỈ XEM - ĐỒNG BỘ 100% TỪ HỢP ĐỒNG) -->
+                        <page string="Danh sách Giảng viên thanh toán" name="payment_lines">
+                            <field name="th_payment_line_ids" readonly="1">
+                                <tree create="false" edit="false" delete="false">
+                                    <field name="th_customer_code" string="Mã KH"/>
+                                    <field name="th_lecturer_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_work_unit" optional="show"/>
+                                    <field name="th_phone" optional="show"/>
+                                    <field name="th_email" optional="hide"/>
+                                    <field name="th_id_card" optional="show"/>
+                                    <field name="th_tax_code" optional="show"/>
+                                    <field name="th_bank_id" options="{'no_create': True, 'no_open': True}" optional="show"/>
+                                    <field name="th_bank_account" invisible="1"/>
+                                    <field name="th_bank_name" optional="show"/>
+                                    <field name="th_bank_branch" optional="hide"/>
+                                    <field name="th_profile_status" widget="badge" optional="show"/>
+                                    <field name="th_contract_value" widget="monetary" sum="Tổng giá trị HĐ"/>
+                                    <field name="th_contract_limit" widget="monetary" sum="Tổng hạn mức HĐ"/>
+                                    <field name="th_pit_deduction" widget="monetary" sum="Tổng thuế TNCN"/>
+                                    <field name="th_total_payment" widget="monetary" sum="Tổng thanh toán"/>
+                                    <field name="th_note" optional="show"/>
+                                    <field name="th_partner_id" invisible="1"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </tree>
+                                <form string="Chi tiết Giảng viên thanh toán" create="false" edit="false" delete="false">
+                                    <sheet>
+                                        <group>
+                                            <group string="Thông tin Giảng viên">
+                                                <field name="th_customer_code" readonly="1"/>
+                                                <field name="th_lecturer_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_birthday" readonly="1"/>
+                                                <field name="th_degree" readonly="1"/>
+                                                <field name="th_title" readonly="1"/>
+                                                <field name="th_grade_code_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_work_unit" readonly="1"/>
+                                            </group>
+                                            <group string="Liên hệ &amp; Thuế / CCCD">
+                                                <field name="th_phone" readonly="1"/>
+                                                <field name="th_email" readonly="1"/>
+                                                <field name="th_id_card" readonly="1"/>
+                                                <field name="th_id_issue_date" readonly="1"/>
+                                                <field name="th_id_issue_place" readonly="1"/>
+                                                <field name="th_tax_code" readonly="1"/>
+                                                <label for="th_district_id" string="Địa chỉ liên lạc"/>
+                                                <div class="o_address_format">
+                                                    <field name="th_country_id" placeholder="Quốc gia" class="o_address_country" readonly="1" options='{"no_open": True, "no_create": True}'/>
+                                                    <field name="th_state_id" class="o_address_state" style="width:100%" placeholder="Tỉnh/ Thành phố" readonly="1" options='{"no_open": True, "no_create": True}'/>
+                                                    <field name="th_district_id" placeholder="Quận / Huyện" class="o_address_district" style="width:50%" readonly="1" options='{"no_open": True, "no_create": True}'/>
+                                                    <field name="th_ward_id" placeholder="Xã / Phường" class="o_address_ward" style="width:50%" readonly="1" options='{"no_open": True, "no_create": True}'/>
+                                                    <field name="th_street" placeholder="Đường phố..." class="o_address_street" readonly="1" style="white-space: normal; word-break: break-word;"/>
+                                                </div>
+                                                <label string="Địa chỉ sau sáp nhập" for="th_new_country_id"/>
+                                                <div class="o_address_format">
+                                                    <field name="th_new_country_id" placeholder="Quốc gia" class="o_address_country" readonly="1" options="{'no_open': True, 'no_create': True}"/>
+                                                    <field name="th_new_state_id" placeholder="Tỉnh / TP (Mới)" class="o_address_state" style="width:100%" readonly="1" options="{'no_open': True, 'no_create': True}"/>
+                                                    <field name="th_new_ward_id" placeholder="Xã / Phường (Mới)" class="o_address_ward" style="width:100%" readonly="1" options="{'no_open': True, 'no_create': True}"/>
+                                                    <field name="th_merge_address" placeholder="Đường phố..." class="o_address_street" readonly="1" style="white-space: normal; word-break: break-word;" options="{'no_open': True, 'no_create': True}"/>
+                                                </div>
+                                                <label for="th_district_tax_id" string="Địa chỉ xuất chứng từ thuế"/>
+                                                <div class="o_address_format">
+                                                    <field name="th_country_tax_id" placeholder="Quốc gia" class="o_address_country" readonly="1" options='{"no_open": True, "no_create": True}'/>
+                                                    <field name="th_state_tax_id" class="o_address_state" style="width:100%" placeholder="Tỉnh/ Thành phố" readonly="1" options='{"no_open": True, "no_create": True}'/>
+                                                    <field name="th_district_tax_id" placeholder="Quận / Huyện" class="o_address_district" style="width:50%" readonly="1" options='{"no_open": True, "no_create": True}'/>
+                                                    <field name="th_ward_tax_id" placeholder="Xã / Phường" class="o_address_ward" style="width:50%" readonly="1" options='{"no_open": True, "no_create": True}'/>
+                                                    <field name="th_tax_address" placeholder="Đường phố..." class="o_address_street" readonly="1" style="white-space: normal; word-break: break-word;"/>
+                                                </div>
+                                            </group>
+                                        </group>
+                                        <group>
+                                            <group string="Tài khoản ngân hàng &amp; Hồ sơ">
+                                                <field name="th_bank_id" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_bank_name" readonly="1"/>
+                                                <field name="th_bank_branch" readonly="1"/>
+                                                <field name="th_profile_status" readonly="1"/>
+                                            </group>
+                                            <group string="Thông tin Tài chính">
+                                                <field name="currency_id" invisible="1"/>
+                                                <field name="th_contract_value" widget="monetary" readonly="1"/>
+                                                <field name="th_contract_limit" widget="monetary" readonly="1"/>
+                                                <field name="th_pit_deduction" widget="monetary" readonly="1"/>
+                                                <field name="th_total_payment" widget="monetary" readonly="1"/>
+                                                <field name="th_note" readonly="1"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="th_total_contract_value" widget="monetary" string="Tổng giá trị Hợp đồng"/>
+                                <field name="th_total_contract_limit" widget="monetary" string="Tổng hạn mức Hợp đồng"/>
+                                <field name="th_total_pit_deduction" widget="monetary" string="Tổng Thuế TNCN khấu trừ (10%)"/>
+                                <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+                                    <label for="th_total_payment" string="Tổng thanh toán thực nhận"/>
+                                </div>
+                                <field name="th_total_payment" nolabel="1" class="oe_subtotal_footer_separator font-weight-bold text-success" widget="monetary"/>
+                            </group>
+                        </page>
+
+                        <!-- TAB 1B: GIẢNG VIÊN PHỤ (CHỈ HIỂN THỊ DANH SÁCH THAM KHẢO ĐỒNG BỘ TỪ HỢP ĐỒNG) -->
+                        <page string="Giảng viên phụ" name="sub_lecturers">
+                            <field name="th_sub_lecturer_ids" readonly="1">
+                                <tree string="Giảng viên phụ" create="false" edit="false" delete="false">
+                                    <field name="th_customer_code" string="Mã KH"/>
+                                    <field name="name" string="Họ và tên"/>
+                                    <field name="th_email" string="Email"/>
+                                    <field name="th_phone_1" string="Số điện thoại"/>
+                                    <field name="th_work_unit" string="Đơn vị công tác" optional="show"/>
+                                    <field name="th_teaching_field_id" string="Lĩnh vực giảng dạy" options="{'no_create': True, 'no_open': True}" optional="show"/>
+                                    <field name="th_teaching_subject" string="Môn học giảng dạy" optional="show"/>
+                                </tree>
+                                <form string="Chi tiết Giảng viên phụ" create="false" edit="false" delete="false">
+                                    <sheet>
+                                        <group>
+                                            <group string="Thông tin Giảng viên phụ">
+                                                <field name="th_customer_code" string="Mã KH" readonly="1"/>
+                                                <field name="name" string="Họ và tên" readonly="1"/>
+                                                <field name="th_email" string="Email" readonly="1"/>
+                                                <field name="th_phone_1" string="Số điện thoại" readonly="1"/>
+                                            </group>
+                                            <group string="Chuyên môn">
+                                                <field name="th_work_unit" string="Đơn vị công tác" readonly="1"/>
+                                                <field name="th_teaching_field_id" string="Lĩnh vực giảng dạy" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="th_teaching_subject" string="Môn học giảng dạy" readonly="1"/>
+                                            </group>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+
+                        <!-- TAB 2: TIẾN TRÌNH PHÊ DUYỆT 4 CẤP (LƯỚI 2x2 RÕ RÀNG, CHUYÊN NGHIỆP) -->
+                        <page string="Theo dõi phê duyệt" name="approval_tab">
+                            <group>
+                                <group string="Cấp 1: Quản lý Nhóm Học liệu">
+                                    <field name="th_approver_1_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_approval_1_state" widget="badge"
+                                           decoration-success="th_approval_1_state == 'approved'"
+                                           decoration-danger="th_approval_1_state == 'rejected'"
+                                           decoration-warning="th_approval_1_state == 'pending'"/>
+                                    <field name="th_approval_1_date" readonly="1" attrs="{'invisible': [('th_approval_1_date', '=', False)]}"/>
+                                </group>
+                                <group string="Cấp 2: Quản lý Nhóm Kế toán">
+                                    <field name="th_approver_2_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_approval_2_state" widget="badge"
+                                           decoration-success="th_approval_2_state == 'approved'"
+                                           decoration-danger="th_approval_2_state == 'rejected'"
+                                           decoration-warning="th_approval_2_state == 'pending'"/>
+                                    <field name="th_approval_2_date" readonly="1" attrs="{'invisible': [('th_approval_2_date', '=', False)]}"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group string="Cấp 3: Quản lý Trung tâm Học liệu">
+                                    <field name="th_approver_3_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_approval_3_state" widget="badge"
+                                           decoration-success="th_approval_3_state == 'approved'"
+                                           decoration-danger="th_approval_3_state == 'rejected'"
+                                           decoration-warning="th_approval_3_state == 'pending'"/>
+                                    <field name="th_approval_3_date" readonly="1" attrs="{'invisible': [('th_approval_3_date', '=', False)]}"/>
+                                </group>
+                                <group string="Cấp 4: Quản lý Trung tâm Kế toán">
+                                    <field name="th_approver_4_id" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="th_approval_4_state" widget="badge"
+                                           decoration-success="th_approval_4_state == 'approved'"
+                                           decoration-danger="th_approval_4_state == 'rejected'"
+                                           decoration-warning="th_approval_4_state == 'pending'"/>
+                                    <field name="th_approval_4_date" readonly="1" attrs="{'invisible': [('th_approval_4_date', '=', False)]}"/>
+                                </group>
+                            </group>
+                            <group string="Lý do Từ chối / Hủy đề xuất" attrs="{'invisible': [('th_reject_reason', '=', False)]}">
+                                <field name="th_reject_reason" readonly="1" nolabel="1"/>
+                            </group>
+                        </page>
+
+                        <!-- TAB 3: THÔNG TIN MÔN HỌC & HỌC LIỆU (TÁCH TỪ NHÓM CHUNG RA) -->
+                        <page string="Thông tin Môn học &amp; Học liệu" name="subject_info">
+                            <group>
+                                <group string="Thông tin Môn học">
+                                    <field name="th_subject_code" readonly="1"/>
+                                    <field name="th_subject_name" readonly="1"/>
+                                    <field name="th_number_of_credits" readonly="1"/>
+                                </group>
+                                <group string="Sản xuất &amp; Phê duyệt">
+                                    <field name="th_production_status" readonly="1"/>
+                                    <field name="th_approval_decision_number"/>
+                                    <field name="th_material_approval_date"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- TAB 4: LỊCH SỬ LEVEL -->
+                        <page string="Lịch sử Level" name="level_history">
+                            <field name="th_level_history_ids" readonly="1">
+                                <tree create="false" edit="false" delete="false">
+                                    <field name="th_date"/>
+                                    <field name="th_user_id" widget="many2one_avatar_user"/>
+                                    <field name="th_old_level" widget="badge"/>
+                                    <field name="th_new_level" widget="badge"/>
+                                    <field name="th_old_state"/>
+                                    <field name="th_new_state"/>
+                                    <field name="th_note"/>
+                                </tree>
+                                <form string="Chi tiết Lịch sử Level" create="false" edit="false" delete="false">
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="th_date" string="Thời gian" readonly="1"/>
+                                                <field name="th_user_id" string="Người thực hiện" readonly="1" options="{'no_create': True, 'no_open': True}"/>
+                                            </group>
+                                            <group>
+                                                <field name="th_old_level" string="Level cũ" readonly="1"/>
+                                                <field name="th_old_state" string="Trạng thái cũ" readonly="1"/>
+                                                <field name="th_new_level" string="Level mới" readonly="1"/>
+                                                <field name="th_new_state" string="Trạng thái mới" readonly="1"/>
+                                            </group>
+                                        </group>
+                                        <group string="Nội dung ghi nhận">
+                                            <field name="th_note" nolabel="1" readonly="1"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW CÓ SEARCHPANEL TRỰC QUAN -->
+    <record id="view_th_lpm4_payment_search" model="ir.ui.view">
+        <field name="name">th.lpm4.payment.search</field>
+        <field name="model">th.lpm4.payment</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm Phiếu đề xuất thanh toán">
+                <field name="name" string="Mã phiếu TT"/>
+                <field name="project_id" string="Dự án"/>
+                <field name="th_contract_code" string="Mã HĐ"/>
+                <field name="th_aum_code" string="Mã HL AUM"/>
+                <field name="th_subject_name" string="Tên môn"/>
+                <field name="th_units_used_id" string="Đơn vị sử dụng"/>
+                <field name="th_manager_id" string="Người quản lý"/>
+                
+                <separator/>
+                <filter string="Đề xuất mới (TT01)" name="filter_tt01" domain="[('th_level_code', '=', 'tt01')]"/>
+                <filter string="Đang đối soát (TT02A)" name="filter_tt02a" domain="[('th_level_code', '=', 'tt02a')]"/>
+                <filter string="Chờ duyệt (TT03)" name="filter_tt03" domain="[('th_level_code', '=', 'tt03')]"/>
+                <filter string="Đang phê duyệt (TT04)" name="filter_tt04" domain="[('th_level_code', '=', 'tt04')]"/>
+                <filter string="GV xác nhận TT (TT05)" name="filter_tt05" domain="[('th_level_code', '=', 'tt05')]"/>
+                <filter string="KT Thanh toán (TT06)" name="filter_tt06" domain="[('th_level_code', '=', 'tt06')]"/>
+                <filter string="GV nhận tiền (TT07)" name="filter_tt07" domain="[('th_level_code', '=', 'tt07')]"/>
+                <filter string="Hoàn tất thanh toán (TT08)" name="filter_tt08" domain="[('th_level_code', '=', 'tt08')]"/>
+                <separator/>
+                <filter string="Đề xuất bị hủy (TT02B)" name="filter_tt02b" domain="[('th_level_code', '=', 'tt02b')]"/>
+
+                <group expand="0" string="Gom nhóm theo">
+                    <filter string="Dự án" name="group_by_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Level thanh toán" name="group_by_level" context="{'group_by': 'th_level_id'}"/>
+                    <filter string="Trạng thái Level" name="group_by_level_state" context="{'group_by': 'th_level_state_id'}"/>
+                    <filter string="Đơn vị sử dụng (Trường)" name="group_by_unit" context="{'group_by': 'th_units_used_id'}"/>
+                    <filter string="Người quản lý" name="group_by_manager" context="{'group_by': 'th_manager_id'}"/>
+                    <filter string="Hình thức thanh toán" name="group_by_method" context="{'group_by': 'th_payment_method'}"/>
+                </group>
+
+                <!-- Bảng bộ lọc SearchPanel bên trái -->
+                <searchpanel>
+                    <field name="th_level_id" icon="fa-tasks" enable_counters="1"/>
+                    <field name="th_level_state_id" icon="fa-flag" enable_counters="1"/>
+                    <field name="th_units_used_id" icon="fa-university" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION DANH SÁCH PHIẾU THANH TOÁN DÀI HẠN -->
+    <record id="action_th_lpm4_payment_long" model="ir.actions.act_window">
+        <field name="name">Phiếu thanh toán dài hạn</field>
+        <field name="res_model">th.lpm4.payment</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="search_view_id" ref="view_th_lpm4_payment_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_th_lpm4_payment_tree')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_th_lpm4_payment_kanban')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_th_lpm4_payment_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có Phiếu đề xuất thanh toán nào.
+            </p>
+            <p>
+                Phiếu đề xuất thanh toán được sinh tự động từ phân hệ LPM3 khi Cơ hội Giảng viên đạt Level GV6 (Đã sản xuất xong).
+            </p>
+        </field>
+    </record>
+
+    <!-- DEDICATED RELATIONAL ACTIONS CHO DỰ ÁN VÀ HỢP ĐỒNG (BẢO TOÀN active_id KHI F5) -->
+    <record id="action_th_lpm4_project_payments" model="ir.actions.act_window">
+        <field name="name">Phiếu thanh toán dự án</field>
+        <field name="res_model">th.lpm4.payment</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('project_id', '=', active_id)]</field>
+        <field name="context">{
+            'default_project_id': active_id,
+            'search_default_project_id': active_id,
+        }</field>
+        <field name="search_view_id" ref="view_th_lpm4_payment_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_th_lpm4_payment_tree')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_th_lpm4_payment_kanban')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_th_lpm4_payment_form')})]"/>
+    </record>
+
+    <record id="action_th_lpm4_contract_payments" model="ir.actions.act_window">
+        <field name="name">Phiếu thanh toán hợp đồng</field>
+        <field name="res_model">th.lpm4.payment</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('contract_id', '=', active_id)]</field>
+        <field name="context">{
+            'default_contract_id': active_id,
+        }</field>
+        <field name="search_view_id" ref="view_th_lpm4_payment_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_th_lpm4_payment_tree')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('view_th_lpm4_payment_kanban')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_th_lpm4_payment_form')})]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,85 @@
+<odoo>
+
+    <!-- Search view -->
+    <record id="th_admission_decision_view_search" model="ir.ui.view">
+        <field name="name">th.admission.decision.view.search</field>
+        <field name="model">th.admission.decision</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="filter_active" string="Đã lưu trữ" domain="[('active', '=', False)]" />
+            </search>
+        </field>
+    </record>
+
+    <record id="th_admission_decision_view_tree" model="ir.ui.view">
+        <field name="name">th_admission_decision_view_tree</field>
+        <field name="model">th.admission.decision</field>
+        <field name="arch" type="xml">
+            <tree string="">
+                <field name="name"/>
+                <field name="th_origin_id"/>
+                <field name="th_admission_list_id" widget="many2many_tags"/>
+                <field name="th_decision_ref"/>
+                <field name="th_decision_date"/>
+                <field name="state" widget="badge" decoration-success="state == 'complete'" decoration-info="state == 'draft'"/>
+                <field name="active" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_admission_decision_view_form" model="ir.ui.view">
+        <field name="name">th_admission_decision_view_form</field>
+        <field name="model">th.admission.decision</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <header>
+                    <button name="action_check_file" type="object" string="Kiểm tra file" states="draft" class="btn btn-secondary"/>
+                    <button name="th_action_confirm" type="object" string="Xác nhận" states='draft' class="btn btn-primary"/>
+                    <button name="th_draft" type="object" string="Trở về dự thảo" states="complete" class="btn btn-secondary" invisible="1" confirm="Bạn có chắc chắn muốn đưa quyết định này về dự thảo? Các cơ hội sẽ được gỡ mã sinh viên và trạng thái trúng tuyển."/>
+                    <button name="action_download_template" type="object" string="Lấy file mẫu" class="oe_highlight"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,complete"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_crm_lead" type="object" class="oe_stat_button" icon="fa-star" attrs="{'invisible': [('th_crm_lead_count', '=', 0)]}">
+                            <field name="th_crm_lead_count" widget="statinfo" string="Cơ hội trúng tuyển"/>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="th_added_enrollment_list" invisible="1"/>
+                        <widget name="web_ribbon" title="Đã có danh sách khai giảng"
+                            attrs="{'invisible': [('th_added_enrollment_list', '=', False)]}"/>
+                        <group>
+                            <field name="name"/>
+                            <field name="th_origin_id" required="1" options="{'no_create': True, 'no_open': True}" domain="[('th_module_ids.name', 'in', ['CRM'])]"/>
+                            <field name="th_decision_date"/>
+                            <field name="th_admission_list_domain" invisible="1"/>
+                            <field name="th_attachment_id" filename="th_file_name" required="0"/>
+                            <field name="th_admission_list_id" required="1" widget="many2many_tags" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="th_file_name" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Nhật ký xét tuyển &amp; Danh sách lỗi" attrs="{'invisible': [('th_import_log', '=', False)]}">
+                            <field name="th_import_log" widget="html" readonly="1" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_admission_decision_view_action" model="ir.actions.act_window">
+        <field name="name">Quyết định trúng tuyển</field>
+        <field name="res_model">th.admission.decision</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+</odoo>

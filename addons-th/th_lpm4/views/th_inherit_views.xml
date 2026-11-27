@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kế thừa Form View Cơ hội Dài hạn LPM3: Chỉ bổ sung nút Đề xuất Thanh toán ở Level GV6, giữ nguyên 100% giao diện gốc -->
+    <record id="view_th_lpm4_inherit_long_opportunity_form" model="ir.ui.view">
+        <field name="name">th.lpm4.inherit.long.opportunity.form</field>
+        <field name="model">th.lpm3.long.opportunity</field>
+        <field name="inherit_id" ref="th_lpm3.view_th_lpm3_long_opportunity_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_create_contract_proposal']" position="after">
+                <field name="th_payment_id" invisible="1"/>
+                <button name="action_create_payment_proposal" 
+                        string="Đề xuất Thanh toán" 
+                        type="object" 
+                        class="oe_highlight" 
+                        attrs="{'invisible': ['|', ('th_level_code', '!=', 'gv6'), ('th_payment_id', '!=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

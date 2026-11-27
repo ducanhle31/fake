@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Request -->
+    <record id="th_custom_approval_request_action" model="ir.actions.act_window">
+        <field name="name">Các yêu cầu của tôi</field>
+        <field name="res_model">th.custom.approval.request</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('th_request_owner_id','=',uid)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Không có yêu cầu phê duyệt nào
+            </p>
+            <p>
+                Hãy truy cập menu <a type="action" class="text-primary" name="%(th_custom_approvals.th_custom_approval_category_action_new)d">yêu cầu mới</a>
+            </p>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_request_action_to_review" model="ir.actions.act_window">
+        <field name="name">Phê duyệt cần xem xét</field>
+        <field name="res_model">th.custom.approval.request</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="domain">['&amp;',('th_approver_ids.th_user_id','=',uid),('th_request_status','=','pending')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Không có phiếu phê duyệt mới cần xem xét
+            </p>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_request_action_all" model="ir.actions.act_window">
+        <field name="name">Tất cả phê duyệt</field>
+        <field name="res_model">th.custom.approval.request</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Không có phê duyệt nào
+            </p>
+            <p>
+                Hãy truy cập menu <a type="action" class="text-primary" name="%(th_custom_approvals.th_custom_approval_category_action_new)d">yêu cầu mới</a>
+            </p>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_request_tree" model="ir.ui.view">
+        <field name="name">th.custom.approval.request.view.tree</field>
+        <field name="model">th.custom.approval.request</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <tree create="false" sample="1" decoration-info="th_request_status == 'new'">
+                <field name="name"/>
+                <field name="th_request_owner_id" widget="many2one_avatar_user" options="{'no_open': True}"/>
+                <field name="th_category_id"/>
+                <field name="activity_ids" widget="list_activity"/>
+                <field name="th_request_status" decoration-info="th_request_status == 'new'" decoration-warning="th_request_status == 'pending'" decoration-success="th_request_status == 'approved'" decoration-danger="th_request_status == 'refused'" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_request_search" model="ir.ui.view">
+        <field name="name">th.custom.approval.request.search</field>
+        <field name="model">th.custom.approval.request</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter string="Yêu cầu của tôi" name="filter_my_request" domain="[('th_request_owner_id', '=', uid)]"/>
+                <filter string="Phê duyệt cần xem xét" name="filter_approvals_to_review"
+                    domain="[('th_approver_ids.th_user_id', '=', uid), ('th_request_status', '=', 'pending')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_request_form" model="ir.ui.view">
+        <field name="name">th.custom.approval.request.view.form</field>
+        <field name="model">th.custom.approval.request</field>
+        <field name="priority">10</field>
+        <field name="arch" type="xml">
+            <form string="Yêu cầu" create="false">
+                <header>
+                    <field name="th_user_status" invisible="1"/>
+                    <field name="th_has_access_to_request" invisible="1"/>
+                    <field name="th_template_name" invisible="1"/>
+                    <button name="th_action_mark_completed"
+                            type="object"
+                            string="Hoàn thành"
+                            class="btn-primary"
+                            attrs="{'invisible': [('th_request_status', '!=', 'approved')]}"/>
+                    <button name="action_confirm" string="Gửi" type="object" attrs="{'invisible': ['|', ('th_approver_ids', '=', []), ('th_request_status','!=','new')]}" class="btn-primary" data-hotkey="v"/>
+                    <button name="action_approve" string="Phê duyệt" type="object" class="btn-primary" attrs="{'invisible':['|', ('th_request_status', 'in', ['approved', 'refused', 'cancel']), ('th_user_status','!=','pending')]}" data-hotkey="q"/>
+                    <button name="action_refuse" string="Từ chối" type="object" attrs="{'invisible':['|', ('th_request_status', 'in', ['approved', 'refused', 'cancel']), ('th_user_status','!=','pending')]}" data-hotkey="x"/>
+                    <button name="action_withdraw" string="Rút lại" type="object" attrs="{'invisible':['|','|',('th_request_status','=','new'),('th_user_status','in',['waiting', 'pending','cancel']),('th_user_status','=',False)]}" data-hotkey="y"/>
+                    <button name="action_draft" string="Trở về nháp" type="object" attrs="{'invisible':['|',('th_request_status','!=','cancel'),'&amp;',('th_user_status','=',False),('th_has_access_to_request','=',False)]}" data-hotkey="w"/>
+                    <button name="action_cancel" string="Hủy" type="object" attrs="{'invisible':['|',('th_request_status','in',['new','cancel']),'&amp;',('th_user_status','=',False),('th_has_access_to_request','=',False)]}" data-hotkey="z"/>
+                    <widget name="attach_document" string="Đính kèm tài liệu" action="message_post" attrs="{'invisible': [('th_attachment_number', '&lt;', 1)]}"/>
+                    <widget name="attach_document" string="Đính kèm tài liệu" action="message_post" highlight="1" attrs="{'invisible': [('th_attachment_number', '&gt;=', 1)]}"/>
+                    <button name="action_download_template" type="object" string="Tải mẫu"
+                            attrs="{'invisible': ['|','|',('th_template_name', '=', False), ('th_request_status', '=', 'approved'), ('th_request_status', '=', 'refused')]}"/>
+                    <field name="th_request_status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="th_has_date" invisible="1"/>
+                    <field name="th_has_period" invisible="1"/>
+                    <field name="th_has_quantity" invisible="1"/>
+                    <field name="th_has_amount" invisible="1"/>
+                    <field name="th_has_reference" invisible="1"/>
+                    <field name="th_has_partner" invisible="1"/>
+                    <field name="th_has_payment_method" invisible="1"/>
+                    <field name="th_has_location" invisible="1"/>
+                    <field name="th_has_product" invisible="1"/>
+                    <field name="th_requirer_document" invisible="1"/>
+                    <field name="th_approval_minimum" invisible="1"/>
+                    <field name="th_approval_type" invisible="1"/>
+                    <field name="th_change_request_owner" invisible="1"/>
+                    <field name="th_automated_sequence" invisible="1"/>
+                    <div class="o_not_full oe_button_box" name="button_box">
+                        <button name="action_get_attachment_view"
+                            class="oe_stat_button"
+                            icon="fa-book"
+                            type="object"
+                            attrs="{'invisible': [('th_attachment_number', '=', 0)]}">
+                            <field name="th_attachment_number" widget="statinfo" string="Tài liệu" options="{'reload_on_button': true}"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="th_automated_sequence" invisible="1"/>
+                            <field name="name" placeholder="E.g: Expenses Paris business trip"
+                                attrs="{'readonly': [('th_automated_sequence', '=', True)]}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="request_main">
+                            <field name="th_request_owner_id" domain="[('share', '=', False)]" readonly="1" force_save="1" options="{'no_create': True, 'no_open': True, 'no_edit': True}"/>
+                            <field name="th_sector_id" widget="many2one" options="{'no_create': True, 'no_open': True, 'no_edit': True}"/>
+                            <field name="th_category_id" attrs="{'invisible': [('th_sector_id', '=', False)], 'readonly':[('th_request_status','!=','new')]}" domain="[('th_sector_id', '=', th_sector_id)]" force_save="1"/>
+                            
+                            <!-- Các trường ẩn hỗ trợ logic hiển thị/phân quyền -->
+                            <field name="th_is_it_system" invisible="1"/>
+                            <field name="th_is_approval_manager" invisible="1"/>
+
+                            <!-- 6 trường phục vụ quy trình IT -->
+                            <field name="th_it_request_type"
+                                   attrs="{'invisible': [('th_is_it_system', '=', False)],
+                                           'required': [('th_is_it_system', '=', True)],
+                                           'readonly': [('th_request_status', 'not in', ['new', 'pending', 'approved'])]}"/>
+                            <field name="th_it_complexity"
+                                   attrs="{'invisible': [('th_is_it_system', '=', False)],
+                                           'readonly': [('th_request_status', 'not in', ['new', 'pending', 'approved'])]}"/>
+                            <field name="th_it_related_system"
+                                   attrs="{'invisible': [('th_is_it_system', '=', False)],
+                                           'required': [('th_is_it_system', '=', True)],
+                                           'readonly': [('th_request_status', 'not in', ['new', 'pending', 'approved'])]}"/>
+                            <field name="th_it_assignee_id"
+                                   options="{'no_create': True, 'no_open': True, 'no_edit': True}"
+                                   attrs="{'invisible': [('th_is_it_system', '=', False)],
+                                           'readonly': [('th_request_status', 'not in', ['new', 'pending', 'approved'])]}"/>
+                            <field name="th_it_proposed_deadline"
+                                   attrs="{'invisible': [('th_is_it_system', '=', False)],
+                                           'required': [('th_is_it_system', '=', True)],
+                                           'readonly': [('th_request_status', 'not in', ['new', 'pending', 'approved'])]}"/>
+                            <field name="th_it_acceptance_deadline"
+                                   attrs="{'invisible': [('th_is_it_system', '=', False)],
+                                           'readonly': [('th_request_status', 'not in', ['new', 'pending', 'approved'])]}"/>
+                            
+                            <field name="th_date_confirmed" groups="base.group_no_one" readonly="1"/>
+                            <label for="th_date" string="Ngày" attrs="{'invisible':[('th_has_date','==','no')]}"/>
+                            <div attrs="{'invisible':[('th_has_date','==','no')]}">
+                                <div>
+                                    <field name="th_date" class="oe_inline" attrs="{'required': [('th_has_date','==','required')], 'readonly': [('th_request_status','not in',('new', 'pending'))]}"/>
+                                </div>
+                            </div>
+                            <label for="th_date_start" string="Giai đoạn" attrs="{'invisible':[('th_has_period','==','no')]}"/>
+                            <div attrs="{'invisible':[('th_has_period','==','no')]}">
+                                <div>
+                                  <span>Từ: </span><field name="th_date_start" class="oe_inline" attrs="{'required': [('th_has_period','==','required')], 'readonly': [('th_request_status','not in',('new', 'pending'))]}"/>
+                                </div>
+                                <div>
+                                  <span>Đến: </span><field name="th_date_end" class="oe_inline ms-4" attrs="{'required': [('th_has_period','==','required')], 'readonly': [('th_request_status','not in',('new', 'pending'))]}"/>
+                                </div>
+                            </div>
+                            <field name="th_location" attrs="{'invisible':[('th_has_location','==','no')], 'required': [('th_has_location','==','required')], 'readonly': [('th_request_status','not in',('new', 'pending'))]}" placeholder="e.g. Brussels" />
+                            <field name="th_partner_id" attrs="{'invisible':[('th_has_partner','==','no')], 'required': [('th_has_partner','==','required')], 'readonly': [('th_request_status','not in',('new', 'pending'))]}"/>
+                        </group>
+                        <group name="request_details">
+                            <field name="th_quantity" attrs="{
+                                    'invisible':['|', ('th_has_quantity', '=', 'no'), ('th_has_product', '!=', 'no')],
+                                    'required': [('th_has_quantity','=','required'), ('th_has_product', '=', 'no')],
+                                    'readonly':[('th_request_status','not in',('new', 'pending'))],
+                                }"/>
+                            <field name="th_amount" attrs="{'invisible':[('th_has_amount','==','no')], 'required': [('th_has_amount','==','required')], 'readonly':[('th_request_status','not in',('new', 'pending'))]}"/>
+                            <field name="th_reference" attrs="{'invisible':[('th_has_reference','==','no')], 'required': [('th_has_reference','==','required')]}"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Sản phẩm" name="products"
+                            attrs="{'invisible': [('th_has_product', '=', 'no')]}">
+                            <field name="th_product_line_ids"
+                                context="{'tree_view_ref': 'th_custom_approvals.th_custom_approval_product_line_view_tree'}" attrs="{'readonly':[('th_request_status','not in',('new', 'pending'))]}"/>
+                        </page>
+                        <page string="Mô tả" name="description">
+                            <field name="th_reason" attrs="{'readonly':[('th_request_status','not in',('new', 'pending'))]}"/>
+                        </page>
+                        <page string="Người phê duyệt" name="approvers">
+                            <field name="th_approver_ids" mode="tree,kanban" readonly="1">
+                                <tree editable="bottom" decoration-success="th_status=='approved'" decoration-warning="th_status in ['pending', 'waiting']" decoration-danger="th_status=='refused'" no_open="1">
+                                    <field name="th_existing_request_user_ids" invisible="1"/>
+                                    <field name="th_can_edit" invisible="1"/>
+                                    <field name="th_user_id" string="Người phê duyệt" attrs="{'readonly':['|', ('th_can_edit', '=', False), ('th_status','!=','new')]}" force_save="1" />
+                                    <field name="th_required" attrs="{'readonly': [('th_can_edit', '=', False)]}" force_save="1"/>
+                                    <field name="th_status"/>
+                                    <field name="company_id" invisible="1"/>
+                                </tree>
+                                <kanban class="o_kanban_mobile">
+                                    <field name="company_id" invisible="1"/>
+                                    <field name="th_user_id"/>
+                                    <field name="th_status"/>
+                                    <templates>
+                                        <t t-name="kanban-box">
+                                            <div class="oe_kanban_card oe_kanban_global_click">
+                                                <div class="o_kanban_content">
+                                                    <t t-esc="record.th_user_id.value"/>
+                                                    <t t-if="record.th_status.raw_value">
+                                                        <t t-set="classname" t-value="{'approved': 'text-bg-success', 'pending': 'text-bg-warning', 'refused': 'text-bg-danger'}[record.th_status.raw_value] || 'text-bg-light'"/>
+                                                        <span t-esc="record.th_status.raw_value" t-attf-class="float-end rounded-pill {{ classname }}"/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                                <form>
+                                    <group>
+                                        <field name="company_id" invisible="1"/>
+                                        <field name="th_existing_request_user_ids" invisible="1"/>
+                                        <field name="th_user_id"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="o_attachment_preview"/>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="th_custom_approval_request_kanban" model="ir.ui.view">
+        <field name="name">th.custom.approval.request.view.kanban</field>
+        <field name="model">th.custom.approval.request</field>
+        <field name="arch" type="xml">
+            <kanban create="false" class="o_modules_kanban" default_group_by="th_request_status" default_order="create_date desc" 
+            group_create="false" group_edit="false" group_delete="false" sample="1">
+                <field name="th_request_owner_id"/>
+                <field name="th_request_status"/>
+                <field name="th_user_status"/>
+                <field name="name"/>
+                <field name="activity_ids"/>
+                <field name="th_category_id" readonly="1"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click container">
+                            <div class="o_dropdown_kanban dropdown" t-if="!selection_mode">
+                                <a class="dropdown-toggle o-no-caret btn" role="button" data-bs-toggle="dropdown" href="#" aria-label="Dropdown menu" title="Dropdown menu">
+                                    <span class="fa fa-ellipsis-v"/>
+                                </a>
+                                <div class="dropdown-menu" role="menu">
+                                    <a t-if="widget.editable" role="menuitem" type="edit" class="dropdown-item">Sửa yêu cầu</a>
+                                    <a t-if="widget.deletable" role="menuitem" type="delete" class="dropdown-item">Xóa</a>
+                                    <a name="action_approve" type="object" attrs="{'invisible':[('th_user_status','!=','pending')]}"
+                                        role="menuitem" class="dropdown-item">Phê duyệt</a>
+                                    <a name="action_refuse" type="object" attrs="{'invisible':[('th_user_status','!=','pending')]}"
+                                        role="menuitem" class="dropdown-item">Từ chối</a>
+                                    <a name="action_withdraw" type="object" attrs="{'invisible':['|',('th_request_status','=','new'),('th_user_status','in',['waiting', 'pending','cancel'])]}"
+                                        role="menuitem" class="dropdown-item">Rút lại</a>
+                                </div>
+                            </div>
+                            <div class="oe_kanban_content">
+                                <t t-if="record.th_user_status.raw_value == 'pending'">
+                                    <span class="badge rounded-pill float-end text-bg-warning mt4 mr16"><t t-esc="record.th_user_status.value"/></span>
+                                </t>
+                                <t t-if="record.th_user_status.raw_value == 'approved'">
+                                    <span class="badge rounded-pill float-end text-bg-success mt4 mr16"><t t-esc="record.th_user_status.value"/></span>
+                                </t>
+                                <t t-if="record.th_user_status.raw_value == 'refused'">
+                                    <span class="badge rounded-pill float-end text-bg-danger mt4 mr16"><t t-esc="record.th_user_status.value"/></span>
+                                </t>
+                                <div>
+                                    <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                </div>
+                                <div class="text-muted o_kanban_record_subtitle">
+                                    <field name="th_category_id"/>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="activity_ids" widget="kanban_activity"/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="th_request_owner_id" widget="many2one_avatar_user" options="{'no_open': True}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- MenuItem -->
+    <menuitem
+        id="menu_th_custom_approvals_root"
+        name="Phê duyệt"
+        web_icon="th_custom_approvals,static/description/icon.svg"
+        action="th_custom_approval_category_action_new"
+        sequence="255"/>
+
+    <menuitem
+        id="menu_th_custom_approvals_my"
+        parent="menu_th_custom_approvals_root"
+        name="Phê duyệt của tôi"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_th_custom_approval_new"
+        parent="menu_th_custom_approvals_my"
+        name="Yêu cầu Mới"
+        action="th_custom_approval_category_action_new"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_th_custom_approval_request"
+        parent="menu_th_custom_approvals_my"
+        name="Các Yêu cầu của tôi"
+        action="th_custom_approval_request_action"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_th_custom_approvals_manager"
+        parent="menu_th_custom_approvals_root"
+        name="Quản lý"
+        sequence="20"
+        groups="th_group_approval_manager_user"
+        />
+
+    <menuitem
+        id="menu_th_custom_approval_request_to_review"
+        parent="menu_th_custom_approvals_manager"
+        name="Phê duyệt cần Xem xét"
+        action="th_custom_approval_request_action_to_review"
+        groups="th_group_approval_manager_user"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_th_custom_approval_request_all_manager"
+        parent="menu_th_custom_approvals_manager"
+        name="Tất cả Phê duyệt"
+        action="th_custom_approval_request_action_all"
+        groups="th_group_approval_manager_user"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_th_custom_approvals_config"
+        parent="menu_th_custom_approvals_root"
+        name="Cấu hình"
+        groups="group_th_custom_approval_manager"
+        sequence="40"/>
+
+    <menuitem
+        id="menu_th_custom_approval_category"
+        parent="menu_th_custom_approvals_config"
+        name="Loại phê duyệt"
+        action="th_custom_approval_category_action"
+        groups="group_th_custom_approval_manager"
+        sequence="10"/>
+
+    <menuitem
+        id="th_approval_sector_ce_menu"
+        parent="menu_th_custom_approvals_config"
+        name="Lĩnh vực phê duyệt"
+        action="th_approval_sector_ce_act_window"
+        groups="group_th_custom_approval_manager"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_th_custom_approval_product"
+        parent="menu_th_custom_approvals_config"
+        name="Sản phẩm"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_th_custom_approval_product_template"
+        parent="menu_th_custom_approval_product"
+        name="Sản phẩm"
+        action="product.product_template_action"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_th_custom_approval_product_variant"
+        parent="menu_th_custom_approval_product"
+        name="Biến thể sản phẩm"
+        action="product.product_normal_action"
+        groups="product.group_product_variant"
+        sequence="20"/>
+
+    <!-- Action hiển thị danh sách phiếu phê duyệt hệ thống IT dạng danh sách đầu tiên -->
+    <record id="th_approval_request_it_system_action" model="ir.actions.act_window">
+        <field name="name">Phê duyệt hệ thống IT</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.custom.approval.request</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('th_category_id.th_approval_type', '=', 'it_system')]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Không có phiếu phê duyệt hệ thống IT nào.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu con dưới menu Quản lý, chỉ hiển thị cho nhóm Quản lý -->
+    <menuitem id="th_approval_request_it_system_menuitem"
+              name="Phê duyệt hệ thống IT"
+              parent="menu_th_custom_approvals_manager"
+              action="th_approval_request_it_system_action"
+              groups="th_group_approval_manager_user"
+              sequence="30"/>
+
+    <record id="th_base_group_user_all_request_approval_ce_action" model="ir.actions.act_window">
+        <field name="name">Tất cả phê duyệt</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">th.custom.approval.request</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="domain">[('th_approver_ids.th_user_id.id','=', uid), ('th_request_status', 'in', ['pending','approved','refused','completed','cancel'])]</field>
+    </record>
+
+    <menuitem id="th_base_group_user_all_request_approval_ce_menuitem"
+              name="Tất cả phê duyệt"
+              parent="menu_th_custom_approvals_my"
+              action="th_base_group_user_all_request_approval_ce_action"
+              sequence="30"/>
+</odoo>
