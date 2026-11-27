@@ -10,7 +10,7 @@ on:
         required: true
         type: string
       target_instance:
-        description: "2. Chọn Instance đích"
+        description: "2. Chọn Instance đích (có thể thêm/bớt danh sách sam* trong deploy.yml)"
         required: true
         type: choice
         options:
@@ -94,6 +94,13 @@ jobs:
           echo "Thời gian: $(date '+%Y-%m-%d %H:%M:%S')"
           echo "=========================================================="
 
+          # 0. Kiểm tra cấu hình addons_path trên server đã trỏ tới addons-th & addons-others chưa (Hướng A)
+          if ! grep -q "addons-th" "$CONF_FILE" || ! grep -q "addons-others" "$CONF_FILE"; then
+            echo "::error::$CONF_FILE chưa cấu hình addons_path tới addons-th và addons-others!"
+            echo "Hãy cập nhật addons_path trong $CONF_FILE thêm: ${ADDONS_DIR}/addons-th,${ADDONS_DIR}/addons-others"
+            exit 1
+          fi
+
           # 1. Dừng instance và chờ nhả port
           echo "-> [1/6] Dừng dịch vụ sam@$INSTANCE..."
           sudo systemctl stop "sam@$INSTANCE"
@@ -137,11 +144,12 @@ jobs:
             exit 1
           }
 
-          # 3. Đồng bộ code mới vào addons
-          echo "-> [3/6] Đồng bộ mã nguồn Odoo mới vào $ADDONS_DIR..."
-          sudo rm -rf "$ADDONS_DIR"
+          # 3. Đồng bộ đúng 2 thư mục addons-th và addons-others vào $ADDONS_DIR (Hướng A)
+          echo "-> [3/6] Đồng bộ addons-th & addons-others vào $ADDONS_DIR..."
+          sudo rm -rf "$ADDONS_DIR/addons-th" "$ADDONS_DIR/addons-others"
           sudo mkdir -p "$ADDONS_DIR"
-          sudo cp -r "$GITHUB_WORKSPACE"/* "$ADDONS_DIR/"
+          sudo cp -r "$GITHUB_WORKSPACE/addons-th" "$ADDONS_DIR/"
+          sudo cp -r "$GITHUB_WORKSPACE/addons-others" "$ADDONS_DIR/"
           sudo chown -R sam:odoo-team "$ADDONS_DIR"
           sudo chmod -R 775 "$ADDONS_DIR"
 

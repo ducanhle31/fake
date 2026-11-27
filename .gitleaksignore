@@ -1,0 +1,8 @@
+# ==============================================================================
+# .gitleaksignore — Sổ miễn trừ Báo nhầm (False Positive) theo Luật L8 ITC
+# Quy định:
+#   - Bí mật thật: KHÔNG ngoại lệ (xoay khóa ngay trong ngày, lọc lịch sử Git).
+#   - Báo nhầm (False Positive): Cần Dev Lead + Người giữ luật xác nhận,
+#     ghi rõ fingerprint và lý do bên dưới.
+# ==============================================================================
+

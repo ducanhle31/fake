@@ -150,7 +150,7 @@ def check_l3_new_modules(added_files):
     errors = []
     for p in added_files:
         if os.path.basename(p) in ("__manifest__.py", "__openerp__.py"):
-            if p.startswith(("vendor/", "odoo/vendor/", "shared/")):
+            if p.startswith(("vendor/", "odoo/vendor/", "shared/", "addons-others/")):
                 continue
             mod = os.path.basename(os.path.dirname(p))
             if mod and not RE_MODULE_TH.match(mod):
@@ -165,7 +165,7 @@ def check_l5_and_depends(cwd, base_ref, all_files, changed_files):
     ]
     touched_manifests = set()
     for mp in manifests:
-        if mp.startswith(("vendor/", "odoo/vendor/", "shared/")):
+        if mp.startswith(("vendor/", "odoo/vendor/", "shared/", "addons-others/")):
             continue
         mod_dir = os.path.dirname(mp)
         prefix = mod_dir + "/" if mod_dir else ""
