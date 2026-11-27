@@ -1,43 +1,51 @@
-name: Odoo 16 CI Pipeline
+name: ITC Odoo 16 CI Gate (2-Level)
 
 on:
-  push:
-    branches:
-      - main
-      - master
-      - production
-      - dev
-      - "feature/**"
-      - "fix/**"
   pull_request:
     branches:
       - main
-      - master
-      - production
-      - dev
+      - "project/*"
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       modules:
-        description: "Danh sách module chỉ định (cách nhau bởi dấu phẩy, để trống để tự động detect Affected Graph)"
+        description: "Danh sách module chỉ định (cách nhau bởi dấu phẩy, để trống để tự detect)"
         required: false
         default: ""
+      run_level2:
+        description: "Chạy CI Mức 2 (Cài/Nâng cấp DB sạch + Unit Tests)?"
+        type: boolean
+        default: true
       run_unit_tests:
-        description: "Chạy Job 3 (Unit Tests)?"
+        description: "Chạy Unit Tests (trong Mức 2)?"
         type: boolean
         default: true
 
-# Các bước dùng chung
+# Tách quyền Token CI: chỉ cấp quyền đọc mã nguồn cho pipeline kiểm tra
+permissions:
+  contents: read
+
+# Hủy lượt chạy cũ nếu cùng 1 PR đẩy commit mới liên tiếp
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   PYTHON_VERSION: "3.10"
-  ODOO_CONF: .github/odoo.conf
+  ODOO_CONF: .github/odoo.ci.conf.template
   ODOO_DB: ci_test_db
+  # Đặt "true" trong 1 tuần đầu chạy cảnh báo để Dev làm quen, sau đó chuyển "false" để khóa cứng
+  WARN_ONLY: "false"
 
 jobs:
-  # ─────────────────────────────────────────────────────────────
-  # JOB 1: Lint & Affected Modules Resolution
-  # ─────────────────────────────────────────────────────────────
-  lint-and-detect:
-    name: 🔍 Lint & Affected Graph Resolver
+  # ───────────────────────────────────────────────────────────────────────────
+  # MỨC 1 (BẮT BUỘC MỌI PR — Mục tiêu < 5 phút):
+  # Quét bí mật (Gitleaks), Luật ITC (L3-L8), Cú pháp Python/XML/CSV, Ruff, SCA
+  # ───────────────────────────────────────────────────────────────────────────
+  ci-level1-gate:
+    name: "Mức 1: An toàn, Luật ITC & Build tĩnh"
     runs-on: ubuntu-latest
     outputs:
       modules: ${{ steps.detect.outputs.modules }}
@@ -49,33 +57,54 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: "L8 - Quét bí mật (Gitleaks)"
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: "pip"
           cache-dependency-path: .github/requirements.txt
 
-      - name: Validate __manifest__.py Files
-        run: python .github/scripts/check_manifests.py
-
-      - name: Install & Run Ruff
+      - name: "L3-L8 & Cú pháp tĩnh Odoo (Python / XML / CSV quyền / Enterprise depends)"
         run: |
-          pip install ruff
+          python .github/scripts/check_manifests.py
+          python .github/scripts/check_itc_rules.py
+
+      - name: "Ruff Lint (Chặn lỗi nghiêm trọng, Cảnh báo lỗi nhẹ)"
+        run: |
+          pip install -q ruff
+          # Chặn gộp với lỗi cú pháp/tên chưa khai báo
+          ruff check . --select=E9,F63,F7,F82
+          # Cảnh báo các lỗi style nhẹ (không chặn gộp)
           ruff check . --select=E,F,W --ignore=E501,E402,F401,F841 --exit-zero
 
-      - name: Resolve Affected Modules & Test Matrix
+      - name: "SCA - Quét lỗ hổng thư viện Python (pip-audit)"
+        continue-on-error: true
+        run: |
+          pip install -q pip-audit
+          pip-audit -r .github/requirements.txt --desc off || echo "::warning::Phát hiện lỗ hổng thư viện Python trong .github/requirements.txt — kiểm tra và lập kế hoạch vá."
+
+      - name: "Phân tích Affected Modules & Test Matrix"
         id: detect
         env:
           MANUAL_MODULES: ${{ github.event.inputs.modules }}
         run: |
           python .github/scripts/get_changed_modules.py --github-output
 
-  # ─────────────────────────────────────────────────────────────
-  # JOB 2: Odoo Module Install & Update (Affected modules)
-  # ─────────────────────────────────────────────────────────────
-  odoo-module-check:
-    name: ⚙️ Module Install & Update Check
-    needs: lint-and-detect
+  # ───────────────────────────────────────────────────────────────────────────
+  # MỨC 2A (CHUYÊN SÂU ODOO — Chạy khi PR vào main, push main hoặc manual):
+  # Cài đặt (-i) & Nâng cấp (-u) module bị ảnh hưởng trên DB Odoo sạch
+  # ───────────────────────────────────────────────────────────────────────────
+  ci-level2-odoo-install:
+    name: "Mức 2: Cài & Nâng cấp DB Odoo sạch"
+    needs: ci-level1-gate
+    if: >-
+      (github.event_name == 'pull_request' && github.base_ref == 'main') ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.run_level2 != 'false')
     runs-on: ubuntu-latest
 
     services:
@@ -119,15 +148,15 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq sassc postgresql-client
-          pip install --upgrade pip
-          pip install -r .github/requirements.txt
+          pip install -q --upgrade pip
+          pip install -q -r .github/requirements.txt
 
       - name: Install Affected Modules (-i)
         env:
           PGHOST: 127.0.0.1
           PGUSER: odoo
           PGPASSWORD: odoo
-          MODULES: ${{ needs.lint-and-detect.outputs.modules }}
+          MODULES: ${{ needs.ci-level1-gate.outputs.modules }}
         run: |
           echo "Installing affected modules: $MODULES"
           PYTHONPATH=./odoo-core python ./odoo-core/odoo-bin \
@@ -140,7 +169,7 @@ jobs:
           PGHOST: 127.0.0.1
           PGUSER: odoo
           PGPASSWORD: odoo
-          MODULES: ${{ needs.lint-and-detect.outputs.modules }}
+          MODULES: ${{ needs.ci-level1-gate.outputs.modules }}
         run: |
           echo "Updating affected modules: $MODULES"
           PYTHONPATH=./odoo-core python ./odoo-core/odoo-bin \
@@ -148,18 +177,20 @@ jobs:
             -u "$MODULES" \
             --stop-after-init --without-demo=all
 
-  # ─────────────────────────────────────────────────────────────
-  # JOB 3: Dynamic Unit Tests (Chỉ chạy các module bị affect & có tests)
-  # ─────────────────────────────────────────────────────────────
-  module-unit-tests:
-    name: "🧪 ${{ matrix.module }}"
-    needs: [lint-and-detect, odoo-module-check]
-    if: needs.lint-and-detect.outputs.has_tests == 'true' && (github.event_name != 'workflow_dispatch' || github.event.inputs.run_unit_tests != 'false')
+  # ───────────────────────────────────────────────────────────────────────────
+  # MỨC 2B (UNIT TESTS ĐỘNG — Chạy song song cho module bị affect có tests/)
+  # ───────────────────────────────────────────────────────────────────────────
+  ci-level2-unit-tests:
+    name: "Mức 2 Test: ${{ matrix.module }}"
+    needs: [ci-level1-gate, ci-level2-odoo-install]
+    if: >-
+      needs.ci-level1-gate.outputs.has_tests == 'true' &&
+      (github.event_name != 'workflow_dispatch' || github.event.inputs.run_unit_tests != 'false')
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
-      matrix: ${{ fromJson(needs.lint-and-detect.outputs.test_matrix) }}
+      matrix: ${{ fromJson(needs.ci-level1-gate.outputs.test_matrix) }}
 
     services:
       postgres:
@@ -202,8 +233,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq sassc postgresql-client
-          pip install --upgrade pip
-          pip install -r .github/requirements.txt
+          pip install -q --upgrade pip
+          pip install -q -r .github/requirements.txt
 
       - name: Install ${{ matrix.module }} (-i)
         env:
@@ -231,19 +262,49 @@ jobs:
             --log-level=test 2>&1 | tee test_output.log
 
           TEST_COUNT=$(grep -oP "\d+ failed, \d+ error\(s\) of \K\d+" test_output.log | tail -1 || echo "0")
-          echo "📊 Tests ran: $TEST_COUNT"
+          echo "Tests ran: $TEST_COUNT"
 
           if [ "$TEST_COUNT" = "0" ]; then
-            echo "⚠️ No tests ran! Check ${{ matrix.module }}/tests/__init__.py"
+            echo "::error::No tests ran! Check ${{ matrix.module }}/tests/__init__.py"
             exit 1
           fi
 
           if grep -qE " (FAIL|ERROR): " test_output.log; then
-            echo "❌ FAILED tests in ${{ matrix.module }}:"
+            echo "::error::FAILED tests in ${{ matrix.module }}:"
             grep -E " (FAIL|ERROR): " test_output.log
             exit 1
           fi
 
-          echo "✅ All ${{ matrix.module }} tests PASSED! ($TEST_COUNT tests)"
+          echo "All ${{ matrix.module }} tests PASSED ($TEST_COUNT tests)"
 
+  # ───────────────────────────────────────────────────────────────────────────
+  # JOB TỔNG HỢP CHO RULESET (Chỉ cần chọn 1 check này làm Required Status Check)
+  # ───────────────────────────────────────────────────────────────────────────
+  ci-gate-summary:
+    name: "CI Gate Summary"
+    needs: [ci-level1-gate, ci-level2-odoo-install, ci-level2-unit-tests]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Tổng hợp kết quả CI Gate"
+        run: |
+          L1="${{ needs.ci-level1-gate.result }}"
+          L2="${{ needs.ci-level2-odoo-install.result }}"
+          UT="${{ needs.ci-level2-unit-tests.result }}"
+          echo "Level 1 (Fast Gate):  $L1"
+          echo "Level 2 (DB Clean):   $L2"
+          echo "Level 2 (Unit Tests): $UT"
 
+          if [ "$L1" != "success" ]; then
+            echo "::error::CI Mức 1 không đạt -> Chặn gộp!"
+            exit 1
+          fi
+          if [ "$L2" != "success" ] && [ "$L2" != "skipped" ]; then
+            echo "::error::CI Mức 2 (Install/Upgrade DB sạch) không đạt -> Chặn gộp!"
+            exit 1
+          fi
+          if [ "$UT" != "success" ] && [ "$UT" != "skipped" ]; then
+            echo "::error::CI Mức 2 (Unit Tests) không đạt -> Chặn gộp!"
+            exit 1
+          fi
+          echo "CI Gate Summary PASSED!"

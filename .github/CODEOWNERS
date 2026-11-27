@@ -1,0 +1,15 @@
+# ==============================================================================
+# CODEOWNERS — Quy định Người gác cổng (ITC)
+# Thay @ducanhle31 bằng team GitHub Org (VD: @itc-org/release, @itc-org/nen-odoo)
+# khi chuyển repo vào GitHub Organization.
+# ==============================================================================
+
+# Mặc định toàn bộ repo: Dev Lead / Người gác cổng duyệt PR vào main
+*                       @ducanhle31
+
+# Quy trình CI/CD & cấu hình repo: Release Lead + Người giữ luật duyệt
+/.github/               @ducanhle31
+
+# Mã dùng chung nền (L6): Nhóm nen-odoo duyệt khi nâng SHARED_VERSION
+/shared/                @ducanhle31
+

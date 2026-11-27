@@ -1,16 +1,16 @@
-name: Deploy Odoo by Tag
+name: Deploy Odoo by Tag (ITC Controlled CD)
 
-run-name: "🚀 [${{ inputs.target_instance }}] Tag: ${{ inputs.release_tag }}${{ inputs.modules_to_update != '' && format(' | Cập nhật(-u): {0}', inputs.modules_to_update) || '' }}${{ inputs.modules_to_install != '' && format(' | Cài mới(-i): {0}', inputs.modules_to_install) || '' }}"
+run-name: "Deploy [${{ inputs.target_instance }}] Tag: ${{ inputs.release_tag }}${{ inputs.modules_to_update != '' && format(' | -u: {0}', inputs.modules_to_update) || '' }}${{ inputs.modules_to_install != '' && format(' | -i: {0}', inputs.modules_to_install) || '' }}"
 
 on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: '1. Nhập Tag release cần deploy'
+        description: "1. Tag phát hành chuẩn ITC (VD: v2026.11.27-d, v2026.11.27-u, v2026.11.27)"
         required: true
         type: string
       target_instance:
-        description: '2. Chọn Instance đích'
+        description: "2. Chọn Instance đích"
         required: true
         type: choice
         options:
@@ -19,35 +19,79 @@ on:
           - sam3
           - sam4
       modules_to_update:
-        description: '3. Danh sách module Cập nhật (-u)'
+        description: "3. Danh sách module Cập nhật (-u, cách nhau dấu phẩy)"
         required: false
         type: string
       modules_to_install:
-        description: '4. Danh sách module Cài mới (-i nếu có)'
+        description: "4. Danh sách module Cài mới (-i, cách nhau dấu phẩy)"
         required: false
         type: string
 
+# Tách quyền Token: bước deploy chỉ đọc mã theo Tag
+permissions:
+  contents: read
+
+# Khóa đồng thời theo từng Instance để tránh 2 lệnh deploy đè nhau
+concurrency:
+  group: deploy-${{ inputs.target_instance }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
-    name: Triển khai Odoo trên Server
+    name: Triển khai Odoo trên Server (${{ inputs.target_instance }})
     runs-on: self-hosted
     steps:
-      - name: 1. Tự động Checkout code theo Tag
-        uses: actions/checkout@v3
-        with:
-          ref: ${{ github.event.inputs.release_tag }}
-
-      - name: 2. Triển khai Odoo kèm Cơ chế Tự động Rollback
+      - name: 1. Kiểm tra định dạng Tag & Tham số đầu vào (L4)
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          MOD_UPDATE: ${{ inputs.modules_to_update }}
+          MOD_INSTALL: ${{ inputs.modules_to_install }}
         run: |
-          INSTANCE="${{ github.event.inputs.target_instance }}"
+          if ! [[ "$RELEASE_TAG" =~ ^v([0-9]{4}\.[0-9]{2}\.[0-9]{2}|[0-9]+\.[0-9]+\.[0-9]+)(-[dusp])?(\.[0-9]+)?$ ]]; then
+            echo "::error::Tag '$RELEASE_TAG' sai chuẩn ITC (VD: v2026.11.27-d, v2026.11.27-u, v2026.11.27-s, v2026.11.27)."
+            exit 1
+          fi
+          if [ -n "$MOD_UPDATE" ] && ! [[ "$MOD_UPDATE" =~ ^[a-zA-Z0-9_,]+$ ]]; then
+            echo "::error::Danh sách modules_to_update chứa ký tự không hợp lệ: $MOD_UPDATE"
+            exit 1
+          fi
+          if [ -n "$MOD_INSTALL" ] && ! [[ "$MOD_INSTALL" =~ ^[a-zA-Z0-9_,]+$ ]]; then
+            echo "::error::Danh sách modules_to_install chứa ký tự không hợp lệ: $MOD_INSTALL"
+            exit 1
+          fi
+          echo "Tag & tham số hợp lệ: $RELEASE_TAG"
+
+      - name: 2. Checkout đúng Tag phát hành
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag }}
+
+      - name: 3. Ghi nhận & Đối chiếu mã Commit SHA
+        run: |
+          COMMIT_SHA=$(git rev-parse HEAD)
+          echo "=========================================================="
+          echo "Tag triển khai : ${{ inputs.release_tag }}"
+          echo "Commit SHA     : $COMMIT_SHA"
+          echo "Instance đích  : ${{ inputs.target_instance }}"
+          echo "Người kích hoạt: ${{ github.actor }}"
+          echo "=========================================================="
+
+      - name: 4. Triển khai Odoo kèm Backup & Tự động Rollback
+        env:
+          INSTANCE: ${{ inputs.target_instance }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          MOD_UPDATE: ${{ inputs.modules_to_update }}
+          MOD_INSTALL: ${{ inputs.modules_to_install }}
+        run: |
+          set -euo pipefail
           CONF_FILE="/etc/sam/${INSTANCE}.conf"
           ADDONS_DIR="/opt/sam/instances/${INSTANCE}/addons"
           LOG_FILE="/var/log/sam/${INSTANCE}/sam.log"
           HTTP_PORT=$(grep -E '^http_port' "$CONF_FILE" | awk -F '=' '{print $2}' | tr -d ' ')
 
           echo "=========================================================="
-          echo "🚀 [BẮT ĐẦU DEPLOY] Instance: $INSTANCE | Tag: ${{ github.event.inputs.release_tag }}"
-          echo "⏰ Thời gian: $(date '+%Y-%m-%d %H:%M:%S')"
+          echo "[BẮT ĐẦU DEPLOY] Instance: $INSTANCE | Tag: $RELEASE_TAG"
+          echo "Thời gian: $(date '+%Y-%m-%d %H:%M:%S')"
           echo "=========================================================="
 
           # 1. Dừng instance và chờ nhả port
@@ -61,47 +105,35 @@ jobs:
             sleep 1
           done
 
-          # 2. Backup database & filestore
+          # 2. Backup database & filestore (Bắt buộc theo quy tắc Rollback ITC)
           echo "-> [2/6] Backup an toàn dữ liệu cho $INSTANCE..."
           (cd /opt/sam/scripts && bash backup.sh "$INSTANCE")
-          # Lấy chính xác thư mục backup vừa tạo
           BACKUP_DIR=$(ls -td /backup/${INSTANCE}/* | head -n 1)
           echo "-> Bản backup dự phòng an toàn: $BACKUP_DIR"
 
-          # HÀM TỰ ĐỘNG ROLLBACK NẾU GẶP BẤT KỲ LỖI NÀO
           rollback() {
             echo "=========================================================="
-            echo "🚨 PHÁT HIỆN LỖI! ĐANG KÍCH HOẠT TỰ ĐỘNG ROLLBACK VỀ BẢN CŨ..."
+            echo "PHÁT HIỆN LỖI! KÍCH HOẠT TỰ ĐỘNG ROLLBACK VỀ BẢN CŨ..."
             echo "=========================================================="
-            
-            # Khôi phục Code cũ
             if [ -f "$BACKUP_DIR/addons.tgz" ]; then
-              echo "-> [Rollback 1/3] Khôi phục lại toàn bộ code cũ..."
+              echo "-> [Rollback 1/3] Khôi phục code cũ..."
               sudo rm -rf "$ADDONS_DIR"
               sudo mkdir -p "$ADDONS_DIR"
               sudo tar -xzf "$BACKUP_DIR/addons.tgz" -C "$ADDONS_DIR/"
               sudo chown -R sam:odoo-team "$ADDONS_DIR"
               sudo chmod -R 775 "$ADDONS_DIR"
             fi
-
-            # Khôi phục Database cũ
             if [ -f "$BACKUP_DIR/db.dump" ]; then
-              echo "-> [Rollback 2/3] Khôi phục lại Database cũ..."
+              echo "-> [Rollback 2/3] Khôi phục Database cũ..."
               sudo -u postgres psql -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='$INSTANCE' AND pid <> pg_backend_pid();" > /dev/null 2>&1 || true
               sudo -u postgres dropdb "$INSTANCE" || true
               sudo -u postgres createdb -O "$INSTANCE" -E UTF8 "$INSTANCE"
               sudo -u postgres pg_restore -d "$INSTANCE" --no-owner --no-privileges "$BACKUP_DIR/db.dump" > /dev/null 2>&1 || true
             fi
-
-            # Bật lại dịch vụ ngay lập tức để không gián đoạn
             echo "-> [Rollback 3/3] Khởi động lại dịch vụ sam@$INSTANCE..."
             sudo systemctl start "sam@$INSTANCE"
             sleep 3
-
-            echo "=========================================================="
-            echo "⚠️ HỆ THỐNG ĐÃ ĐƯỢC PHỤC HỒI VỀ BẢN CŨ AN TOÀN 100%!"
-            echo "Dịch vụ đã online trở lại, không gây gián đoạn người dùng."
-            echo "=========================================================="
+            echo "HỆ THỐNG ĐÃ ĐƯỢC PHỤC HỒI VỀ BẢN CŨ AN TOÀN!"
             exit 1
           }
 
@@ -113,20 +145,24 @@ jobs:
           sudo chown -R sam:odoo-team "$ADDONS_DIR"
           sudo chmod -R 775 "$ADDONS_DIR"
 
-          # 4. Nâng cấp Database Odoo (Nếu lỗi gọi ngay rollback)
+          # 4. Nâng cấp Database Odoo
           echo "-> [4/6] Chạy cập nhật database Odoo..."
-          UPGRADE_ARGS=""
-          [ -n "${{ github.event.inputs.modules_to_update }}" ] && UPGRADE_ARGS="$UPGRADE_ARGS -u ${{ github.event.inputs.modules_to_update }}"
-          [ -n "${{ github.event.inputs.modules_to_install }}" ] && UPGRADE_ARGS="$UPGRADE_ARGS -i ${{ github.event.inputs.modules_to_install }}"
+          UPGRADE_ARGS=()
+          [ -n "$MOD_UPDATE" ] && UPGRADE_ARGS+=(-u "$MOD_UPDATE")
+          [ -n "$MOD_INSTALL" ] && UPGRADE_ARGS+=(-i "$MOD_INSTALL")
 
-          if ! sudo -u sam /opt/sam/venv/16.0/bin/python3 /opt/sam/base/16.0/odoo-bin \
-            -c "$CONF_FILE" \
-            -d "$INSTANCE" \
-            $UPGRADE_ARGS \
-            --stop-after-init \
-            --logfile=; then
-              echo "❌ Lỗi trong quá trình cập nhật Odoo!"
-              rollback
+          if [ ${#UPGRADE_ARGS[@]} -gt 0 ]; then
+            if ! sudo -u sam /opt/sam/venv/16.0/bin/python3 /opt/sam/base/16.0/odoo-bin \
+              -c "$CONF_FILE" \
+              -d "$INSTANCE" \
+              "${UPGRADE_ARGS[@]}" \
+              --stop-after-init \
+              --logfile=; then
+                echo "Lỗi trong quá trình cập nhật Odoo!"
+                rollback
+            fi
+          else
+            echo "   Không có module -u / -i cần nâng cấp DB."
           fi
 
           # 5. Khởi động lại dịch vụ
@@ -134,21 +170,16 @@ jobs:
           sudo systemctl start "sam@$INSTANCE"
           sleep 4
 
-          # 6. In Log và Kiểm tra mã HTTP /web
-          echo "=========================================================="
-          echo "📋 30 DÒNG LOG ODOO MỚI NHẤT TRÊN SERVER:"
-          echo "=========================================================="
+          # 6. Kiểm tra log và HTTP /web
+          echo "-> [6/6] 30 dòng log mới nhất:"
           tail -n 30 "$LOG_FILE" || true
-          echo "=========================================================="
 
           HTTP_CODE=$(curl -s -L -o /dev/null -w "%{http_code}" "http://127.0.0.1:${HTTP_PORT}/web" || true)
-          echo "-> Mã phản hồi HTTP khi vào /web: $HTTP_CODE"
+          echo "-> Mã phản hồi HTTP /web: $HTTP_CODE"
 
           if [ "$HTTP_CODE" = "200" ]; then
-            echo "=========================================================="
-            echo " 🎉 DEPLOY THÀNH CÔNG RỰC RỠ! (HTTP 200 - Web sẵn sàng sử dụng)"
-            echo "=========================================================="
+            echo "DEPLOY THÀNH CÔNG! (HTTP 200 | Tag: $RELEASE_TAG)"
           else
-            echo "❌ Trang web trả về mã $HTTP_CODE, không thể truy cập bình thường!"
+            echo "Trang web trả về mã $HTTP_CODE!"
             rollback
           fi

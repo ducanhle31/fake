@@ -1,5 +1,42 @@
-
+# Python & Odoo
 *.pyc
+__pycache__/
+*.pyo
+*.pyd
+.venv/
+venv/
+filestore/
+
+# IDE & OS
 .DS_Store
+Thumbs.db
 *.iml
-.idea/workspace.xml
+.idea/
+.vscode/
+
+# L8: Cấm commit bí mật & file cấu hình nhạy cảm (chỉ giữ file *.example / *.template)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+odoo.conf
+*.conf
+!*.conf.example
+!*.conf.sample
+!*.conf.template
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# L7: Chặn file rác / dump dung lượng lớn
+*.sql
+*.dump
+*.bak
+node_modules/
+test_output.log
+odoo-core/
