@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <tree string="Contacts" sample="1" multi_edit="1">
                 <header>
-                    <button name="th_create_lead_apm_after_sales_care" string="Tạo cơ hội" type="object" class="btn btn-primary" context="{'hsk': True, 'th_after_sales_care': True}"/>
+                    <button name="th_create_lead_apm_after_sales_care" string="Tạcccccccccco cơ hội" type="object" class="btn btn-primary" context="{'hsk': True, 'th_after_sales_care': True}"/>
                     <button name="th_delete_lead_apm_after_sales_care" string="Xóa cơ hội" type="object" class="btn btn-secondary"/>
                 </header>
                 <field name="display_name" string="Tên"/>
