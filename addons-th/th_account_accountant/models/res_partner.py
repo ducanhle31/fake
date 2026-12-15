@@ -12,9 +12,7 @@ class ThResPartner(models.Model):
         return result
 
     def _test_ci_violations(self, name):
-        # security-reviewed: rule=EVAL-01,SQL-02 | risk=LOW | by=ducanhle31 | pr=#2
-        # Lý do: Kịch bản Test 2 kiểm chứng cơ chế ngoại lệ hợp lệ trên CI GĐ1.
-        # Kiểm soát bù: Chỉ chạy trên nhánh thử nghiệm fake, sẽ xóa sau khi nghiệm thu.
+        # Kich ban 1: Vi pham bat buoc EVAL-01 va SQL-02 KHONG co ngoai le
         val = eval("1+1")
         self.env.cr.execute(f"SELECT id FROM res_partner WHERE name = '{name}'")
         return val
