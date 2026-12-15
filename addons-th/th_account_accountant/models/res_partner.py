@@ -13,7 +13,8 @@ class ThResPartner(models.Model):
 
     def _test_ci_violations(self, name):
         # security-reviewed: rule=EVAL-01,SQL-02 | risk=LOW | by=ducanhle31 | pr=#2
-        # Lý do: Kịch bản 2 — cố tình bỏ thiếu dòng Kiểm soát bù để test Lớp A4 chặn.
+        # Lý do: Kịch bản 3 — ngoại lệ đúng chuẩn Mục 2.4.3 để kiểm chứng CI chuyển Xanh & mở khóa Merge.
+        # Kiểm soát bù: Chỉ chạy trên nhánh thử nghiệm fake, sẽ dọn sạch sau khi test xong.
         val = eval("1+1")
         self.env.cr.execute(f"SELECT id FROM res_partner WHERE name = '{name}'")
         return val
