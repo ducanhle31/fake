@@ -7,7 +7,7 @@ on:
     branches: ['project/**', 'develop', 'main']          # Mốc 2 & 3: Cổng chặn
 
 concurrency:
-  group: ci-static-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ci-static-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 permissions:
